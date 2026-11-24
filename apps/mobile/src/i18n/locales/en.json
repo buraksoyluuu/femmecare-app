@@ -1,0 +1,22 @@
+{
+  "common": {
+    "continue": "Continue",
+    "skip": "Skip",
+    "back": "Back",
+    "retry": "Try again",
+    "loading": "Loading…",
+    "error": "Something went wrong."
+  },
+  "welcome": {
+    "title": "Welcome to FemmeCare",
+    "subtitle": "Track your cycle, pregnancy and perimenopause in one place.",
+    "start": "Get started",
+    "haveAccount": "I already have an account"
+  },
+  "today": {
+    "title": "Today"
+  },
+  "legal": {
+    "medicalDisclaimer": "FemmeCare does not provide medical diagnosis or treatment. Consult your doctor for health decisions."
+  }
+}

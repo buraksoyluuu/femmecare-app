@@ -1,0 +1,61 @@
+import type { ConfigContext, ExpoConfig } from 'expo/config';
+
+/**
+ * Ortamlar: APP_VARIANT=development | production
+ * - development: "FemmeCare Dev", com.femmecare.app.dev, dev Supabase projesi
+ * - production:  "FemmeCare",     com.femmecare.app,     prod Supabase projesi (henüz kurulmadı)
+ * İki varyant aynı cihaza yan yana kurulabilir.
+ */
+const VARIANT = process.env.APP_VARIANT ?? 'development';
+const IS_PROD = VARIANT === 'production';
+
+const BUNDLE_ID_BASE = 'com.femmecare.app';
+const EAS_PROJECT_ID = '9e3faa55-f32f-4869-9bf1-b4bda081f406';
+
+export default ({ config }: ConfigContext): ExpoConfig => ({
+  ...config,
+  name: IS_PROD ? 'FemmeCare' : 'FemmeCare Dev',
+  slug: 'femmecare',
+  scheme: IS_PROD ? 'femmecare' : 'femmecare-dev',
+  version: '0.1.0',
+  orientation: 'portrait',
+  icon: './assets/icon.png',
+  userInterfaceStyle: 'light',
+  ios: {
+    bundleIdentifier: IS_PROD ? BUNDLE_ID_BASE : `${BUNDLE_ID_BASE}.dev`,
+    supportsTablet: false,
+    usesAppleSignIn: true,
+    config: { usesNonExemptEncryption: false },
+  },
+  android: {
+    package: IS_PROD ? BUNDLE_ID_BASE : `${BUNDLE_ID_BASE}.dev`,
+    adaptiveIcon: {
+      backgroundImage: './assets/android-icon-background.png',
+      foregroundImage: './assets/android-icon-foreground.png',
+      monochromeImage: './assets/android-icon-monochrome.png',
+    },
+  },
+  web: { favicon: './assets/favicon.png' },
+  plugins: [
+    'expo-router',
+    'expo-localization',
+    'expo-secure-store',
+    'expo-font',
+    [
+      'expo-splash-screen',
+      {
+        image: './assets/splash-icon.png',
+        imageWidth: 200,
+        resizeMode: 'contain',
+        backgroundColor: '#ffffff',
+      },
+    ],
+  ],
+  experiments: { typedRoutes: true },
+  extra: {
+    appVariant: VARIANT,
+    eas: { projectId: EAS_PROJECT_ID },
+  },
+  updates: { url: `https://u.expo.dev/${EAS_PROJECT_ID}` },
+  runtimeVersion: { policy: 'appVersion' },
+});

@@ -1,0 +1,22 @@
+{
+  "common": {
+    "continue": "Devam",
+    "skip": "Atla",
+    "back": "Geri",
+    "retry": "Tekrar dene",
+    "loading": "Yükleniyor…",
+    "error": "Bir şeyler ters gitti."
+  },
+  "welcome": {
+    "title": "FemmeCare'e hoş geldin",
+    "subtitle": "Döngünü, gebeliğini ve perimenopoz dönemini tek yerden takip et.",
+    "start": "Hemen başla",
+    "haveAccount": "Zaten hesabım var"
+  },
+  "today": {
+    "title": "Bugün"
+  },
+  "legal": {
+    "medicalDisclaimer": "FemmeCare tıbbi tanı veya tedavi sunmaz. Sağlığınla ilgili kararlar için doktoruna danış."
+  }
+}
