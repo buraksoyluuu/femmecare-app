@@ -32,13 +32,13 @@ export default function Welcome() {
         <Button label={t('welcome.start')} disabled={loading} onPress={() => router.replace('/today')} />
         <Button
           label={t('welcome.createAccount')}
-          variant="secondary"
+          kind="soft"
           disabled={loading}
           onPress={() => router.push({ pathname: '/auth', params: { mode: 'signup' } })}
         />
         <Button
           label={t('welcome.haveAccount')}
-          variant="ghost"
+          kind="ghost"
           disabled={loading}
           onPress={() => router.push({ pathname: '/auth', params: { mode: 'signin' } })}
         />

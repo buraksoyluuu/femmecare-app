@@ -1,31 +1,72 @@
 /**
- * Tasarım token'ları. GEÇİCİ değerler — Figma değişkenlerinden (FC bileşenleri, node 112:6)
- * çekilip güncellenecek. Bileşenler renkleri/ölçüleri yalnızca buradan almalı.
+ * Tasarım token'ları — Figma "Bileşenler · Yeni özellikler (FC/*)" (node 112:6) değerlerinden.
+ * Figma dosyasında değişken (variable) tanımlı değil; değerler bileşenlerden okundu.
+ * Bileşenler renk/ölçü/fontu yalnızca buradan almalı.
  */
+export const palette = {
+  rose500: '#E0566F', // primary, outline, chip selected, today border
+  rose700: '#C0304F', // soft text, predicted text, period-light text
+  rose100: '#FDE9EC', // soft bg
+  red500: '#EE3B5B', // period day
+  red100: '#FCDDE3', // period-light day
+  red600: '#D92D45', // danger
+  violet600: '#7C3AED', // fertile text, purple chip text
+  violet500: '#9B4FE3', // ovulation day
+  violet100: '#EBDDFB', // fertile day
+  violet50: '#EEE4FA', // purple chip bg
+  ink900: '#141A2B', // dark button
+  ink800: '#1B1F32', // primary text, tapped day
+  ink700: '#3A3F55', // chip text
+  ink600: '#4B5168', // secondary text, ghost
+  ink400: '#A3A9BA', // disabled text
+  ink300: '#C9CCD6', // muted day
+  ink200: '#DADDE6', // light border
+  ink150: '#E9ECF2', // disabled bg
+  ink100: '#EEF0F5', // chip bg
+  ink50: '#F7F8FA', // canvas
+  white: '#FFFFFF',
+} as const;
+
 export const colors = {
-  primary: '#E2557A',
-  primarySoft: '#FBE3EA',
-  background: '#FFFFFF',
-  surface: '#F7F4F6',
-  text: '#1F1A1D',
-  textMuted: '#6E6469',
-  border: '#E6DFE3',
-  period: '#E2557A',
-  fertile: '#5BB6A6',
-  ovulation: '#7A6FE0',
-  danger: '#D64545',
+  primary: palette.rose500,
+  primaryStrong: palette.rose700,
+  primarySoft: palette.rose100,
+  background: palette.white,
+  canvas: palette.ink50,
+  surface: palette.ink100,
+  text: palette.ink800,
+  textStrong: palette.ink900,
+  textSecondary: palette.ink600,
+  textMuted: palette.ink400,
+  border: palette.ink200,
+  danger: palette.red600,
+  period: palette.red500,
+  periodLight: palette.red100,
+  fertile: palette.violet100,
+  fertileText: palette.violet600,
+  ovulation: palette.violet500,
+} as const;
+
+export const fonts = {
+  medium: 'PlusJakartaSans_500Medium',
+  semibold: 'PlusJakartaSans_600SemiBold',
+  bold: 'PlusJakartaSans_700Bold',
+  extrabold: 'PlusJakartaSans_800ExtraBold',
 } as const;
 
 export const spacing = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32 } as const;
 
-export const radius = { sm: 8, md: 12, lg: 20, pill: 999 } as const;
+export const radius = { sm: 10, md: 14, lg: 20, pill: 999 } as const;
 
 export const typography = {
-  title: { fontSize: 28, fontWeight: '700' as const, lineHeight: 34 },
-  heading: { fontSize: 20, fontWeight: '600' as const, lineHeight: 26 },
-  body: { fontSize: 16, fontWeight: '400' as const, lineHeight: 22 },
-  caption: { fontSize: 13, fontWeight: '400' as const, lineHeight: 18 },
+  title: { fontFamily: fonts.extrabold, fontSize: 26, lineHeight: 32 },
+  heading: { fontFamily: fonts.bold, fontSize: 18, lineHeight: 24 },
+  body: { fontFamily: fonts.medium, fontSize: 15, lineHeight: 21 },
+  button: { fontFamily: fonts.extrabold, fontSize: 12 },
+  label: { fontFamily: fonts.bold, fontSize: 10.5 },
+  caption: { fontFamily: fonts.medium, fontSize: 12, lineHeight: 16 },
+  day: { fontSize: 11.5 },
 } as const;
 
-export const theme = { colors, spacing, radius, typography };
+export const theme = { palette, colors, fonts, spacing, radius, typography };
 export type Theme = typeof theme;

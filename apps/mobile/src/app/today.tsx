@@ -20,7 +20,7 @@ export default function Today() {
         <Text style={styles.title}>{t('today.title')}</Text>
         <Text style={styles.body}>{guest ? t('today.guestBanner') : session?.user.email}</Text>
       </View>
-      {guest && <Button label={t('auth.signupCta')} variant="secondary" onPress={() => router.push('/auth')} />}
+      {guest && <Button label={t('auth.signupCta')} kind="soft" onPress={() => router.push('/auth')} />}
     </SafeAreaView>
   );
 }

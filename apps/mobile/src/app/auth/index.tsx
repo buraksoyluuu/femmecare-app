@@ -57,7 +57,7 @@ export default function AuthScreen() {
           <Text style={styles.title}>{t('auth.checkEmailTitle')}</Text>
           <Text style={styles.body}>{t('auth.checkEmailBody', { email: sentTo })}</Text>
         </View>
-        <Button label={t('auth.continueWithoutWaiting')} variant="secondary" onPress={() => router.replace('/today')} />
+        <Button label={t('auth.continueWithoutWaiting')} kind="soft" onPress={() => router.replace('/today')} />
       </SafeAreaView>
     );
   }
@@ -116,7 +116,7 @@ export default function AuthScreen() {
             loading={busy}
             disabled={!canSubmit}
           />
-          <Button label={t('auth.continueAsGuest')} variant="ghost" onPress={() => router.replace('/today')} />
+          <Button label={t('auth.continueAsGuest')} kind="ghost" onPress={() => router.replace('/today')} />
         </View>
       </KeyboardAvoidingView>
     </SafeAreaView>
