@@ -8,7 +8,7 @@ import { supabase } from './supabase';
  * - "Hemen başla": anonim kullanıcı (H1–H4).
  * - "Hesap oluştur": AYNI anonim kullanıcıya e-posta bağlanır → user_id değişmez,
  *   girilen döngü/kayıt verisi taşınmaz, olduğu yerde kalır.
- * - "Giriş yap": mevcut hesaba geçilir (anonim oturumdaki veri o hesaba aktarılmaz).
+ * - "Giriş yap": mevcut hesaba geçilir; anonim oturumdaki veri o hesaba birleştirilir.
  */
 export async function ensureSession(): Promise<Session> {
   const { data } = await supabase.auth.getSession();
@@ -43,9 +43,23 @@ export function setPassword(password: string) {
   return supabase.auth.updateUser({ password });
 }
 
-/** Mevcut hesapla giriş. */
-export function signIn(email: string, password: string) {
-  return supabase.auth.signInWithPassword({ email, password });
+/**
+ * Mevcut hesapla giriş. Anonim oturumdan geliniyorsa, o oturumda girilen veri
+ * giriş yapılan hesaba birleştirilir (çakışan günlerde hesabın kaydı korunur).
+ */
+export async function signIn(email: string, password: string) {
+  const { data: current } = await supabase.auth.getSession();
+  let mergeToken: string | null = null;
+  if (isAnonymous(current.session)) {
+    const { data: token } = await supabase.rpc('create_merge_token');
+    mergeToken = token ?? null;
+  }
+
+  const result = await supabase.auth.signInWithPassword({ email, password });
+  if (result.error || !mergeToken) return { ...result, merge: null };
+
+  const { data: merge } = await supabase.rpc('claim_merge_token', { p_token: mergeToken });
+  return { ...result, merge };
 }
 
 /** Çıkış: ardından yeni bir anonim oturum açılır, uygulama hesapsız devam eder. */

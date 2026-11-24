@@ -35,6 +35,10 @@ export type DailyLog = Timestamps & {
   note: string | null;
 };
 
+export type MergeResult =
+  | { merged: true; daily_logs: number; cycles: number }
+  | { merged: false; reason: 'invalid_or_expired' | 'not_anonymous_source' };
+
 type Table<Row, Required extends keyof Row> = {
   Row: Row;
   Insert: Partial<Row> & Pick<Row, Required>;
@@ -50,7 +54,10 @@ export type Database = {
       daily_logs: Table<DailyLog, 'user_id' | 'log_date'>;
     };
     Views: Record<string, never>;
-    Functions: Record<string, never>;
+    Functions: {
+      create_merge_token: { Args: Record<string, never>; Returns: string };
+      claim_merge_token: { Args: { p_token: string }; Returns: MergeResult };
+    };
     Enums: { tracking_mode: TrackingMode; flow_level: FlowLevel };
     CompositeTypes: Record<string, never>;
   };
