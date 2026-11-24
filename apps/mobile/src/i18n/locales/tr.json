@@ -38,6 +38,8 @@
     "continueWithoutWaiting": "Bu arada uygulamaya devam et",
     "setPasswordTitle": "Şifreni belirle",
     "setPasswordError": "Şifre kaydedilemedi. Tekrar dene.",
-    "passwordTooShort": "Şifre en az 8 karakter olmalı."
+    "passwordTooShort": "Şifre en az 8 karakter olmalı.",
+    "or": "veya",
+    "socialError": "Giriş tamamlanamadı. Tekrar dene."
   }
 }

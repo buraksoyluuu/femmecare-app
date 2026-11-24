@@ -14,7 +14,7 @@ supabase/migrations SQL şema + RLS (dev ve prod aynı migration'larla kurulur)
 | | Dev | Prod |
 |---|---|---|
 | Uygulama adı | FemmeCare Dev | FemmeCare |
-| Bundle ID | com.femmecare.app.dev | com.femmecare.app |
+| Bundle ID | app.femmecare.pair.dev | app.femmecare.pair |
 | Supabase | `femmecare` (uprttltlpjciwizmsvsi, eu-central-1) | henüz kurulmadı |
 | EAS profili | development / preview | production |
 

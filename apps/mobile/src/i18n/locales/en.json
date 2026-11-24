@@ -38,6 +38,8 @@
     "continueWithoutWaiting": "Keep using the app meanwhile",
     "setPasswordTitle": "Set your password",
     "setPasswordError": "Could not save the password. Try again.",
-    "passwordTooShort": "Password must be at least 8 characters."
+    "passwordTooShort": "Password must be at least 8 characters.",
+    "or": "or",
+    "socialError": "Could not complete sign-in. Please try again."
   }
 }

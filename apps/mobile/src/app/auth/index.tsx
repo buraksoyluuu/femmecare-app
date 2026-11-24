@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { KeyboardAvoidingView, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { SocialButtons } from '@/components/auth/SocialButtons';
 import { Button } from '@/components/fc/Button';
 import { TextField } from '@/components/fc/TextField';
 import { createAccount, signIn } from '@/lib/auth';
@@ -14,7 +15,7 @@ type Mode = 'signup' | 'signin';
 /**
  * Hesap oluştur / Giriş yap — tek ekran, iki sekme.
  * Hesap oluşturma anonim kullanıcıyı yükseltir; veri aynı user_id'de kalır.
- * Apple / Google butonları sağlayıcılar Supabase'de açılınca eklenecek.
+ * Apple ile giriş de aynı kurala uyar (bkz. lib/socialAuth.ts).
  */
 export default function AuthScreen() {
   const { t } = useTranslation();
@@ -84,6 +85,7 @@ export default function AuthScreen() {
         </View>
 
         <View style={styles.form}>
+          <SocialButtons mode={mode} onDone={() => router.replace('/today')} />
           <Text style={styles.body}>{t(mode === 'signup' ? 'auth.signupHint' : 'auth.signinHint')}</Text>
           <TextField
             label={t('auth.email')}

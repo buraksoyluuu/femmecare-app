@@ -2,14 +2,14 @@ import type { ConfigContext, ExpoConfig } from 'expo/config';
 
 /**
  * Ortamlar: APP_VARIANT=development | production
- * - development: "FemmeCare Dev", com.femmecare.app.dev, dev Supabase projesi
- * - production:  "FemmeCare",     com.femmecare.app,     prod Supabase projesi (henüz kurulmadı)
+ * - development: "FemmeCare Dev", app.femmecare.pair.dev, dev Supabase projesi
+ * - production:  "FemmeCare",     app.femmecare.pair,     prod Supabase projesi (henüz kurulmadı)
  * İki varyant aynı cihaza yan yana kurulabilir.
  */
 const VARIANT = process.env.APP_VARIANT ?? 'development';
 const IS_PROD = VARIANT === 'production';
 
-const BUNDLE_ID_BASE = 'com.femmecare.app';
+const BUNDLE_ID_BASE = 'app.femmecare.pair';
 const EAS_PROJECT_ID = '9e3faa55-f32f-4869-9bf1-b4bda081f406';
 
 export default ({ config }: ConfigContext): ExpoConfig => ({
@@ -41,6 +41,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     'expo-localization',
     'expo-secure-store',
     'expo-font',
+    'expo-apple-authentication',
     [
       'expo-splash-screen',
       {
