@@ -40,6 +40,8 @@
     "setPasswordError": "Could not save the password. Try again.",
     "passwordTooShort": "Password must be at least 8 characters.",
     "or": "or",
-    "socialError": "Could not complete sign-in. Please try again."
+    "socialError": "Could not complete sign-in. Please try again.",
+    "googleSignup": "Continue with Google",
+    "googleSignin": "Sign in with Google"
   }
 }

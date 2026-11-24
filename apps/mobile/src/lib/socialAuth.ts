@@ -1,5 +1,7 @@
 import * as AppleAuthentication from 'expo-apple-authentication';
 import * as Crypto from 'expo-crypto';
+import * as Linking from 'expo-linking';
+import * as WebBrowser from 'expo-web-browser';
 
 import { isAnonymous } from './auth';
 import { supabase } from './supabase';
@@ -72,3 +74,80 @@ export async function signInWithApple(): Promise<SocialResult> {
 }
 
 export { completeWithIdToken };
+
+// ---------------------------------------------------------------------------
+// Google — tarayıcı tabanlı OAuth (nonce kontrolünü kapatmaya gerek yok,
+// ek native kütüphane yok, Expo Go'da da çalışır).
+
+WebBrowser.maybeCompleteAuthSession();
+
+const oauthRedirect = () => Linking.createURL('/auth/oauth');
+
+type OAuthOutcome = { ok: true } | { ok: false; cancelled?: boolean; code?: string | null };
+
+function parseParams(url: string) {
+  const [, rest = ''] = url.split('?');
+  const [query, fragment = ''] = rest.split('#');
+  const hashOnly = url.includes('#') && !url.includes('?') ? url.split('#')[1] : '';
+  return new URLSearchParams([query, fragment, hashOnly].filter(Boolean).join('&'));
+}
+
+async function runBrowserFlow(authUrl: string): Promise<OAuthOutcome> {
+  const result = await WebBrowser.openAuthSessionAsync(authUrl, oauthRedirect());
+  if (result.type !== 'success') return { ok: false, cancelled: true };
+
+  const params = parseParams(result.url);
+  const errorCode = params.get('error_code') ?? params.get('error');
+  if (errorCode) return { ok: false, code: errorCode };
+
+  const access_token = params.get('access_token');
+  const refresh_token = params.get('refresh_token');
+  if (!access_token || !refresh_token) return { ok: false, code: 'missing_tokens' };
+
+  const { error } = await supabase.auth.setSession({ access_token, refresh_token });
+  return error ? { ok: false, code: error.message } : { ok: true };
+}
+
+async function oauthSignIn(provider: Provider): Promise<OAuthOutcome> {
+  const { data, error } = await supabase.auth.signInWithOAuth({
+    provider,
+    options: { redirectTo: oauthRedirect(), skipBrowserRedirect: true },
+  });
+  if (error || !data.url) return { ok: false, code: error?.message ?? 'no_url' };
+  return runBrowserFlow(data.url);
+}
+
+export async function signInWithGoogle(): Promise<SocialResult> {
+  try {
+    const { data } = await supabase.auth.getSession();
+
+    if (!isAnonymous(data.session)) {
+      const out = await oauthSignIn('google');
+      if (out.ok) return { status: 'ok', linked: false };
+      return out.cancelled ? { status: 'cancelled' } : { status: 'error', error: out.code };
+    }
+
+    // 1) Anonim kullanıcıya Google kimliğini bağla (veri yerinde kalır).
+    const link = await supabase.auth.linkIdentity({
+      provider: 'google',
+      options: { redirectTo: oauthRedirect(), skipBrowserRedirect: true },
+    });
+    if (link.error || !link.data.url) return { status: 'error', error: link.error };
+
+    const linked = await runBrowserFlow(link.data.url);
+    if (linked.ok) return { status: 'ok', linked: true };
+    if (linked.cancelled) return { status: 'cancelled' };
+    if (linked.code !== 'identity_already_exists') return { status: 'error', error: linked.code };
+
+    // 2) Bu Google hesabı başka bir FemmeCare hesabına ait → o hesaba gir, anonim veriyi birleştir.
+    const { data: mergeToken } = await supabase.rpc('create_merge_token');
+    const signedIn = await oauthSignIn('google');
+    if (!signedIn.ok) {
+      return signedIn.cancelled ? { status: 'cancelled' } : { status: 'error', error: signedIn.code };
+    }
+    if (mergeToken) await supabase.rpc('claim_merge_token', { p_token: mergeToken });
+    return { status: 'ok', linked: false };
+  } catch (e) {
+    return { status: 'error', error: e };
+  }
+}

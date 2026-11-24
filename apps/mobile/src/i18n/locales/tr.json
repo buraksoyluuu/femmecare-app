@@ -40,6 +40,8 @@
     "setPasswordError": "Şifre kaydedilemedi. Tekrar dene.",
     "passwordTooShort": "Şifre en az 8 karakter olmalı.",
     "or": "veya",
-    "socialError": "Giriş tamamlanamadı. Tekrar dene."
+    "socialError": "Giriş tamamlanamadı. Tekrar dene.",
+    "googleSignup": "Google ile devam et",
+    "googleSignin": "Google ile giriş yap"
   }
 }
