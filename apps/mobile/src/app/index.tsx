@@ -1,3 +1,4 @@
+import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -28,8 +29,19 @@ export default function Welcome() {
         )}
       </View>
       <View style={styles.actions}>
-        <Button label={t('welcome.start')} disabled={loading} />
-        <Button label={t('welcome.haveAccount')} variant="ghost" />
+        <Button label={t('welcome.start')} disabled={loading} onPress={() => router.replace('/today')} />
+        <Button
+          label={t('welcome.createAccount')}
+          variant="secondary"
+          disabled={loading}
+          onPress={() => router.push({ pathname: '/auth', params: { mode: 'signup' } })}
+        />
+        <Button
+          label={t('welcome.haveAccount')}
+          variant="ghost"
+          disabled={loading}
+          onPress={() => router.push({ pathname: '/auth', params: { mode: 'signin' } })}
+        />
         <Text style={styles.disclaimer}>{t('legal.medicalDisclaimer')}</Text>
       </View>
     </SafeAreaView>

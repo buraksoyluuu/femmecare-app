@@ -11,12 +11,33 @@
     "title": "Welcome to FemmeCare",
     "subtitle": "Track your cycle, pregnancy and perimenopause in one place.",
     "start": "Get started",
-    "haveAccount": "I already have an account"
+    "haveAccount": "I already have an account",
+    "createAccount": "Create account"
   },
   "today": {
-    "title": "Today"
+    "title": "Today",
+    "guestBanner": "You are using FemmeCare without an account. Create one to keep your data safe; everything you entered moves with you."
   },
   "legal": {
     "medicalDisclaimer": "FemmeCare does not provide medical diagnosis or treatment. Consult your doctor for health decisions."
+  },
+  "auth": {
+    "signupTab": "Create account",
+    "signinTab": "Sign in",
+    "signupHint": "Enter your email and we will send a verification link. Everything you entered so far stays in your account.",
+    "signinHint": "Sign in with your existing account.",
+    "email": "Email",
+    "password": "Password",
+    "signupCta": "Create account",
+    "signinCta": "Sign in",
+    "continueAsGuest": "Continue without an account",
+    "signupError": "Could not create the account. Check your email and try again.",
+    "signinError": "Incorrect email or password.",
+    "checkEmailTitle": "Check your email",
+    "checkEmailBody": "We sent a verification link to {{email}}. Tap it to set your password.",
+    "continueWithoutWaiting": "Keep using the app meanwhile",
+    "setPasswordTitle": "Set your password",
+    "setPasswordError": "Could not save the password. Try again.",
+    "passwordTooShort": "Password must be at least 8 characters."
   }
 }

@@ -11,12 +11,33 @@
     "title": "FemmeCare'e hoş geldin",
     "subtitle": "Döngünü, gebeliğini ve perimenopoz dönemini tek yerden takip et.",
     "start": "Hemen başla",
-    "haveAccount": "Zaten hesabım var"
+    "haveAccount": "Zaten hesabım var",
+    "createAccount": "Hesap oluştur"
   },
   "today": {
-    "title": "Bugün"
+    "title": "Bugün",
+    "guestBanner": "Hesapsız kullanıyorsun. Verilerini korumak için hesap oluştur; girdiğin her şey hesabına taşınır."
   },
   "legal": {
     "medicalDisclaimer": "FemmeCare tıbbi tanı veya tedavi sunmaz. Sağlığınla ilgili kararlar için doktoruna danış."
+  },
+  "auth": {
+    "signupTab": "Hesap oluştur",
+    "signinTab": "Giriş yap",
+    "signupHint": "E-postanı gir, doğrulama bağlantısı gönderelim. Şimdiye kadar girdiğin veriler hesabında kalır.",
+    "signinHint": "Mevcut hesabınla giriş yap.",
+    "email": "E-posta",
+    "password": "Şifre",
+    "signupCta": "Hesap oluştur",
+    "signinCta": "Giriş yap",
+    "continueAsGuest": "Hesapsız devam et",
+    "signupError": "Hesap oluşturulamadı. E-postayı kontrol edip tekrar dene.",
+    "signinError": "E-posta veya şifre hatalı.",
+    "checkEmailTitle": "E-postanı kontrol et",
+    "checkEmailBody": "{{email}} adresine doğrulama bağlantısı gönderdik. Bağlantıya dokununca şifreni belirleyeceksin.",
+    "continueWithoutWaiting": "Bu arada uygulamaya devam et",
+    "setPasswordTitle": "Şifreni belirle",
+    "setPasswordError": "Şifre kaydedilemedi. Tekrar dene.",
+    "passwordTooShort": "Şifre en az 8 karakter olmalı."
   }
 }
