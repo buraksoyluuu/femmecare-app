@@ -89,3 +89,7 @@ grant usage on schema public to authenticated;
 grant select, update                 on public.profiles   to authenticated;
 grant select, insert, update, delete on public.cycles     to authenticated;
 grant select, insert, update, delete on public.daily_logs to authenticated;
+
+-- Varsayılan yetkilere güvenme: giriş yapmamış (anon) role tablo erişimi yok.
+revoke all on public.profiles, public.cycles, public.daily_logs from anon;
+revoke insert, delete on public.profiles from authenticated;

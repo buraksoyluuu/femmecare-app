@@ -84,3 +84,4 @@ revoke all on function public.create_merge_token()      from public, anon;
 revoke all on function public.claim_merge_token(uuid)   from public, anon;
 grant execute on function public.create_merge_token()    to authenticated;
 grant execute on function public.claim_merge_token(uuid) to authenticated;
+revoke all on public.merge_tokens from anon, authenticated;
