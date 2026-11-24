@@ -4,6 +4,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/fc/Button';
+import { toISODate } from '@/features/onboarding/model';
 import { isAnonymous } from '@/lib/auth';
 import { useAuth } from '@/providers/AuthProvider';
 import { colors, spacing, typography } from '@/theme/tokens';
@@ -20,13 +21,14 @@ export default function Today() {
         <Text style={styles.title}>{t('today.title')}</Text>
         <Text style={styles.body}>{guest ? t('today.guestBanner') : session?.user.email}</Text>
       </View>
+      <Button label={t('log.title')} onPress={() => router.push({ pathname: '/log/[date]', params: { date: toISODate(new Date()) } })} />
       {guest && <Button label={t('auth.signupCta')} kind="soft" onPress={() => router.push('/auth')} />}
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: colors.background, padding: spacing.xl },
+  container: { flex: 1, backgroundColor: colors.background, padding: spacing.xl, gap: spacing.sm },
   content: { flex: 1, gap: spacing.md },
   title: { ...typography.title, color: colors.text },
   body: { ...typography.body, color: colors.textMuted },

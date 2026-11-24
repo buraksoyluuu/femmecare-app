@@ -3,7 +3,7 @@
  *   npx supabase gen types typescript --project-id uprttltlpjciwizmsvsi > src/types/database.ts
  */
 export type TrackingMode = 'cycle' | 'ttc' | 'pregnancy' | 'perimenopause';
-export type FlowLevel = 'none' | 'spotting' | 'light' | 'medium' | 'heavy';
+export type FlowLevel = 'none' | 'spotting' | 'light' | 'medium' | 'heavy' | 'very_heavy';
 export type CycleRegularity = 'regular' | 'irregular' | 'unsure' | 'pcos';
 export type PeriLastPeriod = 'lt1m' | '1to3m' | '3to12m' | 'gt12m';
 export type NotifSlot = 'morning' | 'noon' | 'evening';
@@ -45,9 +45,12 @@ export type DailyLog = Timestamps & {
   user_id: string;
   log_date: string;
   flow: FlowLevel | null;
-  symptoms: string[];
-  moods: string[];
+  entries: Record<string, number>;
   note: string | null;
+  bbt: number | null;
+  weight: number | null;
+  water: number | null;
+  intermenstrual: boolean;
 };
 
 export type MergeResult =
@@ -73,6 +76,7 @@ export type Database = {
       create_merge_token: { Args: Record<string, never>; Returns: string };
       claim_merge_token: { Args: { p_token: string }; Returns: MergeResult };
       complete_onboarding: { Args: { payload: Record<string, unknown> }; Returns: undefined };
+      save_periods: { Args: { p_from: string; p_to: string; p_periods: { start: string; end: string }[] }; Returns: undefined };
     };
     Enums: {
       tracking_mode: TrackingMode;

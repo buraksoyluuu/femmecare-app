@@ -1,0 +1,204 @@
+/**
+ * Takvim & analiz kuralları (Figma bölüm 12: T1–T14). UI'dan bağımsız, birim testli.
+ * ⚕️ Uyarı eşikleri ve faz sınırları jinekolog onayına tabidir (CALENDAR_RULES).
+ */
+import type { DayType } from '@/components/fc/CalendarDay';
+import { addDays, daysBetween, parseISODate, toISODate, type Regularity } from '@/features/onboarding/model';
+
+import { predictNext, type Prediction } from './predict';
+
+export const CALENDAR_RULES = {
+  approved: false,
+  /** T10: regl bu süreden uzunsa uyarı. */
+  longPeriodDays: 10,
+  /** T11: iki regl başlangıcı arası bundan kısaysa uyarı. */
+  shortCycleDays: 21,
+  /** Ortalama için kullanılan son döngü sayısı. */
+  averageOver: 6,
+  /** Analiz grafiğindeki döngü sayısı (T1 "Son 4 Döngü"). */
+  chartCycles: 4,
+};
+
+export type Period = { start: string; end: string };
+
+// ------------------------------------------------------------------ gün kümesi
+
+export function daysOf(p: Period): string[] {
+  const s = parseISODate(p.start);
+  const n = daysBetween(s, parseISODate(p.end));
+  return Array.from({ length: n + 1 }, (_, i) => toISODate(addDays(s, i)));
+}
+
+export function periodDaySet(periods: Period[]): Set<string> {
+  return new Set(periods.flatMap(daysOf));
+}
+
+/** Ardışık günleri dönemlere böler (sıralı). */
+export function groupDays(days: Iterable<string>): Period[] {
+  const sorted = [...new Set(days)].sort();
+  const out: Period[] = [];
+  for (const d of sorted) {
+    const last = out[out.length - 1];
+    if (last && daysBetween(parseISODate(last.end), parseISODate(d)) === 1) last.end = d;
+    else out.push({ start: d, end: d });
+  }
+  return out;
+}
+
+export const periodLength = (p: Period) => daysBetween(parseISODate(p.start), parseISODate(p.end)) + 1;
+
+// ------------------------------------------------------------------ düzenleme
+
+export type EditWarning =
+  | { kind: 'longPeriod'; period: Period; days: number }
+  | { kind: 'shortCycle'; from: string; to: string; days: number };
+
+/** T9: gelecek gün seçilemez. */
+export const isSelectable = (day: string, today: Date) => day <= toISODate(today);
+
+/** Kaydetmeden önce gösterilecek uyarılar (T10, T11). Önce uzun regl, sonra kısa döngü. */
+export function editWarnings(periods: Period[]): EditWarning[] {
+  const sorted = [...periods].sort((a, b) => a.start.localeCompare(b.start));
+  const out: EditWarning[] = [];
+  for (const p of sorted) {
+    const len = periodLength(p);
+    if (len > CALENDAR_RULES.longPeriodDays) out.push({ kind: 'longPeriod', period: p, days: len });
+  }
+  for (let i = 1; i < sorted.length; i++) {
+    const gap = daysBetween(parseISODate(sorted[i - 1].start), parseISODate(sorted[i].start));
+    if (gap < CALENDAR_RULES.shortCycleDays) out.push({ kind: 'shortCycle', from: sorted[i - 1].start, to: sorted[i].start, days: gap });
+  }
+  return out;
+}
+
+/** Düzenleme modunda değişiklik sayısı ("Kaydet · N değişiklik"). */
+export function changeCount(before: Set<string>, after: Set<string>): number {
+  let n = 0;
+  for (const d of after) if (!before.has(d)) n++;
+  for (const d of before) if (!after.has(d)) n++;
+  return n;
+}
+
+/** Görünen ay aralığı için kaydedilecek dönemler (save_periods). Aralık dışına taşan dönemler bütün gönderilir. */
+export function periodsToSave(after: Set<string>, from: string, to: string): { from: string; to: string; periods: Period[] } {
+  const all = groupDays(after);
+  const touched = all.filter((p) => p.start <= to && p.end >= from);
+  const minFrom = touched.reduce((m, p) => (p.start < m ? p.start : m), from);
+  const maxTo = touched.reduce((m, p) => (p.end > m ? p.end : m), to);
+  return { from: minFrom, to: maxTo, periods: touched };
+}
+
+// ------------------------------------------------------------------ istatistik
+
+export type Stats = {
+  cycleLengths: { start: string; days: number }[];
+  avgCycle: number | null;
+  avgPeriod: number | null;
+  lastStart: string | null;
+};
+
+export function cycleStats(periods: Period[]): Stats {
+  const sorted = [...periods].sort((a, b) => a.start.localeCompare(b.start));
+  const cycleLengths = sorted.slice(1).map((p, i) => ({
+    start: sorted[i].start,
+    days: daysBetween(parseISODate(sorted[i].start), parseISODate(p.start)),
+  }));
+  const recent = cycleLengths.slice(-CALENDAR_RULES.averageOver);
+  const avg = (xs: number[]) => (xs.length ? Math.round(xs.reduce((a, b) => a + b, 0) / xs.length) : null);
+  return {
+    cycleLengths,
+    avgCycle: avg(recent.map((c) => c.days)),
+    avgPeriod: avg(sorted.slice(-CALENDAR_RULES.averageOver).map(periodLength)),
+    lastStart: sorted.length ? sorted[sorted.length - 1].start : null,
+  };
+}
+
+export type CycleSettings = { cycleLength: number; periodLength: number; regularity: Regularity };
+
+/** Kayıtlar arttıkça profil değerlerinin yerine gerçek ortalamalar geçer (OB-METİN OB7). */
+export function effectiveSettings(stats: Stats, profile: CycleSettings): CycleSettings {
+  return {
+    cycleLength: stats.cycleLengths.length >= 2 && stats.avgCycle ? stats.avgCycle : profile.cycleLength,
+    periodLength: stats.avgPeriod ?? profile.periodLength,
+    regularity: profile.regularity,
+  };
+}
+
+export function predictionFor(periods: Period[], profile: CycleSettings, today: Date): Prediction {
+  const stats = cycleStats(periods);
+  const s = effectiveSettings(stats, profile);
+  return predictNext({ lastPeriodStart: stats.lastStart, cycleLength: s.cycleLength, periodLength: s.periodLength, regularity: s.regularity }, today);
+}
+
+// ------------------------------------------------------------------ ay ızgarası
+
+/** Pazartesi başlangıçlı ay ızgarası (T1). 5 ya da 6 hafta. */
+export function monthGrid(year: number, month: number): { date: string; inMonth: boolean }[][] {
+  const first = new Date(year, month, 1);
+  const offset = (first.getDay() + 6) % 7; // Pzt=0
+  const start = addDays(first, -offset);
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const weeks = Math.ceil((offset + daysInMonth) / 7);
+  return Array.from({ length: weeks }, (_, w) =>
+    Array.from({ length: 7 }, (_, d) => {
+      const date = addDays(start, w * 7 + d);
+      return { date: toISODate(date), inMonth: date.getMonth() === month };
+    }),
+  );
+}
+
+// ------------------------------------------------------------------ gün türü
+
+export type DayContext = {
+  today: string;
+  periodDays: Set<string>;
+  logDays: Set<string>;
+  prediction: Prediction;
+  predictedPeriodLength: number;
+  showFertility: boolean; // perimenopoz/gebelikte gösterilmez
+};
+
+export function predictedDays(p: Prediction, periodLen: number): { period: Set<string>; fertile: Set<string>; ovulation: string | null } {
+  if (p.kind === 'none') return { period: new Set(), fertile: new Set(), ovulation: null };
+  const period = new Set<string>();
+  // Aralık tahmininde aralığın tamamı kesikli gösterilir.
+  const from = p.kind === 'range' ? p.nextPeriodFrom : p.nextPeriod;
+  const to = p.kind === 'range' ? addDays(p.nextPeriodTo, periodLen - 1) : addDays(p.nextPeriod, periodLen - 1);
+  for (let d = from; d <= to; d = addDays(d, 1)) period.add(toISODate(d));
+  const fertile = new Set<string>();
+  for (let d = p.fertileFrom; d <= p.fertileTo; d = addDays(d, 1)) fertile.add(toISODate(d));
+  return { period, fertile, ovulation: toISODate(p.ovulation) };
+}
+
+export function dayType(date: string, inMonth: boolean, ctx: DayContext, predicted = predictedDays(ctx.prediction, ctx.predictedPeriodLength)): DayType {
+  if (!inMonth) return 'muted';
+  const isToday = date === ctx.today;
+  if (ctx.periodDays.has(date)) return isToday ? 'periodToday' : 'period';
+  if (isToday) return 'today';
+  if (date > ctx.today && predicted.period.has(date)) return 'predicted';
+  if (ctx.showFertility && date > ctx.today) {
+    if (predicted.ovulation === date) return 'ovulation';
+    if (predicted.fertile.has(date)) return 'fertile';
+  }
+  return 'normal';
+}
+
+// ------------------------------------------------------------------ faz (gün detayı)
+
+export type Phase = 'menstrual' | 'follicular' | 'ovulation' | 'luteal';
+
+/** ⚕️ Basit faz modeli: regl günleri, yumurtlama ±1, öncesi foliküler, sonrası luteal. */
+export function cycleDayInfo(date: string, periods: Period[], cycleLength: number): { cycleDay: number; phase: Phase } | null {
+  const starts = periods.map((p) => p.start).filter((s) => s <= date).sort();
+  const start = starts[starts.length - 1];
+  if (!start) return null;
+  const period = periods.find((p) => p.start === start)!;
+  const cycleDay = daysBetween(parseISODate(start), parseISODate(date)) + 1;
+  const ovuDay = cycleLength - 14;
+  let phase: Phase;
+  if (date <= period.end) phase = 'menstrual';
+  else if (Math.abs(cycleDay - ovuDay) <= 1) phase = 'ovulation';
+  else if (cycleDay < ovuDay) phase = 'follicular';
+  else phase = 'luteal';
+  return { cycleDay, phase };
+}

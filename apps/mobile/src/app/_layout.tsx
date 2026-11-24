@@ -42,7 +42,13 @@ export default function RootLayout() {
       <QueryClientProvider client={queryClient}>
         <AuthProvider>
           <StatusBar style="dark" />
-          <Stack screenOptions={{ headerShown: false }} />
+          <Stack screenOptions={{ headerShown: false }}>
+            <Stack.Screen
+              name="day/[date]"
+              options={{ presentation: 'formSheet', sheetAllowedDetents: [0.6, 0.95], sheetGrabberVisible: true, sheetCornerRadius: 24 }}
+            />
+            <Stack.Screen name="log/[date]" options={{ presentation: 'fullScreenModal' }} />
+          </Stack>
         </AuthProvider>
       </QueryClientProvider>
     </SafeAreaProvider>

@@ -250,5 +250,261 @@
       },
       "default": "Log anything from Today in one tap"
     }
+  },
+  "tabs": {
+    "today": "Today",
+    "calendar": "Calendar & Insights",
+    "community": "Community",
+    "relief": "Pain & Calm",
+    "profile": "Profile",
+    "soon": "This section is coming soon."
+  },
+  "cal": {
+    "title": "Cycle Calendar",
+    "edit": "Edit period",
+    "avgCycleSub": "{{n}}-day average cycle",
+    "editing": "Editing mode",
+    "prev": "Previous month",
+    "next": "Next month",
+    "weekdays": [
+      "Mo",
+      "Tu",
+      "We",
+      "Th",
+      "Fr",
+      "Sa",
+      "Su"
+    ],
+    "legend": {
+      "period": "Period",
+      "predicted": "Predicted period",
+      "fertile": "Fertile",
+      "ovulation": "Ovulation",
+      "today": "Today",
+      "log": "Logged"
+    },
+    "summary": {
+      "avgCycle": "Average cycle",
+      "avgPeriod": "Average period",
+      "nextPeriod": "Next period",
+      "days": "{{n}} days",
+      "none": "—"
+    },
+    "chart": {
+      "title": "Last {{n}} Cycles",
+      "empty": "At least 2 logged periods are needed for insights.",
+      "days": "{{n}} days"
+    },
+    "editBanner": {
+      "title": "Edit your period days",
+      "body": "Tap the days you had your period. Use ‹ › to go to earlier months."
+    },
+    "editLegend": {
+      "on": "Period day",
+      "off": "Selectable day",
+      "disabled": "Future days can’t be selected"
+    },
+    "cancel": "Cancel",
+    "save": "Save · {{count}} changes",
+    "saveNone": "Save",
+    "futureToast": "Future days can’t be selected. You can mark your period when it starts.",
+    "long": {
+      "title": "Your period seems to have lasted {{n}} days",
+      "body": "Periods usually last 2–7 days. Could you have marked spotting days too? For bleeding longer than 10 days we recommend seeing a health professional.",
+      "back": "Back to editing",
+      "saveAnyway": "Save anyway"
+    },
+    "short": {
+      "title": "This cycle looks very short",
+      "body": "There are only {{n}} days between {{from}} and {{to}}. Cycles shorter than 21 days can skew predictions. Could this be spotting or intermenstrual bleeding?",
+      "asSpotting": "Save as spotting",
+      "asPeriod": "Save as period",
+      "back": "Back to editing"
+    },
+    "unsaved": {
+      "title": "You have unsaved changes",
+      "body": "If you leave, your changes will be lost.",
+      "discard": "Discard changes",
+      "keep": "Keep editing"
+    },
+    "saved": "Saved · predictions updated",
+    "savedOffline": "Saved · will sync when you’re online",
+    "saveError": "Couldn’t save. Please try again."
+  },
+  "day": {
+    "phase": {
+      "menstrual": "Period",
+      "follicular": "Follicular phase",
+      "ovulation": "Ovulation",
+      "luteal": "Luteal phase"
+    },
+    "cycleDay": "Cycle day {{n}}",
+    "noLog": "Nothing logged for this day.",
+    "predictedPeriod": "Predicted period day",
+    "predictedFertile": "Predicted fertile day",
+    "flow": "Flow",
+    "entries": "Logs",
+    "note": "Note",
+    "severity": "Severity {{n}}/3",
+    "periodStarted": "Period started this day",
+    "periodEnded": "Period ended this day",
+    "addLog": "Add log",
+    "editLog": "Edit log",
+    "close": "Close"
+  },
+  "log": {
+    "title": "Log today",
+    "titleDate": "Log",
+    "subtitle": "{{date}}",
+    "favorites": "Your favorites",
+    "search": "Search symptoms (e.g. migraine, discharge, fever)",
+    "selected": "{{n}} selected",
+    "show": "Show",
+    "hide": "Hide",
+    "hiddenInfo": "Libido, sex and protection logs are kept hidden. Tap to reveal.",
+    "flow": "Flow",
+    "measure": "Measurements (optional)",
+    "bbt": "BBT",
+    "weight": "Weight",
+    "water": "Water {{n}}/8",
+    "note": "Add a note (optional)",
+    "save": "Save · {{count}} logs",
+    "saveEmpty": "Save",
+    "longPressHint": "Long-press to choose severity.",
+    "saved": "Saved",
+    "error": "Couldn’t save. Please try again.",
+    "flowLevel": {
+      "none": "None",
+      "spotting": "Spotting",
+      "light": "Light",
+      "medium": "Medium",
+      "heavy": "Heavy",
+      "very_heavy": "Very heavy"
+    },
+    "cat": {
+      "flowExtra": "Flow · extra",
+      "mood": "Mood",
+      "pain": "Pain",
+      "digestion": "Digestion & appetite",
+      "skin": "Skin & hair",
+      "energy": "Energy & sleep",
+      "discharge": "Vaginal discharge",
+      "sexual": "Sexual health",
+      "tests": "Tests & meds",
+      "pregnancy": "Pregnancy",
+      "peri": "Perimenopause",
+      "other": "Other"
+    },
+    "item": {
+      "clots": "Clots",
+      "mood": {
+        "calm": "Calm",
+        "happy": "Happy",
+        "energetic": "Energetic",
+        "sensitive": "Sensitive",
+        "moodSwings": "Mood swings",
+        "irritable": "Irritable",
+        "anxious": "Anxious",
+        "sad": "Sad",
+        "stressed": "Stressed",
+        "unmotivated": "Unmotivated"
+      },
+      "cramp": "Cramps",
+      "backPain": "Back pain",
+      "headache": "Headache",
+      "migraine": "Migraine",
+      "breastTenderness": "Breast tenderness",
+      "jointPain": "Muscle / joint",
+      "painDuringSex": "Pain during sex",
+      "ovulationPain": "Ovulation pain",
+      "bloating": "Bloating",
+      "gas": "Gas",
+      "constipation": "Constipation",
+      "diarrhea": "Diarrhea",
+      "nausea": "Nausea",
+      "appetiteUp": "Increased appetite",
+      "cravings": "Cravings",
+      "appetiteDown": "Loss of appetite",
+      "heartburn": "Heartburn",
+      "acne": "Acne",
+      "oilySkin": "Oily skin",
+      "drySkin": "Dry skin",
+      "hairLoss": "Hair loss",
+      "fatigue": "Fatigue",
+      "sleep": "Insomnia",
+      "sleptWell": "Slept well",
+      "daytimeSleepy": "Daytime sleepiness",
+      "brainFog": "Brain fog",
+      "discharge": {
+        "none": "No discharge",
+        "creamy": "Creamy",
+        "eggWhite": "Egg white",
+        "watery": "Watery",
+        "sticky": "Sticky",
+        "unusual": "Unusual"
+      },
+      "sex": {
+        "protected": "Protected sex",
+        "unprotected": "Unprotected sex",
+        "highLibido": "High libido",
+        "lowLibido": "Low libido"
+      },
+      "test": {
+        "ovulation": "Ovulation test",
+        "pregnancy": "Pregnancy test"
+      },
+      "med": {
+        "painkiller": "Painkiller",
+        "pill": "Birth control pill"
+      },
+      "preg": {
+        "kicks": "Baby kicks",
+        "swelling": "Swelling",
+        "contractions": "Contractions",
+        "bleeding": "Bleeding",
+        "severePain": "Severe abdominal pain"
+      },
+      "hotFlash": "Hot flashes",
+      "nightSweats": "Night sweats",
+      "irregularPeriod": "Irregular period",
+      "vaginalDryness": "Vaginal dryness",
+      "palpitations": "Palpitations",
+      "dizziness": "Dizziness",
+      "fever": "Fever"
+    },
+    "warn": {
+      "title": {
+        "very_heavy": "You selected very heavy bleeding",
+        "discharge.unusual": "You selected unusual discharge",
+        "preg.bleeding": "You selected bleeding in pregnancy",
+        "preg.severePain": "You selected severe abdominal pain"
+      },
+      "intro": "If any of the following apply, we recommend seeing a doctor:",
+      "items": {
+        "very_heavy": [
+          "You change a pad or tampon every 1–2 hours",
+          "You pass clots the size of a coin or larger",
+          "Bleeding lasts longer than 8 days",
+          "You feel weak, dizzy or short of breath"
+        ],
+        "discharge.unusual": [
+          "Bad smell, green or grey colour",
+          "Itching, burning or pain",
+          "Fever or pelvic pain"
+        ],
+        "preg.bleeding": [
+          "Any bleeding in pregnancy should be checked by a doctor",
+          "Seek care right away if pain or cramps come with it"
+        ],
+        "preg.severePain": [
+          "Pain doesn’t ease or gets worse",
+          "Bleeding, fever or dizziness come with it"
+        ]
+      },
+      "emergency": "If you feel faint or bleeding is very fast, call 112 right away.",
+      "ask": "Ask a doctor / midwife",
+      "call": "Call 112",
+      "ok": "Got it, save"
+    }
   }
 }

@@ -250,5 +250,261 @@
       },
       "default": "Bugün’den tek dokunuşla kayıt girebilirsin"
     }
+  },
+  "tabs": {
+    "today": "Bugün",
+    "calendar": "Takvim & Analiz",
+    "community": "Topluluk",
+    "relief": "Ağrı & Sakinleşme",
+    "profile": "Profil",
+    "soon": "Bu bölüm yakında geliyor."
+  },
+  "cal": {
+    "title": "Döngü Takvimi",
+    "edit": "Regli düzenle",
+    "avgCycleSub": "{{n}} gün ortalama döngü",
+    "editing": "Düzenleme modu",
+    "prev": "Önceki ay",
+    "next": "Sonraki ay",
+    "weekdays": [
+      "Pt",
+      "Sa",
+      "Çr",
+      "Pş",
+      "Cu",
+      "Ct",
+      "Pz"
+    ],
+    "legend": {
+      "period": "Regl",
+      "predicted": "Tahmini regl",
+      "fertile": "Doğurgan",
+      "ovulation": "Yumurtlama",
+      "today": "Bugün",
+      "log": "Kayıt var"
+    },
+    "summary": {
+      "avgCycle": "Ortalama döngü",
+      "avgPeriod": "Ortalama regl",
+      "nextPeriod": "Sonraki regl",
+      "days": "{{n}} gün",
+      "none": "—"
+    },
+    "chart": {
+      "title": "Son {{n}} Döngü Analizi",
+      "empty": "Analiz için en az 2 regl kaydı gerekiyor.",
+      "days": "{{n}} gün"
+    },
+    "editBanner": {
+      "title": "Regl günlerini düzenle",
+      "body": "Regl olduğun günlere dokun. ‹ › ile önceki aylara geçebilirsin."
+    },
+    "editLegend": {
+      "on": "Regl günü",
+      "off": "Seçilebilir gün",
+      "disabled": "Gelecek günler seçilemez"
+    },
+    "cancel": "Vazgeç",
+    "save": "Kaydet · {{count}} değişiklik",
+    "saveNone": "Kaydet",
+    "futureToast": "Gelecek günler seçilemez. Regl başladığında işaretleyebilirsin.",
+    "long": {
+      "title": "Regl {{n}} gün sürmüş görünüyor",
+      "body": "Regl genellikle 2–7 gün sürer. Lekelenme günlerini de işaretlemiş olabilir misin? 10 günden uzun süren kanamalarda bir sağlık uzmanına danışmanı öneririz.",
+      "back": "Düzenlemeye dön",
+      "saveAnyway": "Yine de kaydet"
+    },
+    "short": {
+      "title": "Döngü çok kısa görünüyor",
+      "body": "{{from}} ile {{to}} arasında sadece {{n}} gün var. 21 günden kısa döngüler tahminleri bozabilir. Bu bir ara kanama ya da lekelenme olabilir mi?",
+      "asSpotting": "Ara kanama olarak kaydet",
+      "asPeriod": "Regl olarak kaydet",
+      "back": "Düzenlemeye dön"
+    },
+    "unsaved": {
+      "title": "Kaydedilmemiş değişiklikler var",
+      "body": "Çıkarsan yaptığın değişiklikler kaybolur.",
+      "discard": "Değişiklikleri at",
+      "keep": "Düzenlemeye devam et"
+    },
+    "saved": "Kaydedildi · tahminler güncellendi",
+    "savedOffline": "Kaydedildi · bağlantı gelince eşitlenecek",
+    "saveError": "Kaydedilemedi. Tekrar dene."
+  },
+  "day": {
+    "phase": {
+      "menstrual": "Regl",
+      "follicular": "Foliküler faz",
+      "ovulation": "Yumurtlama",
+      "luteal": "Luteal faz"
+    },
+    "cycleDay": "Döngünün {{n}}. günü",
+    "noLog": "Bu gün için kayıt yok.",
+    "predictedPeriod": "Tahmini regl günü",
+    "predictedFertile": "Tahmini doğurgan gün",
+    "flow": "Regl akışı",
+    "entries": "Kayıtlar",
+    "note": "Not",
+    "severity": "Şiddet {{n}}/3",
+    "periodStarted": "Regl bu gün başladı",
+    "periodEnded": "Regl bu gün bitti",
+    "addLog": "Kayıt ekle",
+    "editLog": "Kaydı düzenle",
+    "close": "Kapat"
+  },
+  "log": {
+    "title": "Bugünü kaydet",
+    "titleDate": "Kaydet",
+    "subtitle": "{{date}}",
+    "favorites": "Sık kullandıkların",
+    "search": "Belirti ara (ör. migren, akıntı, ateş)",
+    "selected": "{{n}} seçili",
+    "show": "Göster",
+    "hide": "Gizle",
+    "hiddenInfo": "Libido, cinsel ilişki ve korunma kayıtları gizli tutulur. Dokununca açılır.",
+    "flow": "Regl akışı",
+    "measure": "Ölçümler (isteğe bağlı)",
+    "bbt": "Bazal ısı",
+    "weight": "Kilo",
+    "water": "Su {{n}}/8",
+    "note": "Not ekle (isteğe bağlı)",
+    "save": "Kaydet · {{count}} kayıt",
+    "saveEmpty": "Kaydet",
+    "longPressHint": "Şiddeti seçmek için basılı tut.",
+    "saved": "Kaydedildi",
+    "error": "Kaydedilemedi. Tekrar dene.",
+    "flowLevel": {
+      "none": "Yok",
+      "spotting": "Lekelenme",
+      "light": "Hafif",
+      "medium": "Orta",
+      "heavy": "Yoğun",
+      "very_heavy": "Çok yoğun"
+    },
+    "cat": {
+      "flowExtra": "Regl akışı · ek",
+      "mood": "Ruh hali",
+      "pain": "Ağrı",
+      "digestion": "Sindirim & iştah",
+      "skin": "Cilt & saç",
+      "energy": "Enerji & uyku",
+      "discharge": "Vajinal akıntı",
+      "sexual": "Cinsel sağlık",
+      "tests": "Testler & ilaç",
+      "pregnancy": "Gebelik",
+      "peri": "Perimenopoz",
+      "other": "Diğer"
+    },
+    "item": {
+      "clots": "Pıhtı",
+      "mood": {
+        "calm": "Sakin",
+        "happy": "Mutlu",
+        "energetic": "Enerjik",
+        "sensitive": "Hassas",
+        "moodSwings": "Dalgalı",
+        "irritable": "Sinirli",
+        "anxious": "Kaygılı",
+        "sad": "Üzgün",
+        "stressed": "Stresli",
+        "unmotivated": "Motivasyonsuz"
+      },
+      "cramp": "Kramp",
+      "backPain": "Bel ağrısı",
+      "headache": "Baş ağrısı",
+      "migraine": "Migren",
+      "breastTenderness": "Memelerde hassasiyet",
+      "jointPain": "Kas / eklem",
+      "painDuringSex": "İlişkide ağrı",
+      "ovulationPain": "Yumurtlama ağrısı",
+      "bloating": "Şişkinlik",
+      "gas": "Gaz",
+      "constipation": "Kabızlık",
+      "diarrhea": "İshal",
+      "nausea": "Bulantı",
+      "appetiteUp": "İştah artışı",
+      "cravings": "Tatlı isteği",
+      "appetiteDown": "İştahsızlık",
+      "heartburn": "Mide yanması",
+      "acne": "Akne",
+      "oilySkin": "Yağlı cilt",
+      "drySkin": "Kuru cilt",
+      "hairLoss": "Saç dökülmesi",
+      "fatigue": "Yorgunluk",
+      "sleep": "Uykusuzluk",
+      "sleptWell": "İyi uyudum",
+      "daytimeSleepy": "Gündüz uykulu",
+      "brainFog": "Unutkanlık",
+      "discharge": {
+        "none": "Akıntı yok",
+        "creamy": "Kremsi",
+        "eggWhite": "Yumurta akı",
+        "watery": "Sulu",
+        "sticky": "Yapışkan",
+        "unusual": "Olağandışı"
+      },
+      "sex": {
+        "protected": "Korunmalı ilişki",
+        "unprotected": "Korunmasız ilişki",
+        "highLibido": "Yüksek libido",
+        "lowLibido": "Düşük libido"
+      },
+      "test": {
+        "ovulation": "Ovulasyon testi",
+        "pregnancy": "Gebelik testi"
+      },
+      "med": {
+        "painkiller": "Ağrı kesici",
+        "pill": "Doğum kontrol hapı"
+      },
+      "preg": {
+        "kicks": "Bebek tekmesi",
+        "swelling": "Ödem",
+        "contractions": "Kasılma",
+        "bleeding": "Kanama",
+        "severePain": "Şiddetli karın ağrısı"
+      },
+      "hotFlash": "Sıcak basması",
+      "nightSweats": "Gece terlemesi",
+      "irregularPeriod": "Düzensiz regl",
+      "vaginalDryness": "Vajinal kuruluk",
+      "palpitations": "Çarpıntı",
+      "dizziness": "Baş dönmesi",
+      "fever": "Ateş"
+    },
+    "warn": {
+      "title": {
+        "very_heavy": "Çok yoğun kanama seçtin",
+        "discharge.unusual": "Olağandışı akıntı seçtin",
+        "preg.bleeding": "Gebelikte kanama seçtin",
+        "preg.severePain": "Şiddetli karın ağrısı seçtin"
+      },
+      "intro": "Aşağıdakilerden biri varsa bir hekime başvurman önerilir:",
+      "items": {
+        "very_heavy": [
+          "1–2 saatte bir ped ya da tampon değiştiriyorsan",
+          "Bozuk para büyüklüğünde ya da daha büyük pıhtılar varsa",
+          "Kanama 8 günden uzun sürüyorsa",
+          "Halsizlik, baş dönmesi ya da nefes darlığı varsa"
+        ],
+        "discharge.unusual": [
+          "Kötü koku, yeşil ya da gri renk varsa",
+          "Kaşıntı, yanma ya da ağrı eşlik ediyorsa",
+          "Ateş ya da kasık ağrısı varsa"
+        ],
+        "preg.bleeding": [
+          "Gebelikte her kanama hekime danışılmalıdır",
+          "Kanamaya ağrı ya da kramp eşlik ediyorsa beklemeden başvur"
+        ],
+        "preg.severePain": [
+          "Ağrı geçmiyor ya da artıyorsa",
+          "Kanama, ateş ya da baş dönmesi eşlik ediyorsa"
+        ]
+      },
+      "emergency": "Bayılma hissi ya da çok hızlı kanama varsa beklemeden 112’yi ara.",
+      "ask": "Doktora / Ebeye sor",
+      "call": "112’yi ara",
+      "ok": "Anladım, kaydet"
+    }
   }
 }
