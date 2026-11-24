@@ -2,8 +2,11 @@
  * Supabase şema tipleri. Şimdilik elle yazıldı; Supabase CLI bağlanınca şu komutla üretilecek:
  *   npx supabase gen types typescript --project-id uprttltlpjciwizmsvsi > src/types/database.ts
  */
-export type TrackingMode = 'cycle' | 'pregnancy' | 'perimenopause';
+export type TrackingMode = 'cycle' | 'ttc' | 'pregnancy' | 'perimenopause';
 export type FlowLevel = 'none' | 'spotting' | 'light' | 'medium' | 'heavy';
+export type CycleRegularity = 'regular' | 'irregular' | 'unsure' | 'pcos';
+export type PeriLastPeriod = 'lt1m' | '1to3m' | '3to12m' | 'gt12m';
+export type NotifSlot = 'morning' | 'noon' | 'evening';
 
 type Timestamps = { created_at: string; updated_at: string };
 
@@ -16,6 +19,18 @@ export type Profile = Timestamps & {
   avg_cycle_length: number | null;
   avg_period_length: number | null;
   onboarding_completed_at: string | null;
+  regularity: CycleRegularity | null;
+  last_period_unknown: boolean;
+  lengths_estimated: boolean;
+  pregnancy_lmp: string | null;
+  peri_last_period: PeriLastPeriod | null;
+  favorite_symptoms: string[];
+  notif_enabled: boolean;
+  notif_slot: NotifSlot;
+  notif_lead_days: number;
+  consent_version: string | null;
+  consent_accepted_at: string | null;
+  age_confirmed: boolean;
 };
 
 export type Cycle = Timestamps & {
@@ -57,8 +72,15 @@ export type Database = {
     Functions: {
       create_merge_token: { Args: Record<string, never>; Returns: string };
       claim_merge_token: { Args: { p_token: string }; Returns: MergeResult };
+      complete_onboarding: { Args: { payload: Record<string, unknown> }; Returns: undefined };
     };
-    Enums: { tracking_mode: TrackingMode; flow_level: FlowLevel };
+    Enums: {
+      tracking_mode: TrackingMode;
+      flow_level: FlowLevel;
+      cycle_regularity: CycleRegularity;
+      peri_last_period: PeriLastPeriod;
+      notif_slot: NotifSlot;
+    };
     CompositeTypes: Record<string, never>;
   };
 };

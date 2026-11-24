@@ -19,7 +19,10 @@
     "guestBanner": "You are using FemmeCare without an account. Create one to keep your data safe; everything you entered moves with you."
   },
   "legal": {
-    "medicalDisclaimer": "FemmeCare does not provide medical diagnosis or treatment. Consult your doctor for health decisions."
+    "medicalDisclaimer": "FemmeCare does not provide medical diagnosis or treatment. Consult your doctor for health decisions.",
+    "kvkkTitle": "Privacy Notice (KVKK)",
+    "healthTitle": "Explicit consent for health data",
+    "pending": "This text will be published here after legal review. (Draft version)"
   },
   "auth": {
     "signupTab": "Create account",
@@ -43,5 +46,209 @@
     "socialError": "Could not complete sign-in. Please try again.",
     "googleSignup": "Continue with Google",
     "googleSignin": "Sign in with Google"
+  },
+  "ob": {
+    "skip": "Skip",
+    "back": "Back",
+    "continue": "Continue",
+    "progress": "Step {{current}}/{{total}}",
+    "ob0": {
+      "title": "Hi, I’m Luna 🌙"
+    },
+    "ob1": {
+      "title": "I’m Luna, your cycle companion",
+      "body": "A few short questions and I’ll prepare a plan just for you. It takes 1 minute.",
+      "start": "Let’s start",
+      "haveAccount": "I already have an account · Sign in"
+    },
+    "ob2": {
+      "title": "Trust first 💜",
+      "body": "Your health data is private. It’s only used to support you better; never for ads and never shared with anyone.",
+      "kvkk": "I have read the Privacy Notice (KVKK)",
+      "health": "I explicitly consent to the processing of my health data (required)",
+      "age": "I am 18 or older (required)",
+      "read": "Read ›",
+      "guestNote": "If you don’t create an account, your data is kept in an anonymous profile tied to this device, over an encrypted connection."
+    },
+    "ob3": {
+      "title": "What should I call you?",
+      "hint": "You can leave this empty.",
+      "placeholder": "Your name or nickname",
+      "errEmpty": "Type a name or tap Skip.",
+      "errLong": "Up to 30 characters."
+    },
+    "ob4": {
+      "title": "What will you use FemmeCare for?",
+      "hint": "You can change this anytime in Profile.",
+      "cycle": {
+        "title": "Track my period",
+        "sub": "Predictions, symptoms and reminders"
+      },
+      "ttc": {
+        "title": "I want to get pregnant",
+        "sub": "Fertile days and ovulation"
+      },
+      "pregnancy": {
+        "title": "I’m pregnant",
+        "sub": "You and your baby, week by week"
+      },
+      "perimenopause": {
+        "title": "I’m in perimenopause",
+        "sub": "Hot flashes, sleep, irregular periods"
+      }
+    },
+    "ob5": {
+      "title": "When did your last period start?",
+      "hint": "An approximate date is fine.",
+      "unknown": "I don’t remember",
+      "pick": "Pick a date",
+      "errFuture": "You can’t pick a future date.",
+      "errOld": "You can go back up to 12 months."
+    },
+    "ob5g": {
+      "title": "Which pregnancy date do you know?",
+      "lmp": "First day of my last period",
+      "edd": "My due date",
+      "unsure": "Not sure · Let me pick the week",
+      "weeks": "Weeks",
+      "days": "Days",
+      "errLmpFuture": "You can’t pick a future date.",
+      "errLmpOld": "Last period can be at most 42 weeks ago.",
+      "errEddFar": "Due date can be at most 40 weeks ahead.",
+      "errEddPast": "This date is in the past. If you’ve given birth, I suggest switching to postpartum mode."
+    },
+    "ob5p": {
+      "title": "When was your last period?",
+      "lt1m": "Within the last month",
+      "1to3m": "1–3 months ago",
+      "3to12m": "3–12 months ago",
+      "gt12m": "More than 12 months ago"
+    },
+    "ob6": {
+      "title": "Is your cycle regular?",
+      "regular": "Yes, regular",
+      "irregular": "No, irregular",
+      "unsure": "Not sure",
+      "pcos": "I have PCOS"
+    },
+    "ob7": {
+      "title": "How long are your cycle and period usually?",
+      "cycle": "Cycle length",
+      "period": "Period length",
+      "days": "{{n}} days",
+      "unknown": "I don’t know",
+      "hint": "An average cycle is 28 days, a period 5."
+    },
+    "ob8": {
+      "title": "Which symptoms do you often have?",
+      "hint": "You can pick more than one.",
+      "none": "None"
+    },
+    "ob9": {
+      "title": "When should I let you know?",
+      "preview": "FemmeCare · now",
+      "previewCycle": "Your period may start in 2 days 🌸",
+      "previewTtc": "Your fertile days start tomorrow 💜",
+      "previewPregnancy": "A new week has started! This week your baby…",
+      "previewPeri": "How do you feel today? Log it in one tap 🌿",
+      "morning": "Morning",
+      "noon": "Noon",
+      "evening": "Evening",
+      "allow": "Allow notifications",
+      "later": "Not now",
+      "privacy": "Notification text stays hidden on the lock screen."
+    },
+    "ob10": {
+      "title": "Preparing your plan…",
+      "s1": "Reading your answers",
+      "s2": "Calculating your prediction",
+      "s3": "Choosing your content"
+    },
+    "ob11": {
+      "title": "Your plan is ready{{nameSuffix}} ✨",
+      "cta": "Continue",
+      "disclaimer": "Predictions are for information only and do not replace medical diagnosis or treatment."
+    },
+    "ob12": {
+      "title": "Save your plan",
+      "body": "With an account, your data comes with you even if you change phones.",
+      "guest": "Continue without an account for now"
+    },
+    "symptom": {
+      "cramp": "Cramps",
+      "headache": "Headache",
+      "bloating": "Bloating",
+      "acne": "Acne",
+      "breastTenderness": "Breast tenderness",
+      "fatigue": "Fatigue",
+      "mood": "Mood / anxiety",
+      "sleep": "Sleep problems",
+      "backPain": "Back pain",
+      "cravings": "Cravings",
+      "nausea": "Nausea",
+      "heartburn": "Heartburn",
+      "swelling": "Swelling",
+      "hotFlash": "Hot flashes",
+      "nightSweats": "Night sweats",
+      "brainFog": "Brain fog",
+      "jointPain": "Joint pain",
+      "irregularPeriod": "Irregular periods"
+    },
+    "react": {
+      "ob3": "Nice to meet you, {{name}} 💜",
+      "ob4": {
+        "cycle": "Great, we’ll get to know your cycle together. No more surprises 🌸",
+        "ttc": "What a lovely journey 💜 I’ll tell you your fertile days in advance.",
+        "pregnancy": "Congratulations! 🎉 We’ll follow your baby week by week.",
+        "perimenopause": "This stage is rarely talked about, but you’re not alone. I’m with you every step."
+      },
+      "ob5": {
+        "date": "Okay, I’ll base your first prediction on this.",
+        "unknown": "No problem. Just mark it on your next period.",
+        "old": "It’s been a while. If you haven’t had a period for long, I suggest talking to your doctor."
+      },
+      "ob6": {
+        "regular": "Great, your predictions will be more accurate.",
+        "irregular": "No problem. I’ll show predictions as a date range instead of a single day.",
+        "unsure": "We’ll see together after a few logged cycles.",
+        "pcos": "Got it. I’m preparing range predictions and content tailored to PCOS."
+      },
+      "ob7": "As you log more, I’ll fine-tune these numbers myself.",
+      "ob8": {
+        "cramp": "I prepared a 4-minute exercise for cramps; noted the others too.",
+        "nausea": "Nausea is very common in early weeks; I gathered tips that help.",
+        "hotFlash": "You’ll be able to count hot flashes with one “+1” tap.",
+        "sleep": "I’ll suggest a short breathing exercise in the evenings for sleep.",
+        "mood": "These are very common; you can talk to Luna anytime.",
+        "none": "Lovely! If anything comes up, you can log it in one tap.",
+        "other": "I noted {{n}} symptoms; I have tips for all of them."
+      },
+      "ob9": {
+        "yes": "Promise: at the right time, and short.",
+        "later": "Okay, you can turn them on anytime in Profile › Notifications."
+      },
+      "ob5g": "Congratulations! 🎉 We’ll follow along week by week.",
+      "ob5p": {
+        "range": "Got it. Irregular periods are very common now; I’ll support you with tracking and daily tools instead of predictions.",
+        "gt12m": "Got it. I explained this in the menopause info card; your tools stay on."
+      }
+    },
+    "plan": {
+      "single": "Your period may start around {{date}}",
+      "range": "Your period may start between {{from}} and {{to}}",
+      "noDate": "Mark your first period and your prediction will be ready",
+      "pregnancy": "You’re in week {{week}}",
+      "perimenopause": "About {{months}} months since your last period",
+      "notify": "I’ll let you know in the {{slot}}",
+      "notifyWeekly": "Every Monday at 09:00 I’ll tell you about your new week",
+      "symptom": {
+        "cramp": "Your short cramp exercises are ready",
+        "nausea": "Your nausea tips are ready",
+        "hotFlash": "Count hot flashes with “+1”",
+        "sleep": "Your evening breathing exercise is ready",
+        "mood": "You can write to Luna anytime"
+      },
+      "default": "Log anything from Today in one tap"
+    }
   }
 }

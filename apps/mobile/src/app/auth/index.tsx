@@ -41,7 +41,7 @@ export default function AuthScreen() {
       } else {
         const { error: err } = await signIn(email.trim(), password);
         if (err) throw err;
-        router.replace('/today');
+        router.replace('/');
       }
     } catch {
       setError(mode === 'signup' ? t('auth.signupError') : t('auth.signinError'));
@@ -57,7 +57,7 @@ export default function AuthScreen() {
           <Text style={styles.title}>{t('auth.checkEmailTitle')}</Text>
           <Text style={styles.body}>{t('auth.checkEmailBody', { email: sentTo })}</Text>
         </View>
-        <Button label={t('auth.continueWithoutWaiting')} kind="soft" onPress={() => router.replace('/today')} />
+        <Button label={t('auth.continueWithoutWaiting')} kind="soft" onPress={() => router.replace('/')} />
       </SafeAreaView>
     );
   }
@@ -85,7 +85,7 @@ export default function AuthScreen() {
         </View>
 
         <View style={styles.form}>
-          <SocialButtons mode={mode} onDone={() => router.replace('/today')} />
+          <SocialButtons mode={mode} onDone={() => router.replace('/')} />
           <Text style={styles.body}>{t(mode === 'signup' ? 'auth.signupHint' : 'auth.signinHint')}</Text>
           <TextField
             label={t('auth.email')}
@@ -116,7 +116,7 @@ export default function AuthScreen() {
             loading={busy}
             disabled={!canSubmit}
           />
-          <Button label={t('auth.continueAsGuest')} kind="ghost" onPress={() => router.replace('/today')} />
+          <Button label={t('auth.continueAsGuest')} kind="ghost" onPress={() => router.replace('/')} />
         </View>
       </KeyboardAvoidingView>
     </SafeAreaView>

@@ -1,60 +1,43 @@
-import { router } from 'expo-router';
-import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { Redirect } from 'expo-router';
+import { useEffect, useState } from 'react';
+import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
-import { Button } from '@/components/fc/Button';
+import { resumeRoute } from '@/features/onboarding/flow';
+import { isOnboarded } from '@/features/onboarding/service';
+import { useOnboarding } from '@/features/onboarding/store';
 import { useAuth } from '@/providers/AuthProvider';
-import { colors, spacing, typography } from '@/theme/tokens';
+import { palette } from '@/theme/tokens';
 
 /**
- * Geçici giriş ekranı. Onboarding 2.0 (OB0–OB12) geldiğinde yerini alacak.
- * Şu an: anonim oturumun açıldığını ve i18n'in çalıştığını doğrular.
+ * Açılış yönlendirmesi (OB-AKIŞ "Sonraki açılışlar"):
+ * onboarding tamamsa moda göre ana ekran; değilse taslak varsa kaldığı adım, yoksa OB0.
  */
-export default function Welcome() {
-  const { t } = useTranslation();
-  const { session, loading, error } = useAuth();
+export default function Gate() {
+  const { session, loading } = useAuth();
+  const lastStep = useOnboarding((s) => s.lastStep);
+  const [target, setTarget] = useState<string | null>(null);
 
-  return (
-    <SafeAreaView style={styles.container}>
-      <View style={styles.content}>
-        <Text style={styles.title}>{t('welcome.title')}</Text>
-        <Text style={styles.subtitle}>{t('welcome.subtitle')}</Text>
-        {loading && <ActivityIndicator color={colors.primary} />}
-        {error && <Text style={styles.error}>{t('common.error')}</Text>}
-        {__DEV__ && session && (
-          <Text style={styles.debug}>
-            user: {session.user.id.slice(0, 8)}… anon: {String(session.user.is_anonymous)}
-          </Text>
-        )}
+  useEffect(() => {
+    if (loading || !session) return;
+    let alive = true;
+    isOnboarded()
+      .then((done) => alive && setTarget(done ? '/today' : resumeRoute(lastStep)))
+      .catch(() => alive && setTarget(resumeRoute(lastStep)));
+    return () => {
+      alive = false;
+    };
+  }, [loading, session, lastStep]);
+
+  if (!target) {
+    return (
+      <View style={styles.center}>
+        <ActivityIndicator color={palette.violet600} />
       </View>
-      <View style={styles.actions}>
-        <Button label={t('welcome.start')} disabled={loading} onPress={() => router.replace('/today')} />
-        <Button
-          label={t('welcome.createAccount')}
-          kind="soft"
-          disabled={loading}
-          onPress={() => router.push({ pathname: '/auth', params: { mode: 'signup' } })}
-        />
-        <Button
-          label={t('welcome.haveAccount')}
-          kind="ghost"
-          disabled={loading}
-          onPress={() => router.push({ pathname: '/auth', params: { mode: 'signin' } })}
-        />
-        <Text style={styles.disclaimer}>{t('legal.medicalDisclaimer')}</Text>
-      </View>
-    </SafeAreaView>
-  );
+    );
+  }
+  return <Redirect href={target as never} />;
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: colors.background, padding: spacing.xl },
-  content: { flex: 1, justifyContent: 'center', gap: spacing.md },
-  title: { ...typography.title, color: colors.text },
-  subtitle: { ...typography.body, color: colors.textMuted },
-  error: { ...typography.body, color: colors.danger },
-  debug: { ...typography.caption, color: colors.textMuted },
-  actions: { gap: spacing.sm },
-  disclaimer: { ...typography.caption, color: colors.textMuted, textAlign: 'center', marginTop: spacing.sm },
+  center: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: palette.sand },
 });

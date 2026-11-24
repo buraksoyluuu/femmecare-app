@@ -19,7 +19,10 @@
     "guestBanner": "Hesapsız kullanıyorsun. Verilerini korumak için hesap oluştur; girdiğin her şey hesabına taşınır."
   },
   "legal": {
-    "medicalDisclaimer": "FemmeCare tıbbi tanı veya tedavi sunmaz. Sağlığınla ilgili kararlar için doktoruna danış."
+    "medicalDisclaimer": "FemmeCare tıbbi tanı veya tedavi sunmaz. Sağlığınla ilgili kararlar için doktoruna danış.",
+    "kvkkTitle": "KVKK Aydınlatma Metni",
+    "healthTitle": "Sağlık verisi açık rıza metni",
+    "pending": "Bu metin hukuk onayından geçtikten sonra burada yayınlanacak. (Taslak sürüm)"
   },
   "auth": {
     "signupTab": "Hesap oluştur",
@@ -43,5 +46,209 @@
     "socialError": "Giriş tamamlanamadı. Tekrar dene.",
     "googleSignup": "Google ile devam et",
     "googleSignin": "Google ile giriş yap"
+  },
+  "ob": {
+    "skip": "Atla",
+    "back": "Geri",
+    "continue": "Devam",
+    "progress": "Adım {{current}}/{{total}}",
+    "ob0": {
+      "title": "Merhaba, ben Luna 🌙"
+    },
+    "ob1": {
+      "title": "Ben Luna, senin döngü arkadaşın",
+      "body": "Birkaç kısa soruyla sana özel bir plan hazırlayacağım. 1 dakika sürer.",
+      "start": "Başlayalım",
+      "haveAccount": "Zaten hesabım var · Giriş yap"
+    },
+    "ob2": {
+      "title": "Önce güven 💜",
+      "body": "Sağlık verilerin özel. Yalnızca sana daha iyi eşlik etmek için kullanılır; reklam için asla kullanılmaz ve kimseyle paylaşılmaz.",
+      "kvkk": "KVKK Aydınlatma Metni’ni okudum",
+      "health": "Sağlık verilerimin işlenmesine açık rıza veriyorum (zorunlu)",
+      "age": "18 yaşından büyüğüm (zorunlu)",
+      "read": "Oku ›",
+      "guestNote": "Hesap açmazsan verilerin bu cihaza bağlı anonim bir profilde, şifreli bağlantıyla saklanır."
+    },
+    "ob3": {
+      "title": "Sana nasıl hitap edeyim?",
+      "hint": "İstersen boş bırakabilirsin.",
+      "placeholder": "Adın ya da takma adın",
+      "errEmpty": "Lütfen bir isim yaz ya da Atla’ya dokun.",
+      "errLong": "En fazla 30 karakter."
+    },
+    "ob4": {
+      "title": "FemmeCare’i ne için kullanacaksın?",
+      "hint": "İstediğin an Profil’den değiştirebilirsin.",
+      "cycle": {
+        "title": "Regl döngümü takip etmek",
+        "sub": "Tahmin, belirti ve hatırlatmalar"
+      },
+      "ttc": {
+        "title": "Hamile kalmak istiyorum",
+        "sub": "Doğurgan günler ve yumurtlama"
+      },
+      "pregnancy": {
+        "title": "Hamileyim",
+        "sub": "Hafta hafta bebeğin ve sen"
+      },
+      "perimenopause": {
+        "title": "Perimenopoz dönemindeyim",
+        "sub": "Sıcak basması, uyku, düzensiz regl"
+      }
+    },
+    "ob5": {
+      "title": "Son reglin ne zaman başladı?",
+      "hint": "Yaklaşık bir tarih de olur.",
+      "unknown": "Hatırlamıyorum",
+      "pick": "Tarih seç",
+      "errFuture": "Gelecek bir tarih seçilemez.",
+      "errOld": "En fazla 12 ay öncesini seçebilirsin."
+    },
+    "ob5g": {
+      "title": "Gebeliğinle ilgili hangi tarihi biliyorsun?",
+      "lmp": "Son adet tarihim",
+      "edd": "Tahmini doğum tarihim",
+      "unsure": "Emin değilim · Haftayı seçeyim",
+      "weeks": "Hafta",
+      "days": "Gün",
+      "errLmpFuture": "Gelecek bir tarih seçilemez.",
+      "errLmpOld": "Son adet tarihi en fazla 42 hafta önce olabilir.",
+      "errEddFar": "Tahmini doğum tarihi en fazla 40 hafta sonra olabilir.",
+      "errEddPast": "Bu tarih geçmişte. Doğum yaptıysan doğum sonrası moduna geçmeyi öneririm."
+    },
+    "ob5p": {
+      "title": "Son reglin ne zaman oldu?",
+      "lt1m": "Son 1 ay içinde",
+      "1to3m": "1–3 ay önce",
+      "3to12m": "3–12 ay önce",
+      "gt12m": "12 aydan uzun"
+    },
+    "ob6": {
+      "title": "Döngün düzenli mi?",
+      "regular": "Evet, düzenli",
+      "irregular": "Hayır, düzensiz",
+      "unsure": "Emin değilim",
+      "pcos": "PCOS tanım var"
+    },
+    "ob7": {
+      "title": "Döngün ve reglin genelde kaç gün sürer?",
+      "cycle": "Döngü süresi",
+      "period": "Regl süresi",
+      "days": "{{n}} gün",
+      "unknown": "Bilmiyorum",
+      "hint": "Ortalama döngü 28, regl 5 gündür."
+    },
+    "ob8": {
+      "title": "Sık yaşadığın belirtiler hangileri?",
+      "hint": "Birden fazla seçebilirsin.",
+      "none": "Hiçbiri"
+    },
+    "ob9": {
+      "title": "Sana ne zaman haber vereyim?",
+      "preview": "FemmeCare · şimdi",
+      "previewCycle": "Reglin 2 gün sonra başlayabilir 🌸",
+      "previewTtc": "Doğurgan günlerin yarın başlıyor 💜",
+      "previewPregnancy": "Yeni haftan başladı! Bebeğin bu hafta…",
+      "previewPeri": "Bugün nasıl hissediyorsun? Tek dokunuşla kaydet 🌿",
+      "morning": "Sabah",
+      "noon": "Öğle",
+      "evening": "Akşam",
+      "allow": "Bildirimlere izin ver",
+      "later": "Şimdi değil",
+      "privacy": "Bildirim metinleri kilit ekranında gizli tutulur."
+    },
+    "ob10": {
+      "title": "Planın hazırlanıyor…",
+      "s1": "Cevapların okunuyor",
+      "s2": "Tahminin hesaplanıyor",
+      "s3": "İçeriklerin seçiliyor"
+    },
+    "ob11": {
+      "title": "Planın hazır{{nameSuffix}} ✨",
+      "cta": "Devam",
+      "disclaimer": "Tahminler bilgilendirme amaçlıdır; tıbbi tanı veya tedavi yerine geçmez."
+    },
+    "ob12": {
+      "title": "Planını kaydet",
+      "body": "Hesap açarsan telefonunu değiştirsen de verilerin seninle gelir.",
+      "guest": "Şimdilik hesapsız devam et"
+    },
+    "symptom": {
+      "cramp": "Kramp",
+      "headache": "Baş ağrısı",
+      "bloating": "Şişkinlik",
+      "acne": "Sivilce",
+      "breastTenderness": "Göğüs hassasiyeti",
+      "fatigue": "Yorgunluk",
+      "mood": "Ruh hali / kaygı",
+      "sleep": "Uyku sorunu",
+      "backPain": "Bel ağrısı",
+      "cravings": "Tatlı isteği",
+      "nausea": "Bulantı",
+      "heartburn": "Mide yanması",
+      "swelling": "Ödem",
+      "hotFlash": "Sıcak basması",
+      "nightSweats": "Gece terlemesi",
+      "brainFog": "Unutkanlık",
+      "jointPain": "Eklem ağrısı",
+      "irregularPeriod": "Düzensiz regl"
+    },
+    "react": {
+      "ob3": "Memnun oldum {{name}} 💜",
+      "ob4": {
+        "cycle": "Harika, döngünü birlikte tanıyacağız. Sürprizlere yer yok 🌸",
+        "ttc": "Ne güzel bir yolculuk 💜 Doğurgan günlerini sana önceden söyleyeceğim.",
+        "pregnancy": "Tebrikler! 🎉 Bebeğini hafta hafta birlikte izleyeceğiz.",
+        "perimenopause": "Bu dönem az konuşuluyor ama yalnız değilsin. Her adımda yanındayım."
+      },
+      "ob5": {
+        "date": "Tamam, ilk tahminini buna göre yapıyorum.",
+        "unknown": "Sorun değil. Bir sonraki reglinde işaretlemen yeter.",
+        "old": "Uzun zaman olmuş. Uzun süredir regl olmuyorsan doktoruna danışmanı öneririm."
+      },
+      "ob6": {
+        "regular": "Süper, tahminlerin daha isabetli olacak.",
+        "irregular": "Hiç sorun değil. Tahminleri tek gün yerine tarih aralığı olarak göstereceğim.",
+        "unsure": "Birkaç döngü kaydedince birlikte göreceğiz.",
+        "pcos": "Anladım. PCOS’a göre aralıklı tahmin ve sana özel içerikler hazırlıyorum."
+      },
+      "ob7": "Kayıtların arttıkça bu sayıları kendim düzelteceğim.",
+      "ob8": {
+        "cramp": "Kramp için 4 dakikalık bir egzersiz hazırladım; diğerlerini de not ettim.",
+        "nausea": "İlk haftalarda bulantı çok yaygın; işe yarayan ipuçlarını topladım.",
+        "hotFlash": "“+1” ile sıcak basmalarını tek dokunuşla sayabileceksin.",
+        "sleep": "Uyku için akşamları kısa bir nefes egzersizi önereceğim.",
+        "mood": "Bunlar çok yaygın; Luna’ya istediğin an anlatabilirsin.",
+        "none": "Ne güzel! Bir şey olursa tek dokunuşla kaydedebilirsin.",
+        "other": "{{n}} belirtiyi not ettim; hepsi için ipuçlarım var."
+      },
+      "ob9": {
+        "yes": "Söz, doğru zamanda ve kısa yazacağım.",
+        "later": "Tamam, istediğin an Profil › Bildirimler’den açabilirsin."
+      },
+      "ob5g": "Tebrikler! 🎉 Hafta hafta birlikte izleyeceğiz.",
+      "ob5p": {
+        "range": "Anladım. Bu dönemde düzensiz regl çok yaygın; tahmin yerine takip ve günlük araçlarla eşlik edeceğim.",
+        "gt12m": "Anladım. Bu durumu menopoz bilgi kartında anlattım; araçların açık kalıyor."
+      }
+    },
+    "plan": {
+      "single": "Reglin {{date}} civarı başlayabilir",
+      "range": "Reglin {{from}}–{{to}} arasında başlayabilir",
+      "noDate": "İlk reglini işaretleyince tahminin hazır",
+      "pregnancy": "{{week}}. haftadasın",
+      "perimenopause": "Son reglinden bu yana yaklaşık {{months}} ay geçti",
+      "notify": "Sana {{slot}} saatinde haber vereceğim",
+      "notifyWeekly": "Her pazartesi 09:00’da yeni haftanı anlatacağım",
+      "symptom": {
+        "cramp": "Kramp için kısa egzersizlerin hazır",
+        "nausea": "Bulantı için ipuçların hazır",
+        "hotFlash": "Sıcak basmalarını “+1” ile sayabilirsin",
+        "sleep": "Akşam nefes egzersizin hazır",
+        "mood": "Luna’ya istediğin an yazabilirsin"
+      },
+      "default": "Bugün’den tek dokunuşla kayıt girebilirsin"
+    }
   }
 }

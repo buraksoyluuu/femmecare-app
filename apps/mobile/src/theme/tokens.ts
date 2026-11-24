@@ -24,6 +24,9 @@ export const palette = {
   ink150: '#E9ECF2', // disabled bg
   ink100: '#EEF0F5', // chip bg
   ink50: '#F7F8FA', // canvas
+  ink500: '#8A90A6', // hint text (onboarding)
+  line: '#E7E5EF', // progress track, card border
+  sand: '#F5F3F3', // onboarding background
   white: '#FFFFFF',
 } as const;
 

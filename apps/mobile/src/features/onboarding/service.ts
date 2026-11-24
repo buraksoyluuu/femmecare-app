@@ -1,0 +1,32 @@
+import { supabase } from '@/lib/supabase';
+
+import { finalize, type Answers } from './model';
+
+/** ⚖️ Rıza metni sürümü — hukuk onaylı metin yayınlanınca artırılır. */
+export const CONSENT_VERSION = 'draft-2026-11';
+
+export async function completeOnboarding(answers: Answers) {
+  const a = finalize(answers);
+  const { error } = await supabase.rpc('complete_onboarding', {
+    payload: {
+      displayName: a.displayName ?? null,
+      mode: a.mode,
+      lastPeriodStart: a.lastPeriodStart ?? null,
+      regularity: a.regularity ?? null,
+      cycleLength: a.cycleLength ?? null,
+      periodLength: a.periodLength ?? null,
+      lengthsEstimated: a.lengthsEstimated ?? false,
+      lmpDate: a.lmpDate ?? null,
+      lastPeriodRange: a.lastPeriodRange ?? null,
+      favoriteSymptoms: a.favoriteSymptoms,
+      notification: a.notification,
+      consent: { version: CONSENT_VERSION, healthData: true, age18Plus: true },
+    },
+  });
+  if (error) throw error;
+}
+
+export async function isOnboarded(): Promise<boolean> {
+  const { data } = await supabase.from('profiles').select('onboarding_completed_at').maybeSingle();
+  return Boolean(data?.onboarding_completed_at);
+}

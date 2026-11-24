@@ -22,7 +22,7 @@ export default function SetPassword() {
     const { error: err } = await setPassword(password);
     setBusy(false);
     if (err) setError(t('auth.setPasswordError'));
-    else router.replace('/today');
+    else router.replace('/');
   }
 
   return (

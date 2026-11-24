@@ -42,6 +42,8 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     'expo-secure-store',
     'expo-font',
     'expo-apple-authentication',
+    'expo-notifications',
+    '@react-native-community/datetimepicker',
     [
       'expo-splash-screen',
       {

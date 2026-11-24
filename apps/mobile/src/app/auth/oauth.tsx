@@ -6,5 +6,5 @@ import { Redirect } from 'expo-router';
  * uygulama doğrudan bu adresle açılırsa boş ekran kalmasın diye var.
  */
 export default function OAuthReturn() {
-  return <Redirect href="/today" />;
+  return <Redirect href="/" />;
 }
