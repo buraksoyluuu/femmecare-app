@@ -17,7 +17,9 @@ export default function OB2() {
   const consent = useOnboarding((s) => s.consent);
   const setConsent = useOnboarding((s) => s.setConsent);
   const visit = useOnboarding((s) => s.visit);
-  useEffect(() => visit('OB2'), [visit]);
+  useEffect(() => {
+    visit('OB2');
+  }, [visit]);
 
   return (
     <StepScaffold

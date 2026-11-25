@@ -13,7 +13,9 @@ import { fonts, palette, spacing } from '@/theme/tokens';
 export default function OB1() {
   const { t } = useTranslation();
   const visit = useOnboarding((s) => s.visit);
-  useEffect(() => visit('OB1'), [visit]);
+  useEffect(() => {
+    visit('OB1');
+  }, [visit]);
 
   return (
     <SafeAreaView style={styles.screen}>

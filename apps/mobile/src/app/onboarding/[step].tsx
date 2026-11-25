@@ -46,7 +46,9 @@ function StepScreen({ step }: { step: StepId }) {
   const visit = useOnboarding((s) => s.visit);
   const today = useMemo(() => new Date(), []);
 
-  useEffect(() => visit(step), [step, visit]);
+  useEffect(() => {
+    visit(step);
+  }, [step, visit]);
 
   const go = () => {
     const next = nextAfter(step, useOnboarding.getState().answers);

@@ -14,7 +14,9 @@ export default function Rewards() {
   const badges = useBadges();
   const check = useCheckBadges();
   const { mutate } = check;
-  useEffect(() => mutate(), [mutate]);
+  useEffect(() => {
+    mutate();
+  }, [mutate]);
   const earned = new Set((badges.data ?? []).map((b) => b.badge));
   return (
     <SafeAreaView style={styles.screen}>
