@@ -1,0 +1,17 @@
+name: Uygulama hata kayıtları (oku)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Son hata kayıtları
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          PROJECT_REF: ${{ secrets.SUPABASE_DEV_PROJECT_REF }}
+        run: |
+          jq -n '{query: "select created_at, app_version, platform, fatal, screen, message, left(stack, 1500) as stack from public.client_errors order by created_at desc limit 8"}' > q.json
+          curl -sS --fail-with-body -X POST "https://api.supabase.com/v1/projects/$PROJECT_REF/database/query" \
+            -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" -H "Content-Type: application/json" --data-binary @q.json | jq -r '.[] | "==== \(.created_at) \(.app_version) \(.platform) fatal=\(.fatal) screen=\(.screen)\n\(.message)\n\(.stack)\n"'
