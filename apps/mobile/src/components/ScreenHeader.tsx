@@ -6,13 +6,17 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { fonts, palette } from '@/theme/tokens';
 
-export function ScreenHeader({ title, right }: { title: string; right?: ReactNode }) {
+export function ScreenHeader({ title, right, noBack }: { title: string; right?: ReactNode; noBack?: boolean }) {
   const { t } = useTranslation();
   return (
     <View style={styles.header}>
-      <Pressable accessibilityRole="button" accessibilityLabel={t('common.back')} hitSlop={12} onPress={() => router.back()}>
-        <Feather name="chevron-left" size={22} color={palette.ink700} />
-      </Pressable>
+      {noBack ? (
+        <View style={{ width: 22 }} />
+      ) : (
+        <Pressable accessibilityRole="button" accessibilityLabel={t('common.back')} hitSlop={12} onPress={() => router.back()}>
+          <Feather name="chevron-left" size={22} color={palette.ink700} />
+        </Pressable>
+      )}
       <Text style={styles.title} accessibilityRole="header" numberOfLines={1}>
         {title}
       </Text>

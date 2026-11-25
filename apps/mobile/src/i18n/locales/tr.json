@@ -82,7 +82,10 @@
       "nextToday_other": "{{count}} gün daha kaydedersen Luna {{item}} kazanır",
       "nextTomorrow_one": "Yarın kayıt girersen Luna {{item}} kazanır",
       "nextTomorrow_other": "{{count}} gün daha kaydedersen Luna {{item}} kazanır"
-    }
+    },
+    "doctorTitle": "Doktora / Ebeye Danış",
+    "doctorSub": "Tahlil & ultrason yüklemeli soru",
+    "doctorCta": "Soru Sor"
   },
   "legal": {
     "medicalDisclaimer": "FemmeCare tıbbi tanı veya tedavi sunmaz. Sağlığınla ilgili kararlar için doktoruna danış.",
@@ -331,7 +334,11 @@
     "community": "Topluluk",
     "relief": "Ağrı & Sakinleşme",
     "profile": "Profil",
-    "soon": "Bu bölüm yakında geliyor."
+    "soon": "Bu bölüm yakında geliyor.",
+    "baby": "Bebeğim",
+    "months": "Ay Ay Gelişim",
+    "momsClub": "Anne Kulübü",
+    "labor": "Sancı & Egzersiz"
   },
   "cal": {
     "title": "Döngü Takvimi",
@@ -1775,5 +1782,69 @@
         "dareNote": "Cesaret: Ona bugün beklemediği bir anda sesli mesaj bırak."
       }
     }
+  },
+  "pregHome": {
+    "appSub": "Gebelik Takibi & Anne Sağlığı",
+    "kicker": "{{tri}}. Trimester · {{w}}. Hafta",
+    "thisWeek": "Bebeğin bu hafta",
+    "size": "bir {{fruit}} boyunda",
+    "left": "Doğuma kalan",
+    "days": "{{n}} gün",
+    "due": "Tahmini doğum",
+    "nextAppt": "Yaklaşan randevu",
+    "noAppt": "Randevu eklemedin. Kontrollerini ekle, hatırlatalım.",
+    "partnerKicker": "PARTNER & ÇİFT ALANI",
+    "partnerTip": "Bu dönemde küçük jestler büyük fark yaratır: bu akşam 15 dakikalık bir masaj ya da yürüyüş önerebilirsin.",
+    "shareCode": "Kodu paylaş",
+    "allTools": "Tüm gebelik araçları",
+    "setDate": "Gebelik tarihini ekle",
+    "setDateSub": "Son adet ya da tahmini doğum tarihini gir; haftanı hesaplayalım."
+  },
+  "periHome": {
+    "appSub": "Perimenopoz Takibi",
+    "kicker": "Geçiş dönemi · bugün",
+    "today_one": "Bugün {{count}} sıcak basması",
+    "today_other": "Bugün {{count}} sıcak basması",
+    "same": "Dünle aynı · son 7 günün ortalaması {{avg}}",
+    "less": "Dünden {{n}} az · son 7 günün ortalaması {{avg}}",
+    "more": "Dünden {{n}} fazla · son 7 günün ortalaması {{avg}}",
+    "analysis": "Analizim",
+    "logToday": "Bugünü kaydet",
+    "quick": "Hızlı kayıt",
+    "oneTap": "Tek dokunuş",
+    "hotFlash": "Sıcak basması +1",
+    "sleep": "Uyku",
+    "mood": "Ruh hali",
+    "entries_one": "{{count}} kayıt",
+    "entries_other": "{{count}} kayıt",
+    "start": "Başlat",
+    "lunaKicker": "LUNA'DAN · ÖRÜNTÜ",
+    "afternoonTitle": "Sıcak basmaların öğleden sonra yoğunlaşıyor",
+    "afternoonBody": "Son 2 haftada %{{pct}}'i 13:00–17:00 arasında. Tetikleyicilerine birlikte bakalım.",
+    "seeTriggers": "Tetikleyici analizini gör",
+    "triggers": "Tetikleyicilerin",
+    "triggersSub": "Son 30 gün · {{n}} kayıt",
+    "triggersNote": "Yüzde: o tetikleyicinin işaretlendiği sıcak basmalarının oranı.",
+    "sleepTitle": "Uyku · son 7 gece",
+    "sleepSub": "{{n}} gece terlemeli gece (💦). Sabah kontrolüyle uyku kaliteni de kaydedebilirsin.",
+    "lastPeriod": "Son regl",
+    "daysAgo_one": "{{count}} gün önce",
+    "daysAgo_other": "{{count}} gün önce",
+    "menopauseNote": "12 ay boyunca hiç regl olmazsa menopoza girmiş sayılırsın. Düzensiz regllerini takvimden kaydetmeye devam et.",
+    "toCalendar": "Takvime git"
+  },
+  "labor": {
+    "title": "Sancı & Egzersiz",
+    "lastHour_one": "Son 1 saatte {{count}} kasılma",
+    "lastHour_other": "Son 1 saatte {{count}} kasılma",
+    "avgDuration": "Ort. süre",
+    "avgInterval": "Ort. aralık",
+    "start": "Sancı sayacını aç",
+    "rule511": "Kasılmaların 5-1-1 kuralına uyuyor. Doğum hizmeti aldığın kurumu ara.",
+    "lastKicks": "Son seans: {{n}} hareket",
+    "breathTitle": "Nefes egzersizi",
+    "breathSub": "Sakinleşmek ve kasılmalarda nefesini düzenlemek için",
+    "whenTitle": "Ne zaman hastaneye gitmeli?",
+    "whenBody": "Düzenli kasılmalar (5 dakikada bir, 1 dakika süren, 1 saattir), su gelmesi, kanama ya da bebek hareketlerinde azalma olursa beklemeden başvur."
   }
 }

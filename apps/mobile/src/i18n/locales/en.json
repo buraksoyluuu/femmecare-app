@@ -82,7 +82,10 @@
       "nextToday_other": "Log {{count}} more days and Luna earns the {{item}}",
       "nextTomorrow_one": "Log tomorrow and Luna earns the {{item}}",
       "nextTomorrow_other": "Log {{count}} more days and Luna earns the {{item}}"
-    }
+    },
+    "doctorTitle": "Ask a doctor / midwife",
+    "doctorSub": "Questions with test or ultrasound upload",
+    "doctorCta": "Ask"
   },
   "legal": {
     "medicalDisclaimer": "FemmeCare does not provide medical diagnosis or treatment. Consult your doctor for health decisions.",
@@ -331,7 +334,11 @@
     "community": "Community",
     "relief": "Pain & Calm",
     "profile": "Profile",
-    "soon": "This section is coming soon."
+    "soon": "This section is coming soon.",
+    "baby": "My baby",
+    "months": "Month by month",
+    "momsClub": "Moms' club",
+    "labor": "Labor & exercise"
   },
   "cal": {
     "title": "Cycle Calendar",
@@ -1775,5 +1782,69 @@
         "dareNote": "Dare: Leave them a voice message when they least expect it today."
       }
     }
+  },
+  "pregHome": {
+    "appSub": "Pregnancy & maternal health",
+    "kicker": "Trimester {{tri}} · Week {{w}}",
+    "thisWeek": "Your baby this week",
+    "size": "is the size of a {{fruit}}",
+    "left": "Days to go",
+    "days": "{{n}} days",
+    "due": "Due date",
+    "nextAppt": "Next appointment",
+    "noAppt": "No appointments yet. Add your check-ups and we'll remind you.",
+    "partnerKicker": "PARTNER & COUPLE SPACE",
+    "partnerTip": "Small gestures matter now: suggest a 15-minute massage or a walk tonight.",
+    "shareCode": "Share code",
+    "allTools": "All pregnancy tools",
+    "setDate": "Add your pregnancy date",
+    "setDateSub": "Enter your last period or due date and we'll calculate your week."
+  },
+  "periHome": {
+    "appSub": "Perimenopause tracking",
+    "kicker": "Transition · today",
+    "today_one": "{{count}} hot flash today",
+    "today_other": "{{count}} hot flashes today",
+    "same": "Same as yesterday · 7-day average {{avg}}",
+    "less": "{{n}} fewer than yesterday · 7-day average {{avg}}",
+    "more": "{{n}} more than yesterday · 7-day average {{avg}}",
+    "analysis": "My analysis",
+    "logToday": "Log today",
+    "quick": "Quick log",
+    "oneTap": "One tap",
+    "hotFlash": "Hot flash +1",
+    "sleep": "Sleep",
+    "mood": "Mood",
+    "entries_one": "{{count}} entry",
+    "entries_other": "{{count}} entries",
+    "start": "Start",
+    "lunaKicker": "FROM LUNA · PATTERN",
+    "afternoonTitle": "Your hot flashes cluster in the afternoon",
+    "afternoonBody": "In the last 2 weeks {{pct}}% happened between 13:00 and 17:00. Let's look at your triggers.",
+    "seeTriggers": "See trigger analysis",
+    "triggers": "Your triggers",
+    "triggersSub": "Last 30 days · {{n}} logs",
+    "triggersNote": "Percent: share of hot flashes where that trigger was marked.",
+    "sleepTitle": "Sleep · last 7 nights",
+    "sleepSub": "{{n}} nights with night sweats (💦). Use the morning check to log sleep quality too.",
+    "lastPeriod": "Last period",
+    "daysAgo_one": "{{count}} day ago",
+    "daysAgo_other": "{{count}} days ago",
+    "menopauseNote": "Menopause is confirmed after 12 months without a period. Keep logging irregular periods in the calendar.",
+    "toCalendar": "Go to calendar"
+  },
+  "labor": {
+    "title": "Labor & exercise",
+    "lastHour_one": "{{count}} contraction in the last hour",
+    "lastHour_other": "{{count}} contractions in the last hour",
+    "avgDuration": "Avg. duration",
+    "avgInterval": "Avg. interval",
+    "start": "Open contraction timer",
+    "rule511": "Your contractions match the 5-1-1 rule. Call your maternity unit.",
+    "lastKicks": "Last session: {{n}} movements",
+    "breathTitle": "Breathing exercise",
+    "breathSub": "To calm down and pace your breathing through contractions",
+    "whenTitle": "When to go to hospital?",
+    "whenBody": "Get care without waiting for regular contractions (every 5 minutes, lasting 1 minute, for 1 hour), waters breaking, bleeding or fewer baby movements."
   }
 }

@@ -56,3 +56,45 @@ export function sleepSummary(events: { kind: string; at: string; intensity: numb
     sweatyNights: checks.filter((c) => c.intensity >= 2).length,
   };
 }
+
+type Ev = { kind: string; at: string; intensity: number; trigger_tag: string | null; quality?: number | null };
+
+/**
+ * PM1 perimenopoz Bugün özeti: bugün/dün sıcak basması, 7 gün ortalaması, öğleden sonra yoğunlaşma örüntüsü,
+ * tetikleyici yüzdeleri (son 30 gün) ve son 7 gece uyku şeridi. Saatler cihazın yerel saatine göredir.
+ */
+export function periToday(events: Ev[], today = new Date()) {
+  const iso = (d: Date) => toISODate(d);
+  const localDay = (at: string) => iso(new Date(at));
+  const hot = events.filter((e) => e.kind === 'hot_flash');
+  const todayIso = iso(today);
+  const yIso = iso(addDays(today, -1));
+  const todayCount = hot.filter((e) => localDay(e.at) === todayIso).length;
+  const yesterdayCount = hot.filter((e) => localDay(e.at) === yIso).length;
+  const last7 = hot.filter((e) => localDay(e.at) > iso(addDays(today, -7)) && localDay(e.at) <= todayIso);
+  const avg7 = Math.round(last7.length / 7);
+
+  const last14 = hot.filter((e) => localDay(e.at) > iso(addDays(today, -14)));
+  const afternoon = last14.filter((e) => {
+    const h = new Date(e.at).getHours();
+    return h >= 13 && h < 17;
+  }).length;
+  const afternoonPct = last14.length >= 5 ? Math.round((afternoon / last14.length) * 100) : null;
+
+  const last30 = hot.filter((e) => localDay(e.at) > iso(addDays(today, -30)));
+  const counts = new Map<string, number>();
+  last30.forEach((e) => splitTags(e.trigger_tag).forEach((t) => counts.set(t, (counts.get(t) ?? 0) + 1)));
+  const triggers = [...counts.entries()]
+    .map(([tag, n]) => ({ tag, pct: Math.round((n / last30.length) * 100) }))
+    .sort((a, b) => b.pct - a.pct)
+    .slice(0, 4);
+
+  const nights = Array.from({ length: 7 }, (_, i) => {
+    const d = iso(addDays(today, i - 6));
+    const check = events.find((e) => e.kind === 'sleep_check' && localDay(e.at) === d);
+    const sweat = events.some((e) => e.kind === 'night_sweat' && localDay(e.at) === d) || (check ? check.intensity >= 2 : false);
+    return { date: d, sweat, quality: check?.quality ?? null };
+  });
+
+  return { todayCount, yesterdayCount, diff: todayCount - yesterdayCount, avg7, afternoonPct, triggers, total30: last30.length, nights };
+}

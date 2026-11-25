@@ -40,7 +40,7 @@ export default function Community() {
     <SafeAreaView style={styles.screen} edges={['top']}>
       <View style={styles.header}>
         <Text style={styles.title} accessibilityRole="header">
-          {t('community.title')}
+          {t(mode === 'pregnancy' ? 'tabs.momsClub' : 'community.title')}
         </Text>
         <Pressable accessibilityRole="button" accessibilityLabel={t('community.status')} hitSlop={10} onPress={() => router.push('/community/status')}>
           <Feather name="shield" size={18} color={palette.ink600} />

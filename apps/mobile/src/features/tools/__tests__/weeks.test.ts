@@ -37,3 +37,26 @@ describe('kegel', () => {
     expect(s.rep).toBe(1);
   });
 });
+
+import { periToday } from '../peri';
+
+describe('periToday (PM1)', () => {
+  const at = (d: number, h: number) => new Date(2026, 10, d, h, 0).toISOString();
+  const today = new Date(2026, 10, 20, 18, 0);
+  const ev = [
+    { kind: 'hot_flash', at: at(20, 9), intensity: 2, trigger_tag: 'coffee' },
+    { kind: 'hot_flash', at: at(20, 14), intensity: 1, trigger_tag: 'coffee,heat' },
+    { kind: 'hot_flash', at: at(19, 15), intensity: 3, trigger_tag: 'stress' },
+    { kind: 'hot_flash', at: at(18, 14), intensity: 2, trigger_tag: null },
+    { kind: 'hot_flash', at: at(17, 16), intensity: 2, trigger_tag: 'coffee' },
+    { kind: 'sleep_check', at: at(20, 8), intensity: 2, trigger_tag: null, quality: 3 },
+  ];
+  it('counts today vs yesterday and finds the afternoon pattern', () => {
+    const s = periToday(ev, today);
+    expect(s.todayCount).toBe(2);
+    expect(s.diff).toBe(1);
+    expect(s.afternoonPct).toBe(80);
+    expect(s.triggers[0]).toEqual({ tag: 'coffee', pct: 60 });
+    expect(s.nights[6]).toMatchObject({ sweat: true, quality: 3 });
+  });
+});

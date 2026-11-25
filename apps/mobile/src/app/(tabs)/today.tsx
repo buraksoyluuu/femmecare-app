@@ -13,6 +13,8 @@ import { AdSlot } from '@/features/ads/AdSlot';
 import { useLog, useLogs, usePeriods, useProfile, useSaveLog, useSavePeriods } from '@/features/cycle/api';
 import { cycleStats, effectiveSettings } from '@/features/cycle/calendar';
 import { PregnancyTestSheet } from '@/features/insights/PregnancyTest';
+import { PeriHome } from '@/features/home/PeriHome';
+import { PregnancyHome } from '@/features/home/PregnancyHome';
 import { InsightCard } from '@/features/insights/InsightCard';
 import { insightsFor, streak as streakOf } from '@/features/insights/model';
 import { nextStreakGoal } from '@/features/rewards/api';
@@ -121,7 +123,7 @@ export default function Today() {
               {t('today.appTitle')}
               <Text style={styles.appAccent}>{t('today.appAccent')}</Text>
             </Text>
-            <Text style={styles.appSub}>{t('today.appSub')}</Text>
+            <Text style={styles.appSub}>{t(mode === 'pregnancy' ? 'pregHome.appSub' : mode === 'perimenopause' ? 'periHome.appSub' : 'today.appSub')}</Text>
           </View>
           <Pressable accessibilityRole="button" accessibilityLabel={t('today.notifications')} style={styles.iconBtn} onPress={() => router.push('/(tabs)/profile')}>
             <Feather name="bell" size={14} color={palette.ink800} />
@@ -214,7 +216,13 @@ export default function Today() {
           </Pressable>
         )}
 
-        <HeroCard hero={hero} fmt={fmt} onMarkPeriod={markPeriodToday} marking={savePeriods.isPending} onTest={() => setTestOpen(true)} />
+        {mode === 'pregnancy' ? (
+          <PregnancyHome lmp={profile.data?.pregnancy_lmp ?? null} />
+        ) : mode === 'perimenopause' ? (
+          <PeriHome lastPeriodStart={[...(periods.data ?? [])].map((p) => p.start).sort().pop() ?? null} />
+        ) : (
+          <HeroCard hero={hero} fmt={fmt} onMarkPeriod={markPeriodToday} marking={savePeriods.isPending} onTest={() => setTestOpen(true)} />
+        )}
         <PregnancyTestSheet
           visible={testOpen}
           onClose={() => setTestOpen(false)}
@@ -225,7 +233,8 @@ export default function Today() {
           <Text style={styles.rangeWhy}>ℹ️ {t(settings.regularity === 'pcos' ? 'today.rangeWhyPcos' : 'today.rangeWhy')}</Text>
         )}
 
-        {/* Bugün nasıl hissediyorsun */}
+        {/* Bugün nasıl hissediyorsun (perimenopozda hızlı kayıt PeriHome'da) */}
+        {mode !== 'perimenopause' && (
         <View style={styles.feel}>
           <View style={styles.feelHead}>
             <View style={styles.dot} />
@@ -256,8 +265,19 @@ export default function Today() {
             <Text style={styles.fullLog}>{t('today.fullLog')} ›</Text>
           </Pressable>
         </View>
+        )}
 
         <InsightCard insights={insights} pro={pro} />
+
+        {/* Doktora / Ebeye danış (E5) */}
+        <Pressable accessibilityRole="button" onPress={() => router.push('/expert')} style={styles.doctor}>
+          <Text style={{ fontSize: 22 }}>🩺</Text>
+          <View style={styles.flex}>
+            <Text style={styles.doctorTitle}>{t('today.doctorTitle')}</Text>
+            <Text style={styles.doctorSub}>{t('today.doctorSub')}</Text>
+          </View>
+          <Text style={styles.doctorBtn}>{t('today.doctorCta')}</Text>
+        </Pressable>
 
         {pSum && partner.data && (
           <Pressable accessibilityRole="button" style={styles.partner} onPress={() => router.push('/partner')}>
@@ -275,7 +295,7 @@ export default function Today() {
         )}
 
         <View style={styles.tools}>
-          {mode === 'pregnancy' && <ToolLink emoji="🤰" label={t('tools.pregnancy.title')} to="/tools/pregnancy" />}
+          {mode === 'pregnancy' && <ToolLink emoji="🤰" label={t('pregHome.allTools')} to="/tools/pregnancy" />}
           {mode === 'perimenopause' && <ToolLink emoji="🔥" label={t('tools.peri.title')} to="/tools/peri" />}
           {mode !== 'pregnancy' && <ToolLink emoji="📊" label={t('report.title')} to="/report" />}
           <ToolLink emoji="📚" label={t('articles.title')} to="/articles" />
@@ -407,6 +427,10 @@ function HeroCard({ hero, fmt, onMarkPeriod, marking, onTest }: { hero: Hero; fm
 }
 
 const styles = StyleSheet.create({
+  doctor: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: palette.white, borderRadius: 16, padding: 12, borderWidth: 1, borderColor: palette.line },
+  doctorTitle: { fontFamily: fonts.extrabold, fontSize: 13, color: palette.ink800 },
+  doctorSub: { fontFamily: fonts.medium, fontSize: 11.5, color: palette.ink500 },
+  doctorBtn: { fontFamily: fonts.extrabold, fontSize: 12, color: palette.white, backgroundColor: palette.violet600, paddingHorizontal: 12, paddingVertical: 7, borderRadius: 12, overflow: 'hidden' },
   doneCard: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: palette.violet50, borderRadius: 16, padding: 12 },
   doneTitle: { fontFamily: fonts.extrabold, fontSize: 13, color: palette.ink800 },
   doneSub: { fontFamily: fonts.medium, fontSize: 11.5, color: palette.ink600 },
