@@ -68,4 +68,4 @@ npm install && npm run dev
 ```
 İlk kurulum: uygulamadan e-postayla hesap aç → panelde giriş yap → "İlk admin ol".
 
-Yayın: Cloudflare Pages (`femmecare-admin.pages.dev`), `admin.yml` ile otomatik. Secrets: `CLOUDFLARE_API_TOKEN` (Pages: Edit), `CLOUDFLARE_ACCOUNT_ID`. Ek koruma: Cloudflare Zero Trust → Access ile yalnızca ekip e-postalarına izin ver.
+Yayın: Cloudflare Pages GitHub entegrasyonu → https://femmecare-admin.pages.dev (main'e her push'ta otomatik; kök `apps/admin`, çıktı `dist`). Ek koruma: Cloudflare Zero Trust → Access ile yalnızca ekip e-postalarına izin ver.
