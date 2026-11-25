@@ -7,6 +7,10 @@ on:
         description: "İlk kez: elle uygulanmış 4 migration'ı 'applied' işaretle"
         type: boolean
         default: false
+      demo_content:
+        description: "Demo makale + hikâyeleri yükle (idempotent, ⚕️ uzman onayı bekliyor etiketli)"
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths: ["supabase/migrations/**", "supabase/functions/**"]
@@ -64,3 +68,11 @@ jobs:
         run: |
           supabase functions deploy luna-chat --project-ref "$PROJECT_REF" --yes
           supabase functions deploy revenuecat-webhook --project-ref "$PROJECT_REF" --no-verify-jwt --yes
+      - name: Demo içerik
+        if: ${{ inputs.demo_content }}
+        run: |
+          python3 -I scripts/demo_content/build.py > /tmp/demo.sql
+          jq -Rs '{query: .}' /tmp/demo.sql > /tmp/demo.json
+          curl -sS --fail-with-body -X POST "https://api.supabase.com/v1/projects/$PROJECT_REF/database/query" \
+            -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" -H "Content-Type: application/json" \
+            --data-binary @/tmp/demo.json
