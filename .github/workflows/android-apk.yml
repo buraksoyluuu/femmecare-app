@@ -1,0 +1,33 @@
+name: Android → APK (iç test)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/mobile
+    env:
+      EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/mobile/package-lock.json
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+      - run: npm ci
+      - name: Kontroller
+        run: npx tsc --noEmit && npx jest --ci && python3 scripts/i18n_check.py
+      # EAS ortam değişkenleri (preview) TestFlight iş akışında tanımlı; aynı dev Supabase kullanılır.
+      # İlk çalıştırmada EAS imzalama anahtarını (keystore) kendisi üretir ve saklar.
+      - name: Build (APK)
+        run: |
+          eas build --platform android --profile apk --non-interactive --wait --json > build.json
+          python3 -c "import json;b=json.load(open('build.json'))[0];print('APK:', b['artifacts']['buildUrl']);print('Sayfa: https://expo.dev/accounts/femmecares-team/projects/femmecare/builds/'+b['id'])" | tee -a "$GITHUB_STEP_SUMMARY"
