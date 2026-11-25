@@ -33,7 +33,7 @@ const queryClient = new QueryClient({
   defaultOptions: { queries: { staleTime: 60_000, retry: 1, gcTime: 1000 * 60 * 60 * 24 * 7, networkMode: 'offlineFirst' } },
 });
 const persister = createAsyncStoragePersister({ storage: AsyncStorage, key: 'fc.query.v1', throttleTime: 2000 });
-const persistOptions = { persister, maxAge: 1000 * 60 * 60 * 24 * 7, buster: '2' };
+const persistOptions = { persister, maxAge: 1000 * 60 * 60 * 24 * 7, buster: '3' };
 
 /** Ekran çizimindeki hatalar uygulamayı kapatmaz; kaydedilir ve tekrar dene sunulur. */
 export function ErrorBoundary({ error, retry }: ErrorBoundaryProps) {

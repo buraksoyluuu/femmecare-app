@@ -33,10 +33,12 @@ export function useStories(locale: 'tr' | 'en', mode: Mode) {
 export function useStoryViews() {
   return useQuery({
     queryKey: contentKeys.views,
-    queryFn: async (): Promise<Set<string>> => {
+    // Kalıcı önbellek JSON'dur: Set saklanamaz, dizi saklanır ve select ile Set'e çevrilir.
+    select: toSet,
+    queryFn: async (): Promise<string[]> => {
       const { data, error } = await supabase.from('story_views').select('story_id');
       if (error) throw error;
-      return new Set((data ?? []).map((v) => v.story_id));
+      return (data ?? []).map((v) => v.story_id);
     },
   });
 }
@@ -93,10 +95,12 @@ export const libraryKeys = { saves: ['article_saves'] as const, reads: ['article
 function useIdSet(table: 'article_saves' | 'article_reads') {
   return useQuery({
     queryKey: table === 'article_saves' ? libraryKeys.saves : libraryKeys.reads,
-    queryFn: async (): Promise<Set<string>> => {
+    // Kalıcı önbellek JSON'dur: Set saklanamaz, dizi saklanır ve select ile Set'e çevrilir.
+    select: toSet,
+    queryFn: async (): Promise<string[]> => {
       const { data, error } = await supabase.from(table).select('article_id');
       if (error) throw error;
-      return new Set((data ?? []).map((r) => r.article_id));
+      return (data ?? []).map((r) => r.article_id);
     },
   });
 }
@@ -142,3 +146,7 @@ export function useArticlesByIds(ids: string[]) {
 
 /** S10: açılmadan önce uyarı gösterilen hassas kategoriler. */
 export const SENSITIVE_CATEGORIES = ['loss'];
+
+function toSet(ids: unknown): Set<string> {
+  return new Set(Array.isArray(ids) ? (ids as string[]) : []);
+}
