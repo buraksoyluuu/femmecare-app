@@ -46,9 +46,9 @@ jobs:
           supabase migration repair --status applied \
             20261124000000 20261124010000 20261124020000 20261124030000 \
             20261125000000 20261125010000 20261125020000 \
-            --remote -p "$SUPABASE_DB_PASSWORD"
+            --remote --yes -p "$SUPABASE_DB_PASSWORD"
       - run: supabase migration list --remote -p "$SUPABASE_DB_PASSWORD"
-      - run: supabase db push -p "$SUPABASE_DB_PASSWORD"
+      - run: supabase db push --yes -p "$SUPABASE_DB_PASSWORD"
       - name: Edge Function secrets (varsa)
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -57,7 +57,7 @@ jobs:
           args=()
           [ -n "$ANTHROPIC_API_KEY" ] && args+=("ANTHROPIC_API_KEY=$ANTHROPIC_API_KEY")
           [ -n "$REVENUECAT_WEBHOOK_SECRET" ] && args+=("REVENUECAT_WEBHOOK_SECRET=$REVENUECAT_WEBHOOK_SECRET")
-          if [ ${#args[@]} -gt 0 ]; then supabase secrets set --project-ref "$PROJECT_REF" "${args[@]}"; fi
+          if [ ${#args[@]} -gt 0 ]; then supabase secrets set --project-ref "$PROJECT_REF" --yes "${args[@]}"; fi
       - name: Edge Functions
         run: |
           supabase functions deploy luna-chat --project-ref "$PROJECT_REF"
