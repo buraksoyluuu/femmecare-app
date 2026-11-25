@@ -1576,6 +1576,14 @@
       "limit": "Bu ayki soru hakkını kullandın.",
       "pii": "Telefon, e-posta gibi kişisel bilgileri kaldır.",
       "account_required": "Önce hesap oluştur."
+    },
+    "docs": {
+      "add": "Tahlil veya ultrason yükle",
+      "hint": "PDF, JPG, PNG · en fazla 10 MB · en çok 3 dosya",
+      "tooBig": "10 MB'den büyük dosyalar eklenmedi.",
+      "consent": "Yüklediğim belgelerin doktor/ebe tarafından görülmesine izin veriyorum.",
+      "attached_one": "{{count}} belge eklendi",
+      "attached_other": "{{count}} belge eklendi"
     }
   },
   "notifSettings": {

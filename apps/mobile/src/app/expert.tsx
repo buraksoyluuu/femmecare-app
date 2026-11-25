@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import * as DocumentPicker from 'expo-document-picker';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, Switch, Text, TextInput, View, Pressable } from 'react-native';
@@ -16,6 +17,7 @@ import { fonts, palette } from '@/theme/tokens';
 import type { ExpertQuestion } from '@/types/database';
 
 const TOPICS = ['cycle', 'symptom', 'fertility', 'pregnancy', 'perimenopause', 'other'] as const;
+const MAX_DOC_BYTES = 10 * 1024 * 1024;
 
 /** Uzmana sor (PRO, ayda 2) · K3 "Doktora / Ebeye sor". ⚕️ Yanıt muayene yerine geçmez; acil durumda 112. */
 export default function Expert() {
@@ -42,12 +44,34 @@ export default function Expert() {
   const [ctx, setCtx] = useState(true);
   const [err, setErr] = useState<string | null>(null);
   const [safety, setSafety] = useState(false);
+  const [files, setFiles] = useState<DocumentPicker.DocumentPickerAsset[]>([]);
+  const [docsOk, setDocsOk] = useState(false);
+  const pickFiles = async () => {
+    const r = await DocumentPicker.getDocumentAsync({ type: ['application/pdf', 'image/jpeg', 'image/png', 'image/heic'], multiple: true, copyToCacheDirectory: true });
+    if (r.canceled) return;
+    const ok = r.assets.filter((a) => (a.size ?? 0) <= MAX_DOC_BYTES);
+    if (ok.length < r.assets.length) setErr(t('expert.docs.tooBig'));
+    setFiles((f) => [...f, ...ok].slice(0, 3));
+  };
   const ask = useMutation({
     mutationFn: async () => {
       const p = profile.data;
       const context = ctx && p ? { mode: p.mode, avg_cycle_length: p.avg_cycle_length, avg_period_length: p.avg_period_length, regularity: p.regularity, birth_year: p.birth_year } : {};
       const { data, error } = await supabase.rpc('ask_expert', { p_topic: topic, p_body: body.trim(), p_context: context });
       if (error) throw error;
+      // E5/I2: belgeler özel klasöre yüklenir ve soruya bağlanır.
+      if (data.ok && data.id && files.length && docsOk) {
+        const { data: s } = await supabase.auth.getSession();
+        const uid = s.session!.user.id;
+        const paths: string[] = [];
+        for (const f of files) {
+          const path = `${uid}/${data.id}/${Date.now()}-${f.name.replace(/[^\w.-]/g, '_').slice(-60)}`;
+          const bytes = await (await fetch(f.uri)).arrayBuffer();
+          const up = await supabase.storage.from('expert-docs').upload(path, bytes, { contentType: f.mimeType ?? 'application/octet-stream' });
+          if (!up.error) paths.push(path);
+        }
+        if (paths.length) await supabase.rpc('attach_expert_docs' as never, { p_id: data.id, p_paths: paths } as never);
+      }
       return data;
     },
     onSuccess: (r) => {
@@ -57,6 +81,8 @@ export default function Expert() {
         return setErr(t(`expert.err.${r.code}`));
       }
       setBody('');
+      setFiles([]);
+      setDocsOk(false);
       if (r.crisis) setSafety(true);
       qc.invalidateQueries({ queryKey: ['expert'] });
     },
@@ -102,8 +128,26 @@ export default function Expert() {
               <Text style={styles.text}>{t('expert.attach')}</Text>
               <Switch value={ctx} onValueChange={setCtx} />
             </View>
+            <Pressable accessibilityRole="button" onPress={pickFiles} style={styles.docs} disabled={files.length >= 3}>
+              <Text style={styles.text}>📎 {t('expert.docs.add')}</Text>
+              <Text style={styles.docsHint}>{t('expert.docs.hint')}</Text>
+            </Pressable>
+            {files.map((f, i) => (
+              <View key={f.uri} style={styles.switchRow}>
+                <Text style={[styles.text, { flex: 1 }]} numberOfLines={1}>📄 {f.name}</Text>
+                <Pressable accessibilityRole="button" accessibilityLabel={t('common.close')} onPress={() => setFiles(files.filter((_, j) => j !== i))}>
+                  <Text style={styles.docsHint}>✕</Text>
+                </Pressable>
+              </View>
+            ))}
+            {files.length > 0 && (
+              <Pressable accessibilityRole="checkbox" accessibilityState={{ checked: docsOk }} onPress={() => setDocsOk(!docsOk)} style={styles.switchRow}>
+                <Text style={{ fontSize: 18, color: palette.rose500 }}>{docsOk ? '☑︎' : '☐'}</Text>
+                <Text style={[styles.docsHint, { flex: 1 }]}>{t('expert.docs.consent')}</Text>
+              </Pressable>
+            )}
             {err && <Text style={styles.err}>{err}</Text>}
-            <Button label={t('expert.send')} onPress={() => ask.mutate()} loading={ask.isPending} disabled={left === 0 || body.trim().length < 20} />
+            <Button label={t('expert.send')} onPress={() => ask.mutate()} loading={ask.isPending} disabled={left === 0 || body.trim().length < 20 || (files.length > 0 && !docsOk)} />
           </View>
         )}
         {list.data?.map((x) => (
@@ -112,6 +156,7 @@ export default function Expert() {
               {t(`expert.topics.${x.topic}`)} · {new Date(x.created_at).toLocaleDateString(locale)}
             </Text>
             <Text style={styles.text}>{x.body}</Text>
+            {x.attachments?.length ? <Text style={styles.docsHint}>📎 {t('expert.docs.attached', { count: x.attachments.length })}</Text> : null}
             {x.answer ? (
               <View style={styles.answer}>
                 <Text style={styles.answerBy}>👩‍⚕️ {x.answered_by}</Text>
@@ -130,6 +175,8 @@ export default function Expert() {
 }
 
 const styles = StyleSheet.create({
+  docs: { borderWidth: 1, borderStyle: 'dashed', borderColor: palette.ink300, borderRadius: 12, padding: 12, gap: 2 },
+  docsHint: { fontFamily: fonts.medium, fontSize: 11, color: palette.ink500 },
   screen: { flex: 1, backgroundColor: palette.sand },
   body: { padding: 15, gap: 12, paddingBottom: 40 },
   warn: { backgroundColor: palette.rose100, borderRadius: 14, padding: 12 },

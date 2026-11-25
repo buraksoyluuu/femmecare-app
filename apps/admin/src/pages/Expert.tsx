@@ -4,7 +4,7 @@ import { fmt, Page, useAsync } from '../components';
 import { useAuth } from '../lib/auth';
 import { errText, supabase } from '../lib/supabase';
 
-type Q = { id: string; topic: string; body: string; context: Record<string, unknown>; status: string; claimed_by: string | null; answer: string | null; answered_by: string | null; created_at: string };
+type Q = { id: string; topic: string; body: string; context: Record<string, unknown>; status: string; claimed_by: string | null; answer: string | null; answered_by: string | null; created_at: string; attachments?: string[] };
 
 /** Uzman soruları (PRO, ayda 2). ⚕️ Yanıt muayene yerine geçmez; acil belirti varsa 112'ye yönlendir. */
 export function Expert() {
@@ -38,6 +38,7 @@ export function Expert() {
               <span className={hours(q.created_at) > 48 && q.status !== 'answered' ? 'error' : 'muted'}>{fmt(q.created_at)} · {hours(q.created_at)} sa</span>
             </div>
             <div className="body-cell">{q.body}</div>
+            {q.attachments?.length ? <Docs paths={q.attachments} /> : null}
             {Object.keys(q.context ?? {}).length > 0 && <div className="muted">Bağlam: {Object.entries(q.context).filter(([, v]) => v != null).map(([k, v]) => `${k}: ${v}`).join(' · ')}</div>}
             {q.status === 'answered' ? (
               <div className="notice">{q.answered_by}: {q.answer}</div>
@@ -56,5 +57,20 @@ export function Expert() {
         {list.data?.length === 0 && <p className="muted">Kayıt yok.</p>}
       </div>
     </Page>
+  );
+}
+
+/** E5/I2: kullanıcının yüklediği belgeler — 10 dk geçerli imzalı bağlantıyla açılır. */
+function Docs({ paths }: { paths: string[] }) {
+  const open = async (p: string) => {
+    const { data, error } = await supabase.storage.from('expert-docs').createSignedUrl(p, 600);
+    if (!error && data) window.open(data.signedUrl, '_blank', 'noopener');
+  };
+  return (
+    <div className="row">
+      {paths.map((p) => (
+        <button key={p} onClick={() => open(p)}>📎 {p.split('/').pop()?.replace(/^\d+-/, '')}</button>
+      ))}
+    </div>
   );
 }

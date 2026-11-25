@@ -56,6 +56,18 @@ export function useDeleteAccount() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: async () => {
+      // Uzmana gönderilen belgeler storage'da; hesapla birlikte silinir.
+      const { data: s } = await supabase.auth.getSession();
+      const uid = s.session?.user.id;
+      if (uid) {
+        const bucket = supabase.storage.from('expert-docs');
+        const { data: dirs } = await bucket.list(uid);
+        for (const d of dirs ?? []) {
+          const { data: inner } = await bucket.list(`${uid}/${d.name}`);
+          const paths = (inner ?? []).map((f) => `${uid}/${d.name}/${f.name}`);
+          if (paths.length) await bucket.remove(paths);
+        }
+      }
       const { error } = await supabase.rpc('delete_my_account');
       if (error) throw error;
       await supabase.auth.signOut({ scope: 'local' });

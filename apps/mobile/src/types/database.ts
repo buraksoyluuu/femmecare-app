@@ -137,6 +137,7 @@ export type PeriEvent = { id: string; user_id: string; kind: 'hot_flash' | 'nigh
 export type UserBadge = { user_id: string; badge: string; earned_at: string };
 export type ExpertQuestion = {
   id: string; user_id: string; topic: string; body: string; context: Record<string, unknown>; status: 'open' | 'claimed' | 'answered' | 'closed';
+  attachments?: string[];
   answer: string | null; answered_by: string | null; answered_at: string | null; seen_at: string | null; created_at: string;
 };
 export type AppSetting = { key: string; value: Record<string, unknown>; updated_at: string };

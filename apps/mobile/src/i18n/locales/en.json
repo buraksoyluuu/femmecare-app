@@ -1576,6 +1576,14 @@
       "limit": "You've used this month's questions.",
       "pii": "Please remove personal details like phone numbers or emails.",
       "account_required": "Create an account first."
+    },
+    "docs": {
+      "add": "Upload a test result or ultrasound",
+      "hint": "PDF, JPG, PNG · up to 10 MB · max 3 files",
+      "tooBig": "Files larger than 10 MB weren't added.",
+      "consent": "I allow the doctor/midwife to see the documents I upload.",
+      "attached_one": "{{count}} document attached",
+      "attached_other": "{{count}} documents attached"
     }
   },
   "notifSettings": {
