@@ -1,0 +1,16 @@
+insert into auth.users values ('99999999-0000-0000-0000-000000000000', true);
+insert into public.cycles (user_id, start_date) values ('99999999-0000-0000-0000-000000000000', current_date - 3);
+insert into public.articles (slug, locale, category, title, body, status) values ('taslak','tr','cycle','Taslak yazı','gövde','draft');
+insert into public.articles (slug, locale, category, title, body, status, approved_by, approved_at, published_at) values ('yayinda','tr','relief','Yayında yazı','gövde','published','Dr. Test',now(),now());
+do $$ begin insert into public.articles (slug, locale, category, title, body, status, published_at) values ('onaysiz','tr','cycle','Onaysız yazı','gövde','published',now()); raise exception 'FAIL'; exception when check_violation then raise notice 'OK: unapproved publish blocked'; end $$;
+insert into public.stories (topic, locale, title, slides, status, approved_by, approved_at, published_at) values ('pms','tr','PMS nedir','[{"text":"a"}]','published','Dr. Test',now(),now());
+set role anon;
+select count(*) as anon_sees_articles from public.articles;
+do $$ begin insert into public.articles (slug, locale, category, title, body) values ('x','tr','c','xxx','b'); raise exception 'FAIL'; exception when insufficient_privilege then raise notice 'OK: anon cannot write'; end $$;
+reset role; set role authenticated;
+set request.jwt.claim.sub = '99999999-0000-0000-0000-000000000000';
+insert into public.story_views (user_id, story_id) select '99999999-0000-0000-0000-000000000000', id from public.stories;
+select count(*) as views from public.story_views;
+select public.delete_my_account();
+reset role;
+select (select count(*) from auth.users) as users_left, (select count(*) from public.cycles) as cycles_left, (select count(*) from public.story_views) as views_left, (select count(*) from public.profiles) as profiles_left;

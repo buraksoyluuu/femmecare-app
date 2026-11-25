@@ -1,0 +1,107 @@
+// Luna sohbet (Figma 16/18/22). Kota: veritabanı (luna_consume). Model: Anthropic Messages API.
+// Gizli değişkenler: ANTHROPIC_API_KEY (kullanıcı ekler). SUPABASE_URL / SUPABASE_ANON_KEY / SUPABASE_SERVICE_ROLE_KEY Supabase tarafından sağlanır.
+// ⚖️ Mesajlar yurt dışındaki model sağlayıcısına gider: KVKK açık rıza / aydınlatma metninde yer almalı.
+import { createClient } from 'npm:@supabase/supabase-js@2';
+
+import { isCrisis, SAFETY_REPLY } from '../_shared/safety.ts';
+
+const MODEL = Deno.env.get('LUNA_MODEL') ?? 'claude-haiku-5-5';
+const cors = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
+};
+const json = (status: number, body: unknown) =>
+  new Response(JSON.stringify(body), { status, headers: { ...cors, 'Content-Type': 'application/json' } });
+
+const MODE_TR: Record<string, string> = {
+  cycle: 'döngü takibi', ttc: 'gebe kalmaya çalışıyor', pregnancy: 'gebe', perimenopause: 'perimenopoz',
+};
+
+function systemPrompt(locale: 'tr' | 'en', mode: string, extra: string) {
+  const lang = locale === 'tr' ? 'Türkçe' : 'English';
+  return [
+    `You are Luna, the friendly companion inside FemmeCare, a cycle, pregnancy and perimenopause tracking app. Reply in ${lang}.`,
+    `The user is in "${mode}" mode (${MODE_TR[mode] ?? mode}). ${extra}`,
+    'Be warm, clear and brief (at most ~120 words). Give general, evidence-based wellbeing information only.',
+    'Never diagnose, never prescribe medication or doses, never interpret test results as a diagnosis.',
+    'When symptoms could need care (very heavy bleeding, severe pain, fever, bleeding or pain in pregnancy, reduced baby movements, fainting), tell the user to contact a doctor or emergency services (112 in Türkiye).',
+    'If the user mentions self-harm or suicide, respond only with empathy and urge them to contact emergency services or a trusted person.',
+    'Do not ask for or repeat personal identifiers. Do not discuss topics unrelated to health, cycle and wellbeing; gently steer back.',
+    'End medical-sounding answers with a one-line reminder that this is not medical advice.',
+  ].join('\n');
+}
+
+Deno.serve(async (req) => {
+  if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });
+  if (req.method !== 'POST') return json(405, { code: 'method' });
+
+  const auth = req.headers.get('Authorization') ?? '';
+  const userClient = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_ANON_KEY')!, {
+    global: { headers: { Authorization: auth } },
+  });
+  const admin = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
+  const { data: u } = await userClient.auth.getUser();
+  if (!u.user) return json(401, { code: 'auth' });
+  const uid = u.user.id;
+
+  let body: { message?: string; locale?: string };
+  try {
+    body = await req.json();
+  } catch {
+    return json(400, { code: 'body' });
+  }
+  const message = (body.message ?? '').trim();
+  const locale = body.locale === 'en' ? 'en' : 'tr';
+  if (!message) return json(422, { code: 'empty' });
+
+  // Güvenlik yanıtı limitten bağımsızdır (PO Kararı 2).
+  if (isCrisis(message)) {
+    await admin.from('luna_messages').insert([
+      { user_id: uid, role: 'user', content: message, safety: true },
+      { user_id: uid, role: 'assistant', content: SAFETY_REPLY[locale], safety: true },
+    ]);
+    return json(200, { reply: SAFETY_REPLY[locale], safety: true });
+  }
+
+  const { data: quota } = await userClient.rpc('luna_quota');
+  const maxChars = (quota as { max_chars?: number } | null)?.max_chars ?? 300;
+  if (message.length > maxChars) return json(422, { code: 'too_long', max: maxChars });
+
+  const apiKey = Deno.env.get('ANTHROPIC_API_KEY');
+  if (!apiKey) return json(503, { code: 'unavailable' });
+
+  const { data: allowed, error: qErr } = await admin.rpc('luna_consume', { p_uid: uid });
+  if (qErr) return json(500, { code: 'quota_error' });
+  if (!allowed) return json(402, { code: 'limit', quota });
+
+  const [{ data: profile }, { data: history }] = await Promise.all([
+    admin.from('profiles').select('mode, display_name, avg_cycle_length, avg_period_length, regularity, pregnancy_lmp').eq('id', uid).maybeSingle(),
+    admin.from('luna_messages').select('role, content').eq('user_id', uid).eq('safety', false).order('id', { ascending: false }).limit(10),
+  ]);
+  const mode = profile?.mode ?? 'cycle';
+  const extra = [
+    profile?.avg_cycle_length ? `Typical cycle ${profile.avg_cycle_length} days, period ${profile.avg_period_length ?? '?'} days.` : '',
+    profile?.regularity === 'pcos' ? 'User reported PCOS.' : '',
+    profile?.pregnancy_lmp ? `Last menstrual period (pregnancy dating): ${profile.pregnancy_lmp}.` : '',
+  ].join(' ');
+
+  const messages = [...(history ?? []).reverse(), { role: 'user', content: message }];
+  const res = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: { 'x-api-key': apiKey, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
+    body: JSON.stringify({ model: MODEL, max_tokens: 500, system: systemPrompt(locale, mode, extra), messages }),
+  });
+  if (!res.ok) {
+    // Hak iade edilir: model hatası kullanıcının sorusunu yemesin.
+    await admin.rpc('luna_refund', { p_uid: uid });
+    return json(502, { code: 'model_error' });
+  }
+  const out = await res.json();
+  const reply = (out.content ?? []).filter((c: { type: string }) => c.type === 'text').map((c: { text: string }) => c.text).join('\n').trim();
+
+  await admin.from('luna_messages').insert([
+    { user_id: uid, role: 'user', content: message },
+    { user_id: uid, role: 'assistant', content: reply },
+  ]);
+  return json(200, { reply });
+});
