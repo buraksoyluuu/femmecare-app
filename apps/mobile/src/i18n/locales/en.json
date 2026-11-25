@@ -842,6 +842,58 @@
       "appeal_pending": "Your appeal is being reviewed",
       "appeal_accepted": "Your appeal was accepted",
       "appeal_rejected": "Your appeal was rejected"
+    },
+    "tabs": {
+      "feed": "Feed",
+      "mine": "My groups",
+      "discover": "Discover"
+    },
+    "groups": {
+      "meta": "{{members}} members · {{active}} active",
+      "metaSensitive": "{{members}} members · moderator approval",
+      "metaLong": "{{members}} members · {{active}} posted this week",
+      "join": "Join",
+      "joined": "Joined",
+      "requested": "Request sent",
+      "search": "Search groups (PCOS, pregnancy, breastfeeding…)",
+      "forYou": "Recommended for you",
+      "more": "Other groups",
+      "approved": "Approved groups",
+      "suggest": "Suggest a group",
+      "suggestTitle": "Suggest a new group",
+      "suggestBody": "Your suggestion goes to moderators; if it fits, the group is created.",
+      "suggestName": "Group name",
+      "suggestDesc": "Short description (optional)",
+      "suggestSent": "Thanks! Your suggestion was sent for review.",
+      "noneTitle": "You haven't joined a group yet",
+      "noneBody": "Discover groups that fit you and meet women sharing their experiences.",
+      "discover": "Discover groups",
+      "new_one": "{{count}} new",
+      "new_other": "{{count}} new",
+      "upToDate": "Up to date",
+      "activity": "Recent activity",
+      "replied": "{{who}} replied to your post",
+      "liked_one": "{{count}} person liked your post",
+      "liked_other": "{{count}} people liked your post",
+      "notifyOn": "Notifications on",
+      "notifyOff": "Notifications off",
+      "leave": "Leave group",
+      "tab": {
+        "posts": "Posts",
+        "about": "About",
+        "rules": "Rules"
+      },
+      "pinned": "PINNED · MODERATOR",
+      "welcome": "Welcome! Take a look at the group rules before posting 💚",
+      "welcomeSensitive": "This is a protected space. Every post is reviewed before it goes live 🤍",
+      "write": "Write something to the group…",
+      "rulesBody": "Be respectful, don't share personal info, don't diagnose. In an emergency, call your local emergency number.",
+      "rulesLink": "Full community rules",
+      "sensitiveIntro": "This group is a private, protected space.",
+      "sensitivePoints": "• Every post is reviewed before publishing\n• Only verified members can write\n• Group content doesn't appear in the feed or search\n• No ads or PRO offers in this group\n• Moderated by experts",
+      "joinSensitive": "Join group",
+      "readOnly": "Just read for now",
+      "sensitiveGuest": "Sign in with your account to read this group's posts."
     }
   },
   "ads": {
@@ -904,6 +956,21 @@
       "follicular": "You're in the follicular phase: many people feel their energy rise now.",
       "ovulation": "You're around ovulation. You may notice changes in discharge.",
       "luteal": "You're in the luteal phase. PMS symptoms may increase; look after your sleep and meals."
+    },
+    "test": {
+      "cta": "Log test result",
+      "title": "What did your test say?",
+      "sub": "Home pregnancy test · added to today's log",
+      "positive": "Positive",
+      "positiveSub": "We'll suggest switching to pregnancy mode",
+      "negative": "Negative",
+      "negativeSub": "Predictions update with your new logs",
+      "unsure": "Not sure",
+      "unsureSub": "We suggest testing again in a few days",
+      "note": "If the delay continues or you're unsure of the result, talk to your doctor.",
+      "positiveTitle": "Congratulations! 💜",
+      "positiveBody": "Switch to pregnancy mode? We'll calculate your week from your last period start — remember to book your first appointment.",
+      "switch": "Switch to pregnancy mode"
     }
   },
   "luna": {
@@ -1198,6 +1265,158 @@
       "ogtt": "Glucose tolerance test",
       "thirdVisit": "3rd check-up",
       "fourthVisit": "4th check-up"
+    },
+    "week": {
+      "title": "Week {{w}}",
+      "kicker": "WEEK {{w}}",
+      "trimester": "Trimester {{n}}",
+      "size": "Your baby is the size of a {{fruit}}",
+      "left": "~{{n}} days to go",
+      "babyTitle": "Your baby this week",
+      "bodyTitle": "In your body",
+      "tip": "Tip of the week",
+      "share": "Share",
+      "storyTitle": "We're {{fruit}}-sized",
+      "hideNumbers": "Hide days left and measurements",
+      "explore": "Explore this week",
+      "stage": {
+        "s1": {
+          "baby1": "The embryo has implanted; the neural tube and heart start forming.",
+          "baby2": "A heartbeat may become visible on ultrasound.",
+          "body1": "A missed period, breast tenderness and tiredness are common.",
+          "body2": "Mild cramps and spotting can happen; get care for heavy bleeding.",
+          "tip": "Keep taking folic acid and book your first appointment."
+        },
+        "s2": {
+          "baby1": "Arms and legs are taking shape; fingers start to separate.",
+          "baby2": "Most vital organs have formed and keep developing.",
+          "body1": "Nausea and fatigue may peak in these weeks.",
+          "body2": "Breast tenderness and frequent urination are common.",
+          "tip": "Eat small, frequent meals; see your doctor if you can't keep fluids down."
+        },
+        "s3": {
+          "baby1": "Facial features are becoming clearer; reflexes develop.",
+          "baby2": "The kidneys start producing urine.",
+          "body1": "Nausea starts to ease for many people.",
+          "body2": "Your energy may slowly return.",
+          "tip": "Ask your doctor about first-trimester screening."
+        },
+        "s4": {
+          "baby1": "The skeleton is hardening; baby can stretch and swallow.",
+          "baby2": "Reproductive organs are developing.",
+          "body1": "Your bump may start to show.",
+          "body2": "A stuffy nose and sensitive gums are common.",
+          "tip": "Drink plenty of water and keep up gentle movement."
+        },
+        "s5": {
+          "baby1": "Movements get stronger — you may feel the first kicks.",
+          "baby2": "Baby starts to hear sounds.",
+          "body1": "Back and lower-back pain may increase.",
+          "body2": "Leg cramps can happen.",
+          "tip": "Check your appointment for the detailed anomaly scan."
+        },
+        "s6": {
+          "baby1": "The lungs keep developing.",
+          "baby2": "Baby may react to sounds — talk to bond.",
+          "body1": "Back pain may increase.",
+          "body2": "Rest often and drink plenty of water.",
+          "tip": "Plan your glucose screening with your doctor."
+        },
+        "s7": {
+          "baby1": "Baby can open and close their eyes; sleep cycles form.",
+          "baby2": "Brain development speeds up.",
+          "body1": "Shortness of breath and heartburn can happen.",
+          "body2": "Mild swelling in feet and ankles is common.",
+          "tip": "From week 28, track baby's movements regularly."
+        },
+        "s8": {
+          "baby1": "Weight gain speeds up as fat builds.",
+          "baby2": "Most babies start turning head-down.",
+          "body1": "Sleep may be broken; lying on your side can help.",
+          "body2": "Practice contractions (Braxton Hicks) may occur.",
+          "tip": "Start your hospital bag checklist."
+        },
+        "s9": {
+          "baby1": "The lungs are nearly mature.",
+          "baby2": "Baby is settling into position for birth.",
+          "body1": "You may feel pressure in your pelvis.",
+          "body2": "Frequent urination may return.",
+          "tip": "Learn to time contractions; remember the 5-1-1 rule."
+        },
+        "s10": {
+          "baby1": "Baby is ready for birth and gains a little more each day.",
+          "baby2": "Baby receives antibodies from you for immune support.",
+          "body1": "Get care right away for regular contractions, waters breaking or bleeding.",
+          "body2": "Tiredness and impatience are normal.",
+          "tip": "If movements slow down, contact your maternity unit without waiting."
+        }
+      }
+    },
+    "months": {
+      "title": "Month by month",
+      "intro": "A 40-week guide: tap a week to see what's happening for you and your baby.",
+      "month": "Month {{m}} (weeks {{from}}–{{to}})",
+      "active": "Current",
+      "weekShort": "Wk {{w}}"
+    },
+    "collection": {
+      "title": "Our journey",
+      "intro": "Each new week adds a fruit to your collection. After birth you can keep the whole journey in one poster.",
+      "week": "Wk {{w}}",
+      "inDays": "{{n}} days",
+      "locked": "Not unlocked yet",
+      "next": "Next up week {{w}}: {{fruit}} · unlocks in {{n}} days",
+      "posterTitle": "40-week journey poster",
+      "posterSub": "Create it with PRO from pregnancy tools · print-ready PDF"
+    },
+    "kegel": {
+      "title": "Kegel exercise",
+      "sub": "3 sets × 10 reps · pelvic floor",
+      "intro": "{{sets}} sets × {{reps}} reps. Squeeze for 5 seconds, release for 5 seconds.",
+      "hint": "Don't hold your breath; keep your belly and buttocks relaxed.",
+      "start": "Start",
+      "set": "Set {{n}} / {{total}}",
+      "squeeze": "Squeeze",
+      "release": "Release",
+      "rest": "Rest",
+      "pattern": "Squeeze · {{a}} s  |  Release · {{b}} s",
+      "rep": "Rep",
+      "setShort": "Set",
+      "time": "Time",
+      "breathe": "Don't hold your breath; keep your belly relaxed.",
+      "pause": "Pause",
+      "resume": "Resume",
+      "finish": "Finish",
+      "done": "Great! You finished in {{time}}.",
+      "again": "Start again",
+      "disclaimer": "If you have pain, bleeding or a risk of preterm birth, ask your doctor first."
+    },
+    "end": {
+      "entry": "End pregnancy tracking",
+      "title": "Pregnancy tracking",
+      "heading": "You want to end tracking",
+      "sub": "Let's make this easy for you. Which best describes your situation?",
+      "birth": "I gave birth",
+      "birthSub": "Let's save your birth details",
+      "ended": "My pregnancy ended",
+      "endedSub": "You don't have to share this",
+      "mistake": "I turned it on by mistake",
+      "mistakeSub": "Turn off the mode and return to cycle tracking",
+      "birthDate": "Birth date (YYYY-MM-DD)",
+      "babyName": "Baby's name (optional)",
+      "babyPlaceholder": "e.g. Defne",
+      "after": {
+        "cycle": "Return to cycle tracking",
+        "pause": "Turn off notifications for now"
+      },
+      "postpartumNote": "Keep up your postpartum check-ups; your first period may be delayed while breastfeeding.",
+      "dataTitle": "What should happen to your data?",
+      "keep": "Keep it (only for me)",
+      "delete": "Delete my pregnancy data (kick and contraction logs)",
+      "supportTitle": "If you'd like support",
+      "supportBody": "You can talk to your doctor or a specialist. The community also has a protected Pregnancy loss group.",
+      "supportLink": "See support groups",
+      "error": "Couldn't save, please try again."
     }
   },
   "expert": {

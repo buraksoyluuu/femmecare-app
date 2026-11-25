@@ -21,6 +21,8 @@ export type ProfilePatch = Partial<{
   notif_lead_days: number;
   favorite_symptoms: string[];
   avatar: string | null;
+  notif_private: boolean;
+  notif_muted: string[];
 }>;
 
 /** İstemci tarafı doğrulama; veritabanı kısıtları ikinci savunma hattı. */

@@ -46,7 +46,7 @@ export default function PregnancyTools() {
       <ScreenHeader title={t('tools.pregnancy.title')} />
       <ScrollView contentContainerStyle={styles.body}>
         {info ? (
-          <View style={styles.hero}>
+          <Pressable accessibilityRole="button" onPress={() => router.push({ pathname: '/tools/week/[n]', params: { n: String(info.week) } })} style={styles.hero}>
             <Text style={styles.fruit} accessibilityLabel={t(`tools.fruit.${info.card.fruit}`)}>
               {info.card.emoji}
             </Text>
@@ -60,14 +60,20 @@ export default function PregnancyTools() {
               <Stat label={t('tools.pregnancy.due')} value={info.due.toLocaleDateString(locale, { day: 'numeric', month: 'short' })} />
               <Stat label={t('tools.pregnancy.left')} value={t('tools.pregnancy.days', { n: info.daysLeft })} />
             </View>
+            <Text style={styles.link}>{t('tools.week.explore')} ›</Text>
             <Text style={styles.disclaimer}>⚕️ {t('tools.pregnancy.disclaimer')}</Text>
-          </View>
+          </Pressable>
         ) : (
           <Text style={styles.sub}>{t('tools.pregnancy.noLmp')}</Text>
         )}
+        <View style={styles.quick}>
+          <Quick emoji="🗓️" label={t('tools.months.title')} onPress={() => router.push('/tools/months')} />
+          <Quick emoji="🍓" label={t('tools.collection.title')} onPress={() => router.push('/tools/collection')} />
+        </View>
         <Tool emoji="👣" title={t('tools.kicks.title')} sub={t('tools.kicks.sub')} to="/tools/kicks" />
         <Tool emoji="⏱️" title={t('tools.contractions.title')} sub={t('tools.contractions.sub')} to="/tools/contractions" />
         <Tool emoji="🗓️" title={t('tools.appointments.title')} sub={t('tools.appointments.sub')} to="/tools/appointments" />
+        <Tool emoji="🌸" title={t('tools.kegel.title')} sub={t('tools.kegel.sub')} to="/tools/kegel" />
         {info && (
           <View style={styles.proCard}>
             <Text style={styles.toolTitle}>✨ {t('tools.poster.title')}</Text>
@@ -85,8 +91,20 @@ export default function PregnancyTools() {
           <Text style={styles.warnTitle}>🚨 {t('tools.pregnancy.whenTitle')}</Text>
           <Text style={styles.warnBody}>{t('tools.pregnancy.whenBody')}</Text>
         </View>
+        <Pressable accessibilityRole="button" onPress={() => router.push('/tools/end-pregnancy')} style={{ alignSelf: 'center', padding: 8 }}>
+          <Text style={styles.endLink}>{t('tools.end.entry')}</Text>
+        </Pressable>
       </ScrollView>
     </SafeAreaView>
+  );
+}
+
+function Quick({ emoji, label, onPress }: { emoji: string; label: string; onPress: () => void }) {
+  return (
+    <Pressable accessibilityRole="button" onPress={onPress} style={styles.quickItem}>
+      <Text style={{ fontSize: 22 }}>{emoji}</Text>
+      <Text style={styles.quickText}>{label}</Text>
+    </Pressable>
   );
 }
 
@@ -99,7 +117,7 @@ function Stat({ label, value }: { label: string; value: string }) {
   );
 }
 
-export function Tool({ emoji, title, sub, to }: { emoji: string; title: string; sub: string; to: '/tools/kicks' | '/tools/contractions' | '/tools/appointments' | '/tools/peri' | '/report' }) {
+export function Tool({ emoji, title, sub, to }: { emoji: string; title: string; sub: string; to: '/tools/kicks' | '/tools/contractions' | '/tools/appointments' | '/tools/peri' | '/tools/kegel' | '/report' }) {
   return (
     <Pressable accessibilityRole="button" style={styles.tool} onPress={() => router.push(to)}>
       <Text style={styles.toolEmoji}>{emoji}</Text>
@@ -124,6 +142,11 @@ const styles = StyleSheet.create({
   statValue: { fontFamily: fonts.extrabold, fontSize: 14, color: palette.rose700 },
   statLabel: { fontFamily: fonts.medium, fontSize: 10, color: palette.ink600 },
   disclaimer: { fontFamily: fonts.medium, fontSize: 10.5, color: palette.ink500, textAlign: 'center' },
+  link: { fontFamily: fonts.bold, fontSize: 12.5, color: palette.rose500 },
+  quick: { flexDirection: 'row', gap: 10 },
+  quickItem: { flex: 1, backgroundColor: palette.white, borderRadius: 16, padding: 12, alignItems: 'center', gap: 4 },
+  quickText: { fontFamily: fonts.bold, fontSize: 12, color: palette.ink800, textAlign: 'center' },
+  endLink: { fontFamily: fonts.semibold, fontSize: 12, color: palette.ink500, textDecorationLine: 'underline' },
   tool: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: palette.white, borderRadius: 18, padding: 14 },
   toolEmoji: { fontSize: 26 },
   toolTitle: { fontFamily: fonts.extrabold, fontSize: 13.5, color: palette.ink800 },

@@ -1,13 +1,15 @@
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { supabase } from '@/lib/supabase';
-import type { CommunityGroup, CommunityStatus, FeedPost, PostDetail, WriteResult } from '@/types/database';
+import type { ActivityItem, CommunityGroup, CommunityStatus, FeedPost, GroupListItem, PostDetail, WriteResult } from '@/types/database';
 
 export const ck = {
   groups: ['community', 'groups'] as const,
   feed: (group: string | null) => ['community', 'feed', group] as const,
   post: (id: string) => ['community', 'post', id] as const,
   status: ['community', 'status'] as const,
+  groupList: ['community', 'groupList'] as const,
+  activity: ['community', 'activity'] as const,
 };
 
 const PAGE = 20;
@@ -168,4 +170,79 @@ export function timeAgo(iso: string, now = new Date()): { key: string; n?: numbe
   if (m < 60) return { key: 'm', n: m };
   if (m < 60 * 24) return { key: 'h', n: Math.floor(m / 60) };
   return { key: 'd', n: Math.floor(m / (60 * 24)) };
+}
+
+// --- Gruplar (C4/C5/C12/CS9) ------------------------------------------------------------------
+
+export function useGroupList() {
+  return useQuery({
+    queryKey: ck.groupList,
+    staleTime: 60_000,
+    queryFn: async (): Promise<GroupListItem[]> => {
+      const { data, error } = await supabase.rpc('list_groups');
+      if (error) throw error;
+      return data ?? [];
+    },
+  });
+}
+
+export function useActivity(enabled: boolean) {
+  return useQuery({
+    queryKey: ck.activity,
+    enabled,
+    queryFn: async (): Promise<ActivityItem[]> => {
+      const { data, error } = await supabase.rpc('my_activity', { p_limit: 20 });
+      if (error) throw error;
+      return data ?? [];
+    },
+  });
+}
+
+export function useGroupMembership() {
+  const qc = useQueryClient();
+  const done = () => qc.invalidateQueries({ queryKey: ck.groupList });
+  const join = useMutation({
+    mutationFn: async (group: string) => {
+      const { data, error } = await supabase.rpc('join_group', { p_group: group });
+      if (error) throw error;
+      return data;
+    },
+    onSuccess: done,
+  });
+  const leave = useMutation({
+    mutationFn: async (group: string) => {
+      const { error } = await supabase.rpc('leave_group', { p_group: group });
+      if (error) throw error;
+    },
+    onSuccess: done,
+  });
+  const notify = useMutation({
+    mutationFn: async (v: { group: string; on: boolean }) => {
+      const { error } = await supabase.rpc('set_group_notify', { p_group: v.group, p_on: v.on });
+      if (error) throw error;
+    },
+    onSuccess: done,
+  });
+  return { join, leave, notify };
+}
+
+export async function markGroupSeen(group: string) {
+  await supabase.rpc('mark_group_seen', { p_group: group });
+}
+
+export function useSuggestGroup() {
+  return useMutation({
+    mutationFn: async (v: { title: string; description: string }) => {
+      const { data, error } = await supabase.rpc('suggest_group', { p_title: v.title, p_description: v.description });
+      if (error) throw error;
+      return data;
+    },
+  });
+}
+
+/** Sayıları kısaltır: 2100 → 2,1B (tr) / 2.1K (en). */
+export function compactCount(n: number, lang: string): string {
+  if (n < 1000) return String(n);
+  const v = (n / 1000).toFixed(1).replace(/\.0$/, '');
+  return lang === 'tr' ? `${v.replace('.', ',')}B` : `${v}K`;
 }

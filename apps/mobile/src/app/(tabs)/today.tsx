@@ -1,6 +1,6 @@
 import { Feather, MaterialCommunityIcons } from '@expo/vector-icons';
 import { router } from 'expo-router';
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -12,6 +12,7 @@ import { groupStories, useStories, useStoryViews } from '@/features/content/api'
 import { AdSlot } from '@/features/ads/AdSlot';
 import { useLog, useLogs, usePeriods, useProfile, useSaveLog, useSavePeriods } from '@/features/cycle/api';
 import { cycleStats, effectiveSettings } from '@/features/cycle/calendar';
+import { PregnancyTestSheet } from '@/features/insights/PregnancyTest';
 import { InsightCard } from '@/features/insights/InsightCard';
 import { insightsFor } from '@/features/insights/model';
 import { partnerSummary, usePartner } from '@/features/partner/api';
@@ -45,6 +46,7 @@ export default function Today() {
   const periods = usePeriods(settings.periodLength);
   const todayLog = useLog(todayIso);
   const saveLog = useSaveLog();
+  const [testOpen, setTestOpen] = useState(false);
   const savePeriods = useSavePeriods();
   const stories = useStories(i18n.language === 'tr' ? 'tr' : 'en', mode);
   const views = useStoryViews();
@@ -167,7 +169,13 @@ export default function Today() {
           </ScrollView>
         )}
 
-        <HeroCard hero={hero} fmt={fmt} onMarkPeriod={markPeriodToday} marking={savePeriods.isPending} />
+        <HeroCard hero={hero} fmt={fmt} onMarkPeriod={markPeriodToday} marking={savePeriods.isPending} onTest={() => setTestOpen(true)} />
+        <PregnancyTestSheet
+          visible={testOpen}
+          onClose={() => setTestOpen(false)}
+          date={todayIso}
+          lastPeriodStart={[...(periods.data ?? [])].map((p) => p.start).sort().pop() ?? null}
+        />
         {hero.kind === 'countdown' && hero.range && (
           <Text style={styles.rangeWhy}>ℹ️ {t(settings.regularity === 'pcos' ? 'today.rangeWhyPcos' : 'today.rangeWhy')}</Text>
         )}
@@ -254,7 +262,7 @@ function ToolLink({ emoji, label, to }: { emoji: string; label: string; to: '/to
   );
 }
 
-function HeroCard({ hero, fmt, onMarkPeriod, marking }: { hero: Hero; fmt: (iso: string) => string; onMarkPeriod: () => void; marking: boolean }) {
+function HeroCard({ hero, fmt, onMarkPeriod, marking, onTest }: { hero: Hero; fmt: (iso: string) => string; onMarkPeriod: () => void; marking: boolean; onTest: () => void }) {
   const { t } = useTranslation();
   let chip: string | null = null;
   let big: string;
@@ -328,6 +336,11 @@ function HeroCard({ hero, fmt, onMarkPeriod, marking }: { hero: Hero; fmt: (iso:
           </View>
         </View>
       )}
+      {hero.kind === 'late' && (
+        <Pressable accessibilityRole="button" onPress={onTest} style={styles.testLink}>
+          <Text style={styles.testLinkText}>🧪 {t('insight.test.cta')} →</Text>
+        </Pressable>
+      )}
       <View style={styles.heroActions}>
         {markable ? (
           <Pressable accessibilityRole="button" onPress={onMarkPeriod} disabled={marking} style={[styles.heroBtn, styles.heroBtnLight]}>
@@ -349,6 +362,8 @@ function HeroCard({ hero, fmt, onMarkPeriod, marking }: { hero: Hero; fmt: (iso:
 }
 
 const styles = StyleSheet.create({
+  testLink: { marginTop: 8, alignSelf: 'flex-start', backgroundColor: 'rgba(255,255,255,0.22)', paddingHorizontal: 12, paddingVertical: 6, borderRadius: 12 },
+  testLinkText: { fontFamily: fonts.bold, fontSize: 12, color: palette.white },
   rangeWhy: { fontFamily: fonts.medium, fontSize: 11, lineHeight: 16, color: palette.ink500, paddingHorizontal: 6 },
   partner: { backgroundColor: palette.white, borderRadius: 18, padding: 14, gap: 4, ...shadow },
   partnerTitle: { fontFamily: fonts.extrabold, fontSize: 13, color: palette.ink800 },

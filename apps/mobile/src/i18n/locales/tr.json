@@ -842,6 +842,58 @@
       "appeal_pending": "İtirazın inceleniyor",
       "appeal_accepted": "İtirazın kabul edildi",
       "appeal_rejected": "İtirazın reddedildi"
+    },
+    "tabs": {
+      "feed": "Akış",
+      "mine": "Gruplarım",
+      "discover": "Keşfet"
+    },
+    "groups": {
+      "meta": "{{members}} üye · {{active}} aktif",
+      "metaSensitive": "{{members}} üye · moderatör onayıyla",
+      "metaLong": "{{members}} üye · bu hafta {{active}} kişi paylaştı",
+      "join": "Katıl",
+      "joined": "Katıldın",
+      "requested": "İstek gönderildi",
+      "search": "Grup ara (PCOS, gebelik, emzirme…)",
+      "forYou": "Senin için önerilenler",
+      "more": "Diğer gruplar",
+      "approved": "Onaylı gruplar",
+      "suggest": "Grup öner",
+      "suggestTitle": "Yeni grup öner",
+      "suggestBody": "Önerin moderatörlere gider; uygun bulunursa grup açılır.",
+      "suggestName": "Grup adı",
+      "suggestDesc": "Kısa açıklama (isteğe bağlı)",
+      "suggestSent": "Teşekkürler! Önerin incelemeye gönderildi.",
+      "noneTitle": "Henüz bir gruba katılmadın",
+      "noneBody": "Sana uygun grupları keşfet, deneyimlerini paylaşan kadınlarla tanış.",
+      "discover": "Grupları keşfet",
+      "new_one": "{{count}} yeni",
+      "new_other": "{{count}} yeni",
+      "upToDate": "Güncel",
+      "activity": "Son etkinlik",
+      "replied": "{{who}} gönderine yanıt verdi",
+      "liked_one": "{{count}} kişi gönderini beğendi",
+      "liked_other": "{{count}} kişi gönderini beğendi",
+      "notifyOn": "Bildirimler açık",
+      "notifyOff": "Bildirimler kapalı",
+      "leave": "Gruptan ayrıl",
+      "tab": {
+        "posts": "Gönderiler",
+        "about": "Hakkında",
+        "rules": "Kurallar"
+      },
+      "pinned": "SABİT · MODERATÖR",
+      "welcome": "Hoş geldin! Paylaşmadan önce grup kurallarına göz at 💚",
+      "welcomeSensitive": "Burası korunaklı bir alan. Her paylaşım yayından önce incelenir 🤍",
+      "write": "Gruba bir şey yaz…",
+      "rulesBody": "Saygılı ol, kişisel bilgi paylaşma, tıbbi teşhis koyma. Acil bir durumda 112'yi ara.",
+      "rulesLink": "Topluluk kurallarının tamamı",
+      "sensitiveIntro": "Bu grup özel ve korunaklı bir alan.",
+      "sensitivePoints": "• Tüm paylaşımlar yayından önce incelenir\n• Yalnızca doğrulanmış üyeler yazabilir\n• Grup içeriği akışta ve aramada görünmez\n• Bu grupta reklam ve PRO teklifi gösterilmez\n• Uzman moderatörlüğünde",
+      "joinSensitive": "Gruba katıl",
+      "readOnly": "Şimdilik sadece oku",
+      "sensitiveGuest": "Bu grubun gönderilerini okumak için hesabınla giriş yap."
     }
   },
   "ads": {
@@ -904,6 +956,21 @@
       "follicular": "Foliküler fazdasın: birçok kişi bu dönemde enerjisinin arttığını hisseder.",
       "ovulation": "Yumurtlama dönemindesin. Akıntında değişiklik fark edebilirsin.",
       "luteal": "Luteal fazdasın. PMS belirtileri bu dönemde artabilir; uyku ve beslenme düzenine dikkat et."
+    },
+    "test": {
+      "cta": "Test sonucunu kaydet",
+      "title": "Test sonucun ne çıktı?",
+      "sub": "Ev tipi gebelik testi · bugünün kaydına eklenir",
+      "positive": "Pozitif",
+      "positiveSub": "Gebelik moduna geçmeyi önereceğiz",
+      "negative": "Negatif",
+      "negativeSub": "Tahminlerin yeni kayıtlarına göre güncellenir",
+      "unsure": "Emin değilim",
+      "unsureSub": "Birkaç gün sonra tekrar test yapmanı öneririz",
+      "note": "Gecikme sürerse ya da test sonucundan emin değilsen hekimine danış.",
+      "positiveTitle": "Tebrikler! 💜",
+      "positiveBody": "Gebelik moduna geçelim mi? Son regl başlangıcına göre haftanı hesaplarız; ilk muayeneni planlamayı unutma.",
+      "switch": "Gebelik moduna geç"
     }
   },
   "luna": {
@@ -1198,6 +1265,158 @@
       "ogtt": "Şeker yükleme testi",
       "thirdVisit": "3. kontrol",
       "fourthVisit": "4. kontrol"
+    },
+    "week": {
+      "title": "{{w}}. hafta",
+      "kicker": "{{w}}. HAFTA",
+      "trimester": "{{n}}. trimester",
+      "size": "Bebeğin bir {{fruit}} boyunda",
+      "left": "Doğuma ~{{n}} gün",
+      "babyTitle": "Bu hafta bebeğin",
+      "bodyTitle": "Senin vücudunda",
+      "tip": "Haftanın ipucu",
+      "share": "Paylaş",
+      "storyTitle": "{{fruit}} boyundayız",
+      "hideNumbers": "Kalan gün ve ölçüleri gizle",
+      "explore": "Bu haftayı keşfet",
+      "stage": {
+        "s1": {
+          "baby1": "Embriyo rahme yerleşti; nöral tüp ve kalp oluşmaya başlıyor.",
+          "baby2": "Kalp atımı ultrasonda görülebilir hale gelebilir.",
+          "body1": "Regl gecikmesi, göğüs hassasiyeti ve yorgunluk sık görülür.",
+          "body2": "Hafif kramp ve lekelenme olabilir; yoğun kanamada hekime başvur.",
+          "tip": "Folik asit kullanmaya devam et ve ilk muayeneni planla."
+        },
+        "s2": {
+          "baby1": "Kol ve bacaklar belirginleşiyor, parmaklar ayrılmaya başlıyor.",
+          "baby2": "Hayati organların çoğu oluştu; gelişmeye devam ediyor.",
+          "body1": "Bulantı ve yorgunluk bu haftalarda en yoğun olabilir.",
+          "body2": "Göğüslerinde hassasiyet ve sık idrara çıkma olabilir.",
+          "tip": "Az ve sık ye; sıvı tutamıyorsan hekimine danış."
+        },
+        "s3": {
+          "baby1": "Yüz hatları belirginleşiyor, refleksler gelişiyor.",
+          "baby2": "Böbrekler idrar üretmeye başlıyor.",
+          "body1": "Bulantı birçok kişide azalmaya başlar.",
+          "body2": "Enerjin yavaş yavaş geri gelebilir.",
+          "tip": "İlk trimester tarama testleri için hekiminle konuş."
+        },
+        "s4": {
+          "baby1": "İskelet sertleşiyor; bebek esneyip yutkunabiliyor.",
+          "baby2": "Cinsiyet organları gelişiyor.",
+          "body1": "Karnın belirginleşmeye başlayabilir.",
+          "body2": "Burun tıkanıklığı ve diş eti hassasiyeti olabilir.",
+          "tip": "Bol su iç ve hafif hareketlere devam et."
+        },
+        "s5": {
+          "baby1": "Hareketleri güçleniyor; ilk tekmeleri hissedebilirsin.",
+          "baby2": "Sesleri duymaya başlıyor.",
+          "body1": "Bel ve sırt ağrısı artabilir.",
+          "body2": "Bacak krampları görülebilir.",
+          "tip": "Detaylı ultrason (anomali taraması) için randevunu kontrol et."
+        },
+        "s6": {
+          "baby1": "Akciğerleri gelişmeye devam ediyor.",
+          "baby2": "Seslere tepki verebilir; konuşarak bağ kurabilirsin.",
+          "body1": "Sırt ve bel ağrısı artabilir.",
+          "body2": "Sık aralıklarla dinlen ve bol su iç.",
+          "tip": "Şeker yükleme testini hekiminle planla."
+        },
+        "s7": {
+          "baby1": "Gözlerini açıp kapayabiliyor; uyku düzeni oluşuyor.",
+          "baby2": "Beyin gelişimi hızlanıyor.",
+          "body1": "Nefes darlığı ve mide yanması olabilir.",
+          "body2": "Ayak ve bileklerde hafif şişlik görülebilir.",
+          "tip": "28. haftadan sonra bebek hareketlerini düzenli takip et."
+        },
+        "s8": {
+          "baby1": "Kilo alımı hızlanıyor; yağ dokusu artıyor.",
+          "baby2": "Çoğu bebek baş aşağı pozisyona geçmeye başlar.",
+          "body1": "Uyku bölünebilir; yan yatmak rahatlatabilir.",
+          "body2": "Alıştırma kasılmaları (Braxton Hicks) olabilir.",
+          "tip": "Doğum çantası listeni hazırlamaya başla."
+        },
+        "s9": {
+          "baby1": "Akciğerler olgunlaşmaya yaklaşıyor.",
+          "baby2": "Bebek doğum için pozisyon alıyor.",
+          "body1": "Pelvis bölgesinde basınç hissedebilirsin.",
+          "body2": "Sık idrara çıkma tekrar artabilir.",
+          "tip": "Kasılmaları sayaçla takip etmeyi öğren; 5-1-1 kuralını hatırla."
+        },
+        "s10": {
+          "baby1": "Bebek doğuma hazır; her gün biraz daha kilo alıyor.",
+          "baby2": "Bağışıklık desteği için senden antikor alıyor.",
+          "body1": "Düzenli kasılmalar, su gelmesi ya da kanamada hemen başvur.",
+          "body2": "Yorgunluk ve sabırsızlık normal.",
+          "tip": "Bebek hareketleri azalırsa beklemeden doğum hizmeti aldığın kuruma başvur."
+        }
+      }
+    },
+    "months": {
+      "title": "Ay Ay Gelişim",
+      "intro": "40 haftalık rehber: bir haftaya dokun, bebeğin ve senin için o haftayı gör.",
+      "month": "{{m}}. Ay ({{from}}–{{to}}. haftalar)",
+      "active": "Aktif dönem",
+      "weekShort": "{{w}}. hf"
+    },
+    "collection": {
+      "title": "Yolculuğumuz",
+      "intro": "Her yeni haftada koleksiyonuna bir meyve eklenir. Doğumdan sonra tüm yolculuğu tek bir posterde saklayabilirsin.",
+      "week": "{{w}}. hf",
+      "inDays": "{{n}} gün",
+      "locked": "Henüz açılmadı",
+      "next": "Sırada {{w}}. hafta: {{fruit}} · {{n}} gün sonra açılır",
+      "posterTitle": "40 haftalık yolculuk posteri",
+      "posterSub": "Gebelik araçlarından PRO ile oluşturabilirsin · baskıya uygun PDF"
+    },
+    "kegel": {
+      "title": "Kegel egzersizi",
+      "sub": "3 set × 10 tekrar · pelvik taban",
+      "intro": "{{sets}} set × {{reps}} tekrar. Her tekrarda 5 saniye kasıl, 5 saniye bırak.",
+      "hint": "Nefesini tutma, karnını ve kalçanı gevşek bırak.",
+      "start": "Başla",
+      "set": "Set {{n}} / {{total}}",
+      "squeeze": "Kasıl",
+      "release": "Bırak",
+      "rest": "Dinlen",
+      "pattern": "Kasıl · {{a}} sn  |  Bırak · {{b}} sn",
+      "rep": "Tekrar",
+      "setShort": "Set",
+      "time": "Süre",
+      "breathe": "Nefesini tutma, karnını gevşek bırak.",
+      "pause": "Duraklat",
+      "resume": "Devam",
+      "finish": "Bitir",
+      "done": "Harika! {{time}} sürede tamamladın.",
+      "again": "Tekrar başla",
+      "disclaimer": "Ağrı, kanama ya da erken doğum riskin varsa önce hekimine danış."
+    },
+    "end": {
+      "entry": "Gebelik takibini sonlandır",
+      "title": "Gebelik takibi",
+      "heading": "Takibi sonlandırmak istiyorsun",
+      "sub": "Bunu senin için kolaylaştıralım. Hangisi durumunu en iyi anlatıyor?",
+      "birth": "Doğum yaptım",
+      "birthSub": "Doğum bilgisini kaydedelim",
+      "ended": "Gebelik sona erdi",
+      "endedSub": "Bunu paylaşmak zorunda değilsin",
+      "mistake": "Yanlışlıkla açtım",
+      "mistakeSub": "Modu kapatıp döngü takibine dönelim",
+      "birthDate": "Doğum tarihi (YYYY-AA-GG)",
+      "babyName": "Bebeğinin adı (isteğe bağlı)",
+      "babyPlaceholder": "Örn. Defne",
+      "after": {
+        "cycle": "Döngü takibine geri dön",
+        "pause": "Şimdilik bildirimleri kapat"
+      },
+      "postpartumNote": "Doğum sonrası ilk haftalarda kontrollerini aksatma; ilk regl emzirmeye göre gecikebilir.",
+      "dataTitle": "Verilerin ne olsun?",
+      "keep": "Sakla (yalnızca bende)",
+      "delete": "Gebelik verilerimi sil (tekme ve kasılma kayıtları)",
+      "supportTitle": "Destek almak istersen",
+      "supportBody": "Doktorunla ya da bir uzmanla konuşabilirsin. Toplulukta korunaklı Gebelik Kaybı grubu da var.",
+      "supportLink": "Destek gruplarına bak",
+      "error": "Kaydedilemedi, tekrar dene."
     }
   },
   "expert": {

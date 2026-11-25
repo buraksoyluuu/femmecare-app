@@ -28,6 +28,8 @@ export type Profile = Timestamps & {
   notif_enabled: boolean;
   notif_slot: NotifSlot;
   notif_lead_days: number;
+  notif_private: boolean;
+  notif_muted: string[];
   consent_version: string | null;
   consent_accepted_at: string | null;
   age_confirmed: boolean;
@@ -94,6 +96,11 @@ export type MergeResult =
 // --- Platform (20261125010000) ---------------------------------------------------------
 export type PostStatus = 'pending' | 'published' | 'held' | 'removed' | 'crisis_hold';
 export type CommunityGroup = { id: string; slug: string; title_tr: string; title_en: string; emoji: string; modes: TrackingMode[]; sensitive: boolean; sort: number; active: boolean };
+export type GroupListItem = Omit<CommunityGroup, 'active'> & {
+  description_tr: string | null; description_en: string | null;
+  member_count: number; active_count: number; my_status: 'member' | 'pending' | null; notify: boolean | null; new_count: number;
+};
+export type ActivityItem = { kind: 'reply'; post_id: string; at: string; who: string | null } | { kind: 'likes'; post_id: string; at: string; count: number };
 export type Author = { anonymous: true } | { anonymous: false; alias: string | null; avatar: string | null; role: string | null; title: string | null };
 export type FeedPost = {
   id: string; group_id: string; body: string; status: PostStatus; created_at: string; reply_count: number; like_count: number;
@@ -178,6 +185,13 @@ export type Database = {
       accept_community_rules: { Args: { p_alias: string }; Returns: { ok: boolean; code?: 'account_required' | 'alias_invalid' | 'alias_taken' } };
       my_community_status: { Args: Record<string, never>; Returns: CommunityStatus };
       submit_appeal: { Args: { p_sanction: string; p_text: string }; Returns: { ok: boolean } };
+      list_groups: { Args: Record<string, never>; Returns: GroupListItem[] };
+      join_group: { Args: { p_group: string }; Returns: { ok: boolean; status?: 'member' | 'pending'; code?: string } };
+      leave_group: { Args: { p_group: string }; Returns: undefined };
+      set_group_notify: { Args: { p_group: string; p_on: boolean }; Returns: undefined };
+      mark_group_seen: { Args: { p_group: string }; Returns: undefined };
+      my_activity: { Args: { p_limit?: number }; Returns: ActivityItem[] };
+      suggest_group: { Args: { p_title: string; p_description: string }; Returns: { ok: boolean; code?: string } };
       mark_sanctions_seen: { Args: Record<string, never>; Returns: undefined };
       luna_quota: { Args: Record<string, never>; Returns: LunaQuota };
       luna_claim_bonus: { Args: Record<string, never>; Returns: LunaQuota };

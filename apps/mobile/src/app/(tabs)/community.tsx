@@ -7,16 +7,20 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { OfflineBanner } from '@/components/OfflineBanner';
 import { useFeed, useGroups } from '@/features/community/api';
+import { DiscoverGroups, MyGroups } from '@/features/community/groups';
 import { PostCard } from '@/features/community/ui';
 import { useProfile } from '@/features/cycle/api';
 import { fonts, palette } from '@/theme/tokens';
 
-/** Topluluk 2.0 (C1). Okuma herkese açık; yazma hesap + kural onayı ister. */
+/** Topluluk 2.0 (C1 akış · C12 Gruplarım · C4 Keşfet). Okuma herkese açık; yazma hesap + kural onayı ister. */
+type Tab = 'feed' | 'mine' | 'discover';
+
 export default function Community() {
   const { t, i18n } = useTranslation();
   const tr = i18n.language === 'tr';
   const profile = useProfile();
   const groups = useGroups();
+  const [tab, setTab] = useState<Tab>('feed');
   const [group, setGroup] = useState<string | null>(null);
   const feed = useFeed(group);
   const mode = profile.data?.mode ?? 'cycle';
@@ -43,6 +47,17 @@ export default function Community() {
         </Pressable>
       </View>
       <OfflineBanner />
+      <View style={styles.tabs} accessibilityRole="tablist">
+        {(['feed', 'mine', 'discover'] as const).map((k) => (
+          <Pressable key={k} accessibilityRole="tab" accessibilityState={{ selected: tab === k }} onPress={() => setTab(k)} style={[styles.tab, tab === k && styles.tabOn]}>
+            <Text style={[styles.tabText, tab === k && styles.tabTextOn]}>{t(`community.tabs.${k}`)}</Text>
+          </Pressable>
+        ))}
+      </View>
+      {tab === 'mine' && <MyGroups onDiscover={() => setTab('discover')} />}
+      {tab === 'discover' && <DiscoverGroups mode={mode} />}
+      {tab === 'feed' && (
+      <>
       <View>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
           <Chip label={t('community.all')} on={!group} onPress={() => setGroup(null)} />
@@ -69,6 +84,8 @@ export default function Community() {
         ListFooterComponent={feed.isFetchingNextPage ? <ActivityIndicator color={palette.violet600} /> : undefined}
         ListHeaderComponent={<Text style={styles.rulesHint}>🛡️ {t('community.shieldHint')}</Text>}
       />
+      </>
+      )}
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={t('community.compose')}
@@ -93,6 +110,11 @@ const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: palette.sand },
   header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 16, paddingVertical: 10 },
   title: { fontFamily: fonts.extrabold, fontSize: 18, color: palette.ink800 },
+  tabs: { flexDirection: 'row', marginHorizontal: 15, marginBottom: 8, backgroundColor: palette.ink100, borderRadius: 12, padding: 3 },
+  tab: { flex: 1, paddingVertical: 7, borderRadius: 10, alignItems: 'center' },
+  tabOn: { backgroundColor: palette.white },
+  tabText: { fontFamily: fonts.semibold, fontSize: 12, color: palette.ink600 },
+  tabTextOn: { color: palette.ink800 },
   chips: { paddingHorizontal: 15, gap: 8, paddingBottom: 8 },
   chip: { paddingHorizontal: 12, paddingVertical: 7, borderRadius: 16, backgroundColor: palette.white, borderWidth: 1, borderColor: palette.line },
   chipOn: { backgroundColor: palette.ink800, borderColor: palette.ink800 },
