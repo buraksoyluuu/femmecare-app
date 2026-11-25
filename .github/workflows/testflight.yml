@@ -2,6 +2,11 @@ name: iOS → TestFlight
 
 on:
   workflow_dispatch:
+    inputs:
+      submit_only:
+        description: "Yalnızca son başarılı build'i TestFlight'a gönder"
+        type: boolean
+        default: false
 
 jobs:
   build:
@@ -37,7 +42,7 @@ jobs:
           ASC_APP_ID: ${{ secrets.ASC_APP_ID }}
         run: |
           printf '%s' "$ASC_KEY_P8" > "$EXPO_ASC_API_KEY_PATH"
-          sed -i "s/ASC_APP_ID_PLACEHOLDER/$ASC_APP_ID/" eas.json
+          sed -i "s/ASC_APP_ID_PLACEHOLDER/$ASC_APP_ID/; s/ASC_ISSUER_ID_PLACEHOLDER/$EXPO_ASC_ISSUER_ID/; s/ASC_KEY_ID_PLACEHOLDER/$EXPO_ASC_KEY_ID/; s/APPLE_TEAM_ID_PLACEHOLDER/$EXPO_APPLE_TEAM_ID/" eas.json
       - name: EAS ortam değişkenleri (dev Supabase)
         env:
           SB_URL: ${{ secrets.EXPO_PUBLIC_SUPABASE_URL }}
@@ -47,7 +52,10 @@ jobs:
           if [ -n "$RC_IOS" ]; then eas env:create preview --name EXPO_PUBLIC_REVENUECAT_IOS_KEY --value "$RC_IOS" --visibility plaintext --force --non-interactive; fi
           eas env:create preview --name EXPO_PUBLIC_SUPABASE_URL --value "$SB_URL" --visibility plaintext --force --non-interactive
           eas env:create preview --name EXPO_PUBLIC_SUPABASE_ANON_KEY --value "$SB_KEY" --visibility plaintext --force --non-interactive
-      - name: Build + TestFlight'a gönder
-        run: eas build --platform ios --profile testflight --non-interactive --auto-submit-with-profile testflight --wait
+      - name: Build
+        if: ${{ !inputs.submit_only }}
+        run: eas build --platform ios --profile testflight --non-interactive --wait
+      - name: TestFlight'a gönder
+        run: eas submit --platform ios --profile testflight --latest --non-interactive --wait
       - if: always()
         run: rm -f "$EXPO_ASC_API_KEY_PATH"

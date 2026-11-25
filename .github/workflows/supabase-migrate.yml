@@ -60,5 +60,5 @@ jobs:
           if [ ${#args[@]} -gt 0 ]; then supabase secrets set --project-ref "$PROJECT_REF" --yes "${args[@]}"; fi
       - name: Edge Functions
         run: |
-          supabase functions deploy luna-chat --project-ref "$PROJECT_REF"
-          supabase functions deploy revenuecat-webhook --project-ref "$PROJECT_REF" --no-verify-jwt
+          supabase functions deploy luna-chat --project-ref "$PROJECT_REF" --yes
+          supabase functions deploy revenuecat-webhook --project-ref "$PROJECT_REF" --no-verify-jwt --yes
