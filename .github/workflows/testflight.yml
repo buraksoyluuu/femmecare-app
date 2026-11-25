@@ -30,7 +30,7 @@ jobs:
           token: ${{ secrets.EXPO_TOKEN }}
       - run: npm ci
       - name: Kontroller
-        run: npx tsc --noEmit && npx jest --ci
+        run: npx tsc --noEmit && npx jest --ci && python3 scripts/i18n_check.py
       - name: ASC anahtarı ve app id
         env:
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
@@ -42,7 +42,9 @@ jobs:
         env:
           SB_URL: ${{ secrets.EXPO_PUBLIC_SUPABASE_URL }}
           SB_KEY: ${{ secrets.EXPO_PUBLIC_SUPABASE_ANON_KEY }}
+          RC_IOS: ${{ secrets.EXPO_PUBLIC_REVENUECAT_IOS_KEY }}
         run: |
+          if [ -n "$RC_IOS" ]; then eas env:create preview --name EXPO_PUBLIC_REVENUECAT_IOS_KEY --value "$RC_IOS" --visibility plaintext --force --non-interactive; fi
           eas env:create preview --name EXPO_PUBLIC_SUPABASE_URL --value "$SB_URL" --visibility plaintext --force --non-interactive
           eas env:create preview --name EXPO_PUBLIC_SUPABASE_ANON_KEY --value "$SB_KEY" --visibility plaintext --force --non-interactive
       - name: Build + TestFlight'a gönder
