@@ -1,3 +1,4 @@
+import i18n from '@/i18n';
 import { supabase } from '@/lib/supabase';
 
 import { finalize, type Answers } from './model';
@@ -24,6 +25,12 @@ export async function completeOnboarding(answers: Answers) {
     },
   });
   if (error) throw error;
+
+  // Cihaz dili profile yazılır; aksi halde varsayılan 'tr' İngilizce kullanıcıya uygulanırdı.
+  const { data: auth } = await supabase.auth.getUser();
+  if (auth.user) {
+    await supabase.from('profiles').update({ language: i18n.language === 'tr' ? 'tr' : 'en' }).eq('id', auth.user.id);
+  }
 }
 
 export async function isOnboarded(): Promise<boolean> {

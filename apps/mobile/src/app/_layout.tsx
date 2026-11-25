@@ -14,7 +14,9 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import { NotificationSync } from '@/features/notifications/scheduler';
 import { AuthProvider } from '@/providers/AuthProvider';
+import { LanguageSync } from '@/providers/LanguageSync';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
@@ -41,6 +43,8 @@ export default function RootLayout() {
     <SafeAreaProvider>
       <QueryClientProvider client={queryClient}>
         <AuthProvider>
+          <LanguageSync />
+          <NotificationSync />
           <StatusBar style="dark" />
           <Stack screenOptions={{ headerShown: false }}>
             <Stack.Screen

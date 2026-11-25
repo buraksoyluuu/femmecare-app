@@ -555,5 +555,82 @@
       "call": "Call 112",
       "ok": "Got it, save"
     }
+  },
+  "profile": {
+    "guest": "Guest user",
+    "guestSub": "Your data is in an anonymous profile on this device",
+    "signedIn": "Account: {{email}}",
+    "createAccount": "Create account",
+    "signIn": "Sign in",
+    "editName": "Edit your name",
+    "nameTitle": "What should I call you?",
+    "save": "Save",
+    "cancel": "Cancel",
+    "mode": "Tracking mode",
+    "modeChangeTitle": "Change tracking mode",
+    "modeChangeBody": "Your logs are kept; Today and reminders update for the new mode.",
+    "modeChangeOk": "Change",
+    "lmpTitle": "First day of your last period",
+    "lmpBody": "Needed to calculate your pregnancy week.",
+    "cycle": "Cycle settings",
+    "cycleHint": "Averages update automatically as you log more.",
+    "regularity": "Cycle regularity",
+    "notif": "Notifications",
+    "notifEnabled": "Reminders",
+    "notifSlot": "Time",
+    "notifLead": "Period reminder",
+    "lead": "{{n}} days before",
+    "notifDenied": "Notification permission is off. You can turn it on in Settings.",
+    "openSettings": "Open Settings",
+    "language": "Language",
+    "tr": "Türkçe",
+    "en": "English",
+    "legal": "Legal",
+    "kvkk": "Privacy Notice (KVKK)",
+    "health": "Explicit consent",
+    "medical": "Medical disclaimer",
+    "medicalBody": "FemmeCare does not provide medical diagnosis or treatment. Predictions are for information only.",
+    "account": "Account",
+    "signOut": "Sign out",
+    "signOutBody": "If you sign out, a new empty guest profile opens on this device. Sign back in to access your data.",
+    "delete": "Delete my account and data",
+    "deleteTitle": "Delete your account permanently?",
+    "deleteBody": "All your cycle, log and profile data will be permanently deleted. This cannot be undone.",
+    "deleteGuestBody": "Your guest profile and all logs on this device will be permanently deleted. This cannot be undone.",
+    "deleteOk": "Delete permanently",
+    "deleted": "Your account was deleted.",
+    "error": "Couldn’t save. Please try again.",
+    "version": "Version {{v}}"
+  },
+  "notif": {
+    "lockPlaceholder": "A new reminder from FemmeCare",
+    "periodSoon": {
+      "title": "Reminder 🌸",
+      "body": "Your period may start in {{n}} days. Keep a pad or tampon handy."
+    },
+    "periodToday": {
+      "title": "Did it start today?",
+      "body": "Your period may start today. Mark it in one tap if it did."
+    },
+    "fertileTomorrow": {
+      "title": "Fertile days 💜",
+      "body": "Your fertile days start tomorrow."
+    },
+    "ovulationToday": {
+      "title": "Ovulation day 💜",
+      "body": "Today is your predicted ovulation day."
+    },
+    "pregnancyWeek": {
+      "title": "A new week has started! 🎉",
+      "body": "You’re in week {{week}}. This week’s info is ready."
+    },
+    "periCheckin": {
+      "title": "How are you today? 🌿",
+      "body": "Log hot flashes, sleep and mood in one tap."
+    },
+    "markPeriod": {
+      "title": "Let’s set up your prediction",
+      "body": "Mark your last period and I can predict the next one."
+    }
   }
 }

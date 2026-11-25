@@ -161,6 +161,7 @@ export function Dialog({
   title,
   body,
   actions,
+  children,
 }: {
   visible: boolean;
   icon: string;
@@ -168,9 +169,10 @@ export function Dialog({
   title: string;
   body: string;
   actions: { label: string; kind: ButtonKind; onPress: () => void }[];
+  children?: ReactNode;
 }) {
   return (
-    <Modal visible={visible} transparent animationType="fade" statusBarTranslucent>
+    <Modal visible={visible} transparent animationType="fade" statusBarTranslucent onRequestClose={actions[actions.length - 1]?.onPress}>
       <View style={styles.scrim}>
         <View style={styles.dialog} accessibilityViewIsModal>
           <View style={[styles.dialogIcon, { backgroundColor: iconBg }]}>
@@ -179,7 +181,8 @@ export function Dialog({
           <Text style={styles.dialogTitle} accessibilityRole="header">
             {title}
           </Text>
-          <Text style={styles.dialogBody}>{body}</Text>
+          {body ? <Text style={styles.dialogBody}>{body}</Text> : null}
+          {children}
           <View style={styles.dialogActions}>
             {actions.map((a) => (
               <Button key={a.label} label={a.label} kind={a.kind} onPress={a.onPress} />

@@ -555,5 +555,82 @@
       "call": "112’yi ara",
       "ok": "Anladım, kaydet"
     }
+  },
+  "profile": {
+    "guest": "Misafir kullanıcı",
+    "guestSub": "Verilerin bu cihaza bağlı anonim profilde",
+    "signedIn": "Hesap: {{email}}",
+    "createAccount": "Hesap oluştur",
+    "signIn": "Giriş yap",
+    "editName": "İsmini düzenle",
+    "nameTitle": "Sana nasıl hitap edeyim?",
+    "save": "Kaydet",
+    "cancel": "Vazgeç",
+    "mode": "Takip modu",
+    "modeChangeTitle": "Takip modunu değiştir",
+    "modeChangeBody": "Kayıtların silinmez; Bugün ekranı ve hatırlatmalar yeni moda göre güncellenir.",
+    "modeChangeOk": "Değiştir",
+    "lmpTitle": "Son adet tarihin",
+    "lmpBody": "Gebelik haftanı hesaplamak için gerekli.",
+    "cycle": "Döngü ayarları",
+    "cycleHint": "Kayıtların arttıkça ortalamalar otomatik güncellenir.",
+    "regularity": "Döngü düzeni",
+    "notif": "Bildirimler",
+    "notifEnabled": "Hatırlatmalar",
+    "notifSlot": "Saat",
+    "notifLead": "Regl hatırlatması",
+    "lead": "{{n}} gün önce",
+    "notifDenied": "Bildirim izni kapalı. Ayarlar'dan açabilirsin.",
+    "openSettings": "Ayarları aç",
+    "language": "Dil",
+    "tr": "Türkçe",
+    "en": "English",
+    "legal": "Yasal",
+    "kvkk": "KVKK Aydınlatma Metni",
+    "health": "Açık rıza metni",
+    "medical": "Tıbbi uyarı",
+    "medicalBody": "FemmeCare tıbbi tanı veya tedavi sunmaz. Tahminler bilgilendirme amaçlıdır.",
+    "account": "Hesap",
+    "signOut": "Çıkış yap",
+    "signOutBody": "Çıkış yaparsan bu cihazda yeni, boş bir misafir profil açılır. Hesabına tekrar giriş yaparak verilerine ulaşabilirsin.",
+    "delete": "Hesabımı ve verilerimi sil",
+    "deleteTitle": "Hesabın kalıcı olarak silinsin mi?",
+    "deleteBody": "Tüm döngü, kayıt ve profil verilerin kalıcı olarak silinir. Bu işlem geri alınamaz.",
+    "deleteGuestBody": "Bu cihazdaki misafir profilin ve tüm kayıtların kalıcı olarak silinir. Bu işlem geri alınamaz.",
+    "deleteOk": "Kalıcı olarak sil",
+    "deleted": "Hesabın silindi.",
+    "error": "Kaydedilemedi. Tekrar dene.",
+    "version": "Sürüm {{v}}"
+  },
+  "notif": {
+    "lockPlaceholder": "FemmeCare'den yeni bir hatırlatma",
+    "periodSoon": {
+      "title": "Hatırlatma 🌸",
+      "body": "Reglin {{n}} gün sonra başlayabilir. Yanında ped/tampon olsun."
+    },
+    "periodToday": {
+      "title": "Bugün başladı mı?",
+      "body": "Reglin bugün başlayabilir. Başladıysa tek dokunuşla işaretle."
+    },
+    "fertileTomorrow": {
+      "title": "Doğurgan günler 💜",
+      "body": "Doğurgan günlerin yarın başlıyor."
+    },
+    "ovulationToday": {
+      "title": "Yumurtlama günü 💜",
+      "body": "Bugün tahmini yumurtlama günün."
+    },
+    "pregnancyWeek": {
+      "title": "Yeni haftan başladı! 🎉",
+      "body": "{{week}}. haftadasın. Bu haftanın bilgileri hazır."
+    },
+    "periCheckin": {
+      "title": "Bugün nasılsın? 🌿",
+      "body": "Sıcak basması, uyku ve ruh halini tek dokunuşla kaydet."
+    },
+    "markPeriod": {
+      "title": "Tahminini hazırlayalım",
+      "body": "Son reglini işaretlersen bir sonrakini tahmin edebilirim."
+    }
   }
 }

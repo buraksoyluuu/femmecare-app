@@ -53,6 +53,36 @@ export type DailyLog = Timestamps & {
   intermenstrual: boolean;
 };
 
+export type Article = {
+  id: string;
+  slug: string;
+  locale: 'tr' | 'en';
+  category: string;
+  modes: TrackingMode[];
+  title: string;
+  summary: string | null;
+  body: string;
+  read_minutes: number | null;
+  cover_emoji: string | null;
+  approved_by: string | null;
+  published_at: string | null;
+};
+
+export type StorySlide = { text: string; emoji?: string; bg?: string };
+export type Story = {
+  id: string;
+  topic: string;
+  locale: 'tr' | 'en';
+  modes: TrackingMode[];
+  title: string;
+  slides: StorySlide[];
+  article_id: string | null;
+  sort: number;
+  approved_by: string | null;
+  published_at: string | null;
+};
+export type StoryView = { user_id: string; story_id: string; viewed_at: string };
+
 export type MergeResult =
   | { merged: true; daily_logs: number; cycles: number }
   | { merged: false; reason: 'invalid_or_expired' | 'not_anonymous_source' };
@@ -70,12 +100,16 @@ export type Database = {
       profiles: Table<Profile, 'id'>;
       cycles: Table<Cycle, 'user_id' | 'start_date'>;
       daily_logs: Table<DailyLog, 'user_id' | 'log_date'>;
+      articles: Table<Article, 'slug' | 'locale' | 'category' | 'title' | 'body'>;
+      stories: Table<Story, 'topic' | 'locale' | 'title' | 'slides'>;
+      story_views: Table<StoryView, 'user_id' | 'story_id'>;
     };
     Views: Record<string, never>;
     Functions: {
       create_merge_token: { Args: Record<string, never>; Returns: string };
       claim_merge_token: { Args: { p_token: string }; Returns: MergeResult };
       complete_onboarding: { Args: { payload: Record<string, unknown> }; Returns: undefined };
+      delete_my_account: { Args: Record<string, never>; Returns: undefined };
       save_periods: { Args: { p_from: string; p_to: string; p_periods: { start: string; end: string }[] }; Returns: undefined };
     };
     Enums: {

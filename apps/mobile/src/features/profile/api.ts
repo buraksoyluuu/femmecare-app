@@ -1,0 +1,57 @@
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+
+import { qk } from '@/features/cycle/api';
+import { LIMITS, validateName, type Mode, type Regularity } from '@/features/onboarding/model';
+import { supabase } from '@/lib/supabase';
+import type { NotifSlot } from '@/types/database';
+
+export type ProfilePatch = Partial<{
+  display_name: string | null;
+  mode: Mode;
+  pregnancy_lmp: string | null;
+  avg_cycle_length: number;
+  avg_period_length: number;
+  regularity: Regularity;
+  language: 'tr' | 'en';
+  notif_enabled: boolean;
+  notif_slot: NotifSlot;
+  notif_lead_days: number;
+}>;
+
+/** İstemci tarafı doğrulama; veritabanı kısıtları ikinci savunma hattı. */
+export function validatePatch(p: ProfilePatch): string | null {
+  if (p.display_name != null && !validateName(p.display_name).ok) return 'name';
+  if (p.avg_cycle_length != null && (p.avg_cycle_length < LIMITS.cycleLength.min || p.avg_cycle_length > LIMITS.cycleLength.max)) return 'cycle';
+  if (p.avg_period_length != null && (p.avg_period_length < LIMITS.periodLength.min || p.avg_period_length > LIMITS.periodLength.max)) return 'period';
+  if (p.mode === 'pregnancy' && !p.pregnancy_lmp) return 'lmp';
+  if (p.notif_lead_days != null && (p.notif_lead_days < 1 || p.notif_lead_days > 3)) return 'lead';
+  return null;
+}
+
+export function useUpdateProfile() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (patch: ProfilePatch) => {
+      const invalid = validatePatch(patch);
+      if (invalid) throw new Error(`invalid:${invalid}`);
+      const { data: auth } = await supabase.auth.getUser();
+      if (!auth.user) throw new Error('not authenticated');
+      const body = { ...patch, display_name: patch.display_name === undefined ? undefined : patch.display_name?.trim() || null };
+      const { error } = await supabase.from('profiles').update(body).eq('id', auth.user.id);
+      if (error) throw error;
+    },
+    onSuccess: () => qc.invalidateQueries({ queryKey: qk.profile }),
+  });
+}
+
+export function useDeleteAccount() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async () => {
+      const { error } = await supabase.rpc('delete_my_account');
+      if (error) throw error;
+      await supabase.auth.signOut({ scope: 'local' });
+    },
+    onSuccess: () => qc.clear(),
+  });
+}
