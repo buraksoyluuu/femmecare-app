@@ -1,11 +1,43 @@
-// Luna sohbet (Figma 16/18/22). Kota: veritabanı (luna_consume). Model: Anthropic Messages API.
-// Gizli değişkenler: ANTHROPIC_API_KEY (kullanıcı ekler). SUPABASE_URL / SUPABASE_ANON_KEY / SUPABASE_SERVICE_ROLE_KEY Supabase tarafından sağlanır.
+// Luna sohbet (Figma 16/18/22). Kota: veritabanı (luna_consume).
+// Model sağlayıcısı: ANTHROPIC_API_KEY varsa Anthropic, yoksa OPENAI_API_KEY ile OpenAI.
+// LUNA_PROVIDER (anthropic|openai) ve LUNA_MODEL ile değiştirilebilir. SUPABASE_URL / SUPABASE_ANON_KEY / SUPABASE_SERVICE_ROLE_KEY Supabase tarafından sağlanır.
 // ⚖️ Mesajlar yurt dışındaki model sağlayıcısına gider: KVKK açık rıza / aydınlatma metninde yer almalı.
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
 import { isCrisis, SAFETY_REPLY } from '../_shared/safety.ts';
 
-const MODEL = Deno.env.get('LUNA_MODEL') ?? 'claude-haiku-5-5';
+type Provider = 'anthropic' | 'openai';
+const ANTHROPIC_KEY = Deno.env.get('ANTHROPIC_API_KEY');
+const OPENAI_KEY = Deno.env.get('OPENAI_API_KEY');
+const PROVIDER: Provider | null =
+  (Deno.env.get('LUNA_PROVIDER') as Provider | undefined) ?? (ANTHROPIC_KEY ? 'anthropic' : OPENAI_KEY ? 'openai' : null);
+const DEFAULT_MODEL: Record<Provider, string> = { anthropic: 'claude-haiku-5-5', openai: 'gpt-4o-mini' };
+
+type Msg = { role: string; content: string };
+
+/** Sağlayıcıdan yanıt metni döner; hata olursa null. */
+async function complete(system: string, messages: Msg[]): Promise<string | null> {
+  if (!PROVIDER) return null;
+  const model = Deno.env.get('LUNA_MODEL') ?? DEFAULT_MODEL[PROVIDER];
+  if (PROVIDER === 'anthropic') {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'x-api-key': ANTHROPIC_KEY ?? '', 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
+      body: JSON.stringify({ model, max_tokens: 500, system, messages }),
+    });
+    if (!res.ok) { console.error('anthropic', res.status, await res.text()); return null; }
+    const out = await res.json();
+    return (out.content ?? []).filter((c: { type: string }) => c.type === 'text').map((c: { text: string }) => c.text).join('\n').trim();
+  }
+  const res = await fetch('https://api.openai.com/v1/chat/completions', {
+    method: 'POST',
+    headers: { authorization: `Bearer ${OPENAI_KEY ?? ''}`, 'content-type': 'application/json' },
+    body: JSON.stringify({ model, max_completion_tokens: 500, messages: [{ role: 'system', content: system }, ...messages] }),
+  });
+  if (!res.ok) { console.error('openai', res.status, await res.text()); return null; }
+  const out = await res.json();
+  return (out.choices?.[0]?.message?.content ?? '').trim();
+}
 const cors = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
@@ -67,8 +99,7 @@ Deno.serve(async (req) => {
   const maxChars = (quota as { max_chars?: number } | null)?.max_chars ?? 300;
   if (message.length > maxChars) return json(422, { code: 'too_long', max: maxChars });
 
-  const apiKey = Deno.env.get('ANTHROPIC_API_KEY');
-  if (!apiKey) return json(503, { code: 'unavailable' });
+  if (!PROVIDER) return json(503, { code: 'unavailable' });
 
   const { data: allowed, error: qErr } = await admin.rpc('luna_consume', { p_uid: uid });
   if (qErr) return json(500, { code: 'quota_error' });
@@ -86,18 +117,12 @@ Deno.serve(async (req) => {
   ].join(' ');
 
   const messages = [...(history ?? []).reverse(), { role: 'user', content: message }];
-  const res = await fetch('https://api.anthropic.com/v1/messages', {
-    method: 'POST',
-    headers: { 'x-api-key': apiKey, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
-    body: JSON.stringify({ model: MODEL, max_tokens: 500, system: systemPrompt(locale, mode, extra), messages }),
-  });
-  if (!res.ok) {
+  const reply = await complete(systemPrompt(locale, mode, extra), messages);
+  if (!reply) {
     // Hak iade edilir: model hatası kullanıcının sorusunu yemesin.
     await admin.rpc('luna_refund', { p_uid: uid });
     return json(502, { code: 'model_error' });
   }
-  const out = await res.json();
-  const reply = (out.content ?? []).filter((c: { type: string }) => c.type === 'text').map((c: { text: string }) => c.text).join('\n').trim();
 
   await admin.from('luna_messages').insert([
     { user_id: uid, role: 'user', content: message },
