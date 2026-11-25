@@ -1,8 +1,9 @@
 import * as Print from 'expo-print';
 import * as Sharing from 'expo-sharing';
 import { useMemo, useState } from 'react';
+import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Modal, Pressable, ScrollView, Share, StyleSheet, Switch, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/fc/Button';
@@ -24,6 +25,9 @@ export default function ReportScreen() {
   const today = new Date();
   const logs = useLogs(toISODate(addDays(today, -400)), toISODate(today));
   const [busy, setBusy] = useState(false);
+  const [shareOpen, setShareOpen] = useState(false);
+  const [range, setRange] = useState<3 | 6 | 12>(3);
+  const [withSymptoms, setWithSymptoms] = useState(true);
   const report = useMemo(() => buildReport(periods.data ?? [], logs.data ?? [], pro ? PRO_CYCLES : FREE_CYCLES), [periods.data, logs.data, pro]);
   const locale = i18n.language === 'tr' ? 'tr-TR' : 'en-GB';
   const date = (iso: string) => new Date(iso + 'T12:00:00').toLocaleDateString(locale, { day: 'numeric', month: 'short', year: 'numeric' });
@@ -32,7 +36,11 @@ export default function ReportScreen() {
     if (!pro) return openPaywall('report');
     setBusy(true);
     try {
-      const { uri } = await Print.printToFileAsync({ html: reportHtml(report, { t, locale, name: profile.data?.display_name ?? null, birthYear: profile.data?.birth_year ?? null }) });
+      // D7: dönem + eklenecekler seçimi.
+      const base = buildReport(periods.data ?? [], logs.data ?? [], range);
+      const r = withSymptoms ? base : { ...base, topSymptoms: [], cycles: base.cycles.map((c) => ({ ...c, topSymptoms: [] })) };
+      setShareOpen(false);
+      const { uri } = await Print.printToFileAsync({ html: reportHtml(r, { t, locale, name: profile.data?.display_name ?? null, birthYear: profile.data?.birth_year ?? null }) });
       await Sharing.shareAsync(uri, { mimeType: 'application/pdf', UTI: 'com.adobe.pdf', dialogTitle: t('report.pdf') });
     } finally {
       setBusy(false);
@@ -105,11 +113,37 @@ export default function ReportScreen() {
                 </View>
               </>
             )}
-            <Button label={pro ? t('report.pdf') : `✨ ${t('report.pdf')}`} kind={pro ? 'primary' : 'soft'} onPress={exportPdf} loading={busy} />
+            <Button label={pro ? t('report.pdf') : `✨ ${t('report.pdf')}`} kind={pro ? 'primary' : 'soft'} onPress={() => (pro ? setShareOpen(true) : openPaywall('report'))} loading={busy} />
+            <Button kind="light" label={`💞 ${t('report.share.partner')}`} onPress={() => void Share.share({ message: summaryText(report, t) })} />
             <Text style={styles.disclaimer}>⚕️ {t('report.disclaimer')}</Text>
           </>
         )}
       </ScrollView>
+      {/* D7 raporu paylaş */}
+      <Modal visible={shareOpen} transparent animationType="slide" onRequestClose={() => setShareOpen(false)}>
+        <Pressable style={styles.backdrop} onPress={() => setShareOpen(false)} />
+        <View style={styles.sheet}>
+          <Text style={styles.h}>{t('report.share.title')}</Text>
+          <Text style={styles.sheetLabel}>{t('report.share.period')}</Text>
+          <View style={styles.sheetRow}>
+            {([3, 6, 12] as const).map((n) => (
+              <Pressable key={n} accessibilityRole="radio" accessibilityState={{ selected: range === n }} onPress={() => setRange(n)} style={[styles.sheetChip, range === n && styles.sheetChipOn]}>
+                <Text style={[styles.sheetChipText, range === n && styles.sheetChipTextOn]}>{t('report.share.last', { n })}</Text>
+              </Pressable>
+            ))}
+          </View>
+          <Text style={styles.sheetLabel}>{t('report.share.include')}</Text>
+          <View style={styles.sheetToggle}>
+            <Text style={styles.symName}>{t('report.share.cycles')}</Text>
+            <Switch value disabled />
+          </View>
+          <View style={styles.sheetToggle}>
+            <Text style={styles.symName}>{t('report.share.symptoms')}</Text>
+            <Switch value={withSymptoms} onValueChange={setWithSymptoms} trackColor={{ true: palette.rose500 }} />
+          </View>
+          <Button label={t('report.share.create')} onPress={exportPdf} loading={busy} />
+        </View>
+      </Modal>
     </SafeAreaView>
   );
 }
@@ -123,7 +157,25 @@ function Tile({ label, value }: { label: string; value: string }) {
   );
 }
 
+function summaryText(r: ReturnType<typeof buildReport>, t: TFunction) {
+  return [
+    t('report.share.partnerText'),
+    r.avgCycle != null ? `• ${t('report.avgCycle')}: ${t('report.days', { n: r.avgCycle })}` : null,
+    r.avgPeriod != null ? `• ${t('report.avgPeriod')}: ${t('report.days', { n: r.avgPeriod })}` : null,
+    r.regular != null ? `• ${t('report.regularity')}: ${t(r.regular ? 'report.regular' : 'report.irregular')}` : null,
+  ].filter(Boolean).join('\n');
+}
+
 const styles = StyleSheet.create({
+  backdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.35)' },
+  sheet: { backgroundColor: palette.white, padding: 20, gap: 10, borderTopLeftRadius: 22, borderTopRightRadius: 22, paddingBottom: 34 },
+  sheetLabel: { fontFamily: fonts.bold, fontSize: 11, letterSpacing: 0.6, color: palette.ink500, textTransform: 'uppercase', marginTop: 4 },
+  sheetRow: { flexDirection: 'row', gap: 8 },
+  sheetChip: { flex: 1, paddingVertical: 9, borderRadius: 12, backgroundColor: palette.ink100, alignItems: 'center' },
+  sheetChipOn: { backgroundColor: palette.rose500 },
+  sheetChipText: { fontFamily: fonts.semibold, fontSize: 12, color: palette.ink700 },
+  sheetChipTextOn: { color: palette.white },
+  sheetToggle: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   screen: { flex: 1, backgroundColor: palette.sand },
   body: { padding: 15, gap: 12, paddingBottom: 40 },
   empty: { fontFamily: fonts.medium, fontSize: 13, color: palette.ink500, textAlign: 'center', marginTop: 40, paddingHorizontal: 20 },

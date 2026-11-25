@@ -2,10 +2,13 @@ import { Feather } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, ScrollView, Share, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
+import { Alert, Modal, Pressable, ScrollView, Share, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/fc/Button';
+import { cycleDayInfo } from '@/features/cycle/calendar';
+import { usePeriods, useProfile } from '@/features/cycle/api';
+import { toISODate } from '@/features/onboarding/model';
 import { partnerSummary, useAcceptInvite, useCreateInvite, usePartner, useSetShare, useUnlink } from '@/features/partner/api';
 import { useEntitlements, useIsAccount } from '@/features/platform/api';
 import { openAccountGate } from '@/lib/gate';
@@ -24,6 +27,10 @@ export default function PartnerScreen() {
   const [code, setCode] = useState('');
   const [invite, setInvite] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
+  const [preview, setPreview] = useState(false);
+  const me = useProfile();
+  const myPeriods = usePeriods(me.data?.avg_period_length ?? 5);
+  const myPhase = cycleDayInfo(toISODate(new Date()), myPeriods.data ?? [], me.data?.avg_cycle_length ?? 28)?.phase ?? null;
   const p = partner.data;
   const sum = partnerSummary(p);
 
@@ -73,6 +80,14 @@ export default function PartnerScreen() {
               ) : null}
               <Text style={styles.tip}>💡 {t(`partner.tips.${sum?.kind === 'cycle' ? sum.phase ?? 'none' : sum?.kind ?? 'none'}`, { defaultValue: t('partner.tips.none') })}</Text>
             </View>
+            <Pressable accessibilityRole="button" onPress={() => router.push('/partner-games')} style={styles.games}>
+              <Text style={{ fontSize: 24 }}>🎲</Text>
+              <View style={{ flex: 1 }}>
+                <Text style={styles.cardTitle}>{t('games.entry')}</Text>
+                <Text style={styles.muted}>{t('games.entrySub')}</Text>
+              </View>
+              <Text style={styles.cardTitle}>›</Text>
+            </Pressable>
             {ent.data?.pro && <Text style={styles.pro}>✨ {ent.data.own ? t('partner.proShared') : t('partner.proFromPartner')}</Text>}
             <View style={styles.card}>
               <Text style={styles.cardTitle}>{t('partner.whatIShare')}</Text>
@@ -83,6 +98,7 @@ export default function PartnerScreen() {
                 </View>
               ))}
               <Text style={styles.muted}>🔒 {t('partner.neverShared')}</Text>
+              <Button kind="ghost" label={`👀 ${t('partner.preview.open')}`} onPress={() => setPreview(true)} />
             </View>
             <Button
               label={t('partner.unlink')}
@@ -112,6 +128,7 @@ export default function PartnerScreen() {
               ) : (
                 <Button label={t('partner.createCode')} onPress={makeInvite} loading={create.isPending} />
               )}
+              <Button kind="ghost" label={`👀 ${t('partner.preview.open')}`} onPress={() => setPreview(true)} />
             </View>
             <View style={styles.card}>
               <Text style={styles.cardTitle}>{t('partner.haveCode')}</Text>
@@ -136,11 +153,35 @@ export default function PartnerScreen() {
           </>
         )}
       </ScrollView>
+      {/* 11 Partnerin telefon ekranı önizlemesi */}
+      <Modal visible={preview} transparent animationType="slide" onRequestClose={() => setPreview(false)}>
+        <Pressable style={styles.backdrop} onPress={() => setPreview(false)} />
+        <View style={styles.sheet}>
+          <Text style={styles.cardTitle}>{t('partner.preview.title')}</Text>
+          <View style={styles.phone}>
+            <Text style={styles.phoneKicker}>FemmeCare Pair · {t('partner.preview.side')}</Text>
+            <Text style={styles.phoneTitle}>
+              {myPhase && (p?.my_share.cycle ?? true) ? t('partner.preview.phase', { phase: t(`day.phase.${myPhase}`) }) : t('partner.preview.noCycle')}
+            </Text>
+            <Text style={styles.text}>💡 {t(`partner.tips.${myPhase ?? 'none'}`, { defaultValue: t('partner.tips.none') })}</Text>
+            <Text style={styles.phoneKicker}>{t('partner.preview.gestures')}</Text>
+            <Text style={styles.text}>{t('partner.preview.gestureList')}</Text>
+          </View>
+          <Text style={styles.muted}>🔒 {t('partner.neverShared')}</Text>
+          <Button label={t('common.close')} onPress={() => setPreview(false)} />
+        </View>
+      </Modal>
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
+  games: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: '#FDE9EC', borderRadius: 18, padding: 14 },
+  backdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.35)' },
+  sheet: { backgroundColor: palette.white, padding: 20, gap: 12, borderTopLeftRadius: 22, borderTopRightRadius: 22, paddingBottom: 34 },
+  phone: { backgroundColor: palette.ink50, borderRadius: 24, padding: 18, gap: 8, borderWidth: 6, borderColor: palette.ink800 },
+  phoneKicker: { fontFamily: fonts.bold, fontSize: 10.5, letterSpacing: 0.8, color: palette.violet600, textTransform: 'uppercase' },
+  phoneTitle: { fontFamily: fonts.extrabold, fontSize: 15, color: palette.ink800 },
   screen: { flex: 1, backgroundColor: palette.sand },
   header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 14, paddingVertical: 10, backgroundColor: palette.white },
   title: { fontFamily: fonts.extrabold, fontSize: 15, color: palette.ink800 },

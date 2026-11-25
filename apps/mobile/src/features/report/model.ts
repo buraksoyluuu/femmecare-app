@@ -83,3 +83,32 @@ export function buildReport(periods: Period[], logs: DailyLog[], maxCycles: numb
 
 export const FREE_CYCLES = 3;
 export const PRO_CYCLES = 12;
+
+/**
+ * D2/D3: son tamamlanan döngünün özeti. Yeni regl son `withinDays` gün içinde başladıysa döner
+ * (Bugün'de "Döngün tamamlandı" kartı ve özet hikayesi için).
+ */
+export function completedCycle(periods: Period[], logs: DailyLog[], today: Date, withinDays = 4) {
+  const sorted = [...periods].sort((a, b) => a.start.localeCompare(b.start));
+  if (sorted.length < 2) return null;
+  const last = sorted[sorted.length - 1];
+  const since = daysBetween(parseISODate(last.start), today);
+  if (since < 0 || since > withinDays) return null;
+  const r = buildReport(sorted, logs, 2);
+  const done = r.cycles.find((c) => c.cycleDays != null);
+  if (!done || done.cycleDays == null) return null;
+  const n = CALENDAR_RULES.normal;
+  const cycleOk = done.cycleDays >= n.cycleMin && done.cycleDays <= n.cycleMax;
+  const periodOk = done.periodDays <= n.periodMax;
+  return {
+    start: done.start,
+    nextStart: last.start,
+    cycleDays: done.cycleDays,
+    periodDays: done.periodDays,
+    cycleOk,
+    periodOk,
+    allNormal: cycleOk && periodOk && done.heavyDays < 3,
+    topSymptom: done.topSymptoms[0]?.id ?? null,
+    loggedDays: logs.filter((l) => l.log_date >= done.start && l.log_date < last.start).length,
+  };
+}

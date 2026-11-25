@@ -1131,6 +1131,15 @@
       "already_linked": "You're already connected to a partner.",
       "invalid_or_expired": "The code is invalid or expired.",
       "self": "You can't use your own code."
+    },
+    "preview": {
+      "open": "What will my partner see?",
+      "title": "On your partner's phone",
+      "side": "Partner side",
+      "phase": "Your partner's day: {{phase}}",
+      "noCycle": "Cycle info isn't shared",
+      "gestures": "Small gestures to try",
+      "gestureList": "• Offer a 15-minute shoulder massage.\n• Take over tonight's dinner plan.\n• Make them a favourite drink."
     }
   },
   "report": {
@@ -1167,7 +1176,18 @@
     "colPeriod": "Period (days)",
     "colHeavy": "Heavy days",
     "colPain": "Pain days",
-    "colSymptoms": "Symptoms"
+    "colSymptoms": "Symptoms",
+    "share": {
+      "title": "Share report",
+      "period": "Period",
+      "last": "Last {{n}} cycles",
+      "include": "What to include?",
+      "cycles": "Cycle and period lengths",
+      "symptoms": "Symptoms and pain",
+      "create": "Create PDF",
+      "partner": "Share a summary with my partner",
+      "partnerText": "My FemmeCare cycle summary:"
+    }
   },
   "rewards": {
     "title": "My rewards",
@@ -1652,6 +1672,100 @@
       "points": "• If you have PRO, cancel it in the store first\n• Your partner also loses access\n• Your chat and report history is deleted",
       "understood": "I understand what will happen and want to delete my account.",
       "confirm": "Delete permanently"
+    }
+  },
+  "cycleSummary": {
+    "kicker": "Your cycle summary · {{month}}",
+    "title": "Your {{month}} cycle is complete!",
+    "normal": "Normal",
+    "check": "Take a look",
+    "topSymptom": "Most frequent symptom",
+    "streak": "Logging streak",
+    "attention": "Some values are outside the normal range. Consider sharing the report with your doctor.",
+    "cta": "See detailed report",
+    "ref": "Reference: FIGO 2018 normal menstrual parameters. For information only, not a diagnosis.",
+    "cardTitle": "Your {{month}} cycle is complete 🎉",
+    "cardNormal": "{{n}} days · all values in the normal range. See your report!",
+    "cardCheck": "{{n}} days · we suggest looking at a few values.",
+    "see": "See"
+  },
+  "games": {
+    "title": "Couple games",
+    "entry": "18+ & Couple games",
+    "entrySub": "Cards that build closeness and communication",
+    "needPartner": "Pair with your partner first to play couple games.",
+    "waitingPartner": "Waiting for your partner",
+    "waitingBody": "Cards unlock once your partner also joins Couple games on their phone.",
+    "optin": {
+      "title": "18+ & Couple games",
+      "body": "This module is for adults and contains shared cards. Joining is completely optional.",
+      "age": "I am over 18.",
+      "share": "I agree to share cards with my partner.",
+      "notify": "Notify me about new cards",
+      "privacy": "Only you and your partner see your cards. You can leave any time.",
+      "accept": "Accept",
+      "decline": "Not now"
+    },
+    "deck": {
+      "romance": "Romance",
+      "empathy": "Empathy",
+      "truth": "Truth or dare"
+    },
+    "draw": "Draw a new card",
+    "send": "Send to partner",
+    "sent": "Card sent · waiting for a reply",
+    "rate": "You've reached today's card limit.",
+    "inbox": "Cards from your partner",
+    "lastReaction": "Your partner replied {{emoji}} to your last card.",
+    "leave": "Leave couple games",
+    "guess": {
+      "title": "Guess my mood",
+      "sub": "How does your partner feel today? Your guess stays hidden.",
+      "send": "Send guess",
+      "waiting": "Your guess: {{guess}}. The result shows after your partner answers.",
+      "right": "You got it! Your partner feels {{actual}} today 💜",
+      "wrong": "Not this time — your partner feels {{actual}} today. Ask how they're doing 💬",
+      "yourTurn": "Your partner guessed your mood. How do you feel today?"
+    },
+    "mood": {
+      "good": "Good",
+      "sensitive": "Sensitive",
+      "crampy": "Crampy",
+      "tired": "Tired",
+      "irritable": "Irritable",
+      "energetic": "Energetic"
+    },
+    "cards": {
+      "romance": {
+        "massage": "Tonight, give your partner a back massage and whisper your 2 favourite memories together.",
+        "memories": "Share a memory from your first date — what did you notice most about them?",
+        "letter": "Write a 3-sentence love note and leave it where they'll find it.",
+        "dance": "Dance for one minute in the kitchen to a song you both love.",
+        "bath": "Run them a warm shower or bath; put your phones away for an hour.",
+        "compliments": "Look each other in the eye and give 3 compliments each.",
+        "stargaze": "Look at the sky together for 10 minutes tonight and make a wish.",
+        "breakfast": "Surprise them with breakfast tomorrow morning."
+      },
+      "empathy": {
+        "dayHigh": "What was the best and the hardest moment of your day?",
+        "needToday": "Ask what they need most from you today — then just listen.",
+        "proud": "Tell them something you've been proud of them for lately.",
+        "worry": "Share something that's been on your mind this week.",
+        "thanks": "Tell them one thing you want to thank them for this week.",
+        "support": "Tell each other 2 things that help most on a hard day.",
+        "dream": "Talk about a small dream you'd like to do together.",
+        "comfort": "If they're tired today, take one task off their plate."
+      },
+      "truth": {
+        "firstImpression": "Truth: What went through your mind when you first saw them?",
+        "favoriteDate": "Truth: What was your favourite day together?",
+        "secretTalent": "Truth: Do you have a small talent they don't know about?",
+        "songUs": "Truth: Which song reminds you of the two of you?",
+        "dareCook": "Dare: Cook their favourite meal from a recipe this week.",
+        "dareDance": "Dare: Stand up and do a silly 30-second dance now.",
+        "darePhoto": "Dare: Take a photo together in your silliest pose.",
+        "dareNote": "Dare: Leave them a voice message when they least expect it today."
+      }
     }
   }
 }

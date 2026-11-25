@@ -16,6 +16,7 @@ import { PregnancyTestSheet } from '@/features/insights/PregnancyTest';
 import { InsightCard } from '@/features/insights/InsightCard';
 import { insightsFor, streak as streakOf } from '@/features/insights/model';
 import { nextStreakGoal } from '@/features/rewards/api';
+import { completedCycle } from '@/features/report/model';
 import { partnerSummary, usePartner } from '@/features/partner/api';
 import { useEntitlements, useIsAccount, useSetting } from '@/features/platform/api';
 import { maybeOpenProactivePaywall } from '@/features/pro/paywall';
@@ -88,6 +89,7 @@ export default function Today() {
   const streakDays = streakOf(recentLogs.data ?? [], today) || streakOf(recentLogs.data ?? [], addDays(today, -1));
   const loggedToday = (recentLogs.data ?? []).some((l) => l.log_date === todayIso);
   const streakGoal = nextStreakGoal(streakDays);
+  const done = mode === 'cycle' || mode === 'ttc' ? completedCycle(periods.data ?? [], recentLogs.data ?? [], today) : null;
 
   const toggleQuick = (id: string) => {
     const l = todayLog.data;
@@ -180,6 +182,22 @@ export default function Today() {
               );
             })}
           </ScrollView>
+        )}
+
+        {/* D2 döngün tamamlandı */}
+        {done && (
+          <Pressable accessibilityRole="button" onPress={() => router.push('/cycle-summary')} style={styles.doneCard}>
+            <Text style={{ fontSize: 22 }}>🎉</Text>
+            <View style={styles.flex}>
+              <Text style={styles.doneTitle}>
+                {t('cycleSummary.cardTitle', { month: new Date(done.start + 'T12:00:00').toLocaleDateString(locale, { month: 'long' }) })}
+              </Text>
+              <Text style={styles.doneSub}>
+                {t(done.allNormal ? 'cycleSummary.cardNormal' : 'cycleSummary.cardCheck', { n: done.cycleDays })}
+              </Text>
+            </View>
+            <Text style={styles.doneCta}>{t('cycleSummary.see')} ›</Text>
+          </Pressable>
         )}
 
         {/* LW1 seri bandı */}
@@ -389,6 +407,10 @@ function HeroCard({ hero, fmt, onMarkPeriod, marking, onTest }: { hero: Hero; fm
 }
 
 const styles = StyleSheet.create({
+  doneCard: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: palette.violet50, borderRadius: 16, padding: 12 },
+  doneTitle: { fontFamily: fonts.extrabold, fontSize: 13, color: palette.ink800 },
+  doneSub: { fontFamily: fonts.medium, fontSize: 11.5, color: palette.ink600 },
+  doneCta: { fontFamily: fonts.bold, fontSize: 12, color: palette.violet600 },
   streakBand: { flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: '#FFF3D6', borderRadius: 14, paddingHorizontal: 12, paddingVertical: 10 },
   streakText: { flex: 1, fontFamily: fonts.semibold, fontSize: 12, color: palette.ink800 },
   streakCount: { fontFamily: fonts.extrabold, fontSize: 12, color: '#C8901A' },

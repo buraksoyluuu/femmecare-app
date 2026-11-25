@@ -1131,6 +1131,15 @@
       "already_linked": "Zaten bir partnere bağlısın.",
       "invalid_or_expired": "Kod geçersiz ya da süresi dolmuş.",
       "self": "Kendi kodunu kullanamazsın."
+    },
+    "preview": {
+      "open": "Partnerim ne görecek?",
+      "title": "Partnerinin telefonunda",
+      "side": "Eş tarafı",
+      "phase": "Eşinizin bugünü: {{phase}}",
+      "noCycle": "Döngü bilgisi paylaşılmıyor",
+      "gestures": "Önerilen küçük jestler",
+      "gestureList": "• 15 dakikalık omuz masajı teklif edin.\n• Akşam yemeği planını üzerinize alın.\n• Sevdiği bir içeceği hazırlayın."
     }
   },
   "report": {
@@ -1167,7 +1176,18 @@
     "colPeriod": "Regl (gün)",
     "colHeavy": "Yoğun gün",
     "colPain": "Ağrılı gün",
-    "colSymptoms": "Belirtiler"
+    "colSymptoms": "Belirtiler",
+    "share": {
+      "title": "Raporu paylaş",
+      "period": "Dönem",
+      "last": "Son {{n}} döngü",
+      "include": "Neler eklensin?",
+      "cycles": "Döngü ve regl süreleri",
+      "symptoms": "Belirtiler ve ağrı",
+      "create": "PDF oluştur",
+      "partner": "Partnerimle özet paylaş",
+      "partnerText": "FemmeCare döngü özetim:"
+    }
   },
   "rewards": {
     "title": "Ödüllerim",
@@ -1652,6 +1672,100 @@
       "points": "• PRO aboneliğin varsa önce mağazadan iptal etmelisin\n• Partnerin de erişimini kaybeder\n• Sohbet ve rapor geçmişin silinir",
       "understood": "Ne olacağını anladım ve hesabımı silmek istiyorum.",
       "confirm": "Kalıcı olarak sil"
+    }
+  },
+  "cycleSummary": {
+    "kicker": "Döngü özetin · {{month}}",
+    "title": "{{month}} döngün tamamlandı!",
+    "normal": "Normal",
+    "check": "Göz at",
+    "topSymptom": "En sık belirti",
+    "streak": "Kayıt serisi",
+    "attention": "Bazı değerler normal aralığın dışında. Raporu hekiminle paylaşmanı öneririz.",
+    "cta": "Detaylı raporu gör",
+    "ref": "Referans: FIGO 2018 normal menstrüel parametreler. Bilgilendirme amaçlıdır, tanı yerine geçmez.",
+    "cardTitle": "{{month}} döngün tamamlandı 🎉",
+    "cardNormal": "{{n}} gün · tüm değerler normal aralıkta. Karnene göz at!",
+    "cardCheck": "{{n}} gün · bazı değerlere göz atmanı öneririz.",
+    "see": "Gör"
+  },
+  "games": {
+    "title": "Çift oyunları",
+    "entry": "+18 & Çift oyunları",
+    "entrySub": "Yakınlığı ve iletişimi artıran kartlar",
+    "needPartner": "Çift oyunları için önce partnerinle eşleşmelisin.",
+    "waitingPartner": "Partnerinin onayı bekleniyor",
+    "waitingBody": "Partnerin de kendi telefonundan Çift oyunları'na katıldığında kartlar açılır.",
+    "optin": {
+      "title": "+18 & Çift oyunları",
+      "body": "Bu modül yetişkinlere yönelik, karşılıklı kartlar içerir. Katılmak tamamen isteğe bağlıdır.",
+      "age": "18 yaşından büyüğüm.",
+      "share": "Kartları eşimle paylaşmaya razıyım.",
+      "notify": "Yeni kartlar için bildirim almak istiyorum",
+      "privacy": "Kartlarını yalnızca sen ve eşin görürsün. İstediğin an ayrılabilirsin.",
+      "accept": "Kabul et",
+      "decline": "Şimdi değil"
+    },
+    "deck": {
+      "romance": "Romantizm",
+      "empathy": "Empati",
+      "truth": "Doğruluk & Cesaret"
+    },
+    "draw": "Yeni kart çek",
+    "send": "Eşime gönder",
+    "sent": "Kart eşine gönderildi · yanıt bekleniyor",
+    "rate": "Bugünlük kart sınırına ulaştın.",
+    "inbox": "Eşinden gelen kartlar",
+    "lastReaction": "Eşin son kartına {{emoji}} ile yanıt verdi.",
+    "leave": "Çift oyunlarından ayrıl",
+    "guess": {
+      "title": "Ruh halimi tahmin et",
+      "sub": "Eşin bugün nasıl hissediyor? Tahminin eşine gizli kalır.",
+      "send": "Tahmini gönder",
+      "waiting": "Tahminin: {{guess}}. Sonuç, eşin yanıtladıktan sonra görünür.",
+      "right": "Bildin! Eşin bugün {{actual}} hissediyor 💜",
+      "wrong": "Bu sefer olmadı — eşin bugün {{actual}} hissediyor. Ona nasıl olduğunu sor 💬",
+      "yourTurn": "Eşin bugünkü halini tahmin etti. Sen nasıl hissediyorsun?"
+    },
+    "mood": {
+      "good": "İyi",
+      "sensitive": "Hassas",
+      "crampy": "Kramplı",
+      "tired": "Yorgun",
+      "irritable": "Sinirli",
+      "energetic": "Enerjik"
+    },
+    "cards": {
+      "romance": {
+        "massage": "Bu akşam partnerine sırt masajı yaparken kulağına en sevdiğin 2 anıyı fısılda.",
+        "memories": "İlk buluşmanızdan bir anı anlat; o gün onda en çok neyi fark ettin?",
+        "letter": "Ona 3 cümlelik küçük bir sevgi notu yaz ve görebileceği bir yere bırak.",
+        "dance": "Mutfakta sevdiğiniz bir şarkıyla 1 dakika dans edin.",
+        "bath": "Ona sıcak bir duş ya da banyo hazırla; telefonları bir saatliğine kapatın.",
+        "compliments": "Göz göze bakarken birbirinize 3'er iltifat edin.",
+        "stargaze": "Bu gece birlikte 10 dakika gökyüzüne bakın ve bir dilek tutun.",
+        "breakfast": "Yarın sabah ona sürpriz bir kahvaltı hazırla."
+      },
+      "empathy": {
+        "dayHigh": "Bugünün en güzel ve en zor anı neydi?",
+        "needToday": "Bugün senden en çok neye ihtiyacı olduğunu sor ve sadece dinle.",
+        "proud": "Son zamanlarda onunla gurur duyduğun bir şeyi söyle.",
+        "worry": "Seni bu hafta düşündüren bir şeyi paylaş.",
+        "thanks": "Ona bu hafta için teşekkür etmek istediğin bir şeyi söyle.",
+        "support": "Zor bir günde sana en iyi gelen 2 şeyi birbirinize anlatın.",
+        "dream": "Birlikte yapmak istediğiniz küçük bir hayali konuşun.",
+        "comfort": "Bugün yorgunsa, yükünden bir işi üstlen."
+      },
+      "truth": {
+        "firstImpression": "Doğruluk: Onu ilk gördüğünde aklından ne geçti?",
+        "favoriteDate": "Doğruluk: Birlikteki en sevdiğin gün hangisiydi?",
+        "secretTalent": "Doğruluk: Onun bilmediği küçük bir yeteneğin var mı?",
+        "songUs": "Doğruluk: Hangi şarkı sana ikinizi hatırlatıyor?",
+        "dareCook": "Cesaret: Bu hafta onun en sevdiği yemeği tarifle sen yap.",
+        "dareDance": "Cesaret: Şimdi kalk ve 30 saniye komik bir dans yap.",
+        "darePhoto": "Cesaret: Birlikte en saçma pozla bir fotoğraf çekin.",
+        "dareNote": "Cesaret: Ona bugün beklemediği bir anda sesli mesaj bırak."
+      }
     }
   }
 }
