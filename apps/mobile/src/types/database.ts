@@ -133,7 +133,7 @@ export type PartnerSnapshot = {
 export type Appointment = { id: string; user_id: string; starts_at: string; title: string; place: string | null; note: string | null; remind_min: number; created_at: string };
 export type KickSession = { id: string; user_id: string; started_at: string; ended_at: string | null; kicks: number };
 export type Contraction = { id: string; user_id: string; started_at: string; ended_at: string | null };
-export type PeriEvent = { id: string; user_id: string; kind: 'hot_flash' | 'night_sweat'; at: string; intensity: number; duration_sec: number | null; trigger_tag: string | null };
+export type PeriEvent = { id: string; user_id: string; kind: 'hot_flash' | 'night_sweat' | 'sleep_check'; at: string; intensity: number; duration_sec: number | null; trigger_tag: string | null; wakeups: number | null; quality: number | null };
 export type UserBadge = { user_id: string; badge: string; earned_at: string };
 export type ExpertQuestion = {
   id: string; user_id: string; topic: string; body: string; context: Record<string, unknown>; status: 'open' | 'claimed' | 'answered' | 'closed';
@@ -167,6 +167,8 @@ export type Database = {
       user_badges: Table<UserBadge, 'user_id' | 'badge'>;
       app_settings: Table<AppSetting, 'key' | 'value'>;
       expert_questions: Table<ExpertQuestion, 'user_id' | 'topic' | 'body'>;
+      article_saves: Table<{ user_id: string; article_id: string; saved_at: string }, 'user_id' | 'article_id'>;
+      article_reads: Table<{ user_id: string; article_id: string; read_at: string }, 'user_id' | 'article_id'>;
     };
     Views: Record<string, never>;
     Functions: {

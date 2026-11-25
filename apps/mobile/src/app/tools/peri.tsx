@@ -8,7 +8,11 @@ import { ScreenHeader } from '@/components/ScreenHeader';
 import { useToolList, useToolMutations } from '@/features/tools/api';
 import { useIsPro } from '@/features/platform/api';
 import { openPaywall } from '@/features/pro/paywall';
-import { periAnalysis, TRIGGERS, weeklyCounts } from '@/features/tools/peri';
+import { periAnalysis, sleepSummary, splitTags, TRIGGERS, weeklyCounts } from '@/features/tools/peri';
+import { HotFlashDetailSheet, MorningCheck } from '@/features/tools/PeriQuick';
+import { router } from 'expo-router';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { toISODate } from '@/features/onboarding/model';
 import { fonts, palette } from '@/theme/tokens';
 
 /** PM1–PM6 perimenopoz günlük araçları: sıcak basması zamanlayıcı, gece terlemesi, tetikleyiciler, haftalık eğilim. ⚕️ */
@@ -20,6 +24,17 @@ export default function PeriTools() {
   const [now, setNow] = useState(() => Date.now());
   const [intensity, setIntensity] = useState(2);
   const [trigger, setTrigger] = useState<string | null>(null);
+  const [detail, setDetail] = useState<{ id: string; at: string } | null>(null);
+  const [morningDone, setMorningDone] = useState(true);
+  const todayIso = toISODate(new Date());
+  useEffect(() => {
+    void AsyncStorage.getItem('fc.peri.morning').then((d) => setMorningDone(d === todayIso || new Date().getHours() >= 14));
+  }, [todayIso]);
+  const quickHot = async () => {
+    const at = new Date().toISOString();
+    const row = await insert.mutateAsync({ kind: 'hot_flash', at, intensity: 2 });
+    setDetail({ id: row.id, at });
+  };
   useEffect(() => {
     if (!start) return;
     const id = setInterval(() => setNow(Date.now()), 1000);
@@ -29,6 +44,8 @@ export default function PeriTools() {
   const pro = useIsPro();
   const analysis = periAnalysis(events.data ?? []);
   const weeks = weeklyCounts(events.data ?? [], 8);
+  const sleep = sleepSummary(events.data ?? []);
+  const todayHot = (events.data ?? []).filter((e) => e.kind === 'hot_flash' && e.at.slice(0, 10) === todayIso).length;
   const max = Math.max(1, ...weeks.map((w) => w.hot + w.sweat));
   const elapsed = start ? Math.floor((now - start) / 1000) : 0;
   const locale = i18n.language === 'tr' ? 'tr-TR' : 'en-GB';
@@ -45,7 +62,41 @@ export default function PeriTools() {
       <ScreenHeader title={t('tools.peri.title')} />
       <ScrollView contentContainerStyle={styles.body}>
         <View style={styles.card}>
-          <Text style={styles.cardTitle}>🔥 {t('tools.peri.hotFlash')}</Text>
+          <Text style={styles.cardTitle}>{t('tools.peri.quick.today', { count: todayHot })}</Text>
+          <View style={styles.row}>
+            <Button style={{ flex: 1 }} label={`🔥 ${t('tools.peri.quick.plusOne')}`} onPress={quickHot} loading={insert.isPending} />
+            <Button
+              style={{ flex: 1 }}
+              kind="light"
+              label={`💦 ${t('tools.peri.nightSweat')}`}
+              onPress={() => insert.mutate({ kind: 'night_sweat', at: new Date().toISOString(), intensity: 2 })}
+            />
+          </View>
+        </View>
+        <Pressable accessibilityRole="button" onPress={() => router.push('/tools/cooling')} style={styles.cool}>
+          <Text style={{ fontSize: 22 }}>🧊</Text>
+          <View style={{ flex: 1 }}>
+            <Text style={styles.cardTitle}>{t('tools.peri.cool.cta')}</Text>
+            <Text style={styles.legend}>{t('tools.peri.cool.ctaSub')}</Text>
+          </View>
+          <Text style={styles.cardTitle}>›</Text>
+        </Pressable>
+        {!morningDone && (
+          <MorningCheck
+            onDone={() => {
+              setMorningDone(true);
+              void AsyncStorage.setItem('fc.peri.morning', todayIso);
+            }}
+          />
+        )}
+        {sleep.nights > 0 && (
+          <View style={styles.card}>
+            <Text style={styles.cardTitle}>😴 {t('tools.peri.morning.summaryTitle')}</Text>
+            <Text style={styles.legend}>{t('tools.peri.morning.summary', { nights: sleep.nights, q: sleep.avgQuality ?? '-', sweaty: sleep.sweatyNights })}</Text>
+          </View>
+        )}
+        <View style={styles.card}>
+          <Text style={styles.cardTitle}>⏱️ {t('tools.peri.timerTitle')}</Text>
           {start ? (
             <>
               <Text style={styles.timer}>{`${Math.floor(elapsed / 60)}:${String(elapsed % 60).padStart(2, '0')}`}</Text>
@@ -70,11 +121,6 @@ export default function PeriTools() {
           ) : (
             <Button label={t('tools.peri.started')} onPress={() => { setNow(Date.now()); setStart(Date.now()); }} />
           )}
-          <Button
-            label={`💦 ${t('tools.peri.nightSweat')}`}
-            kind="light"
-            onPress={() => insert.mutate({ kind: 'night_sweat', at: new Date().toISOString(), intensity: 2 })}
-          />
         </View>
 
         <View style={styles.card}>
@@ -117,7 +163,7 @@ export default function PeriTools() {
 
         <View style={styles.card}>
           <Text style={styles.cardTitle}>{t('tools.history')}</Text>
-          {(events.data ?? []).slice(0, 15).map((e) => (
+          {(events.data ?? []).filter((e) => e.kind !== 'sleep_check').slice(0, 15).map((e) => (
             <View key={e.id} style={styles.histRow}>
               <Text style={styles.histText}>
                 {e.kind === 'hot_flash' ? '🔥' : '💦'} {new Date(e.at).toLocaleString(locale, { dateStyle: 'short', timeStyle: 'short' })}
@@ -125,18 +171,20 @@ export default function PeriTools() {
               <Text style={styles.histVal}>
                 {e.duration_sec ? `${Math.round(e.duration_sec / 60) || '<1'} dk · ` : ''}
                 {t(`log.severity.l${e.intensity}`)}
-                {e.trigger_tag ? ` · ${t(`tools.peri.triggers.${e.trigger_tag}`)}` : ''}
+                {splitTags(e.trigger_tag).map((g) => ` · ${t(`tools.peri.triggers.${g}`)}`).join('')}
               </Text>
             </View>
           ))}
         </View>
         <Text style={styles.note}>⚕️ {t('tools.peri.note')}</Text>
       </ScrollView>
+      <HotFlashDetailSheet eventId={detail?.id ?? null} at={detail?.at ?? null} onClose={() => setDetail(null)} />
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
+  cool: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: '#E6F3FB', borderRadius: 18, padding: 14 },
   screen: { flex: 1, backgroundColor: palette.sand },
   body: { padding: 15, gap: 12, paddingBottom: 40 },
   card: { backgroundColor: palette.white, borderRadius: 18, padding: 16, gap: 10 },

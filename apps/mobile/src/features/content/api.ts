@@ -85,3 +85,60 @@ export function useArticle(id: string) {
 }
 
 export { groupStories } from './stories';
+
+// --- LB2 kütüphane: kaydettiklerim / okuduklarım + S10 gizlenen kategoriler -------------------
+
+export const libraryKeys = { saves: ['article_saves'] as const, reads: ['article_reads'] as const };
+
+function useIdSet(table: 'article_saves' | 'article_reads') {
+  return useQuery({
+    queryKey: table === 'article_saves' ? libraryKeys.saves : libraryKeys.reads,
+    queryFn: async (): Promise<Set<string>> => {
+      const { data, error } = await supabase.from(table).select('article_id');
+      if (error) throw error;
+      return new Set((data ?? []).map((r) => r.article_id));
+    },
+  });
+}
+
+export const useSavedArticles = () => useIdSet('article_saves');
+export const useReadArticles = () => useIdSet('article_reads');
+
+export function useToggleSave() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (v: { id: string; saved: boolean }) => {
+      const { data: auth } = await supabase.auth.getUser();
+      if (!auth.user) return;
+      if (v.saved) await supabase.from('article_saves').delete().eq('article_id', v.id);
+      else await supabase.from('article_saves').insert({ user_id: auth.user.id, article_id: v.id });
+    },
+    onSuccess: () => qc.invalidateQueries({ queryKey: libraryKeys.saves }),
+  });
+}
+
+export async function markArticleRead(id: string) {
+  const { data: auth } = await supabase.auth.getUser();
+  if (!auth.user) return;
+  await supabase.from('article_reads').upsert({ user_id: auth.user.id, article_id: id, read_at: new Date().toISOString() }, { onConflict: 'user_id,article_id' });
+}
+
+/** Belirli id'lerin makalelerini getirir (kaydettiklerim/okuduklarım listeleri için). */
+export function useArticlesByIds(ids: string[]) {
+  return useQuery({
+    queryKey: ['articles', 'byIds', [...ids].sort().join(',')],
+    enabled: ids.length > 0,
+    queryFn: async (): Promise<Article[]> => {
+      const { data, error } = await supabase
+        .from('articles')
+        .select('id,slug,locale,category,modes,title,summary,body,read_minutes,cover_emoji,approved_by,published_at')
+        .in('id', ids)
+        .eq('status', 'published');
+      if (error) throw error;
+      return (data ?? []) as Article[];
+    },
+  });
+}
+
+/** S10: açılmadan önce uyarı gösterilen hassas kategoriler. */
+export const SENSITIVE_CATEGORIES = ['loss'];

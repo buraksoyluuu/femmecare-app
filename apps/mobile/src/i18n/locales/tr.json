@@ -673,7 +673,18 @@
     "disclaimer": "Bu içerik bilgilendirme amaçlıdır; tıbbi tanı veya tedavi yerine geçmez. Şikâyetlerin için doktoruna danış.",
     "notFound": "İçerik bulunamadı.",
     "close": "Kapat",
-    "empty": "Bu bölümde henüz yayınlanmış içerik yok."
+    "empty": "Bu bölümde henüz yayınlanmış içerik yok.",
+    "sensitive": {
+      "title": "Hassas içerik",
+      "body": "Bu içerik gebelik kaybı hakkında. Şu an okumak istemeyebilirsin; istediğin zaman Makaleler'den ulaşabilirsin.",
+      "show": "Göster",
+      "hide": "Bu kategoriyi gizle"
+    },
+    "storiesEnd": {
+      "title": "Bugünlük hepsi bu!",
+      "body": "Tüm hikayeleri gördün. Kaçırdıklarını ve daha fazlasını Makaleler'de bulabilirsin.",
+      "all": "Tüm makaleler"
+    }
   },
   "relief": {
     "title": "Ağrı & Sakinleşme",
@@ -919,7 +930,19 @@
       "mental": "Ruh sağlığı",
       "pcos": "PCOS",
       "loss": "Gebelik kaybı"
-    }
+    },
+    "tabs": {
+      "discover": "Keşfet",
+      "saved": "Kaydettiklerim",
+      "read": "Okuduklarım"
+    },
+    "empty": {
+      "saved": "Henüz makale kaydetmedin. Okurken 🔖 simgesine dokun.",
+      "read": "Okuduğun makaleler burada görünür."
+    },
+    "readMark": "Okundu",
+    "save": "Kaydet",
+    "unsave": "Kayıtlılardan çıkar"
   },
   "avatar": {
     "title": "Avatarım",
@@ -1241,14 +1264,56 @@
         "spicy": "Baharatlı yemek",
         "stress": "Stres",
         "heat": "Sıcak ortam",
-        "sleep": "Uykusuzluk"
+        "sleep": "Uykusuzluk",
+        "hotDrink": "Sıcak içecek",
+        "smoking": "Sigara"
       },
       "analysis": "Perimenopoz analizi",
       "analysisEmpty": "Analiz için birkaç kayıt gir.",
       "analysisLocked": "Analizi PRO ile aç",
       "avgIntensity": "Ortalama şiddet: {{n}}/3",
       "avgDuration": "Ortalama süre: ~{{n}} dk",
-      "nightShare": "Gece (22:00–06:00) oranı: %{{n}}"
+      "nightShare": "Gece (22:00–06:00) oranı: %{{n}}",
+      "timerTitle": "Zamanlayıcı ile kaydet",
+      "quick": {
+        "today_one": "Bugün {{count}} sıcak basması",
+        "today_other": "Bugün {{count}} sıcak basması",
+        "plusOne": "Sıcak basması +1",
+        "saved": "Sıcak basması kaydedildi · {{time}}",
+        "optional": "İstersen detay ekle; eklemesen de kaydın tamam.",
+        "duration": "Ne kadar sürdü?",
+        "dur": {
+          "lt1": "< 1 dk",
+          "m1to5": "1–5 dk",
+          "m5plus": "5 dk +"
+        },
+        "triggers": "Olası tetikleyici (birden fazla seçebilirsin)",
+        "skip": "Detay eklemeden kapat"
+      },
+      "cool": {
+        "cta": "Şu an sıcak basması mı?",
+        "ctaSub": "2 dakikalık serinleme nefesi ve pratik öneriler",
+        "title": "Serinleme nefesi",
+        "sub": "Yavaş ve derin nefes, sakinleşmene yardımcı olabilir.",
+        "left": "{{time}} kaldı",
+        "tips": {
+          "water": "🧊 Bileklerine ve ensene soğuk su",
+          "layer": "👕 Bir katman kıyafeti çıkar",
+          "air": "🌬️ Serin ya da havadar bir yere geç"
+        },
+        "done": "Geçti, kaydet"
+      },
+      "morning": {
+        "title": "Günaydın! Gece nasıl geçti?",
+        "sub": "3 dokunuşta kaydet; uyku ve gece terlemesi trendine eklenir.",
+        "sweat1": "Yok",
+        "sweat2": "Hafif",
+        "sweat3": "Çok",
+        "wakeups": "Kaç kez uyandın?",
+        "quality": "Uyku kalitesi",
+        "summaryTitle": "Uyku · son 7 gece",
+        "summary": "{{nights}} gece kaydı · ortalama kalite {{q}}/5 · {{sweaty}} terlemeli gece"
+      }
     },
     "poster": {
       "title": "Gebelik posterim",

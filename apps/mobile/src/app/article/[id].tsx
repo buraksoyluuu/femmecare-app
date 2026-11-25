@@ -1,10 +1,13 @@
 import { Feather } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
+import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { useArticle } from '@/features/content/api';
+import { Button } from '@/components/fc/Button';
+import { markArticleRead, SENSITIVE_CATEGORIES, useArticle, useSavedArticles, useToggleSave } from '@/features/content/api';
+import { useContentPrefs } from '@/features/content/prefs';
 import { Markdown } from '@/features/content/Markdown';
 import { fonts, palette } from '@/theme/tokens';
 
@@ -13,10 +16,30 @@ export default function ArticleScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { t } = useTranslation();
   const a = useArticle(id);
+  const saved = useSavedArticles();
+  const toggle = useToggleSave();
+  const prefs = useContentPrefs();
+  const isSaved = !!id && !!saved.data?.has(id);
+  const gated = !!a.data && SENSITIVE_CATEGORIES.includes(a.data.category) && !prefs.allowed.includes(a.data.id);
+
+  useEffect(() => {
+    if (a.data && !gated) void markArticleRead(a.data.id);
+  }, [a.data, gated]);
 
   return (
     <SafeAreaView style={styles.screen}>
       <View style={styles.header}>
+        {a.data && !gated ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityState={{ selected: isSaved }}
+            accessibilityLabel={t(isSaved ? 'articles.unsave' : 'articles.save')}
+            hitSlop={12}
+            onPress={() => toggle.mutate({ id: a.data!.id, saved: isSaved })}
+          >
+            <Feather name="bookmark" size={20} color={isSaved ? palette.rose500 : palette.ink600} />
+          </Pressable>
+        ) : <View />}
         <Pressable accessibilityRole="button" accessibilityLabel={t('content.close')} hitSlop={12} onPress={() => router.back()}>
           <Feather name="x" size={20} color={palette.ink600} />
         </Pressable>
@@ -25,6 +48,21 @@ export default function ArticleScreen() {
         <ActivityIndicator style={styles.center} color={palette.violet600} />
       ) : !a.data ? (
         <Text style={styles.empty}>{t('content.notFound')}</Text>
+      ) : gated ? (
+        <View style={styles.gate}>
+          <Text style={{ fontSize: 40 }}>🫶</Text>
+          <Text style={styles.title}>{t('content.sensitive.title')}</Text>
+          <Text style={styles.summary}>{t('content.sensitive.body')}</Text>
+          <Button label={t('content.sensitive.show')} onPress={() => prefs.allow(a.data!.id)} />
+          <Button
+            kind="ghost"
+            label={t('content.sensitive.hide')}
+            onPress={() => {
+              prefs.hide(a.data!.category);
+              router.back();
+            }}
+          />
+        </View>
       ) : (
         <ScrollView contentContainerStyle={styles.body}>
           {a.data.cover_emoji ? <Text style={styles.cover}>{a.data.cover_emoji}</Text> : null}
@@ -49,7 +87,8 @@ export default function ArticleScreen() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: palette.white },
-  header: { flexDirection: 'row', justifyContent: 'flex-end', paddingHorizontal: 16, paddingVertical: 10 },
+  header: { flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 16, paddingVertical: 10 },
+  gate: { flex: 1, padding: 28, gap: 14, alignItems: 'stretch', justifyContent: 'center' },
   center: { marginTop: 40 },
   empty: { fontFamily: fonts.medium, fontSize: 13, color: palette.ink500, textAlign: 'center', marginTop: 40 },
   body: { padding: 20, gap: 12, paddingBottom: 40 },

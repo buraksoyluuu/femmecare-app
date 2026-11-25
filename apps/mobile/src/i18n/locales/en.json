@@ -673,7 +673,18 @@
     "disclaimer": "This content is for information only and does not replace medical diagnosis or treatment. Talk to your doctor about your symptoms.",
     "notFound": "Content not found.",
     "close": "Close",
-    "empty": "No published content here yet."
+    "empty": "No published content here yet.",
+    "sensitive": {
+      "title": "Sensitive content",
+      "body": "This content is about pregnancy loss. You may not want to read it right now; you can find it any time in Articles.",
+      "show": "Show",
+      "hide": "Hide this category"
+    },
+    "storiesEnd": {
+      "title": "That's all for today!",
+      "body": "You've seen all the stories. Find more in Articles.",
+      "all": "All articles"
+    }
   },
   "relief": {
     "title": "Pain & Calm",
@@ -919,7 +930,19 @@
       "mental": "Mental health",
       "pcos": "PCOS",
       "loss": "Pregnancy loss"
-    }
+    },
+    "tabs": {
+      "discover": "Discover",
+      "saved": "Saved",
+      "read": "Read"
+    },
+    "empty": {
+      "saved": "You haven't saved any articles yet. Tap 🔖 while reading.",
+      "read": "Articles you've read will appear here."
+    },
+    "readMark": "Read",
+    "save": "Save",
+    "unsave": "Remove from saved"
   },
   "avatar": {
     "title": "My avatar",
@@ -1241,14 +1264,56 @@
         "spicy": "Spicy food",
         "stress": "Stress",
         "heat": "Hot environment",
-        "sleep": "Poor sleep"
+        "sleep": "Poor sleep",
+        "hotDrink": "Hot drink",
+        "smoking": "Smoking"
       },
       "analysis": "Perimenopause analysis",
       "analysisEmpty": "Log a few events to see your analysis.",
       "analysisLocked": "Unlock analysis with PRO",
       "avgIntensity": "Average intensity: {{n}}/3",
       "avgDuration": "Average duration: ~{{n}} min",
-      "nightShare": "Night-time (22:00–06:00) share: {{n}}%"
+      "nightShare": "Night-time (22:00–06:00) share: {{n}}%",
+      "timerTitle": "Log with timer",
+      "quick": {
+        "today_one": "{{count}} hot flash today",
+        "today_other": "{{count}} hot flashes today",
+        "plusOne": "Hot flash +1",
+        "saved": "Hot flash saved · {{time}}",
+        "optional": "Add details if you like — your log is already saved.",
+        "duration": "How long did it last?",
+        "dur": {
+          "lt1": "< 1 min",
+          "m1to5": "1–5 min",
+          "m5plus": "5 min +"
+        },
+        "triggers": "Possible triggers (pick any)",
+        "skip": "Close without details"
+      },
+      "cool": {
+        "cta": "Having a hot flash now?",
+        "ctaSub": "2-minute cooling breath and practical tips",
+        "title": "Cooling breath",
+        "sub": "Slow, deep breathing can help you calm down.",
+        "left": "{{time}} left",
+        "tips": {
+          "water": "🧊 Cool water on wrists and neck",
+          "layer": "👕 Take off a layer",
+          "air": "🌬️ Move somewhere cool or airy"
+        },
+        "done": "It passed, save"
+      },
+      "morning": {
+        "title": "Good morning! How was the night?",
+        "sub": "Log in 3 taps; it feeds your sleep and night-sweat trends.",
+        "sweat1": "None",
+        "sweat2": "Mild",
+        "sweat3": "A lot",
+        "wakeups": "How many times did you wake up?",
+        "quality": "Sleep quality",
+        "summaryTitle": "Sleep · last 7 nights",
+        "summary": "{{nights}} nights logged · avg quality {{q}}/5 · {{sweaty}} sweaty nights"
+      }
     },
     "poster": {
       "title": "My pregnancy poster",

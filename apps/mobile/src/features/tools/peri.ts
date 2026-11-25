@@ -16,10 +16,16 @@ export function weeklyCounts(events: { kind: string; at: string }[], weeks: numb
   return out;
 }
 
-export const TRIGGERS = ['coffee', 'alcohol', 'spicy', 'stress', 'heat', 'sleep'] as const;
+export const TRIGGERS = ['coffee', 'hotDrink', 'spicy', 'alcohol', 'stress', 'heat', 'smoking', 'sleep'] as const;
+
+/** PM2 süre seçenekleri → saniye. */
+export const DURATIONS = { lt1: 40, m1to5: 180, m5plus: 420 } as const;
+
+export const splitTags = (tag: string | null) => (tag ? tag.split(',').map((x) => x.trim()).filter(Boolean) : []);
 
 /** PRO perimenopoz analizi: ortalama şiddet/süre, gece oranı, en sık tetikleyiciler. */
-export function periAnalysis(events: { kind: string; at: string; intensity: number; duration_sec: number | null; trigger_tag: string | null }[]) {
+export function periAnalysis(all: { kind: string; at: string; intensity: number; duration_sec: number | null; trigger_tag: string | null }[]) {
+  const events = all.filter((e) => e.kind === 'hot_flash' || e.kind === 'night_sweat');
   const hot = events.filter((e) => e.kind === 'hot_flash');
   const total = events.length;
   const avg = (a: number[]) => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0);
@@ -29,12 +35,24 @@ export function periAnalysis(events: { kind: string; at: string; intensity: numb
     return h >= 22 || h < 6;
   }).length;
   const tags = new Map<string, number>();
-  hot.forEach((e) => e.trigger_tag && tags.set(e.trigger_tag, (tags.get(e.trigger_tag) ?? 0) + 1));
+  hot.forEach((e) => splitTags(e.trigger_tag).forEach((tg) => tags.set(tg, (tags.get(tg) ?? 0) + 1)));
   return {
     total,
     avgIntensity: avg(events.map((e) => e.intensity)),
     avgDurationMin: durations.length ? Math.max(1, Math.round(avg(durations) / 60)) : null,
     nightPct: total ? Math.round((night / total) * 100) : 0,
     topTriggers: [...tags.entries()].map(([tag, count]) => ({ tag, count })).sort((a, b) => b.count - a.count).slice(0, 3),
+  };
+}
+
+/** PM4: son 7 gecenin sabah kontrolleri (ort. kalite, terlemeli gece sayısı). */
+export function sleepSummary(events: { kind: string; at: string; intensity: number; quality?: number | null }[], today = new Date()) {
+  const since = toISODate(addDays(today, -7));
+  const checks = events.filter((e) => e.kind === 'sleep_check' && e.at.slice(0, 10) > since);
+  const q = checks.map((c) => c.quality).filter((x): x is number => x != null);
+  return {
+    nights: checks.length,
+    avgQuality: q.length ? Math.round((q.reduce((a, b) => a + b, 0) / q.length) * 10) / 10 : null,
+    sweatyNights: checks.filter((c) => c.intensity >= 2).length,
   };
 }
