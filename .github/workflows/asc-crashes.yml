@@ -1,0 +1,39 @@
+name: TestFlight çökme raporları
+
+on:
+  workflow_dispatch:
+
+jobs:
+  crashes:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Son çökme raporlarını getir
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_APP_ID: ${{ secrets.ASC_APP_ID }}
+        run: |
+          pip install -q pyjwt cryptography requests
+          python3 - <<'PY'
+          import os, time, jwt, requests, re
+          tok = jwt.encode({"iss": os.environ["ASC_ISSUER_ID"], "iat": int(time.time()), "exp": int(time.time()) + 600, "aud": "appstoreconnect-v1"},
+                           os.environ["ASC_KEY_P8"], algorithm="ES256", headers={"kid": os.environ["ASC_KEY_ID"], "typ": "JWT"})
+          h = {"Authorization": f"Bearer {tok}"}
+          base = "https://api.appstoreconnect.apple.com/v1"
+          r = requests.get(f"{base}/apps/{os.environ['ASC_APP_ID']}/betaFeedbackCrashSubmissions", headers=h, params={"limit": 5, "sort": "-createdDate"})
+          print("liste", r.status_code)
+          items = r.json().get("data", [])
+          for it in items:
+              a = it["attributes"]
+              print("====", it["id"], a.get("createdDate"), a.get("buildBundleId"), a.get("comment"))
+              c = requests.get(f"{base}/betaFeedbackCrashSubmissions/{it['id']}/crashLog", headers=h)
+              print("crashLog", c.status_code)
+              if c.ok:
+                  log = c.json().get("data", {}).get("attributes", {}).get("logText", "")
+                  # Kişisel/cihaz kimliklerini atla; yalnızca istisna ve ilk iş parçacıkları.
+                  log = re.sub(r"(Incident Identifier|CrashReporter Key|Beta Identifier|Device ID).*", "", log)
+                  print(log[:12000])
+              else:
+                  print(c.text[:500])
+          PY
