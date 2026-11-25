@@ -83,7 +83,9 @@ WebBrowser.maybeCompleteAuthSession();
 
 const oauthRedirect = () => Linking.createURL('/auth/oauth');
 
-type OAuthOutcome = { ok: true } | { ok: false; cancelled?: boolean; code?: string | null };
+const ACCOUNT_EXISTS_CODES = new Set(['identity_already_exists', 'email_exists', 'user_already_exists']);
+
+type OAuthOutcome ={ ok: true } | { ok: false; cancelled?: boolean; code?: string | null };
 
 function parseParams(url: string) {
   const [, rest = ''] = url.split('?');
@@ -137,7 +139,8 @@ export async function signInWithGoogle(): Promise<SocialResult> {
     const linked = await runBrowserFlow(link.data.url);
     if (linked.ok) return { status: 'ok', linked: true };
     if (linked.cancelled) return { status: 'cancelled' };
-    if (linked.code !== 'identity_already_exists') return { status: 'error', error: linked.code };
+    // Kimlik ya da aynı e-postalı hesap zaten var → o hesaba gir ve birleştir.
+    if (!linked.code || !ACCOUNT_EXISTS_CODES.has(linked.code)) return { status: 'error', error: linked.code };
 
     // 2) Bu Google hesabı başka bir FemmeCare hesabına ait → o hesaba gir, anonim veriyi birleştir.
     const { data: mergeToken } = await supabase.rpc('create_merge_token');
