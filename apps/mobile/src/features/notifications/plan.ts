@@ -15,7 +15,23 @@ export type PlannedNotification = {
   key: string; // i18n anahtarı: notif.<key>.title / .body
   params?: Record<string, string | number>;
   deeplink: string;
+  /** NT3: kilit ekranında içerik gizli gelir (doğurgan günler her zaman). */
+  private?: boolean;
+  /** NT4: eylemli bildirim kategorisi. */
+  category?: 'periodStart';
 };
+
+/** NT5: kullanıcının ayrı ayrı kapatabildiği türler (profiles.notif_muted). */
+export const NOTIF_TYPES = ['periodSoon', 'periodToday', 'late', 'pms', 'fertile', 'streak', 'pregnancyWeek', 'periCheckin'] as const;
+export type NotifType = (typeof NOTIF_TYPES)[number];
+const TYPE_OF: Record<string, NotifType> = {
+  periodSoon: 'periodSoon', periodToday: 'periodToday', markPeriod: 'periodToday', late: 'late', pms: 'pms',
+  fertileTomorrow: 'fertile', ovulationToday: 'fertile', streak: 'streak', pregnancyWeek: 'pregnancyWeek', periCheckin: 'periCheckin',
+};
+/** Günde en fazla 3 bildirim (randevular hariç). */
+export const DAILY_CAP = 3;
+export const STREAK_HOUR = 20;
+export const STREAK_MIN = 30;
 
 export type PlanInput = {
   enabled: boolean;
@@ -28,6 +44,10 @@ export type PlanInput = {
   now: Date;
   /** Randevu hatırlatmaları (mod bağımsız). */
   appointments?: { id: string; starts_at: string; title: string; remind_min: number }[];
+  muted?: string[];
+  private?: boolean;
+  /** Bugün kayıt var mı (seri hatırlatması bugün gönderilmez). */
+  loggedToday?: boolean;
 };
 
 const at = (day: Date, hour: number) => new Date(day.getFullYear(), day.getMonth(), day.getDate(), hour, 0, 0);
@@ -47,7 +67,31 @@ export function planNotifications(i: PlanInput): PlannedNotification[] {
       deeplink: '/tools/appointments',
     }))
     .filter((n) => n.at > i.now && n.at <= addDays(i.now, HORIZON_DAYS));
-  return [...modePlan(i), ...appts].sort((a, b) => a.at.getTime() - b.at.getTime());
+  const muted = new Set(i.muted ?? []);
+  const perDay = new Map<string, number>();
+  const mode = [...modePlan(i), ...streakPlan(i)]
+    .filter((n) => !muted.has(TYPE_OF[n.key] ?? n.key))
+    .sort((a, b) => a.at.getTime() - b.at.getTime())
+    .filter((n) => {
+      const d = toISODate(n.at);
+      const c = perDay.get(d) ?? 0;
+      if (c >= DAILY_CAP) return false;
+      perDay.set(d, c + 1);
+      return true;
+    })
+    .map((n) => ({ ...n, private: n.private || !!i.private }));
+  return [...mode, ...appts].sort((a, b) => a.at.getTime() - b.at.getTime());
+}
+
+/** LW5: seri hatırlatması 20:30 — yalnızca o gün kayıt yoksa (bugün kayıt varsa yarından başlar). */
+function streakPlan(i: PlanInput): PlannedNotification[] {
+  const out: PlannedNotification[] = [];
+  for (let k = i.loggedToday ? 1 : 0; k <= 6; k++) {
+    const d = addDays(i.now, k);
+    const when = new Date(d.getFullYear(), d.getMonth(), d.getDate(), STREAK_HOUR, STREAK_MIN, 0);
+    if (when > i.now) out.push({ id: `streak-${toISODate(d)}`, at: when, key: 'streak', deeplink: '/(tabs)/today' });
+  }
+  return out;
 }
 
 function modePlan(i: PlanInput): PlannedNotification[] {
@@ -72,12 +116,14 @@ function modePlan(i: PlanInput): PlannedNotification[] {
       const start = addDays(p.kind === 'range' ? p.nextPeriodFrom : p.nextPeriod, c * s.cycleLength);
       const startIso = toISODate(start);
       push({ id: `period-${startIso}`, at: at(addDays(start, -i.leadDays), hour), key: 'periodSoon', params: { n: i.leadDays }, deeplink: '/(tabs)/today' });
-      push({ id: `periodDay-${startIso}`, at: at(start, hour), key: 'periodToday', deeplink: `/log/${startIso}` });
+      push({ id: `periodDay-${startIso}`, at: at(start, 9), key: 'periodToday', deeplink: `/log/${startIso}`, category: 'periodStart' });
+      push({ id: `pms-${startIso}`, at: at(addDays(start, -5), hour), key: 'pms', deeplink: '/(tabs)/relief' });
+      push({ id: `late-${startIso}`, at: at(addDays(start, 3), hour), key: 'late', deeplink: '/(tabs)/today' });
       if (i.mode === 'ttc') {
         const fertileFrom = addDays(p.fertileFrom, c * s.cycleLength);
-        push({ id: `fertile-${toISODate(fertileFrom)}`, at: at(addDays(fertileFrom, -1), hour), key: 'fertileTomorrow', deeplink: '/(tabs)/calendar' });
+        push({ id: `fertile-${toISODate(fertileFrom)}`, at: at(addDays(fertileFrom, -1), hour), key: 'fertileTomorrow', deeplink: '/(tabs)/calendar', private: true });
         const ovu = addDays(p.ovulation, c * s.cycleLength);
-        push({ id: `ovulation-${toISODate(ovu)}`, at: at(ovu, hour), key: 'ovulationToday', deeplink: '/(tabs)/calendar' });
+        push({ id: `ovulation-${toISODate(ovu)}`, at: at(ovu, hour), key: 'ovulationToday', deeplink: '/(tabs)/calendar', private: true });
       }
     }
     return out.sort((a, b) => a.at.getTime() - b.at.getTime());

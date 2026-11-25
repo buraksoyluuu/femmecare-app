@@ -9,7 +9,7 @@ import { useProfile } from '@/features/cycle/api';
 import { useEntitlements } from '@/features/platform/api';
 import { openPaywall } from '@/features/pro/paywall';
 import { useUpdateProfile } from '@/features/profile/api';
-import { AVATARS, composeAvatar, parseAvatar, WARDROBE } from '@/features/rewards/api';
+import { AVATARS, composeAvatar, parseAvatar, useBadges, WARDROBE, wardrobeAllowed } from '@/features/rewards/api';
 import { fonts, palette } from '@/theme/tokens';
 
 /** AV1–AV3 avatar ve dolap. Topluluk ve partner görünümünde kullanılır. */
@@ -21,7 +21,8 @@ export default function AvatarScreen() {
   const cur = parseAvatar(profile.data?.avatar);
   const [base, setBase] = useState(cur.base);
   const [items, setItems] = useState<string[]>(cur.items);
-  const allowed = { partner: !!ent.data?.partner, pro: !!ent.data?.pro };
+  const badges = useBadges();
+  const allowed = wardrobeAllowed((badges.data ?? []).map((b) => b.badge), ent.data);
   const preview = composeAvatar(base, items, allowed);
 
   return (

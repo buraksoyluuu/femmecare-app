@@ -13,6 +13,7 @@ import { favoriteItemIds } from '@/features/log/favorites';
 import { SymptomTile } from '@/features/log/SymptomTile';
 import { MAX_FAVORITES, useUpdateProfile } from '@/features/profile/api';
 import { useCheckBadges } from '@/features/rewards/api';
+import { StreakSheet } from '@/features/rewards/StreakSheet';
 import { toISODate, type Mode } from '@/features/onboarding/model';
 import { fonts, palette, radius, spacing } from '@/theme/tokens';
 import type { DailyLog, FlowLevel } from '@/types/database';
@@ -42,6 +43,7 @@ function LogForm({ date, initial }: { date: string; initial: DailyLog | null }) 
   const periods = usePeriods(base.periodLength);
   const save = useSaveLog();
   const badges = useCheckBadges();
+  const [streakInfo, setStreakInfo] = useState<{ streak: number; badges: string[] } | null>(null);
   const mode = (profile.data?.mode ?? 'cycle') as Mode;
 
   const [flow, setFlow] = useState<FlowLevel | null>(initial?.flow ?? null);
@@ -88,8 +90,12 @@ function LogForm({ date, initial }: { date: string; initial: DailyLog | null }) 
       { date, flow, entries, note: note || null, bbt: num(bbt), weight: num(weight), water: water || null },
       {
         onSuccess: (r) => {
-          if (!r.queued) badges.mutate(undefined, { onSuccess: (b) => b.new.length && Alert.alert(t('rewards.newTitle'), b.new.map((x) => t(`rewards.badge.${x}`)).join(', ')) });
-          router.back();
+          if (r.queued) return router.back();
+          // LW2/M4: seri ilerlemesi ya da yeni aksesuar kutlaması; kapatınca geri döner.
+          badges.mutate(undefined, {
+            onSuccess: (b) => setStreakInfo({ streak: b.streak, badges: b.new }),
+            onError: () => router.back(),
+          });
         },
       },
     );
@@ -212,6 +218,16 @@ function LogForm({ date, initial }: { date: string; initial: DailyLog | null }) 
       <WarningSheet id={warn} onClose={() => setWarn(null)} />
       <SeveritySheet id={sevFor} value={sevFor ? entries[sevFor] ?? 0 : 0} onPick={pickSeverity} onClose={() => setSevFor(null)} />
       {editFavs && <FavoritesEditor mode={mode} initial={favorites} onClose={() => setEditFavs(false)} />}
+      {streakInfo && (
+        <StreakSheet
+          streak={streakInfo.streak}
+          newBadges={streakInfo.badges}
+          onClose={() => {
+            setStreakInfo(null);
+            router.back();
+          }}
+        />
+      )}
     </SafeAreaView>
   );
 }

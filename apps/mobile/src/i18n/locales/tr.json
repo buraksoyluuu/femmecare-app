@@ -73,7 +73,16 @@
     "createAccount": "Hesap oluştur",
     "disclaimer": "Tahminler bilgilendirme amaçlıdır; tıbbi tanı veya tedavi yerine geçmez.",
     "rangeWhy": "Döngülerin değişken olduğu için tek gün yerine aralık gösteriyoruz. Kayıt ekledikçe aralık daralır.",
-    "rangeWhyPcos": "PCOS'ta döngüler değişken olabildiği için tahmini aralık olarak gösteriyoruz. Kayıt ekledikçe daralır. ⚕️"
+    "rangeWhyPcos": "PCOS'ta döngüler değişken olabildiği için tahmini aralık olarak gösteriyoruz. Kayıt ekledikçe daralır. ⚕️",
+    "storyAll": "Tümü",
+    "streak": {
+      "days_one": "{{count}} günlük seri",
+      "days_other": "{{count}} günlük seri",
+      "nextToday_one": "Bugün de kaydedersen {{item}} çok yakın",
+      "nextToday_other": "{{count}} gün daha kaydedersen Luna {{item}} kazanır",
+      "nextTomorrow_one": "Yarın kayıt girersen Luna {{item}} kazanır",
+      "nextTomorrow_other": "{{count}} gün daha kaydedersen Luna {{item}} kazanır"
+    }
   },
   "legal": {
     "medicalDisclaimer": "FemmeCare tıbbi tanı veya tedavi sunmaz. Sağlığınla ilgili kararlar için doktoruna danış.",
@@ -638,8 +647,8 @@
       "body": "Reglin {{n}} gün sonra başlayabilir. Yanında ped/tampon olsun."
     },
     "periodToday": {
-      "title": "Bugün başladı mı?",
-      "body": "Reglin bugün başlayabilir. Başladıysa tek dokunuşla işaretle."
+      "title": "Bugün o gün mü? 🩸",
+      "body": "Başladıysa butona dokun, gerisini biz hallederiz. Başlamadıysa da sorun yok."
     },
     "fertileTomorrow": {
       "title": "Doğurgan günler 💜",
@@ -664,6 +673,22 @@
     "appointment": {
       "title": "Randevu hatırlatması 🗓️",
       "body": "{{title}} · {{time}}"
+    },
+    "pms": {
+      "title": "PMS dönemi yaklaşıyor 🌙",
+      "body": "Önümüzdeki günlerde kendine biraz daha nazik ol; Ağrı & Sakinleşme'de sana iyi gelecek öneriler var."
+    },
+    "late": {
+      "title": "Reglin birkaç gün gecikti",
+      "body": "Stres, uyku ve seyahat de döngüyü kaydırabilir. İstersen bugünü kaydet ya da test sonucunu ekle."
+    },
+    "streak": {
+      "title": "Serini sürdür 🔥",
+      "body": "Bugün henüz kayıt yok. Tek dokunuşla ruh halini ekle, Luna serini korusun."
+    },
+    "actions": {
+      "started": "🩸 Başladı, işaretle",
+      "notYet": "Henüz başlamadı"
     }
   },
   "content": {
@@ -950,11 +975,15 @@
     "wardrobe": "Dolap",
     "items": {
       "scarf": "Çift atkı",
-      "cape": "Yıldız pelerini"
+      "cape": "Yıldız pelerini",
+      "hoodie": "Kapüşonlu mont",
+      "crown": "Çiçek tacı"
     },
     "unlock": {
       "partner": "Partnerinle bağlanınca açılır",
-      "pro": "PRO ile açılır"
+      "pro": "PRO ile açılır",
+      "streak_3": "3 günlük kayıt serisiyle açılır",
+      "streak_7": "7 günlük kayıt serisiyle açılır"
     }
   },
   "donate": {
@@ -1012,6 +1041,13 @@
       "network": "Bağlantı yok. İnternetini kontrol et.",
       "auth": "Oturum bulunamadı. Uygulamayı yeniden aç.",
       "model_error": "Luna yanıt üretemedi, hakkın iade edildi. Tekrar dene."
+    },
+    "history": {
+      "title": "Sohbetler",
+      "empty": "Henüz sohbet yok.",
+      "untitled": "Sohbet",
+      "note": "Sohbetlerin yalnızca sende saklanır. Silmek için sohbete basılı tut.",
+      "new": "Yeni sohbet"
     }
   },
   "pro": {
@@ -1154,6 +1190,17 @@
       "logs_30": "30 gün kayıt gir",
       "cycles_3": "3 regl dönemi işaretle",
       "partner": "Partnerinle bağlan"
+    },
+    "streakSheet": {
+      "saved": "Bugün kaydedildi",
+      "next_one": "Yarın da kaydedersen Luna'nın {{item}} {{emoji}} açılıyor",
+      "next_other": "{{count}} gün daha kaydedersen Luna'nın {{item}} {{emoji}} açılıyor",
+      "unlockedTitle": "{{n}} günlük seri! 🔥",
+      "unlockedBody": "Her gün kayıt tuttun. Luna'ya {{item}} kazandırdın!",
+      "progress": "Seri {{n}}/{{total}}",
+      "rule": "Seri: her gün en az bir kayıt (ruh hali, belirti ya da regl).",
+      "wear": "Hemen tak",
+      "wardrobe": "Dolabı gör"
     }
   },
   "tools": {
@@ -1509,6 +1556,102 @@
       "limit": "Bu ayki soru hakkını kullandın.",
       "pii": "Telefon, e-posta gibi kişisel bilgileri kaldır.",
       "account_required": "Önce hesap oluştur."
+    }
+  },
+  "notifSettings": {
+    "title": "Bildirimler",
+    "open": "Bildirim türleri ve gizlilik",
+    "intro": "Sana ne zaman, nasıl seslenelim? Her türü ayrı ayrı açıp kapatabilirsin.",
+    "off": "Bildirimler kapalı. Profil'den açabilirsin.",
+    "group": {
+      "cycle": "Döngü",
+      "pregnancy": "Gebelik",
+      "peri": "Perimenopoz",
+      "streak": "Seri",
+      "privacy": "Gizlilik"
+    },
+    "type": {
+      "periodSoon": {
+        "title": "Regl yaklaşıyor",
+        "sub": "Seçtiğin saatte, seçtiğin gün kadar önce"
+      },
+      "periodToday": {
+        "title": "Regl başladı mı?",
+        "sub": "Tahmin günü sabah 09:00, tek dokunuşla işaretle"
+      },
+      "late": {
+        "title": "Gecikme",
+        "sub": "Tahminden 3 gün sonra, sakin bir dille"
+      },
+      "pms": {
+        "title": "PMS dönemi ipuçları",
+        "sub": "Reglden 5 gün önce"
+      },
+      "fertile": {
+        "title": "Doğurgan günler",
+        "sub": "Kilit ekranında her zaman gizli gelir"
+      },
+      "pregnancyWeek": {
+        "title": "Haftalık gebelik özeti",
+        "sub": "Her pazartesi 09:00"
+      },
+      "periCheckin": {
+        "title": "Günlük kontrol",
+        "sub": "Sıcak basması ve uyku kaydı hatırlatması"
+      },
+      "streak": {
+        "title": "Seri hatırlatması",
+        "sub": "20:30, yalnızca o gün kayıt yoksa"
+      }
+    },
+    "private": {
+      "title": "Kilit ekranında içeriği gizle",
+      "sub": "\"FemmeCare'den yeni bir hatırlatma\" olarak görünür"
+    },
+    "cap": "Günde en fazla {{n}} bildirim alırsın. Randevu hatırlatıcıları bu sınıra dahil değildir."
+  },
+  "myData": {
+    "title": "Verilerim",
+    "heading": "Verinin üzerinde tam kontrol",
+    "sub": "Ne topladığımızı gör, indir ya da sil.",
+    "noThirdParty": "Üçüncü taraflarla paylaşılmaz; reklam ağlarına veri satılmaz.",
+    "records_one": "{{count}} kayıt",
+    "records_other": "{{count}} kayıt",
+    "cat": {
+      "cycle": {
+        "title": "Döngü & belirti kayıtları",
+        "sub": "Regl tarihleri, günlük kayıtlar, ağrı ve ruh hali"
+      },
+      "tools": {
+        "title": "Gebelik & perimenopoz araçları",
+        "sub": "Randevular, tekme/kasılma ve sıcak basması kayıtları"
+      },
+      "luna": {
+        "title": "Luna sohbet geçmişi",
+        "sub": "Yapay zekâ ile yaptığın konuşmalar"
+      },
+      "library": {
+        "title": "Okuma geçmişi",
+        "sub": "Kaydettiğin ve okuduğun makaleler, izlenen hikayeler"
+      }
+    },
+    "deleteCat": "Bu kategoriyi sil",
+    "deleteTitle": "{{cat}} silinsin mi?",
+    "deleteBody": "Bu işlem geri alınamaz ve tahminlerini etkileyebilir.",
+    "delete": "Sil",
+    "partnerTitle": "Partner paylaşımları",
+    "partnerSub": "Eşinle yalnızca izin verdiğin kadarı paylaşılır.",
+    "partnerManage": "Paylaşımı yönet",
+    "retentionTitle": "Saklama süresi",
+    "retention": "Verilerin hesabın aktif olduğu sürece saklanır. Hesabını sildiğinde 30 gün içinde tamamen silinir.",
+    "export": "Tüm verilerimi indir (JSON)",
+    "deleteAccount": "Hesabımı ve verilerimi sil",
+    "n3": {
+      "title": "Hesabını silmek üzeresin",
+      "body": "Bu işlem geri alınamaz. 30 gün içinde tüm verilerin kalıcı olarak silinir.",
+      "points": "• PRO aboneliğin varsa önce mağazadan iptal etmelisin\n• Partnerin de erişimini kaybeder\n• Sohbet ve rapor geçmişin silinir",
+      "understood": "Ne olacağını anladım ve hesabımı silmek istiyorum.",
+      "confirm": "Kalıcı olarak sil"
     }
   }
 }

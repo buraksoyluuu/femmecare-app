@@ -14,7 +14,8 @@ import { useLog, useLogs, usePeriods, useProfile, useSaveLog, useSavePeriods } f
 import { cycleStats, effectiveSettings } from '@/features/cycle/calendar';
 import { PregnancyTestSheet } from '@/features/insights/PregnancyTest';
 import { InsightCard } from '@/features/insights/InsightCard';
-import { insightsFor } from '@/features/insights/model';
+import { insightsFor, streak as streakOf } from '@/features/insights/model';
+import { nextStreakGoal } from '@/features/rewards/api';
 import { partnerSummary, usePartner } from '@/features/partner/api';
 import { useEntitlements, useIsAccount, useSetting } from '@/features/platform/api';
 import { maybeOpenProactivePaywall } from '@/features/pro/paywall';
@@ -84,6 +85,9 @@ export default function Today() {
     pregnancyLmp: profile.data?.pregnancy_lmp,
   });
   const pSum = partnerSummary(partner.data);
+  const streakDays = streakOf(recentLogs.data ?? [], today) || streakOf(recentLogs.data ?? [], addDays(today, -1));
+  const loggedToday = (recentLogs.data ?? []).some((l) => l.log_date === todayIso);
+  const streakGoal = nextStreakGoal(streakDays);
 
   const toggleQuick = (id: string) => {
     const l = todayLog.data;
@@ -145,6 +149,15 @@ export default function Today() {
         {/* Story şeridi — yalnızca yayınlanmış içerik varsa */}
         {stories.data && stories.data.length > 0 && (
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.stories}>
+            {/* LB1: şeridin başında sabit "Tümü" → makale kütüphanesi */}
+            <Pressable accessibilityRole="button" style={styles.story} onPress={() => router.push('/articles')}>
+              <View style={[styles.storyRing, styles.storyRingRead]}>
+                <View style={[styles.storyInner, { backgroundColor: palette.ink100 }]}>
+                  <Text style={styles.storyEmoji}>📚</Text>
+                </View>
+              </View>
+              <Text style={styles.storyLabel}>{t('today.storyAll')}</Text>
+            </Pressable>
             {groupStories(stories.data, views.data ?? new Set()).map((g) => {
               const meta = STORY_TOPICS.find((x) => x.id === g.topic);
               return (
@@ -167,6 +180,20 @@ export default function Today() {
               );
             })}
           </ScrollView>
+        )}
+
+        {/* LW1 seri bandı */}
+        {streakDays > 0 && streakGoal && (
+          <Pressable accessibilityRole="button" onPress={() => router.push('/rewards')} style={styles.streakBand}>
+            <Text style={styles.streakText}>
+              🔥 {t('today.streak.days', { count: streakDays })} ·{' '}
+              {t(loggedToday ? 'today.streak.nextTomorrow' : 'today.streak.nextToday', {
+                count: streakGoal.days - streakDays,
+                item: t(`avatar.items.${streakGoal.item}`),
+              })}
+            </Text>
+            <Text style={styles.streakCount}>{streakDays}/{streakGoal.days}</Text>
+          </Pressable>
         )}
 
         <HeroCard hero={hero} fmt={fmt} onMarkPeriod={markPeriodToday} marking={savePeriods.isPending} onTest={() => setTestOpen(true)} />
@@ -362,6 +389,9 @@ function HeroCard({ hero, fmt, onMarkPeriod, marking, onTest }: { hero: Hero; fm
 }
 
 const styles = StyleSheet.create({
+  streakBand: { flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: '#FFF3D6', borderRadius: 14, paddingHorizontal: 12, paddingVertical: 10 },
+  streakText: { flex: 1, fontFamily: fonts.semibold, fontSize: 12, color: palette.ink800 },
+  streakCount: { fontFamily: fonts.extrabold, fontSize: 12, color: '#C8901A' },
   testLink: { marginTop: 8, alignSelf: 'flex-start', backgroundColor: 'rgba(255,255,255,0.22)', paddingHorizontal: 12, paddingVertical: 6, borderRadius: 12 },
   testLinkText: { fontFamily: fonts.bold, fontSize: 12, color: palette.white },
   rangeWhy: { fontFamily: fonts.medium, fontSize: 11, lineHeight: 16, color: palette.ink500, paddingHorizontal: 6 },

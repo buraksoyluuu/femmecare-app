@@ -205,6 +205,9 @@ export default function ProfileScreen() {
                   </View>
                 </>
               )}
+              <Pressable accessibilityRole="link" onPress={() => router.push('/settings/notifications')}>
+                <Text style={styles.linkRow}>{t('notifSettings.open')} ›</Text>
+              </Pressable>
             </>
           )}
         </Section>
@@ -224,6 +227,7 @@ export default function ProfileScreen() {
         </Section>
 
         <Section title={t('profile.account')}>
+          <Row label={`🛡️ ${t('myData.title')}`} onPress={() => router.push('/settings/data')} />
           {!guest && <Row label={t('profile.signOut')} onPress={() => setConfirmSignOut(true)} />}
           <Row label={t('profile.delete')} danger onPress={() => setConfirmDelete(true)} />
         </Section>
@@ -359,6 +363,7 @@ function Row({ label, onPress, danger }: { label: string; onPress: () => void; d
 }
 
 const styles = StyleSheet.create({
+  linkRow: { fontFamily: fonts.bold, fontSize: 13, color: palette.violet600, paddingVertical: 6 },
   screen: { flex: 1, backgroundColor: palette.sand },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: palette.sand },
   body: { padding: 15, gap: 14, paddingBottom: 40 },

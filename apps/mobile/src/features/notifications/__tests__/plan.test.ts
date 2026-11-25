@@ -13,6 +13,7 @@ const base: PlanInput = {
   settings: { cycleLength: 28, periodLength: 5, regularity: 'regular' },
   pregnancyLmp: null,
   now,
+  muted: ['streak'],
 };
 
 describe('bildirim planı', () => {
@@ -22,14 +23,15 @@ describe('bildirim planı', () => {
 
   it('regl 2 gün önce sabah 09:00 ve regl günü', () => {
     const plan = planNotifications(base);
-    expect(plan[0]).toMatchObject({ id: 'period-2026-11-11', key: 'periodSoon', params: { n: 2 } });
-    expect(plan[0].at).toEqual(new Date(2026, 10, 9, 9, 0));
+    const soon = plan.find((n) => n.key === 'periodSoon')!;
+    expect(soon).toMatchObject({ id: 'period-2026-11-11', params: { n: 2 } });
+    expect(soon.at).toEqual(new Date(2026, 10, 9, 9, 0));
     expect(plan.find((n) => n.key === 'periodToday')?.at).toEqual(new Date(2026, 10, 11, 9, 0));
   });
 
   it('akşam seçilince 20:00', () => {
     const plan = planNotifications({ ...base, slot: 'evening' });
-    expect(plan[0].at.getHours()).toBe(20);
+    expect(plan.find((n) => n.key === 'periodSoon')!.at.getHours()).toBe(20);
   });
 
   it('hamile kalmak modunda doğurgan pencere ve yumurtlama da var', () => {
@@ -65,6 +67,42 @@ describe('bildirim planı', () => {
     expect(planNotifications({ ...base, mode: 'perimenopause' })).toHaveLength(14);
   });
 
+  it('PMS ve gecikme bildirimleri planlanır', () => {
+    const keys = planNotifications(base).map((n) => n.key);
+    expect(keys).toEqual(expect.arrayContaining(['pms', 'late']));
+  });
+
+  it('NT5: kapatılan tür planlanmaz', () => {
+    const keys = planNotifications({ ...base, muted: ['streak', 'periodSoon', 'pms'] }).map((n) => n.key);
+    expect(keys).not.toContain('periodSoon');
+    expect(keys).not.toContain('pms');
+  });
+
+  it('NT3: gizli modda hepsi gizli; doğurgan günler her zaman gizli', () => {
+    expect(planNotifications({ ...base, private: true }).every((n) => n.private)).toBe(true);
+    const ttc = planNotifications({ ...base, mode: 'ttc' });
+    expect(ttc.filter((n) => n.key === 'fertileTomorrow').every((n) => n.private)).toBe(true);
+    expect(ttc.find((n) => n.key === 'periodSoon')?.private).toBe(false);
+  });
+
+  it('NT4: regl günü eylemli kategoriyle gelir', () => {
+    expect(planNotifications(base).find((n) => n.key === 'periodToday')?.category).toBe('periodStart');
+  });
+
+  it('LW5: seri hatırlatması 20:30, bugün kayıt varsa yarından', () => {
+    const s1 = planNotifications({ ...base, muted: [] }).filter((n) => n.key === 'streak');
+    expect(s1[0].at).toEqual(new Date(2026, 9, 17, 20, 30));
+    const s2 = planNotifications({ ...base, muted: [], loggedToday: true }).filter((n) => n.key === 'streak');
+    expect(s2[0].at).toEqual(new Date(2026, 9, 18, 20, 30));
+  });
+
+  it('günde en fazla 3 bildirim (randevu hariç)', () => {
+    const plan = planNotifications({ ...base, mode: 'ttc', muted: [] });
+    const per = new Map<string, number>();
+    plan.forEach((n) => per.set(n.at.toDateString(), (per.get(n.at.toDateString()) ?? 0) + 1));
+    expect(Math.max(...per.values())).toBeLessThanOrEqual(3);
+  });
+
   it('kimlikler tekil (yeniden planlamada çakışma olmaz)', () => {
     const ids = planNotifications({ ...base, mode: 'ttc' }).map((n) => n.id);
     expect(new Set(ids).size).toBe(ids.length);
@@ -73,7 +111,7 @@ describe('bildirim planı', () => {
   it('tüm bildirim metinleri her iki dilde var', () => {
     const get = (o: unknown, p: string) => p.split('.').reduce<unknown>((x, k) => (x as Record<string, unknown>)?.[k], o);
     const keys = new Set(
-      [base, { ...base, mode: 'ttc' as const }, { ...base, periods: [] }, { ...base, mode: 'pregnancy' as const, pregnancyLmp: '2026-09-01' }, { ...base, mode: 'perimenopause' as const }]
+      [{ ...base, muted: [] }, { ...base, mode: 'ttc' as const }, { ...base, periods: [] }, { ...base, mode: 'pregnancy' as const, pregnancyLmp: '2026-09-01' }, { ...base, mode: 'perimenopause' as const }]
         .flatMap((i) => planNotifications(i))
         .map((n) => n.key),
     );

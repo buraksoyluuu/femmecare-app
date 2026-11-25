@@ -76,7 +76,7 @@ Deno.serve(async (req) => {
   if (!u.user) return json(401, { code: 'auth' });
   const uid = u.user.id;
 
-  let body: { message?: string; locale?: string };
+  let body: { message?: string; locale?: string; thread_id?: string };
   try {
     body = await req.json();
   } catch {
@@ -85,12 +85,14 @@ Deno.serve(async (req) => {
   const message = (body.message ?? '').trim();
   const locale = body.locale === 'en' ? 'en' : 'tr';
   if (!message) return json(422, { code: 'empty' });
+  // L7: sohbet kimliği (istemci üretir). Geçersizse null = eski tek sohbet.
+  const thread = /^[0-9a-f-]{36}$/i.test(body.thread_id ?? '') ? body.thread_id! : null;
 
   // Güvenlik yanıtı limitten bağımsızdır (PO Kararı 2).
   if (isCrisis(message)) {
     await admin.from('luna_messages').insert([
-      { user_id: uid, role: 'user', content: message, safety: true },
-      { user_id: uid, role: 'assistant', content: SAFETY_REPLY[locale], safety: true },
+      { user_id: uid, role: 'user', content: message, safety: true, thread_id: thread },
+      { user_id: uid, role: 'assistant', content: SAFETY_REPLY[locale], safety: true, thread_id: thread },
     ]);
     return json(200, { reply: SAFETY_REPLY[locale], safety: true });
   }
@@ -107,7 +109,10 @@ Deno.serve(async (req) => {
 
   const [{ data: profile }, { data: history }] = await Promise.all([
     admin.from('profiles').select('mode, display_name, avg_cycle_length, avg_period_length, regularity, pregnancy_lmp').eq('id', uid).maybeSingle(),
-    admin.from('luna_messages').select('role, content').eq('user_id', uid).eq('safety', false).order('id', { ascending: false }).limit(10),
+    (thread
+      ? admin.from('luna_messages').select('role, content').eq('user_id', uid).eq('thread_id', thread)
+      : admin.from('luna_messages').select('role, content').eq('user_id', uid).is('thread_id', null)
+    ).eq('safety', false).order('id', { ascending: false }).limit(10),
   ]);
   const mode = profile?.mode ?? 'cycle';
   const extra = [
@@ -125,8 +130,8 @@ Deno.serve(async (req) => {
   }
 
   await admin.from('luna_messages').insert([
-    { user_id: uid, role: 'user', content: message },
-    { user_id: uid, role: 'assistant', content: reply },
+    { user_id: uid, role: 'user', content: message, thread_id: thread },
+    { user_id: uid, role: 'assistant', content: reply, thread_id: thread },
   ]);
   return json(200, { reply });
 });

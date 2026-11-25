@@ -6,13 +6,15 @@ import { useToolList } from '@/features/tools/api';
 import { useTranslation } from 'react-i18next';
 import { Platform } from 'react-native';
 
-import { usePeriods, useProfile } from '@/features/cycle/api';
+import { useLog, usePeriods, useProfile, useSavePeriods } from '@/features/cycle/api';
+import { toISODate } from '@/features/onboarding/model';
 import type { Mode } from '@/features/onboarding/model';
 import { useAuth } from '@/providers/AuthProvider';
 
 import { planNotifications } from './plan';
 
 const CATEGORY = 'femmecare-discreet';
+const PERIOD_CATEGORY = 'femmecare-period-start';
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({ shouldShowBanner: true, shouldShowList: true, shouldPlaySound: false, shouldSetBadge: false }),
@@ -31,17 +33,29 @@ function Sync() {
   const p = profile.data;
   const periods = usePeriods(p?.avg_period_length ?? 5);
   const appts = useToolList('appointments', { ascending: true });
+  const todayIso = toISODate(new Date());
+  const todayLog = useLog(todayIso);
+  const savePeriods = useSavePeriods();
 
-  // Bildirime dokununca ilgili ekran (NT10 deeplink).
+  // Bildirime dokununca ilgili ekran (NT10 deeplink); NT4 "Başladı" eylemi regli bugünden işaretler.
   useEffect(() => {
     const sub = Notifications.addNotificationResponseReceivedListener((r) => {
+      const action = r.actionIdentifier;
+      if (action === 'period-started') {
+        const d = toISODate(new Date());
+        savePeriods.mutate({ from: d, to: d, periods: [{ start: d, end: d }] });
+        return;
+      }
+      if (action === 'period-not-yet') return;
       const link = r.notification.request.content.data?.deeplink;
       if (typeof link === 'string') router.push(link as never);
     });
     return () => sub.remove();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const signature = JSON.stringify([p?.notif_enabled, p?.notif_slot, p?.notif_lead_days, p?.mode, p?.pregnancy_lmp, p?.avg_cycle_length, p?.regularity, periods.data, appts.data?.map((a) => [a.id, a.starts_at, a.title, a.remind_min]), t('notif.lockPlaceholder')]);
+  const loggedToday = !!todayLog.data;
+  const signature = JSON.stringify([loggedToday, p?.notif_private, p?.notif_muted, p?.notif_enabled, p?.notif_slot, p?.notif_lead_days, p?.mode, p?.pregnancy_lmp, p?.avg_cycle_length, p?.regularity, periods.data, appts.data?.map((a) => [a.id, a.starts_at, a.title, a.remind_min]), t('notif.lockPlaceholder')]);
 
   useEffect(() => {
     if (!p || !periods.data) return;
@@ -57,21 +71,29 @@ function Sync() {
         pregnancyLmp: p.pregnancy_lmp,
         now: new Date(),
         appointments: appts.data ?? [],
+        muted: p.notif_muted ?? [],
+        private: p.notif_private ?? false,
+        loggedToday,
       });
       if (Platform.OS === 'ios') {
         // Kilit ekranında önizleme gizliyse sağlık bilgisi yerine nötr metin görünür.
         await Notifications.setNotificationCategoryAsync(CATEGORY, [], { previewPlaceholder: t('notif.lockPlaceholder') }).catch(() => {});
       }
+      await Notifications.setNotificationCategoryAsync(PERIOD_CATEGORY, [
+        { identifier: 'period-started', buttonTitle: t('notif.actions.started'), options: { opensAppToForeground: false } },
+        { identifier: 'period-not-yet', buttonTitle: t('notif.actions.notYet'), options: { opensAppToForeground: false } },
+      ]).catch(() => {});
       await Notifications.cancelAllScheduledNotificationsAsync();
       if (cancelled) return;
       for (const n of plan) {
         await Notifications.scheduleNotificationAsync({
           identifier: n.id,
           content: {
-            title: t(`notif.${n.key}.title`, n.params ?? {}),
-            body: t(`notif.${n.key}.body`, n.params ?? {}),
+            // NT3 gizli mod: kilit ekranında sağlık bilgisi görünmez.
+            title: n.private ? 'FemmeCare' : t(`notif.${n.key}.title`, n.params ?? {}),
+            body: n.private ? t('notif.lockPlaceholder') : t(`notif.${n.key}.body`, n.params ?? {}),
             data: { deeplink: n.deeplink },
-            categoryIdentifier: CATEGORY,
+            categoryIdentifier: n.category === 'periodStart' ? PERIOD_CATEGORY : CATEGORY,
           },
           trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: n.at },
         });

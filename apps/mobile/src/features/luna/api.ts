@@ -6,17 +6,45 @@ import type { LunaMessage, LunaPrompt, LunaQuota, TrackingMode } from '@/types/d
 
 export const lk = {
   messages: ['luna', 'messages'] as const,
+  thread: (id: string | null) => ['luna', 'messages', id ?? 'legacy'] as const,
+  threads: ['luna', 'messages', 'threads'] as const,
   quota: ['luna', 'quota'] as const,
   prompts: (locale: string, mode: string) => ['luna', 'prompts', locale, mode] as const,
 };
 
-export function useLunaMessages() {
+/** Seçili sohbetin mesajları (thread null = eski tek sohbet). */
+export function useLunaMessages(thread: string | null) {
   return useQuery({
-    queryKey: lk.messages,
+    queryKey: lk.thread(thread),
     queryFn: async (): Promise<LunaMessage[]> => {
-      const { data, error } = await supabase.from('luna_messages').select('*').order('id', { ascending: false }).limit(60);
+      let q = supabase.from('luna_messages').select('*');
+      q = thread ? q.eq('thread_id', thread) : q.is('thread_id', null);
+      const { data, error } = await q.order('id', { ascending: false }).limit(60);
       if (error) throw error;
       return (data ?? []).reverse();
+    },
+  });
+}
+
+export type LunaThread = { id: string | null; title: string; preview: string; at: string };
+
+/** L7 sohbet listesi: her sohbetin ilk sorusu başlık, son yanıtı önizleme. */
+export function useLunaThreads() {
+  return useQuery({
+    queryKey: lk.threads,
+    queryFn: async (): Promise<LunaThread[]> => {
+      const { data, error } = await supabase.from('luna_messages').select('thread_id, role, content, created_at').order('id', { ascending: true }).limit(1000);
+      if (error) throw error;
+      const map = new Map<string, LunaThread>();
+      for (const m of (data ?? []) as { thread_id: string | null; role: string; content: string; created_at: string }[]) {
+        const k = m.thread_id ?? 'legacy';
+        const cur = map.get(k) ?? { id: m.thread_id, title: '', preview: '', at: m.created_at };
+        if (!cur.title && m.role === 'user') cur.title = m.content.slice(0, 60);
+        if (m.role === 'assistant') cur.preview = m.content.slice(0, 80);
+        cur.at = m.created_at;
+        map.set(k, cur);
+      }
+      return [...map.values()].sort((a, b) => b.at.localeCompare(a.at));
     },
   });
 }
@@ -50,7 +78,7 @@ export type LunaReply = { reply: string; safety?: boolean };
 export function useAskLuna() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: async (v: { message: string; locale: 'tr' | 'en' }): Promise<LunaReply> => {
+    mutationFn: async (v: { message: string; locale: 'tr' | 'en'; thread_id: string | null }): Promise<LunaReply> => {
       const { data, error } = await supabase.functions.invoke<LunaReply>('luna-chat', { body: v });
       if (error) {
         let code: LunaError = 'network';
@@ -84,12 +112,15 @@ export function useClaimBonus() {
   });
 }
 
+/** Tek sohbeti siler (L7 kaydırıp sil / çöp kutusu). */
 export function useClearLuna() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: async () => {
+    mutationFn: async (thread: string | null) => {
       const { data: s } = await supabase.auth.getSession();
-      const { error } = await supabase.from('luna_messages').delete().eq('user_id', s.session!.user.id);
+      let q = supabase.from('luna_messages').delete().eq('user_id', s.session!.user.id);
+      q = thread ? q.eq('thread_id', thread) : q.is('thread_id', null);
+      const { error } = await q;
       if (error) throw error;
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: lk.messages }),

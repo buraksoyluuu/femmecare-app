@@ -73,7 +73,16 @@
     "createAccount": "Create account",
     "disclaimer": "Predictions are for information only and do not replace medical diagnosis or treatment.",
     "rangeWhy": "Your cycles vary, so we show a range instead of a single day. It narrows as you log more.",
-    "rangeWhyPcos": "With PCOS, cycles can vary, so we show an estimated range. It narrows as you log more. ⚕️"
+    "rangeWhyPcos": "With PCOS, cycles can vary, so we show an estimated range. It narrows as you log more. ⚕️",
+    "storyAll": "All",
+    "streak": {
+      "days_one": "{{count}}-day streak",
+      "days_other": "{{count}}-day streak",
+      "nextToday_one": "Log today too and the {{item}} is almost yours",
+      "nextToday_other": "Log {{count}} more days and Luna earns the {{item}}",
+      "nextTomorrow_one": "Log tomorrow and Luna earns the {{item}}",
+      "nextTomorrow_other": "Log {{count}} more days and Luna earns the {{item}}"
+    }
   },
   "legal": {
     "medicalDisclaimer": "FemmeCare does not provide medical diagnosis or treatment. Consult your doctor for health decisions.",
@@ -638,8 +647,8 @@
       "body": "Your period may start in {{n}} days. Keep a pad or tampon handy."
     },
     "periodToday": {
-      "title": "Did it start today?",
-      "body": "Your period may start today. Mark it in one tap if it did."
+      "title": "Is today the day? 🩸",
+      "body": "If it started, tap the button and we'll handle the rest. If not, no worries."
     },
     "fertileTomorrow": {
       "title": "Fertile days 💜",
@@ -664,6 +673,22 @@
     "appointment": {
       "title": "Appointment reminder 🗓️",
       "body": "{{title}} · {{time}}"
+    },
+    "pms": {
+      "title": "PMS days are coming 🌙",
+      "body": "Be a little gentler with yourself in the coming days; Relief has tips that may help."
+    },
+    "late": {
+      "title": "Your period is a few days late",
+      "body": "Stress, sleep and travel can shift your cycle. Log today or add a test result if you like."
+    },
+    "streak": {
+      "title": "Keep your streak 🔥",
+      "body": "No log yet today. Add your mood with one tap and keep Luna's streak going."
+    },
+    "actions": {
+      "started": "🩸 Started, mark it",
+      "notYet": "Not yet"
     }
   },
   "content": {
@@ -950,11 +975,15 @@
     "wardrobe": "Wardrobe",
     "items": {
       "scarf": "Couple scarf",
-      "cape": "Star cape"
+      "cape": "Star cape",
+      "hoodie": "Hoodie",
+      "crown": "Flower crown"
     },
     "unlock": {
       "partner": "Unlocks when you connect with your partner",
-      "pro": "Unlocks with PRO"
+      "pro": "Unlocks with PRO",
+      "streak_3": "Unlocks with a 3-day logging streak",
+      "streak_7": "Unlocks with a 7-day logging streak"
     }
   },
   "donate": {
@@ -1012,6 +1041,13 @@
       "network": "No connection. Check your internet.",
       "auth": "Session not found. Reopen the app.",
       "model_error": "Luna couldn't answer; your question was refunded. Try again."
+    },
+    "history": {
+      "title": "Chats",
+      "empty": "No chats yet.",
+      "untitled": "Chat",
+      "note": "Your chats are stored only for you. Long-press a chat to delete it.",
+      "new": "New chat"
     }
   },
   "pro": {
@@ -1154,6 +1190,17 @@
       "logs_30": "Log on 30 days",
       "cycles_3": "Mark 3 periods",
       "partner": "Connect with your partner"
+    },
+    "streakSheet": {
+      "saved": "Logged for today",
+      "next_one": "Log tomorrow too and Luna's {{item}} {{emoji}} unlocks",
+      "next_other": "Log {{count}} more days and Luna's {{item}} {{emoji}} unlocks",
+      "unlockedTitle": "{{n}}-day streak! 🔥",
+      "unlockedBody": "You've logged every day. Luna earned the {{item}}!",
+      "progress": "Streak {{n}}/{{total}}",
+      "rule": "Streak: at least one log a day (mood, symptom or period).",
+      "wear": "Wear it now",
+      "wardrobe": "See wardrobe"
     }
   },
   "tools": {
@@ -1509,6 +1556,102 @@
       "limit": "You've used this month's questions.",
       "pii": "Please remove personal details like phone numbers or emails.",
       "account_required": "Create an account first."
+    }
+  },
+  "notifSettings": {
+    "title": "Notifications",
+    "open": "Notification types and privacy",
+    "intro": "When and how should we reach you? Turn each type on or off.",
+    "off": "Notifications are off. You can turn them on in Profile.",
+    "group": {
+      "cycle": "Cycle",
+      "pregnancy": "Pregnancy",
+      "peri": "Perimenopause",
+      "streak": "Streak",
+      "privacy": "Privacy"
+    },
+    "type": {
+      "periodSoon": {
+        "title": "Period coming",
+        "sub": "At your chosen time, the days before you picked"
+      },
+      "periodToday": {
+        "title": "Did your period start?",
+        "sub": "Prediction day at 09:00 — mark it with one tap"
+      },
+      "late": {
+        "title": "Late period",
+        "sub": "3 days after the prediction, gently worded"
+      },
+      "pms": {
+        "title": "PMS tips",
+        "sub": "5 days before your period"
+      },
+      "fertile": {
+        "title": "Fertile days",
+        "sub": "Always hidden on the lock screen"
+      },
+      "pregnancyWeek": {
+        "title": "Weekly pregnancy update",
+        "sub": "Every Monday at 09:00"
+      },
+      "periCheckin": {
+        "title": "Daily check-in",
+        "sub": "Reminder to log hot flashes and sleep"
+      },
+      "streak": {
+        "title": "Streak reminder",
+        "sub": "20:30, only if you haven't logged that day"
+      }
+    },
+    "private": {
+      "title": "Hide content on the lock screen",
+      "sub": "Shows as \"A new reminder from FemmeCare\""
+    },
+    "cap": "You'll get at most {{n}} notifications a day. Appointment reminders don't count."
+  },
+  "myData": {
+    "title": "My data",
+    "heading": "Full control over your data",
+    "sub": "See what we collect, download or delete it.",
+    "noThirdParty": "Never shared with third parties; no data sold to ad networks.",
+    "records_one": "{{count}} record",
+    "records_other": "{{count}} records",
+    "cat": {
+      "cycle": {
+        "title": "Cycle & symptom logs",
+        "sub": "Period dates, daily logs, pain and mood"
+      },
+      "tools": {
+        "title": "Pregnancy & perimenopause tools",
+        "sub": "Appointments, kicks/contractions and hot-flash logs"
+      },
+      "luna": {
+        "title": "Luna chat history",
+        "sub": "Your conversations with the AI"
+      },
+      "library": {
+        "title": "Reading history",
+        "sub": "Saved and read articles, viewed stories"
+      }
+    },
+    "deleteCat": "Delete this category",
+    "deleteTitle": "Delete {{cat}}?",
+    "deleteBody": "This can't be undone and may affect your predictions.",
+    "delete": "Delete",
+    "partnerTitle": "Partner sharing",
+    "partnerSub": "Only what you allow is shared with your partner.",
+    "partnerManage": "Manage sharing",
+    "retentionTitle": "Retention",
+    "retention": "Your data is kept while your account is active. When you delete your account it's fully erased within 30 days.",
+    "export": "Download all my data (JSON)",
+    "deleteAccount": "Delete my account and data",
+    "n3": {
+      "title": "You're about to delete your account",
+      "body": "This can't be undone. All your data will be permanently deleted within 30 days.",
+      "points": "• If you have PRO, cancel it in the store first\n• Your partner also loses access\n• Your chat and report history is deleted",
+      "understood": "I understand what will happen and want to delete my account.",
+      "confirm": "Delete permanently"
     }
   }
 }

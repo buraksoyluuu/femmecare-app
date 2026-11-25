@@ -119,7 +119,7 @@ export type CommunityStatus = {
   muted_until: string | null; banned: boolean;
   sanctions: { id: string; level: number; reason: string; created_at: string; expires_at: string | null; appeal_status: string; seen_at: string | null }[];
 };
-export type LunaMessage = { id: number; user_id: string; role: 'user' | 'assistant'; content: string; safety: boolean; created_at: string };
+export type LunaMessage = { id: number; user_id: string; role: 'user' | 'assistant'; content: string; safety: boolean; created_at: string; thread_id: string | null };
 export type LunaPrompt = { id: string; locale: 'tr' | 'en'; modes: TrackingMode[]; text: string; sort: number; active: boolean };
 export type LunaQuota = { pro: boolean; limit: number | null; used: number; bonus_available: boolean; max_chars: number };
 export type Entitlements = { pro: boolean; own: boolean; expires_at: string | null; partner: boolean };

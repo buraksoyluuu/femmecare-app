@@ -27,7 +27,8 @@ export function PurchasesSync() {
   useEffect(() => {
     if (!avatar || pro === undefined) return;
     const p = parseAvatar(avatar);
-    const allowed = composeAvatar(p.base, p.items, { pro: !!pro, partner: !!partner });
+    // Seri ödülleri kalıcıdır; yalnızca PRO/partner öğeleri yetki bitince çıkarılır.
+    const allowed = composeAvatar(p.base, p.items, { pro: !!pro, partner: !!partner, streak_3: true, streak_7: true });
     if (allowed !== avatar) mutate({ avatar: allowed });
   }, [avatar, pro, partner, mutate]);
 

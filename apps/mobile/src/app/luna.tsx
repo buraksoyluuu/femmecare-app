@@ -1,13 +1,14 @@
 import { Feather } from '@expo/vector-icons';
+import * as Crypto from 'expo-crypto';
 import { router } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Alert, FlatList, KeyboardAvoidingView, Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, Alert, FlatList, KeyboardAvoidingView, Modal, Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Luna } from '@/components/fc/Luna';
 import { useProfile } from '@/features/cycle/api';
-import { remaining, useAskLuna, useClearLuna, useLunaMessages, useLunaPrompts, useLunaQuota } from '@/features/luna/api';
+import { remaining, useAskLuna, useClearLuna, useLunaMessages, useLunaPrompts, useLunaQuota, useLunaThreads } from '@/features/luna/api';
 import { openPaywall } from '@/features/pro/paywall';
 import { fonts, palette } from '@/theme/tokens';
 import type { TrackingMode } from '@/types/database';
@@ -18,7 +19,10 @@ export default function LunaScreen() {
   const locale = i18n.language === 'tr' ? 'tr' : 'en';
   const profile = useProfile();
   const mode = (profile.data?.mode ?? 'cycle') as TrackingMode;
-  const messages = useLunaMessages();
+  const [thread, setThread] = useState<string | null>(() => Crypto.randomUUID());
+  const [historyOpen, setHistoryOpen] = useState(false);
+  const threads = useLunaThreads();
+  const messages = useLunaMessages(thread);
   const quota = useLunaQuota();
   const prompts = useLunaPrompts(locale, mode);
   const ask = useAskLuna();
@@ -44,7 +48,7 @@ export default function LunaScreen() {
     setPending(m);
     setText('');
     ask.mutate(
-      { message: m, locale },
+      { message: m, locale, thread_id: thread },
       {
         onSettled: () => setPending(null),
         onError: (e) => {
@@ -72,19 +76,24 @@ export default function LunaScreen() {
             <Luna size={28} />
             <Text style={styles.title}>Luna</Text>
           </View>
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={t('luna.clear')}
-            hitSlop={12}
-            onPress={() =>
-              Alert.alert(t('luna.clear'), t('luna.clearBody'), [
-                { text: t('common.cancel'), style: 'cancel' },
-                { text: t('luna.clear'), style: 'destructive', onPress: () => clear.mutate() },
-              ])
-            }
-          >
-            <Feather name="trash-2" size={17} color={palette.ink500} />
-          </Pressable>
+          <View style={styles.headerMid}>
+            <Pressable accessibilityRole="button" accessibilityLabel={t('luna.history.title')} hitSlop={10} onPress={() => setHistoryOpen(true)}>
+              <Feather name="clock" size={17} color={palette.ink500} />
+            </Pressable>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={t('luna.clear')}
+              hitSlop={10}
+              onPress={() =>
+                Alert.alert(t('luna.clear'), t('luna.clearBody'), [
+                  { text: t('common.cancel'), style: 'cancel' },
+                  { text: t('luna.clear'), style: 'destructive', onPress: () => clear.mutate(thread, { onSuccess: () => setThread(Crypto.randomUUID()) }) },
+                ])
+              }
+            >
+              <Feather name="trash-2" size={17} color={palette.ink500} />
+            </Pressable>
+          </View>
         </View>
         <Text style={styles.disclaimer}>⚕️ {t('luna.disclaimer')}</Text>
 
@@ -155,11 +164,57 @@ export default function LunaScreen() {
           </View>
         </View>
       </KeyboardAvoidingView>
+      {/* L7 sohbet geçmişi */}
+      <Modal visible={historyOpen} animationType="slide" onRequestClose={() => setHistoryOpen(false)}>
+        <SafeAreaView style={styles.screen}>
+          <View style={styles.header}>
+            <Pressable accessibilityRole="button" accessibilityLabel={t('common.close')} hitSlop={12} onPress={() => setHistoryOpen(false)}>
+              <Feather name="x" size={20} color={palette.ink600} />
+            </Pressable>
+            <Text style={styles.title}>{t('luna.history.title')}</Text>
+            <View style={{ width: 20 }} />
+          </View>
+          <FlatList
+            data={threads.data ?? []}
+            keyExtractor={(x) => x.id ?? 'legacy'}
+            contentContainerStyle={styles.list}
+            ListEmptyComponent={<Text style={styles.disclaimer}>{t('luna.history.empty')}</Text>}
+            renderItem={({ item }) => (
+              <Pressable
+                accessibilityRole="button"
+                onPress={() => { setThread(item.id); setHistoryOpen(false); }}
+                onLongPress={() =>
+                  Alert.alert(t('luna.clear'), item.title, [
+                    { text: t('common.cancel'), style: 'cancel' },
+                    { text: t('luna.clear'), style: 'destructive', onPress: () => clear.mutate(item.id, { onSuccess: () => void threads.refetch() }) },
+                  ])
+                }
+                style={[styles.threadRow, item.id === thread && styles.threadOn]}
+              >
+                <Text style={styles.threadTitle} numberOfLines={1}>{item.title || t('luna.history.untitled')}</Text>
+                <Text style={styles.threadPreview} numberOfLines={1}>{item.preview}</Text>
+                <Text style={styles.threadTime}>{new Date(item.at).toLocaleDateString(i18n.language === 'tr' ? 'tr-TR' : 'en-GB', { day: 'numeric', month: 'short' })}</Text>
+              </Pressable>
+            )}
+            ListFooterComponent={<Text style={styles.disclaimer}>{t('luna.history.note')}</Text>}
+          />
+          <Pressable accessibilityRole="button" style={styles.newChat} onPress={() => { setThread(Crypto.randomUUID()); setHistoryOpen(false); }}>
+            <Text style={styles.newChatText}>+ {t('luna.history.new')}</Text>
+          </Pressable>
+        </SafeAreaView>
+      </Modal>
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
+  threadRow: { backgroundColor: palette.white, borderRadius: 14, padding: 12, gap: 2, borderWidth: 1, borderColor: palette.line },
+  threadOn: { borderColor: palette.violet600 },
+  threadTitle: { fontFamily: fonts.bold, fontSize: 13.5, color: palette.ink800 },
+  threadPreview: { fontFamily: fonts.medium, fontSize: 12, color: palette.ink600 },
+  threadTime: { fontFamily: fonts.medium, fontSize: 10.5, color: palette.ink400 },
+  newChat: { margin: 16, height: 48, borderRadius: 14, backgroundColor: palette.violet600, alignItems: 'center', justifyContent: 'center' },
+  newChatText: { fontFamily: fonts.extrabold, fontSize: 14, color: palette.white },
   screen: { flex: 1, backgroundColor: palette.sand },
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 16, paddingVertical: 10, backgroundColor: palette.white },
   headerMid: { flexDirection: 'row', alignItems: 'center', gap: 8 },
