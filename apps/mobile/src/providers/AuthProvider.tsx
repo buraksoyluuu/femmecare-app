@@ -1,5 +1,6 @@
 import type { Session } from '@supabase/supabase-js';
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 
 import { ensureSession } from '@/lib/auth';
 import { supabase } from '@/lib/supabase';
@@ -14,6 +15,16 @@ const AuthContext = createContext<AuthState>({ session: null, loading: true, err
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<AuthState>({ session: null, loading: true, error: null });
+  const qc = useQueryClient();
+  const lastUser = useRef<string | null>(null);
+
+  // Kullanıcı değişince (çıkış, başka hesaba giriş) önceki kullanıcının önbelleği gösterilmez.
+  const uid = state.session?.user.id ?? null;
+  useEffect(() => {
+    if (!uid) return;
+    if (lastUser.current && lastUser.current !== uid) qc.clear();
+    lastUser.current = uid;
+  }, [uid, qc]);
 
   useEffect(() => {
     let mounted = true;

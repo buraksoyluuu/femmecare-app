@@ -5,6 +5,9 @@ import { LIMITS, validateName, type Mode, type Regularity } from '@/features/onb
 import { supabase } from '@/lib/supabase';
 import type { NotifSlot } from '@/types/database';
 
+/** K6: "Sık kullandıkların" üst sınırı. */
+export const MAX_FAVORITES = 12;
+
 export type ProfilePatch = Partial<{
   display_name: string | null;
   mode: Mode;
@@ -16,6 +19,7 @@ export type ProfilePatch = Partial<{
   notif_enabled: boolean;
   notif_slot: NotifSlot;
   notif_lead_days: number;
+  favorite_symptoms: string[];
 }>;
 
 /** İstemci tarafı doğrulama; veritabanı kısıtları ikinci savunma hattı. */
@@ -24,6 +28,7 @@ export function validatePatch(p: ProfilePatch): string | null {
   if (p.avg_cycle_length != null && (p.avg_cycle_length < LIMITS.cycleLength.min || p.avg_cycle_length > LIMITS.cycleLength.max)) return 'cycle';
   if (p.avg_period_length != null && (p.avg_period_length < LIMITS.periodLength.min || p.avg_period_length > LIMITS.periodLength.max)) return 'period';
   if (p.mode === 'pregnancy' && !p.pregnancy_lmp) return 'lmp';
+  if (p.favorite_symptoms != null && p.favorite_symptoms.length > MAX_FAVORITES) return 'favorites';
   if (p.notif_lead_days != null && (p.notif_lead_days < 1 || p.notif_lead_days > 3)) return 'lead';
   return null;
 }

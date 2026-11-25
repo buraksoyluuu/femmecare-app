@@ -177,6 +177,14 @@ export function toggleEntry(entries: Record<string, number>, id: string): Record
   return next;
 }
 
+/** K2: şiddeti doğrudan ayarla (1 hafif · 2 orta · 3 şiddetli; 0 kaldırır). */
+export function setSeverity(entries: Record<string, number>, id: string, level: number): Record<string, number> {
+  const next = { ...entries };
+  if (level <= 0) delete next[id];
+  else next[id] = Math.min(MAX_SEVERITY, Math.round(level));
+  return next;
+}
+
 export function cycleSeverity(entries: Record<string, number>, id: string): Record<string, number> {
   const cur = entries[id] ?? 0;
   return { ...entries, [id]: cur >= MAX_SEVERITY ? 1 : cur + 1 };

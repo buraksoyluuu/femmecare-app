@@ -8,9 +8,10 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Button } from '@/components/fc/Button';
 import { useLog, usePeriods, useProfile, useSaveLog } from '@/features/cycle/api';
 import { cycleDayInfo, cycleStats, effectiveSettings } from '@/features/cycle/calendar';
-import { ALL_ITEMS, categoriesFor, cycleSeverity, entryCount, FLOW_ITEMS, needsWarning, toggleEntry } from '@/features/log/catalog';
+import { ALL_ITEMS, categoriesFor, entryCount, FLOW_ITEMS, MAX_SEVERITY, needsWarning, setSeverity, toggleEntry } from '@/features/log/catalog';
 import { favoriteItemIds } from '@/features/log/favorites';
 import { SymptomTile } from '@/features/log/SymptomTile';
+import { MAX_FAVORITES, useUpdateProfile } from '@/features/profile/api';
 import { toISODate, type Mode } from '@/features/onboarding/model';
 import { fonts, palette, radius, spacing } from '@/theme/tokens';
 import type { DailyLog, FlowLevel } from '@/types/database';
@@ -50,6 +51,8 @@ function LogForm({ date, initial }: { date: string; initial: DailyLog | null }) 
   const [query, setQuery] = useState('');
   const [showHidden, setShowHidden] = useState(false);
   const [warn, setWarn] = useState<string | null>(null);
+  const [sevFor, setSevFor] = useState<string | null>(null);
+  const [editFavs, setEditFavs] = useState(false);
 
   const info = cycleDayInfo(date, periods.data ?? [], effectiveSettings(cycleStats(periods.data ?? []), base).cycleLength);
   const categories = categoriesFor(mode);
@@ -65,7 +68,13 @@ function LogForm({ date, initial }: { date: string; initial: DailyLog | null }) 
     setEntries((e) => toggleEntry(e, id));
     if (adding && needsWarning(null, id)) setWarn(id);
   };
-  const longPress = (id: string) => setEntries((e) => cycleSeverity(e, id));
+  const longPress = (id: string) => setSevFor(id);
+  const pickSeverity = (id: string, level: number) => {
+    const adding = !entries[id] && level > 0;
+    setEntries((e) => setSeverity(e, id, level));
+    setSevFor(null);
+    if (adding && needsWarning(null, id)) setWarn(id);
+  };
   const pickFlow = (f: FlowLevel) => {
     const next = flow === f ? null : f;
     setFlow(next);
@@ -111,9 +120,9 @@ function LogForm({ date, initial }: { date: string; initial: DailyLog | null }) 
       </View>
 
       <ScrollView contentContainerStyle={styles.body} keyboardShouldPersistTaps="handled">
-        {favorites.length > 0 && !q && (
-          <Section title={`⭐ ${t('log.favorites')}`}>
-            <View style={styles.tiles}>{tiles(favorites)}</View>
+        {!q && (
+          <Section title={`⭐ ${t('log.favorites')}`} right={t('log.editList')} onRight={() => setEditFavs(true)}>
+            {favorites.length > 0 ? <View style={styles.tiles}>{tiles(favorites)}</View> : <Text style={styles.muted}>{t('log.favoritesEmpty')}</Text>}
           </Section>
         )}
 
@@ -194,6 +203,8 @@ function LogForm({ date, initial }: { date: string; initial: DailyLog | null }) 
       </View>
 
       <WarningSheet id={warn} onClose={() => setWarn(null)} />
+      <SeveritySheet id={sevFor} value={sevFor ? entries[sevFor] ?? 0 : 0} onPick={pickSeverity} onClose={() => setSevFor(null)} />
+      {editFavs && <FavoritesEditor mode={mode} initial={favorites} onClose={() => setEditFavs(false)} />}
     </SafeAreaView>
   );
 }
@@ -244,6 +255,90 @@ function WarningSheet({ id, onClose }: { id: string | null; onClose: () => void 
   );
 }
 
+/** K2: uzun basınca şiddet seçimi. */
+function SeveritySheet({ id, value, onPick, onClose }: { id: string | null; value: number; onPick: (id: string, level: number) => void; onClose: () => void }) {
+  const { t } = useTranslation();
+  if (!id) return null;
+  const levels = Array.from({ length: MAX_SEVERITY }, (_, i) => i + 1);
+  return (
+    <Modal visible transparent animationType="slide" onRequestClose={onClose}>
+      <Pressable style={styles.scrim} onPress={onClose} accessibilityLabel={t('day.close')}>
+        <Pressable style={styles.sheet} accessibilityViewIsModal onPress={() => undefined}>
+          <View style={styles.grabber} />
+          <Text style={styles.sheetTitle} accessibilityRole="header">
+            {ALL_ITEMS[id]?.emoji} {t(`log.item.${id}`)}
+          </Text>
+          <Text style={styles.sheetIntro}>{t('log.severity.title')}</Text>
+          <View style={styles.sevRow}>
+            {levels.map((l) => (
+              <Pressable
+                key={l}
+                accessibilityRole="radio"
+                accessibilityState={{ selected: value === l }}
+                onPress={() => onPick(id, l)}
+                style={[styles.sevOpt, value === l && styles.sevOptOn]}
+              >
+                <View style={styles.sevDots}>
+                  {levels.map((d) => (
+                    <View key={d} style={[styles.sevDot, d <= l && styles.sevDotOn]} />
+                  ))}
+                </View>
+                <Text style={[styles.sevLabel, value === l && styles.sevLabelOn]}>{t(`log.severity.l${l}`)}</Text>
+              </Pressable>
+            ))}
+          </View>
+          {value > 0 && <Button label={t('log.severity.remove')} kind="ghost" onPress={() => onPick(id, 0)} />}
+        </Pressable>
+      </Pressable>
+    </Modal>
+  );
+}
+
+/** K6: "Listeni düzenle" — sık kullanılan belirtiler (en fazla MAX_FAVORITES). */
+function FavoritesEditor({ mode, initial, onClose }: { mode: Mode; initial: string[]; onClose: () => void }) {
+  const { t } = useTranslation();
+  const update = useUpdateProfile();
+  const [sel, setSel] = useState<string[]>(initial);
+  const toggle = (id: string) =>
+    setSel((s) => (s.includes(id) ? s.filter((x) => x !== id) : s.length >= MAX_FAVORITES ? s : [...s, id]));
+  const save = () => update.mutate({ favorite_symptoms: sel }, { onSuccess: onClose });
+  return (
+    <Modal visible animationType="slide" presentationStyle="pageSheet" onRequestClose={onClose}>
+      <SafeAreaView style={styles.screen}>
+        <View style={styles.header}>
+          <Pressable accessibilityRole="button" accessibilityLabel={t('day.close')} hitSlop={12} onPress={onClose}>
+            <Feather name="x" size={20} color={palette.ink600} />
+          </Pressable>
+          <View style={styles.headerText}>
+            <Text style={styles.title} accessibilityRole="header">
+              {t('log.editList')}
+            </Text>
+            <Text style={styles.sub}>{t('log.favCount', { n: sel.length, max: MAX_FAVORITES })}</Text>
+          </View>
+          <View style={{ width: 20 }} />
+        </View>
+        <ScrollView contentContainerStyle={styles.body}>
+          {categoriesFor(mode)
+            .filter((c) => !c.hidden)
+            .map((c) => (
+              <Section key={c.id} title={`${c.emoji} ${t(`log.cat.${c.id}`)}`}>
+                <View style={styles.tiles}>
+                  {c.items.map((i) => (
+                    <SymptomTile key={i.id} emoji={i.emoji} label={t(`log.item.${i.id}`)} severity={sel.includes(i.id) ? 1 : 0} onPress={() => toggle(i.id)} />
+                  ))}
+                </View>
+              </Section>
+            ))}
+          {update.isError && <Text style={styles.error}>{t('log.error')}</Text>}
+        </ScrollView>
+        <View style={styles.footer}>
+          <Button label={t('common.save')} onPress={save} loading={update.isPending} />
+        </View>
+      </SafeAreaView>
+    </Modal>
+  );
+}
+
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: palette.sand },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: palette.sand },
@@ -274,5 +369,13 @@ const styles = StyleSheet.create({
   sheetIntro: { fontFamily: fonts.medium, fontSize: 11.5, color: palette.ink600 },
   bullet: { fontFamily: fonts.medium, fontSize: 11.5, color: palette.ink800 },
   emergency: { backgroundColor: palette.rose100, borderRadius: 12, padding: 12 },
+  sevRow: { flexDirection: 'row', gap: 8 },
+  sevOpt: { flex: 1, alignItems: 'center', gap: 8, paddingVertical: 14, borderRadius: 14, borderWidth: 1, borderColor: palette.line },
+  sevOptOn: { borderColor: palette.rose500, backgroundColor: palette.rose100 },
+  sevDots: { flexDirection: 'row', gap: 4 },
+  sevDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: palette.line },
+  sevDotOn: { backgroundColor: palette.rose500 },
+  sevLabel: { fontFamily: fonts.semibold, fontSize: 11.5, color: palette.ink600 },
+  sevLabelOn: { fontFamily: fonts.extrabold, color: palette.rose700 },
   emergencyText: { fontFamily: fonts.bold, fontSize: 11.5, color: palette.red600 },
 });

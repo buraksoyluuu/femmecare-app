@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { addDays, parseISODate, toISODate } from '@/features/onboarding/model';
+import { isNetworkError, useOutbox } from '@/features/sync/outbox';
 import { supabase } from '@/lib/supabase';
 import type { DailyLog, FlowLevel, Profile } from '@/types/database';
 
@@ -74,31 +75,74 @@ export type LogInput = {
   intermenstrual?: boolean;
 };
 
+/** Sunucuya yaz. Oturum kullanıcısını yerel oturumdan alır (çevrimdışıyken ağ gerektirmez). */
+export async function currentUserId(): Promise<string | null> {
+  const { data } = await supabase.auth.getSession();
+  return data.session?.user.id ?? null;
+}
+
+export async function pushLog(input: LogInput): Promise<void> {
+  const userId = await currentUserId();
+  if (!userId) throw new Error('not authenticated');
+  const { error } = await supabase.from('daily_logs').upsert(
+    {
+      user_id: userId,
+      log_date: input.date,
+      flow: input.flow,
+      entries: input.entries,
+      note: input.note?.trim() || null,
+      bbt: input.bbt,
+      weight: input.weight,
+      water: input.water,
+      intermenstrual: input.intermenstrual ?? false,
+    },
+    { onConflict: 'user_id,log_date' },
+  );
+  if (error) throw error;
+}
+
+/** Kayıt sonrası önbelleği iyimser güncelle (çevrimdışıyken de ekranlar yeni kaydı gösterir). */
+export function applyLogToCache(qc: ReturnType<typeof useQueryClient>, input: LogInput) {
+  const row = {
+    log_date: input.date,
+    flow: input.flow,
+    entries: input.entries,
+    note: input.note?.trim() || null,
+    bbt: input.bbt,
+    weight: input.weight,
+    water: input.water,
+    intermenstrual: input.intermenstrual ?? false,
+  } as DailyLog;
+  qc.setQueryData<DailyLog | null>(qk.log(input.date), (old) => ({ ...(old ?? ({} as DailyLog)), ...row }));
+  for (const [key, list] of qc.getQueriesData<DailyLog[]>({ queryKey: ['logs'] })) {
+    const [, from, to] = key as [string, string, string];
+    if (!list || input.date < from || input.date > to) continue;
+    const prev = list.find((l) => l.log_date === input.date);
+    qc.setQueryData<DailyLog[]>(key, [...list.filter((l) => l.log_date !== input.date), { ...(prev ?? ({} as DailyLog)), ...row }]);
+  }
+}
+
+/** T14: çevrimiçiyse yazar; ağ hatasında kuyruğa alır ve kaydı başarılı sayar. */
 export function useSaveLog() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: async (input: LogInput) => {
-      const { data: auth } = await supabase.auth.getUser();
-      if (!auth.user) throw new Error('not authenticated');
-      const { error } = await supabase.from('daily_logs').upsert(
-        {
-          user_id: auth.user.id,
-          log_date: input.date,
-          flow: input.flow,
-          entries: input.entries,
-          note: input.note?.trim() || null,
-          bbt: input.bbt,
-          weight: input.weight,
-          water: input.water,
-          intermenstrual: input.intermenstrual ?? false,
-        },
-        { onConflict: 'user_id,log_date' },
-      );
-      if (error) throw error;
+    mutationFn: async (input: LogInput): Promise<{ queued: boolean }> => {
+      try {
+        await pushLog(input);
+        return { queued: false };
+      } catch (e) {
+        const uid = await currentUserId();
+        if (!isNetworkError(e) || !uid) throw e;
+        useOutbox.getState().enqueue(input, uid);
+        return { queued: true };
+      }
     },
-    onSuccess: (_d, v) => {
-      qc.invalidateQueries({ queryKey: ['logs'] });
-      qc.invalidateQueries({ queryKey: qk.log(v.date) });
+    onSuccess: (res, v) => {
+      applyLogToCache(qc, v);
+      if (!res.queued) {
+        qc.invalidateQueries({ queryKey: ['logs'] });
+        qc.invalidateQueries({ queryKey: qk.log(v.date) });
+      }
     },
   });
 }

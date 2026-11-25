@@ -5,6 +5,8 @@ import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { OfflineBanner } from '@/components/OfflineBanner';
+
 import { Button } from '@/components/fc/Button';
 import { groupStories, useStories, useStoryViews } from '@/features/content/api';
 import { useLog, usePeriods, useProfile, useSaveLog, useSavePeriods } from '@/features/cycle/api';
@@ -106,6 +108,7 @@ export default function Today() {
         </View>
       </View>
 
+      <OfflineBanner />
       <ScrollView contentContainerStyle={styles.body}>
         {/* Story şeridi — yalnızca yayınlanmış içerik varsa */}
         {stories.data && stories.data.length > 0 && (

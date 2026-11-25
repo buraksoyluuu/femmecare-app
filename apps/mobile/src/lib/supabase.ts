@@ -6,11 +6,11 @@ import { AppState, Platform } from 'react-native';
 import { env } from '@/config/env';
 import type { Database } from '@/types/database';
 
-// TODO(güvenlik): Oturum şu an AsyncStorage'da. Canlıdan önce SecureStore + AES şifreli
-// depolamaya geçilecek (SecureStore 2 KB sınırı nedeniyle doğrudan kullanılamıyor).
+import { secureSessionStorage } from './secureStorage';
+
 export const supabase = createClient<Database>(env.supabaseUrl, env.supabaseAnonKey, {
   auth: {
-    storage: AsyncStorage,
+    storage: Platform.OS === 'web' ? AsyncStorage : secureSessionStorage,
     autoRefreshToken: true,
     persistSession: true,
     detectSessionInUrl: false,

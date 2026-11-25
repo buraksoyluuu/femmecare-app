@@ -5,7 +5,13 @@
     "back": "Geri",
     "retry": "Tekrar dene",
     "loading": "Yükleniyor…",
-    "error": "Bir şeyler ters gitti."
+    "error": "Bir şeyler ters gitti.",
+    "save": "Kaydet",
+    "cancel": "Vazgeç",
+    "close": "Kapat",
+    "done": "Tamam",
+    "offline": "Çevrimdışısın. Kayıtların cihazda tutuluyor, bağlantı gelince eşitlenecek.",
+    "pending": "{{n}} kayıt eşitlenmeyi bekliyor"
   },
   "welcome": {
     "title": "FemmeCare'e hoş geldin",
@@ -554,6 +560,16 @@
       "ask": "Doktora / Ebeye sor",
       "call": "112’yi ara",
       "ok": "Anladım, kaydet"
+    },
+    "editList": "Listeni düzenle",
+    "favoritesEmpty": "Sık kullandığın belirtileri seç, burada hızlıca işaretle.",
+    "favCount": "{{n}}/{{max}} seçili",
+    "severity": {
+      "title": "Ne kadar şiddetli?",
+      "l1": "Hafif",
+      "l2": "Orta",
+      "l3": "Şiddetli",
+      "remove": "Kaydı kaldır"
     }
   },
   "profile": {

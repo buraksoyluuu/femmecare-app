@@ -5,7 +5,13 @@
     "back": "Back",
     "retry": "Try again",
     "loading": "Loading…",
-    "error": "Something went wrong."
+    "error": "Something went wrong.",
+    "save": "Save",
+    "cancel": "Cancel",
+    "close": "Close",
+    "done": "Done",
+    "offline": "You're offline. Your entries are kept on this device and will sync when you reconnect.",
+    "pending": "{{n}} entries waiting to sync"
   },
   "welcome": {
     "title": "Welcome to FemmeCare",
@@ -554,6 +560,16 @@
       "ask": "Ask a doctor / midwife",
       "call": "Call 112",
       "ok": "Got it, save"
+    },
+    "editList": "Edit your list",
+    "favoritesEmpty": "Pick the symptoms you log most to tap them here quickly.",
+    "favCount": "{{n}}/{{max}} selected",
+    "severity": {
+      "title": "How severe?",
+      "l1": "Mild",
+      "l2": "Moderate",
+      "l3": "Severe",
+      "remove": "Remove entry"
     }
   },
   "profile": {
