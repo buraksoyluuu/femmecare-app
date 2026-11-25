@@ -48,7 +48,7 @@ jobs:
             20261125000000 20261125010000 20261125020000 \
             --remote --yes -p "$SUPABASE_DB_PASSWORD"
       - run: supabase migration list --remote -p "$SUPABASE_DB_PASSWORD"
-      - run: supabase db push --yes -p "$SUPABASE_DB_PASSWORD"
+      - run: supabase db push --remote --yes -p "$SUPABASE_DB_PASSWORD"
       - name: Edge Function secrets (varsa)
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
