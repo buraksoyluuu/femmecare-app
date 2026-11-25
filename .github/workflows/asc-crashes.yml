@@ -35,6 +35,13 @@ jobs:
                   log = re.sub(r"(Incident Identifier|CrashReporter Key|Beta Identifier|Device ID).*", "", log)
                   head = log.split("Thread 0")[0]
                   print(head[:4000])
+                  if it is items[0]:
+                      # En yeni rapor: çöken iş parçacığı ve ana iş parçacığı + uygulama çerçeveleri
+                      for blk in re.split(r"\n(?=Thread \d+)", log)[:3]:
+                          print(blk[:3500])
+                      for line in log.splitlines():
+                          if "FemmeCareDev" in line or "hermes" in line.lower():
+                              print("  APP", line[:300])
                   for m in re.finditer(r"(?im)^.*(reason|Application Specific|Unhandled JS|Error:|RCTFatal|ExceptionsManager|TypeError|ReferenceError|undefined is not).*$", log):
                       print("  >>", m.group(0)[:400])
               else:
