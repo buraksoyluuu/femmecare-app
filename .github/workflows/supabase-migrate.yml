@@ -46,8 +46,8 @@ jobs:
           supabase migration repair --status applied \
             20261124000000 20261124010000 20261124020000 20261124030000 \
             20261125000000 20261125010000 20261125020000 \
-            -p "$SUPABASE_DB_PASSWORD"
-      - run: supabase migration list -p "$SUPABASE_DB_PASSWORD"
+            --remote -p "$SUPABASE_DB_PASSWORD"
+      - run: supabase migration list --remote -p "$SUPABASE_DB_PASSWORD"
       - run: supabase db push -p "$SUPABASE_DB_PASSWORD"
       - name: Edge Function secrets (varsa)
         env:
