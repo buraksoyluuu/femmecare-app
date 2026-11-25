@@ -11,26 +11,47 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createAsyncStoragePersister } from '@tanstack/query-async-storage-persister';
 import { QueryClient } from '@tanstack/react-query';
 import { PersistQueryClientProvider } from '@tanstack/react-query-persist-client';
-import { Stack } from 'expo-router';
+import { type ErrorBoundaryProps, Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
+import { Pressable, Text, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { NotificationSync } from '@/features/notifications/scheduler';
 import { PurchasesSync } from '@/features/pro/PurchasesSync';
 import { OutboxSync } from '@/features/sync/OutboxSync';
 import { AuthProvider } from '@/providers/AuthProvider';
+import { installErrorReporting, reportError } from '@/lib/errorReporting';
 import { LanguageSync } from '@/providers/LanguageSync';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
+installErrorReporting();
 
 const queryClient = new QueryClient({
   // gcTime ≥ persister maxAge: önbellek çevrimdışı açılışta da ekranları doldurur (T14).
   defaultOptions: { queries: { staleTime: 60_000, retry: 1, gcTime: 1000 * 60 * 60 * 24 * 7, networkMode: 'offlineFirst' } },
 });
 const persister = createAsyncStoragePersister({ storage: AsyncStorage, key: 'fc.query.v1', throttleTime: 2000 });
-const persistOptions = { persister, maxAge: 1000 * 60 * 60 * 24 * 7, buster: '1' };
+const persistOptions = { persister, maxAge: 1000 * 60 * 60 * 24 * 7, buster: '2' };
+
+/** Ekran çizimindeki hatalar uygulamayı kapatmaz; kaydedilir ve tekrar dene sunulur. */
+export function ErrorBoundary({ error, retry }: ErrorBoundaryProps) {
+  useEffect(() => {
+    void reportError(error);
+    SplashScreen.hideAsync().catch(() => {});
+  }, [error]);
+  return (
+    <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', padding: 28, gap: 14, backgroundColor: '#FBF7F4' }}>
+      <Text style={{ fontSize: 40 }}>🌙</Text>
+      <Text style={{ fontSize: 17, fontWeight: '800', color: '#1B1F32', textAlign: 'center' }}>Bir şeyler ters gitti / Something went wrong</Text>
+      <Text selectable style={{ fontSize: 12, color: '#6B6F82', textAlign: 'center' }}>{error.message}</Text>
+      <Pressable accessibilityRole="button" onPress={retry} style={{ backgroundColor: '#E2607A', paddingHorizontal: 22, paddingVertical: 12, borderRadius: 14 }}>
+        <Text style={{ color: '#fff', fontWeight: '800' }}>Tekrar dene / Try again</Text>
+      </Pressable>
+    </View>
+  );
+}
 
 export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts({
