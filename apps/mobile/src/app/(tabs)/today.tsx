@@ -6,6 +6,7 @@ import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/fc/Button';
+import { groupStories, useStories, useStoryViews } from '@/features/content/api';
 import { useLog, usePeriods, useProfile, useSaveLog, useSavePeriods } from '@/features/cycle/api';
 import { shadow } from '@/features/cycle/components';
 import { toggleEntry } from '@/features/log/catalog';
@@ -34,6 +35,8 @@ export default function Today() {
   const todayLog = useLog(todayIso);
   const saveLog = useSaveLog();
   const savePeriods = useSavePeriods();
+  const stories = useStories(i18n.language === 'tr' ? 'tr' : 'en', mode);
+  const views = useStoryViews();
 
   if (profile.isLoading || periods.isLoading) {
     return (
@@ -104,19 +107,32 @@ export default function Today() {
       </View>
 
       <ScrollView contentContainerStyle={styles.body}>
-        {/* Story şeridi */}
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.stories}>
-          {STORY_TOPICS.map((s, i) => (
-            <Pressable key={s.id} accessibilityRole="button" style={styles.story}>
-              <View style={[styles.storyRing, i >= 4 && styles.storyRingRead]}>
-                <View style={[styles.storyInner, { backgroundColor: s.bg }]}>
-                  <Text style={styles.storyEmoji}>{s.emoji}</Text>
-                </View>
-              </View>
-              <Text style={[styles.storyLabel, i >= 4 && styles.storyLabelRead]}>{t(`today.story.${s.id}`)}</Text>
-            </Pressable>
-          ))}
-        </ScrollView>
+        {/* Story şeridi — yalnızca yayınlanmış içerik varsa */}
+        {stories.data && stories.data.length > 0 && (
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.stories}>
+            {groupStories(stories.data, views.data ?? new Set()).map((g) => {
+              const meta = STORY_TOPICS.find((x) => x.id === g.topic);
+              return (
+                <Pressable
+                  key={g.topic}
+                  accessibilityRole="button"
+                  accessibilityState={{ selected: !g.unread }}
+                  style={styles.story}
+                  onPress={() => router.push({ pathname: '/story/[id]', params: { id: g.firstUnread.id } })}
+                >
+                  <View style={[styles.storyRing, !g.unread && styles.storyRingRead]}>
+                    <View style={[styles.storyInner, { backgroundColor: meta?.bg ?? palette.violet50 }]}>
+                      <Text style={styles.storyEmoji}>{meta?.emoji ?? '📖'}</Text>
+                    </View>
+                  </View>
+                  <Text style={[styles.storyLabel, !g.unread && styles.storyLabelRead]}>
+                    {t(`today.story.${g.topic}`, { defaultValue: g.stories[0].title })}
+                  </Text>
+                </Pressable>
+              );
+            })}
+          </ScrollView>
+        )}
 
         <HeroCard hero={hero} fmt={fmt} onMarkPeriod={markPeriodToday} marking={savePeriods.isPending} />
 

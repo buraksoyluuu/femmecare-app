@@ -632,5 +632,34 @@
       "title": "Let’s set up your prediction",
       "body": "Mark your last period and I can predict the next one."
     }
+  },
+  "content": {
+    "readMore": "Read more",
+    "minutes": "{{n}} min read",
+    "approvedBy": "Reviewed by: {{name}}",
+    "disclaimer": "This content is for information only and does not replace medical diagnosis or treatment. Talk to your doctor about your symptoms.",
+    "notFound": "Content not found.",
+    "close": "Close",
+    "empty": "No published content here yet."
+  },
+  "relief": {
+    "title": "Pain & Calm",
+    "breath": "Box breathing",
+    "breathSub": "In 4 seconds · hold 4 · out 4 · hold 4",
+    "start": "Start",
+    "stop": "Finish",
+    "inhale": "Breathe in",
+    "hold": "Hold",
+    "exhale": "Breathe out",
+    "rounds": "Round {{n}}",
+    "tipsTitle": "For cramps",
+    "heat": "Warmth",
+    "heatSub": "Place a warm heat pad on your belly",
+    "move": "Gentle movement",
+    "moveSub": "A short walk or stretch",
+    "water": "Drink water",
+    "waterSub": "Regularly through the day",
+    "articles": "Reads",
+    "doctor": "If pain stops your daily life, doesn’t ease with painkillers or gets worse every month, see a doctor."
   }
 }

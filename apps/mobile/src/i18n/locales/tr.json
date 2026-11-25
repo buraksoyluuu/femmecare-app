@@ -632,5 +632,34 @@
       "title": "Tahminini hazırlayalım",
       "body": "Son reglini işaretlersen bir sonrakini tahmin edebilirim."
     }
+  },
+  "content": {
+    "readMore": "Devamını oku",
+    "minutes": "{{n}} dk okuma",
+    "approvedBy": "Uzman onayı: {{name}}",
+    "disclaimer": "Bu içerik bilgilendirme amaçlıdır; tıbbi tanı veya tedavi yerine geçmez. Şikâyetlerin için doktoruna danış.",
+    "notFound": "İçerik bulunamadı.",
+    "close": "Kapat",
+    "empty": "Bu bölümde henüz yayınlanmış içerik yok."
+  },
+  "relief": {
+    "title": "Ağrı & Sakinleşme",
+    "breath": "Kutu nefes",
+    "breathSub": "4 saniye al · 4 tut · 4 ver · 4 tut",
+    "start": "Başla",
+    "stop": "Bitir",
+    "inhale": "Nefes al",
+    "hold": "Tut",
+    "exhale": "Nefes ver",
+    "rounds": "{{n}}. tur",
+    "tipsTitle": "Kramp için",
+    "heat": "Sıcak uygulama",
+    "heatSub": "Karnına ılık termofor koy",
+    "move": "Hafif hareket",
+    "moveSub": "Kısa yürüyüş ya da esneme",
+    "water": "Su iç",
+    "waterSub": "Gün boyu düzenli",
+    "articles": "Okumalar",
+    "doctor": "Ağrın günlük hayatını engelliyorsa, ağrı kesiciye rağmen geçmiyorsa ya da her ay artıyorsa bir hekime başvur."
   }
 }

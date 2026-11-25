@@ -52,6 +52,8 @@ export default function RootLayout() {
               options={{ presentation: 'formSheet', sheetAllowedDetents: [0.6, 0.95], sheetGrabberVisible: true, sheetCornerRadius: 24 }}
             />
             <Stack.Screen name="log/[date]" options={{ presentation: 'fullScreenModal' }} />
+            <Stack.Screen name="story/[id]" options={{ presentation: 'fullScreenModal', animation: 'fade' }} />
+            <Stack.Screen name="article/[id]" options={{ presentation: 'modal' }} />
           </Stack>
         </AuthProvider>
       </QueryClientProvider>
