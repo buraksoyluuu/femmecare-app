@@ -1,6 +1,8 @@
 import * as Notifications from 'expo-notifications';
 import { router } from 'expo-router';
 import { useEffect } from 'react';
+
+import { useToolList } from '@/features/tools/api';
 import { useTranslation } from 'react-i18next';
 import { Platform } from 'react-native';
 
@@ -28,6 +30,7 @@ function Sync() {
   const profile = useProfile();
   const p = profile.data;
   const periods = usePeriods(p?.avg_period_length ?? 5);
+  const appts = useToolList('appointments', { ascending: true });
 
   // Bildirime dokununca ilgili ekran (NT10 deeplink).
   useEffect(() => {
@@ -38,7 +41,7 @@ function Sync() {
     return () => sub.remove();
   }, []);
 
-  const signature = JSON.stringify([p?.notif_enabled, p?.notif_slot, p?.notif_lead_days, p?.mode, p?.pregnancy_lmp, p?.avg_cycle_length, p?.regularity, periods.data, t('notif.lockPlaceholder')]);
+  const signature = JSON.stringify([p?.notif_enabled, p?.notif_slot, p?.notif_lead_days, p?.mode, p?.pregnancy_lmp, p?.avg_cycle_length, p?.regularity, periods.data, appts.data?.map((a) => [a.id, a.starts_at, a.title, a.remind_min]), t('notif.lockPlaceholder')]);
 
   useEffect(() => {
     if (!p || !periods.data) return;
@@ -53,6 +56,7 @@ function Sync() {
         settings: { cycleLength: p.avg_cycle_length ?? 28, periodLength: p.avg_period_length ?? 5, regularity: p.regularity ?? 'unsure' },
         pregnancyLmp: p.pregnancy_lmp,
         now: new Date(),
+        appointments: appts.data ?? [],
       });
       if (Platform.OS === 'ios') {
         // Kilit ekranında önizleme gizliyse sağlık bilgisi yerine nötr metin görünür.

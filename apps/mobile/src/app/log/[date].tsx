@@ -2,7 +2,7 @@ import { Feather } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Linking, Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, Alert, Linking, Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/fc/Button';
@@ -12,6 +12,7 @@ import { ALL_ITEMS, categoriesFor, entryCount, FLOW_ITEMS, MAX_SEVERITY, needsWa
 import { favoriteItemIds } from '@/features/log/favorites';
 import { SymptomTile } from '@/features/log/SymptomTile';
 import { MAX_FAVORITES, useUpdateProfile } from '@/features/profile/api';
+import { useCheckBadges } from '@/features/rewards/api';
 import { toISODate, type Mode } from '@/features/onboarding/model';
 import { fonts, palette, radius, spacing } from '@/theme/tokens';
 import type { DailyLog, FlowLevel } from '@/types/database';
@@ -40,6 +41,7 @@ function LogForm({ date, initial }: { date: string; initial: DailyLog | null }) 
   const base = { cycleLength: profile.data?.avg_cycle_length ?? 28, periodLength: profile.data?.avg_period_length ?? 5, regularity: profile.data?.regularity ?? 'unsure' };
   const periods = usePeriods(base.periodLength);
   const save = useSaveLog();
+  const badges = useCheckBadges();
   const mode = (profile.data?.mode ?? 'cycle') as Mode;
 
   const [flow, setFlow] = useState<FlowLevel | null>(initial?.flow ?? null);
@@ -84,7 +86,12 @@ function LogForm({ date, initial }: { date: string; initial: DailyLog | null }) 
   const submit = () =>
     save.mutate(
       { date, flow, entries, note: note || null, bbt: num(bbt), weight: num(weight), water: water || null },
-      { onSuccess: () => router.back() },
+      {
+        onSuccess: (r) => {
+          if (!r.queued) badges.mutate(undefined, { onSuccess: (b) => b.new.length && Alert.alert(t('rewards.newTitle'), b.new.map((x) => t(`rewards.badge.${x}`)).join(', ')) });
+          router.back();
+        },
+      },
     );
 
   const dateLabel = new Date(date + 'T12:00:00').toLocaleDateString(locale, { day: 'numeric', month: 'long', weekday: 'long' });

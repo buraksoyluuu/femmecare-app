@@ -1,0 +1,152 @@
+import * as Print from 'expo-print';
+import * as Sharing from 'expo-sharing';
+import { useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+import { Button } from '@/components/fc/Button';
+import { ScreenHeader } from '@/components/ScreenHeader';
+import { useLogs, usePeriods, useProfile } from '@/features/cycle/api';
+import { addDays, toISODate } from '@/features/onboarding/model';
+import { useIsPro } from '@/features/platform/api';
+import { openPaywall } from '@/features/pro/paywall';
+import { buildReport, FREE_CYCLES, PRO_CYCLES } from '@/features/report/model';
+import { reportHtml } from '@/features/report/pdf';
+import { fonts, palette } from '@/theme/tokens';
+
+/** D1–D7 Döngü Karnem. Ücretsiz: son 3 döngü. PRO: 12 döngü + doktor PDF'i. ⚕️ Tanı koymaz. */
+export default function ReportScreen() {
+  const { t, i18n } = useTranslation();
+  const pro = useIsPro();
+  const profile = useProfile();
+  const periods = usePeriods(profile.data?.avg_period_length ?? 5);
+  const today = new Date();
+  const logs = useLogs(toISODate(addDays(today, -400)), toISODate(today));
+  const [busy, setBusy] = useState(false);
+  const report = useMemo(() => buildReport(periods.data ?? [], logs.data ?? [], pro ? PRO_CYCLES : FREE_CYCLES), [periods.data, logs.data, pro]);
+  const locale = i18n.language === 'tr' ? 'tr-TR' : 'en-GB';
+  const date = (iso: string) => new Date(iso + 'T12:00:00').toLocaleDateString(locale, { day: 'numeric', month: 'short', year: 'numeric' });
+
+  const exportPdf = async () => {
+    if (!pro) return openPaywall('report');
+    setBusy(true);
+    try {
+      const { uri } = await Print.printToFileAsync({ html: reportHtml(report, { t, locale, name: profile.data?.display_name ?? null, birthYear: profile.data?.birth_year ?? null }) });
+      await Sharing.shareAsync(uri, { mimeType: 'application/pdf', UTI: 'com.adobe.pdf', dialogTitle: t('report.pdf') });
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const enough = report.cycles.length > 0;
+
+  return (
+    <SafeAreaView style={styles.screen}>
+      <ScreenHeader title={t('report.title')} />
+      <ScrollView contentContainerStyle={styles.body}>
+        {!enough ? (
+          <Text style={styles.empty}>{t('report.empty')}</Text>
+        ) : (
+          <>
+            <View style={styles.grid}>
+              <Tile label={t('report.avgCycle')} value={report.avgCycle ? t('report.days', { n: report.avgCycle }) : '—'} />
+              <Tile label={t('report.avgPeriod')} value={report.avgPeriod ? t('report.days', { n: report.avgPeriod }) : '—'} />
+              <Tile label={t('report.range')} value={report.minCycle ? `${report.minCycle}–${report.maxCycle}` : '—'} />
+              <Tile label={t('report.regularity')} value={report.regular == null ? '—' : report.regular ? t('report.regular') : t('report.irregular')} />
+            </View>
+
+            {report.flags.length > 0 && (
+              <View style={styles.flags}>
+                <Text style={styles.flagsTitle}>⚕️ {t('report.flagsTitle')}</Text>
+                {report.flags.map((f) => (
+                  <Text key={f} style={styles.flag}>
+                    • {t(`report.flags.${f}`)}
+                  </Text>
+                ))}
+                <Text style={styles.flagNote}>{t('report.flagsNote')}</Text>
+              </View>
+            )}
+
+            <Text style={styles.h}>{t('report.cycles', { n: report.cycles.length })}</Text>
+            {report.cycles.map((c) => (
+              <View key={c.start} style={styles.cycle}>
+                <View style={styles.cycleHead}>
+                  <Text style={styles.cycleDate}>{date(c.start)}</Text>
+                  <Text style={styles.cycleLen}>{c.cycleDays ? t('report.days', { n: c.cycleDays }) : t('report.ongoing')}</Text>
+                </View>
+                <View style={styles.barTrack}>
+                  <View style={[styles.barPeriod, { flex: c.periodDays }]} />
+                  <View style={{ flex: Math.max(1, (c.cycleDays ?? c.periodDays + 1) - c.periodDays) }} />
+                </View>
+                <Text style={styles.cycleMeta}>
+                  {t('report.periodDays', { n: c.periodDays })}
+                  {c.painDays ? ` · ${t('report.painDays', { n: c.painDays })}` : ''}
+                  {c.topSymptoms.length ? ` · ${c.topSymptoms.map((s) => t(`log.item.${s.id}`)).join(', ')}` : ''}
+                </Text>
+              </View>
+            ))}
+            {!pro && (
+              <Text style={styles.more} onPress={() => openPaywall('report')}>
+                ✨ {t('report.morePro', { n: PRO_CYCLES })}
+              </Text>
+            )}
+
+            {report.topSymptoms.length > 0 && (
+              <>
+                <Text style={styles.h}>{t('report.topSymptoms')}</Text>
+                <View style={styles.card}>
+                  {report.topSymptoms.map((s) => (
+                    <View key={s.id} style={styles.symRow}>
+                      <Text style={styles.symName}>{t(`log.item.${s.id}`)}</Text>
+                      <Text style={styles.symVal}>{t('report.days', { n: s.days })}</Text>
+                    </View>
+                  ))}
+                </View>
+              </>
+            )}
+            <Button label={pro ? t('report.pdf') : `✨ ${t('report.pdf')}`} kind={pro ? 'primary' : 'soft'} onPress={exportPdf} loading={busy} />
+            <Text style={styles.disclaimer}>⚕️ {t('report.disclaimer')}</Text>
+          </>
+        )}
+      </ScrollView>
+    </SafeAreaView>
+  );
+}
+
+function Tile({ label, value }: { label: string; value: string }) {
+  return (
+    <View style={styles.tile}>
+      <Text style={styles.tileVal}>{value}</Text>
+      <Text style={styles.tileLabel}>{label}</Text>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: { flex: 1, backgroundColor: palette.sand },
+  body: { padding: 15, gap: 12, paddingBottom: 40 },
+  empty: { fontFamily: fonts.medium, fontSize: 13, color: palette.ink500, textAlign: 'center', marginTop: 40, paddingHorizontal: 20 },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
+  tile: { width: '48%', flexGrow: 1, backgroundColor: palette.white, borderRadius: 16, padding: 14 },
+  tileVal: { fontFamily: fonts.extrabold, fontSize: 17, color: palette.ink800 },
+  tileLabel: { fontFamily: fonts.medium, fontSize: 11, color: palette.ink500 },
+  flags: { backgroundColor: palette.violet50, borderRadius: 16, padding: 14, gap: 4 },
+  flagsTitle: { fontFamily: fonts.extrabold, fontSize: 13, color: palette.violet600 },
+  flag: { fontFamily: fonts.medium, fontSize: 12, color: palette.ink700 },
+  flagNote: { fontFamily: fonts.medium, fontSize: 11, color: palette.ink500, marginTop: 4 },
+  h: { fontFamily: fonts.extrabold, fontSize: 14, color: palette.ink800, marginTop: 6 },
+  cycle: { backgroundColor: palette.white, borderRadius: 14, padding: 12, gap: 6 },
+  cycleHead: { flexDirection: 'row', justifyContent: 'space-between' },
+  cycleDate: { fontFamily: fonts.bold, fontSize: 12.5, color: palette.ink800 },
+  cycleLen: { fontFamily: fonts.extrabold, fontSize: 12.5, color: palette.rose700 },
+  barTrack: { flexDirection: 'row', height: 8, borderRadius: 4, backgroundColor: palette.sand, overflow: 'hidden' },
+  barPeriod: { backgroundColor: palette.red500 },
+  cycleMeta: { fontFamily: fonts.medium, fontSize: 11, color: palette.ink500 },
+  more: { fontFamily: fonts.bold, fontSize: 12, color: palette.violet600, textAlign: 'center' },
+  card: { backgroundColor: palette.white, borderRadius: 16, padding: 14, gap: 8 },
+  symRow: { flexDirection: 'row', justifyContent: 'space-between' },
+  symName: { fontFamily: fonts.semibold, fontSize: 12.5, color: palette.ink700 },
+  symVal: { fontFamily: fonts.bold, fontSize: 12.5, color: palette.ink800 },
+  disclaimer: { fontFamily: fonts.medium, fontSize: 10.5, color: palette.ink500, textAlign: 'center' },
+});

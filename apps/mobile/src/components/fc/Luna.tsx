@@ -7,7 +7,7 @@ import { palette } from '@/theme/tokens';
  * Final çizim/animasyon (Rive/Lottie) illüstratörden gelecek; o zaman yalnızca bu bileşen değişir.
  * Hilal: iki daire üst üste bindirilerek çizilir.
  */
-export type LunaLook = 'plain' | 'period' | 'follicular' | 'ovulation' | 'luteal' | 'pregnancy';
+export type LunaLook = 'plain' | 'period' | 'follicular' | 'ovulation' | 'luteal' | 'pregnancy' | 'pro';
 
 const tint: Record<LunaLook, string> = {
   plain: '#EF7F95',
@@ -16,6 +16,7 @@ const tint: Record<LunaLook, string> = {
   ovulation: palette.violet500,
   luteal: '#C77DD6',
   pregnancy: '#F29BB0',
+  pro: palette.violet600,
 };
 
 export function Luna({ size = 56, look = 'plain', bg = palette.sand }: { size?: number; look?: LunaLook; bg?: string }) {

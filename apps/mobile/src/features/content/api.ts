@@ -18,6 +18,7 @@ export function useStories(locale: 'tr' | 'en', mode: Mode) {
       const { data, error } = await supabase
         .from('stories')
         .select('*')
+        .eq('status', 'published')
         .eq('locale', locale)
         .contains('modes', [mode])
         .order('sort')
@@ -59,6 +60,7 @@ export function useArticles(locale: 'tr' | 'en', mode: Mode, category: string | 
       let q = supabase
         .from('articles')
         .select('id,slug,locale,category,modes,title,summary,body,read_minutes,cover_emoji,approved_by,published_at')
+        .eq('status', 'published') // ekip hesabı taslakları da okuyabilir; uygulama yalnızca yayındakini gösterir
         .eq('locale', locale)
         .contains('modes', [mode])
         .order('published_at', { ascending: false });
@@ -75,7 +77,7 @@ export function useArticle(id: string) {
   return useQuery({
     queryKey: contentKeys.article(id),
     queryFn: async (): Promise<Article | null> => {
-      const { data, error } = await supabase.from('articles').select('*').eq('id', id).maybeSingle();
+      const { data, error } = await supabase.from('articles').select('*').eq('id', id).eq('status', 'published').maybeSingle();
       if (error) throw error;
       return data as Article | null;
     },

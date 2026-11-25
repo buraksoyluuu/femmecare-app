@@ -19,7 +19,7 @@ type Mode = 'signup' | 'signin';
  */
 export default function AuthScreen() {
   const { t } = useTranslation();
-  const params = useLocalSearchParams<{ mode?: Mode }>();
+  const params = useLocalSearchParams<{ mode?: Mode; reason?: string }>();
   const [mode, setMode] = useState<Mode>(params.mode === 'signin' ? 'signin' : 'signup');
   const [email, setEmail] = useState('');
   const [password, setPasswordValue] = useState('');
@@ -86,6 +86,7 @@ export default function AuthScreen() {
 
         <View style={styles.form}>
           <SocialButtons mode={mode} onDone={() => router.replace('/')} />
+          {params.reason ? <Text style={styles.body}>🔒 {t(`gate.${params.reason}`, { defaultValue: t('gate.default') })}</Text> : null}
           <Text style={styles.body}>{t(mode === 'signup' ? 'auth.signupHint' : 'auth.signinHint')}</Text>
           <TextField
             label={t('auth.email')}

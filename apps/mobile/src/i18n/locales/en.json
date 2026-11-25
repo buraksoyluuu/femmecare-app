@@ -71,13 +71,23 @@
     "fullLog": "Full log",
     "guest": "You’re using FemmeCare without an account. Create one to keep your data safe.",
     "createAccount": "Create account",
-    "disclaimer": "Predictions are for information only and do not replace medical diagnosis or treatment."
+    "disclaimer": "Predictions are for information only and do not replace medical diagnosis or treatment.",
+    "rangeWhy": "Your cycles vary, so we show a range instead of a single day. It narrows as you log more.",
+    "rangeWhyPcos": "With PCOS, cycles can vary, so we show an estimated range. It narrows as you log more. ⚕️"
   },
   "legal": {
     "medicalDisclaimer": "FemmeCare does not provide medical diagnosis or treatment. Consult your doctor for health decisions.",
     "kvkkTitle": "Privacy Notice (KVKK)",
     "healthTitle": "Explicit consent for health data",
-    "pending": "This text will be published here after legal review. (Draft version)"
+    "pending": "This text will be published here after legal review. (Draft version)",
+    "terms": "Terms of use",
+    "privacy": "Privacy policy",
+    "title": {
+      "kvkk": "Privacy notice (KVKK)",
+      "health": "Explicit consent for health data",
+      "terms": "Terms of use",
+      "privacy": "Privacy policy"
+    }
   },
   "auth": {
     "signupTab": "Create account",
@@ -616,7 +626,10 @@
     "deleteOk": "Delete permanently",
     "deleted": "Your account was deleted.",
     "error": "Couldn’t save. Please try again.",
-    "version": "Version {{v}}"
+    "version": "Version {{v}}",
+    "me": "My space",
+    "getPro": "Get PRO",
+    "proActive": "PRO active · manage subscription"
   },
   "notif": {
     "lockPlaceholder": "A new reminder from FemmeCare",
@@ -647,6 +660,10 @@
     "markPeriod": {
       "title": "Let’s set up your prediction",
       "body": "Mark your last period and I can predict the next one."
+    },
+    "appointment": {
+      "title": "Appointment reminder 🗓️",
+      "body": "{{title}} · {{time}}"
     }
   },
   "content": {
@@ -677,5 +694,488 @@
     "waterSub": "Regularly through the day",
     "articles": "Reads",
     "doctor": "If pain stops your daily life, doesn’t ease with painkillers or gets worse every month, see a doctor."
+  },
+  "gate": {
+    "default": "This feature needs an account. Your data moves to your account.",
+    "community": "You need an account to post, like or reply. Reading is open to everyone.",
+    "partner": "Both of you need an account to connect as partners.",
+    "luna": "Create an account to keep your Luna chat history.",
+    "pro": "Create an account to link your PRO subscription.",
+    "report": "Create an account to download and keep your report.",
+    "backup": "Create an account to back up your data."
+  },
+  "community": {
+    "title": "Community",
+    "all": "All",
+    "status": "My community status",
+    "compose": "Write a post",
+    "post": "Post",
+    "publish": "Share",
+    "group": "Group",
+    "pickGroup": "Pick a group.",
+    "placeholder": "What would you like to share? Tell your experience, ask a question…",
+    "postAnonymously": "Post anonymously",
+    "sensitiveHint": "This is a sensitive group: posts are shared anonymously.",
+    "rulesShort": "Don't share personal info (phone, email, address), doctor/hospital names or ads. Share experience rather than medical advice.",
+    "shieldHint": "This space is protected: personal info is blocked and reports are reviewed around the clock.",
+    "empty": "No posts yet. Be the first!",
+    "loadError": "Couldn't load posts.",
+    "error": "Something went wrong. Try again.",
+    "notFound": "Post not found.",
+    "inReview": "In review — only you can see this",
+    "anonymous": "Anonymous",
+    "deletedUser": "Deleted user",
+    "expert": "Expert",
+    "moderator": "Moderator",
+    "postDeleted": "This post was deleted.",
+    "delete": "Delete",
+    "deleteTitle": "Delete?",
+    "deleteBody": "This can't be undone.",
+    "report": "Report",
+    "reportTitle": "Why are you reporting this?",
+    "reportSent": "Report received",
+    "reportSentBody": "Our moderators will review it. Thank you!",
+    "reportSelfHarm": "If you're worried about this person in an emergency, call your local emergency number.",
+    "reasons": {
+      "harassment": "Harassment / bullying",
+      "misinformation": "Wrong health information",
+      "personal_info": "Sharing personal info",
+      "spam": "Ads / spam",
+      "self_harm": "Risk of self-harm",
+      "medical_emergency": "Medical emergency",
+      "other": "Other"
+    },
+    "replyPlaceholder": "Write a reply…",
+    "replyGuest": "Create an account to reply",
+    "send": "Send",
+    "createAccount": "Create account",
+    "ago": {
+      "now": "now",
+      "m": "{{n}}m",
+      "h": "{{n}}h",
+      "d": "{{n}}d"
+    },
+    "newMember": {
+      "title": "Welcome, new member!",
+      "body": "In your first days you can't start topics, but you can reply to others. You can start topics after {{n}} approved replies and 48 hours.",
+      "band": "New member: your replies are reviewed before publishing ({{n}} to go)."
+    },
+    "done": {
+      "published": "Shared!",
+      "publishedBody": "Your post is live.",
+      "pending": "Sent for review",
+      "pendingBody": "Your post will be published after a moderator approves it, usually within a few hours.",
+      "medical": "In review",
+      "medicalBody": "It mentions a doctor or hospital, so a moderator will review it first."
+    },
+    "gate": {
+      "verifyTitle": "Verify your email",
+      "verifyBody": "To post in the community, please verify your email address using the link in your inbox.",
+      "level": "New members can't start topics yet; you can reply first.",
+      "rate": "You've reached today's posting limit. Try again tomorrow.",
+      "group": "This group is closed right now.",
+      "not_found": "Post not found.",
+      "too_short": "Write a bit more (at least 10 characters).",
+      "too_long": "Text is too long.",
+      "pii": "Personal info like phone numbers, emails or ID numbers can't be shared. Please remove it for your safety.",
+      "muted": "You can't post right now.",
+      "banned": "Your posting access has been removed."
+    },
+    "safety": {
+      "title": "We're here with you",
+      "body": "What you wrote makes us think you're going through something really hard. Your post wasn't published, but you're not alone. If you don't feel safe, please call your local emergency number now or reach out to someone you trust.",
+      "call": "Call emergency services",
+      "talk": "I want to talk to someone",
+      "talkTitle": "Getting support",
+      "talkBody": "Talking to someone close, your GP or a mental health professional can help. In an emergency, call your local emergency number."
+    },
+    "emergency": {
+      "title": "This may be urgent",
+      "body": "The symptoms you describe (very heavy bleeding, fainting, severe pain, baby not moving) may need urgent medical care. Please call emergency services or go to the nearest emergency department."
+    },
+    "rules": {
+      "title": "Community rules",
+      "sub": "You only need to accept once before posting.",
+      "kind": "Be kind",
+      "kindBody": "No judging, mocking or harassment. Everyone's experience is different.",
+      "noMedical": "Don't diagnose or recommend medication",
+      "noMedicalBody": "Share your experience; ask your doctor for medical decisions.",
+      "privacy": "Don't share personal info",
+      "privacyBody": "No phone numbers, emails, addresses, ID numbers or doctor/hospital names.",
+      "noAds": "No ads",
+      "noAdsBody": "Don't promote products, services or accounts.",
+      "crisis": "Ask for help in a crisis",
+      "crisisBody": "If you're thinking of harming yourself, call emergency services. Such posts aren't published; you'll be shown support.",
+      "report": "Report what you see",
+      "reportBody": "Report content that breaks the rules; moderators review it.",
+      "alias": "Your nickname",
+      "aliasHint": "3–20 characters: letters, numbers, _ and . Don't use your real name.",
+      "accept": "I accept the rules",
+      "alias_invalid": "This nickname isn't allowed.",
+      "alias_taken": "This nickname is taken.",
+      "account_required": "Create an account first.",
+      "error": "Couldn't save."
+    },
+    "levels": {
+      "l0": "Guest",
+      "l0Body": "You can read the community. Create an account to post.",
+      "l1": "New member",
+      "l1Body": "You can reply (5 a day); your first 3 posts are reviewed.",
+      "l2": "Member",
+      "l2Body": "You can start topics and reply.",
+      "l3": "Trusted member",
+      "l3Body": "You're one of our trusted members. Thank you!",
+      "l9": "Team",
+      "l9Body": "Expert / moderator account.",
+      "next": "To start topics: {{n}} more approved replies + 48 hours."
+    },
+    "sanction": {
+      "l1": "Warning",
+      "l2": "Muted for 24 hours",
+      "l3": "Muted for 7 days",
+      "l4": "Permanent restriction",
+      "muted": "You can't post until {{until}}",
+      "banned": "Your posting access was permanently removed",
+      "readOnly": "You can still read.",
+      "appeal": "Appeal",
+      "appealPlaceholder": "Tell us why you think this was a mistake…",
+      "appeal_pending": "Your appeal is being reviewed",
+      "appeal_accepted": "Your appeal was accepted",
+      "appeal_rejected": "Your appeal was rejected"
+    }
+  },
+  "ads": {
+    "label": "SPONSORED",
+    "houseSub": "Check out PRO for an ad-free experience and unlimited Luna.",
+    "house": {
+      "today": "Ask Luna as much as you like",
+      "article": "Take your report to your doctor as a PDF",
+      "community": "Ad-free community with PRO"
+    }
+  },
+  "articles": {
+    "title": "All articles",
+    "cat": {
+      "cycle": "Cycle",
+      "pms": "PMS",
+      "fertility": "Fertility",
+      "pregnancy": "Pregnancy",
+      "perimenopause": "Perimenopause",
+      "relief": "Pain & relief",
+      "nutrition": "Nutrition",
+      "exercise": "Exercise",
+      "mental": "Mental health",
+      "pcos": "PCOS",
+      "loss": "Pregnancy loss"
+    }
+  },
+  "avatar": {
+    "title": "My avatar",
+    "pick": "Pick your avatar",
+    "wardrobe": "Wardrobe",
+    "items": {
+      "scarf": "Couple scarf",
+      "cape": "Star cape"
+    },
+    "unlock": {
+      "partner": "Unlocks when you connect with your partner",
+      "pro": "Unlocks with PRO"
+    }
+  },
+  "donate": {
+    "title": "Our donations",
+    "headline": "Doing good together",
+    "body": "Every month FemmeCare donates part of its revenue to organisations working in women's health.",
+    "thisMonth": "This month's donation",
+    "asOf": "Updated: {{date}}",
+    "learnMore": "Learn more"
+  },
+  "insight": {
+    "title": "Insight from Luna",
+    "askLuna": "Ask Luna",
+    "logNudge": "You haven't logged today yet. A few taps make your predictions stronger.",
+    "streak": "You've logged {{n}} days in a row, great job! 🔥",
+    "pattern": "In your last {{n}} cycles you had {{symptom}} around these days. Be extra gentle with yourself today.",
+    "patternLocked": "See your cycle patterns with PRO",
+    "pregnancyWeek": "You're in week {{n}}. Find this week's changes in the pregnancy tools.",
+    "periTrend": "You logged hot flashes on {{n}} days this week. Tracking triggers may help.",
+    "phase": {
+      "menstrual": "You're on your period. Rest, warmth and plenty of water can help.",
+      "follicular": "You're in the follicular phase: many people feel their energy rise now.",
+      "ovulation": "You're around ovulation. You may notice changes in discharge.",
+      "luteal": "You're in the luteal phase. PMS symptoms may increase; look after your sleep and meals."
+    }
+  },
+  "luna": {
+    "placeholder": "Ask Luna…",
+    "typing": "Luna is typing…",
+    "hello": "Hi{{name}} 🌙",
+    "helloBody": "Ask me about your cycle, pregnancy or perimenopause. I give general information, not medical diagnoses.",
+    "disclaimer": "Luna gives general information, not diagnoses. In an emergency, call your local emergency number.",
+    "left": "{{n}} questions left today",
+    "unlimited": "Unlimited",
+    "clear": "Clear chat",
+    "clearBody": "All your messages with Luna will be deleted.",
+    "error": {
+      "unavailable": "Luna can't answer right now. Try again in a bit.",
+      "too_long": "Your message is too long.",
+      "network": "No connection. Check your internet.",
+      "auth": "Session not found. Reopen the app.",
+      "model_error": "Luna couldn't answer; your question was refunded. Try again."
+    }
+  },
+  "pro": {
+    "title": "FemmeCare PRO",
+    "sub": "Understand your cycle more deeply and talk to Luna without limits.",
+    "lunaLimitTitle": "You've used today's Luna questions",
+    "lunaLimitBody": "The free plan includes 2 questions a day, renewed at midnight. Ask without limits with PRO.",
+    "features": {
+      "luna": "Unlimited Luna questions",
+      "patterns": "Cycle patterns and trends",
+      "report": "12-cycle report + PDF for your doctor",
+      "insights": "All Luna insights",
+      "expert": "2 expert questions a month",
+      "pregnancy": "Pregnancy poster, themes and appointment pack",
+      "peri": "Perimenopause analysis",
+      "partner": "One subscription, two people",
+      "wardrobe": "PRO wardrobe and icons",
+      "adFree": "No ads"
+    },
+    "freeNote": "All tracking, predictions, symptoms, community and safety features are always free.",
+    "pkg": {
+      "ANNUAL": "Yearly",
+      "MONTHLY": "Monthly",
+      "WEEKLY": "Weekly",
+      "LIFETIME": "Lifetime"
+    },
+    "perMonth": "{{price}} per month",
+    "cta": "Continue",
+    "ctaAccount": "Create account and continue",
+    "notNow": "Not now",
+    "restore": "Restore",
+    "video": "Watch a video, get +1 question",
+    "legal": "Subscriptions renew automatically unless cancelled at least 24 hours before the end of the period. Payment is charged to your store account; manage or cancel in store settings.",
+    "unavailable": "Purchases aren't available right now.",
+    "loadError": "Couldn't load plans.",
+    "purchaseError": "Purchase couldn't be completed. If you weren't charged, you can try again.",
+    "successTitle": "Welcome to PRO! ✨",
+    "successBody": "All PRO features are unlocked. If you have a partner, they get PRO too.",
+    "viaPartner": "You have PRO through your partner's subscription."
+  },
+  "partner": {
+    "title": "Partner",
+    "intro": "Connect with your partner",
+    "introBody": "Your partner sees what you choose to share, and you see theirs. One PRO subscription covers you both.",
+    "createCode": "Create invite code",
+    "codeValid": "The code is valid for 24 hours and can be used once.",
+    "shareCode": "Share code",
+    "shareMessage": "Be my partner on FemmeCare 💞 My invite code: {{code}}",
+    "haveCode": "Have an invite code?",
+    "connect": "Connect",
+    "yourPartner": "Your partner",
+    "inPeriod": "On their period now",
+    "daysToPeriod_one": "About {{count}} day to their period",
+    "daysToPeriod_other": "About {{count}} days to their period",
+    "daysToPeriodRange_one": "About {{count}} day to their period (range)",
+    "daysToPeriodRange_other": "About {{count}} days to their period (range)",
+    "pregnancyWeek": "In week {{n}} of pregnancy",
+    "notSharingCycle": "Not sharing cycle info.",
+    "recent": "Latest log",
+    "whatIShare": "What I share",
+    "share": {
+      "cycle": "Cycle and predictions",
+      "mood": "Mood",
+      "symptoms": "Symptoms"
+    },
+    "neverShared": "Your sexual health entries, notes and measurements are never shared.",
+    "unlink": "Disconnect",
+    "unlinkBody": "You will no longer see each other's data. PRO through your partner will end.",
+    "proShared": "Your PRO covers your partner too",
+    "proFromPartner": "You have PRO through your partner",
+    "tips": {
+      "none": "Asking how they feel is a great start.",
+      "menstrual": "On their period: a warm drink and some quiet time can help.",
+      "follicular": "Energy is usually higher: plan something fun together.",
+      "ovulation": "Ovulation: be understanding about sensitivities.",
+      "luteal": "Possibly PMS: patience and support go a long way.",
+      "pregnancy": "Going to appointments together and taking on small tasks means a lot."
+    },
+    "err": {
+      "account_required": "Create an account first.",
+      "already_linked": "You're already connected to a partner.",
+      "invalid_or_expired": "The code is invalid or expired.",
+      "self": "You can't use your own code."
+    }
+  },
+  "report": {
+    "title": "My Cycle Report",
+    "summary": "Summary",
+    "empty": "Log at least one period to see your report. Mark your period in the calendar.",
+    "avgCycle": "Average cycle",
+    "avgPeriod": "Average period",
+    "range": "Cycle range (days)",
+    "regularity": "Regularity",
+    "regular": "Regular",
+    "irregular": "Variable",
+    "days": "{{n}} days",
+    "cycles": "Last {{n}} cycles",
+    "ongoing": "Ongoing",
+    "periodDays": "Period {{n}} days",
+    "painDays": "{{n}} days with pain",
+    "morePro": "See your last {{n}} cycles and patterns with PRO",
+    "topSymptoms": "Most frequent symptoms",
+    "pdf": "PDF for your doctor",
+    "disclaimer": "This report is based on your logs and is not a diagnosis. Talk to your doctor for an assessment.",
+    "loggedDays": "Logged days",
+    "flagsTitle": "Things you may want to discuss with your doctor",
+    "flagsNote": "These are reminders based on your logs only, not a diagnosis.",
+    "flags": {
+      "shortCycles": "Cycles shorter than 21 days",
+      "longCycles": "Cycles longer than 35 days",
+      "longPeriods": "Periods lasting longer than 7 days",
+      "irregular": "Cycle lengths varying by more than 7 days",
+      "heavyFlow": "Heavy flow on several days"
+    },
+    "colStart": "Start",
+    "colCycle": "Cycle (days)",
+    "colPeriod": "Period (days)",
+    "colHeavy": "Heavy days",
+    "colPain": "Pain days",
+    "colSymptoms": "Symptoms"
+  },
+  "rewards": {
+    "title": "My rewards",
+    "streak": "{{n}}-day streak",
+    "sub": "{{n}} days logged in total",
+    "locked": "locked",
+    "newTitle": "New badge! 🏅",
+    "badge": {
+      "first_log": "First step",
+      "streak_3": "3 days in a row",
+      "streak_7": "7 days in a row",
+      "logs_30": "30 logs",
+      "cycles_3": "3 cycles",
+      "partner": "Together"
+    },
+    "how": {
+      "first_log": "Make your first log",
+      "streak_3": "Log 3 days in a row",
+      "streak_7": "Log 7 days in a row",
+      "logs_30": "Log on 30 days",
+      "cycles_3": "Mark 3 periods",
+      "partner": "Connect with your partner"
+    }
+  },
+  "tools": {
+    "history": "History",
+    "longPressDelete": "Long-press to delete",
+    "pregnancy": {
+      "title": "Pregnancy tools",
+      "week": "Week {{w}}, day {{d}}",
+      "size": "Your baby is about the size of a {{fruit}}",
+      "trimester": "Trimester",
+      "due": "Due date",
+      "left": "Left",
+      "days": "{{n}} days",
+      "noLmp": "Enter your last period date in your profile to see your pregnancy week.",
+      "disclaimer": "Length and weight are averages; every baby grows differently.",
+      "whenTitle": "Get help right away",
+      "whenBody": "If you notice vaginal bleeding, fluid leaking, severe abdominal pain, severe headache/vision changes, fever or fewer baby movements, contact your doctor or emergency services without waiting."
+    },
+    "fruit": {
+      "poppy": "poppy seed",
+      "sesame": "sesame seed",
+      "lentil": "lentil",
+      "blueberry": "blueberry",
+      "raspberry": "raspberry",
+      "cherry": "cherry",
+      "strawberry": "strawberry",
+      "fig": "fig",
+      "lime": "lime",
+      "lemon": "lemon",
+      "peach": "peach",
+      "apple": "apple",
+      "avocado": "avocado",
+      "pear": "pear",
+      "bellPepper": "bell pepper",
+      "mango": "mango",
+      "banana": "banana",
+      "carrot": "carrot",
+      "papaya": "papaya",
+      "grapefruit": "grapefruit",
+      "corn": "ear of corn",
+      "cauliflower": "cauliflower",
+      "lettuce": "lettuce",
+      "cabbage": "cabbage",
+      "eggplant": "eggplant",
+      "squash": "squash",
+      "cucumber": "cucumber",
+      "coconut": "coconut",
+      "pineapple": "pineapple",
+      "durian": "durian",
+      "cantaloupe": "cantaloupe",
+      "honeydew": "honeydew melon",
+      "romaine": "romaine lettuce",
+      "chard": "Swiss chard",
+      "leek": "leek",
+      "watermelonMini": "mini watermelon",
+      "watermelon": "watermelon"
+    },
+    "kicks": {
+      "title": "Kick counter",
+      "sub": "Count your baby's movements",
+      "start": "Start counting",
+      "stop": "Finish",
+      "tap": "Movement",
+      "count": "{{n}} movements",
+      "info": "At a time your baby is usually active, get comfortable and count movements. A common guide: 10 movements within 2 hours. ⚕️",
+      "goal": "You reached 10 movements in {{time}}.",
+      "lowWarn": "Fewer than 10 movements in 2 hours. If you notice fewer movements, contact your doctor right away."
+    },
+    "contractions": {
+      "title": "Contraction timer",
+      "sub": "Time duration and intervals",
+      "start": "Contraction started",
+      "stop": "Contraction ended",
+      "lastHour": "Last hour",
+      "avgDuration": "Avg. duration",
+      "avgInterval": "Avg. interval",
+      "rule511": "Your contractions are 5 minutes apart, lasting 1 minute, for 1 hour. Following your doctor's advice, it may be time to go to the hospital.",
+      "note": "If your waters break, you bleed or your baby moves less, go to the hospital regardless of timing."
+    },
+    "appointments": {
+      "title": "My appointments",
+      "sub": "Check-ups and reminders",
+      "empty": "No appointments yet. Add one from the top right.",
+      "add": "Add appointment",
+      "edit": "Edit appointment",
+      "titlePh": "Title (e.g. 20-week scan)",
+      "placePh": "Place (optional)",
+      "notePh": "Note (optional)",
+      "remind": "Remind me",
+      "r0": "None",
+      "r60": "1 hour before",
+      "r180": "3 hours before",
+      "r1440": "1 day before"
+    },
+    "peri": {
+      "title": "Perimenopause tools",
+      "hotFlash": "Hot flash",
+      "nightSweat": "Night sweat",
+      "started": "Hot flash started",
+      "ended": "Ended, save",
+      "intensity": "Intensity",
+      "trigger": "Possible trigger",
+      "trend": "Last 8 weeks",
+      "note": "If symptoms affect your quality of life, talk to your doctor about treatment options.",
+      "triggers": {
+        "coffee": "Coffee",
+        "alcohol": "Alcohol",
+        "spicy": "Spicy food",
+        "stress": "Stress",
+        "heat": "Hot environment",
+        "sleep": "Poor sleep"
+      }
+    }
   }
 }

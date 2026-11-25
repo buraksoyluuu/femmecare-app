@@ -13,7 +13,7 @@ export default function LegalDoc() {
   return (
     <SafeAreaView style={styles.screen}>
       <ScrollView contentContainerStyle={styles.body}>
-        <Text style={styles.title}>{t(doc === 'health' ? 'legal.healthTitle' : 'legal.kvkkTitle')}</Text>
+        <Text style={styles.title}>{t(`legal.title.${doc}`, { defaultValue: t('legal.kvkkTitle') })}</Text>
         <Text style={styles.text}>{t('legal.pending')}</Text>
       </ScrollView>
       <Button label={t('common.back')} kind="soft" onPress={() => router.back()} />

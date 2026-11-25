@@ -1,0 +1,183 @@
+import { Feather } from '@expo/vector-icons';
+import { useQueryClient } from '@tanstack/react-query';
+import { router, useLocalSearchParams } from 'expo-router';
+import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { ActivityIndicator, Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import type { PurchasesOffering, PurchasesPackage } from 'react-native-purchases';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+import { Button } from '@/components/fc/Button';
+import { Luna } from '@/components/fc/Luna';
+import { pk, useEntitlements, useIsAccount, useSetting } from '@/features/platform/api';
+import { buy, getOffering, purchasesAvailable, restore } from '@/features/pro/purchases';
+import { DEFAULT_CAPS, PRO_FEATURES, recordDismiss, type PaywallCaps } from '@/features/pro/rules';
+import { useProStore } from '@/features/pro/store';
+import { rewardedAvailable, showRewarded } from '@/features/ads/rewarded';
+import { useClaimBonus, useLunaQuota } from '@/features/luna/api';
+import { openAccountGate } from '@/lib/gate';
+import { fonts, palette } from '@/theme/tokens';
+
+/** PR1 paywall · PR2 başarı · PR3 geri yükle. Tek abonelik iki kişi (partner). */
+export default function Paywall() {
+  const { t } = useTranslation();
+  const { trigger } = useLocalSearchParams<{ trigger?: string }>();
+  const qc = useQueryClient();
+  const ent = useEntitlements();
+  const account = useIsAccount();
+  const caps = useSetting<PaywallCaps>('paywall');
+  const lunaCfg = useSetting<{ video_bonus_per_day: number }>('luna_limits');
+  const ads = useSetting<{ enabled: boolean }>('ads');
+  const quota = useLunaQuota();
+  const bonus = useClaimBonus();
+  const [offering, setOffering] = useState<PurchasesOffering | null>(null);
+  const [sel, setSel] = useState<PurchasesPackage | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+  const [success, setSuccess] = useState(false);
+
+  useEffect(() => {
+    if (!purchasesAvailable) return;
+    getOffering()
+      .then((o) => {
+        setOffering(o);
+        setSel(o?.annual ?? o?.availablePackages[0] ?? null);
+      })
+      .catch(() => setErr(t('pro.loadError')));
+  }, [t]);
+
+  const close = () => {
+    if (!success) {
+      const s = useProStore.getState();
+      s.set(recordDismiss(s, Date.now(), { ...DEFAULT_CAPS, ...(caps.data ?? {}) }));
+    }
+    router.back();
+  };
+
+  const purchase = async () => {
+    if (!account) return openAccountGate('pro');
+    if (!sel) return;
+    setBusy(true);
+    setErr(null);
+    try {
+      const r = await buy(sel);
+      if (r === 'ok') {
+        // Webhook birkaç saniye sürebilir: kısa aralıklarla hakkı kontrol et.
+        for (let i = 0; i < 6; i++) {
+          await new Promise((res) => setTimeout(res, 1500));
+          const e = await qc.fetchQuery({ queryKey: [...pk.entitlements, 'poll', i], queryFn: async () => (await ent.refetch()).data });
+          if (e?.pro) break;
+        }
+        qc.invalidateQueries();
+        setSuccess(true);
+      }
+    } catch {
+      setErr(t('pro.purchaseError'));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  if (success || ent.data?.pro) {
+    return (
+      <SafeAreaView style={[styles.screen, styles.center]}>
+        <Luna size={80} look="pro" />
+        <Text style={styles.title}>{t('pro.successTitle')}</Text>
+        <Text style={styles.sub}>{ent.data?.own === false && ent.data?.partner ? t('pro.viaPartner') : t('pro.successBody')}</Text>
+        <Button label={t('common.done')} onPress={() => router.back()} />
+      </SafeAreaView>
+    );
+  }
+
+  const videoOk = rewardedAvailable && trigger === 'luna_limit' && ads.data?.enabled && quota.data?.bonus_available && (lunaCfg.data?.video_bonus_per_day ?? 0) > 0;
+
+  return (
+    <SafeAreaView style={styles.screen}>
+      <View style={styles.header}>
+        <Pressable accessibilityRole="button" accessibilityLabel={t('common.close')} hitSlop={12} onPress={close}>
+          <Feather name="x" size={22} color={palette.ink600} />
+        </Pressable>
+        <Text style={styles.restore} onPress={async () => { setBusy(true); try { await restore(); await ent.refetch(); } finally { setBusy(false); } }}>
+          {t('pro.restore')}
+        </Text>
+      </View>
+      <ScrollView contentContainerStyle={styles.body}>
+        <Luna size={64} look="pro" />
+        <Text style={styles.title}>{trigger === 'luna_limit' ? t('pro.lunaLimitTitle') : t('pro.title')}</Text>
+        <Text style={styles.sub}>{trigger === 'luna_limit' ? t('pro.lunaLimitBody') : t('pro.sub')}</Text>
+        <View style={styles.features}>
+          {PRO_FEATURES.map((f) => (
+            <View key={f} style={styles.feature}>
+              <Text style={styles.check}>✓</Text>
+              <Text style={styles.featureText}>{t(`pro.features.${f}`)}</Text>
+            </View>
+          ))}
+        </View>
+        <Text style={styles.freeNote}>{t('pro.freeNote')}</Text>
+
+        {!purchasesAvailable ? (
+          <Text style={styles.unavailable}>{t('pro.unavailable')}</Text>
+        ) : !offering ? (
+          err ? <Text style={styles.err}>{err}</Text> : <ActivityIndicator color={palette.violet600} />
+        ) : (
+          offering.availablePackages.map((p) => (
+            <Pressable key={p.identifier} accessibilityRole="radio" accessibilityState={{ selected: sel?.identifier === p.identifier }} onPress={() => setSel(p)} style={[styles.pkg, sel?.identifier === p.identifier && styles.pkgOn]}>
+              <View style={{ flex: 1 }}>
+                <Text style={styles.pkgTitle}>{t(`pro.pkg.${p.packageType}`, { defaultValue: p.product.title })}</Text>
+                {p.packageType === 'ANNUAL' && p.product.pricePerMonthString && (
+                  <Text style={styles.pkgSub}>{t('pro.perMonth', { price: p.product.pricePerMonthString })}</Text>
+                )}
+              </View>
+              <Text style={styles.price}>{p.product.priceString}</Text>
+            </Pressable>
+          ))
+        )}
+        {err && offering && <Text style={styles.err}>{err}</Text>}
+        <Text style={styles.legal}>{t('pro.legal')}</Text>
+        <View style={styles.links}>
+          <Text style={styles.link} onPress={() => router.push({ pathname: '/legal/[doc]', params: { doc: 'terms' } })}>{t('legal.terms')}</Text>
+          <Text style={styles.link} onPress={() => router.push({ pathname: '/legal/[doc]', params: { doc: 'privacy' } })}>{t('legal.privacy')}</Text>
+          <Text style={styles.link} onPress={() => Linking.openURL('https://www.apple.com/legal/internet-services/itunes/dev/stdeula/')}>EULA</Text>
+        </View>
+      </ScrollView>
+      <View style={styles.footer}>
+        {purchasesAvailable && <Button label={account ? t('pro.cta') : t('pro.ctaAccount')} onPress={purchase} loading={busy} disabled={!sel && account} />}
+        {videoOk && (
+          <Button
+            label={t('pro.video')}
+            kind="light"
+            loading={bonus.isPending}
+            onPress={async () => (await showRewarded()) && bonus.mutate(undefined, { onSuccess: () => router.back() })}
+          />
+        )}
+        <Button label={t('pro.notNow')} kind="ghost" onPress={close} />
+      </View>
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: { flex: 1, backgroundColor: palette.white },
+  center: { alignItems: 'center', justifyContent: 'center', padding: 28, gap: 14 },
+  header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 18, paddingVertical: 10 },
+  restore: { fontFamily: fonts.bold, fontSize: 12.5, color: palette.violet600 },
+  body: { padding: 22, gap: 14, alignItems: 'center' },
+  title: { fontFamily: fonts.extrabold, fontSize: 22, color: palette.ink800, textAlign: 'center' },
+  sub: { fontFamily: fonts.medium, fontSize: 13.5, color: palette.ink600, textAlign: 'center', lineHeight: 20 },
+  features: { alignSelf: 'stretch', gap: 8, backgroundColor: palette.violet50, borderRadius: 18, padding: 16 },
+  feature: { flexDirection: 'row', gap: 10 },
+  check: { fontFamily: fonts.extrabold, color: palette.violet600 },
+  featureText: { flex: 1, fontFamily: fonts.semibold, fontSize: 12.5, color: palette.ink800 },
+  freeNote: { fontFamily: fonts.medium, fontSize: 11, color: palette.ink500, textAlign: 'center' },
+  pkg: { alignSelf: 'stretch', flexDirection: 'row', alignItems: 'center', borderWidth: 1.5, borderColor: palette.line, borderRadius: 16, padding: 14 },
+  pkgOn: { borderColor: palette.violet600, backgroundColor: palette.violet50 },
+  pkgTitle: { fontFamily: fonts.extrabold, fontSize: 14, color: palette.ink800 },
+  pkgSub: { fontFamily: fonts.medium, fontSize: 11, color: palette.ink500 },
+  price: { fontFamily: fonts.extrabold, fontSize: 15, color: palette.ink800 },
+  unavailable: { fontFamily: fonts.medium, fontSize: 12, color: palette.ink500, textAlign: 'center' },
+  err: { fontFamily: fonts.semibold, fontSize: 12, color: palette.red600, textAlign: 'center' },
+  legal: { fontFamily: fonts.medium, fontSize: 10, lineHeight: 14, color: palette.ink500, textAlign: 'center' },
+  links: { flexDirection: 'row', gap: 16 },
+  link: { fontFamily: fonts.bold, fontSize: 11, color: palette.ink600 },
+  footer: { padding: 15, gap: 6 },
+});

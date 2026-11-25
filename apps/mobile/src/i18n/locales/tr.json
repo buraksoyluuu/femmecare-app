@@ -71,13 +71,23 @@
     "fullLog": "Tüm kayıt",
     "guest": "Hesapsız kullanıyorsun. Verilerini korumak için hesap oluştur.",
     "createAccount": "Hesap oluştur",
-    "disclaimer": "Tahminler bilgilendirme amaçlıdır; tıbbi tanı veya tedavi yerine geçmez."
+    "disclaimer": "Tahminler bilgilendirme amaçlıdır; tıbbi tanı veya tedavi yerine geçmez.",
+    "rangeWhy": "Döngülerin değişken olduğu için tek gün yerine aralık gösteriyoruz. Kayıt ekledikçe aralık daralır.",
+    "rangeWhyPcos": "PCOS'ta döngüler değişken olabildiği için tahmini aralık olarak gösteriyoruz. Kayıt ekledikçe daralır. ⚕️"
   },
   "legal": {
     "medicalDisclaimer": "FemmeCare tıbbi tanı veya tedavi sunmaz. Sağlığınla ilgili kararlar için doktoruna danış.",
     "kvkkTitle": "KVKK Aydınlatma Metni",
     "healthTitle": "Sağlık verisi açık rıza metni",
-    "pending": "Bu metin hukuk onayından geçtikten sonra burada yayınlanacak. (Taslak sürüm)"
+    "pending": "Bu metin hukuk onayından geçtikten sonra burada yayınlanacak. (Taslak sürüm)",
+    "terms": "Kullanım koşulları",
+    "privacy": "Gizlilik politikası",
+    "title": {
+      "kvkk": "KVKK Aydınlatma Metni",
+      "health": "Sağlık verisi açık rıza metni",
+      "terms": "Kullanım koşulları",
+      "privacy": "Gizlilik politikası"
+    }
   },
   "auth": {
     "signupTab": "Hesap oluştur",
@@ -616,7 +626,10 @@
     "deleteOk": "Kalıcı olarak sil",
     "deleted": "Hesabın silindi.",
     "error": "Kaydedilemedi. Tekrar dene.",
-    "version": "Sürüm {{v}}"
+    "version": "Sürüm {{v}}",
+    "me": "Benim alanım",
+    "getPro": "PRO'ya geç",
+    "proActive": "PRO aktif · aboneliği yönet"
   },
   "notif": {
     "lockPlaceholder": "FemmeCare'den yeni bir hatırlatma",
@@ -647,6 +660,10 @@
     "markPeriod": {
       "title": "Tahminini hazırlayalım",
       "body": "Son reglini işaretlersen bir sonrakini tahmin edebilirim."
+    },
+    "appointment": {
+      "title": "Randevu hatırlatması 🗓️",
+      "body": "{{title}} · {{time}}"
     }
   },
   "content": {
@@ -677,5 +694,488 @@
     "waterSub": "Gün boyu düzenli",
     "articles": "Okumalar",
     "doctor": "Ağrın günlük hayatını engelliyorsa, ağrı kesiciye rağmen geçmiyorsa ya da her ay artıyorsa bir hekime başvur."
+  },
+  "gate": {
+    "default": "Bu özellik için hesap gerekiyor. Verilerin hesabına taşınır.",
+    "community": "Toplulukta yazmak, beğenmek ve yanıtlamak için hesap gerekiyor. Okumak herkese açık.",
+    "partner": "Partnerinle bağlanmak için ikinizin de hesabı olmalı.",
+    "luna": "Luna ile sohbet geçmişini korumak için hesap oluştur.",
+    "pro": "PRO aboneliğini hesabına bağlamak için hesap oluştur.",
+    "report": "Raporunu indirmek ve saklamak için hesap oluştur.",
+    "backup": "Verilerini yedeklemek için hesap oluştur."
+  },
+  "community": {
+    "title": "Topluluk",
+    "all": "Tümü",
+    "status": "Topluluk durumum",
+    "compose": "Gönderi yaz",
+    "post": "Gönderi",
+    "publish": "Paylaş",
+    "group": "Grup",
+    "pickGroup": "Bir grup seç.",
+    "placeholder": "Ne paylaşmak istersin? Deneyimini anlat, soru sor…",
+    "postAnonymously": "Anonim paylaş",
+    "sensitiveHint": "Bu hassas bir grup: gönderiler anonim paylaşılır.",
+    "rulesShort": "Kişisel bilgi (telefon, e-posta, adres), doktor/hastane adı ve reklam paylaşma. Tıbbi tavsiye yerine deneyim paylaş.",
+    "shieldHint": "Bu alan güvenlik kalkanıyla korunur: kişisel bilgiler engellenir, şikâyetler 7/24 incelenir.",
+    "empty": "Henüz gönderi yok. İlk sen yaz!",
+    "loadError": "Gönderiler yüklenemedi.",
+    "error": "Bir şeyler ters gitti. Tekrar dene.",
+    "notFound": "Gönderi bulunamadı.",
+    "inReview": "İncelemede — yalnızca sen görüyorsun",
+    "anonymous": "Anonim",
+    "deletedUser": "Silinmiş kullanıcı",
+    "expert": "Uzman",
+    "moderator": "Moderatör",
+    "postDeleted": "Bu gönderi silindi.",
+    "delete": "Sil",
+    "deleteTitle": "Silinsin mi?",
+    "deleteBody": "Bu işlem geri alınamaz.",
+    "report": "Şikâyet et",
+    "reportTitle": "Neden şikâyet ediyorsun?",
+    "reportSent": "Şikâyetin alındı",
+    "reportSentBody": "Moderatörlerimiz inceleyecek. Teşekkürler!",
+    "reportSelfHarm": "Bu kişi için endişeleniyorsan acil durumda 112'yi arayabilirsin.",
+    "reasons": {
+      "harassment": "Taciz / zorbalık",
+      "misinformation": "Yanlış sağlık bilgisi",
+      "personal_info": "Kişisel bilgi paylaşımı",
+      "spam": "Reklam / spam",
+      "self_harm": "Kendine zarar riski",
+      "medical_emergency": "Tıbbi acil durum",
+      "other": "Diğer"
+    },
+    "replyPlaceholder": "Yanıt yaz…",
+    "replyGuest": "Yanıtlamak için hesap oluştur",
+    "send": "Gönder",
+    "createAccount": "Hesap oluştur",
+    "ago": {
+      "now": "şimdi",
+      "m": "{{n}} dk",
+      "h": "{{n}} sa",
+      "d": "{{n}} g"
+    },
+    "newMember": {
+      "title": "Yeni üyesin, hoş geldin!",
+      "body": "İlk günlerde konu açamazsın; diğer gönderilere yanıt yazabilirsin. {{n}} yanıtın onaylandıktan ve 48 saat geçtikten sonra konu açabileceksin.",
+      "band": "Yeni üye: yanıtların yayından önce incelenir ({{n}} kaldı)."
+    },
+    "done": {
+      "published": "Paylaşıldı!",
+      "publishedBody": "Gönderin toplulukta.",
+      "pending": "İncelemeye gönderildi",
+      "pendingBody": "Gönderin moderatör onayından sonra yayınlanacak. Genelde birkaç saat sürer.",
+      "medical": "İncelemede",
+      "medicalBody": "Doktor ya da hastane adı içerdiği için önce moderatör inceleyecek."
+    },
+    "gate": {
+      "verifyTitle": "E-postanı doğrula",
+      "verifyBody": "Toplulukta yazmak için e-posta adresini doğrulaman gerekiyor. Gelen kutundaki bağlantıya dokun.",
+      "level": "Yeni üyeler henüz konu açamaz; önce yanıt yazabilirsin.",
+      "rate": "Bugünlük yazma sınırına ulaştın. Yarın tekrar dene.",
+      "group": "Bu grup şu an kapalı.",
+      "not_found": "Gönderi bulunamadı.",
+      "too_short": "Biraz daha yaz (en az 10 karakter).",
+      "too_long": "Metin çok uzun.",
+      "pii": "Telefon, e-posta, kimlik no gibi kişisel bilgiler paylaşılamaz. Güvenliğin için kaldır.",
+      "muted": "Şu an yazamazsın.",
+      "banned": "Topluluğa yazma iznin kaldırıldı."
+    },
+    "safety": {
+      "title": "Yanındayız",
+      "body": "Yazdıkların bize şu an çok zor bir dönemden geçtiğini düşündürdü. Gönderin yayınlanmadı ama yalnız değilsin. Kendini güvende hissetmiyorsan lütfen hemen 112'yi ara ya da güvendiğin birine ulaş.",
+      "call": "112'yi ara",
+      "talk": "Biriyle konuşmak istiyorum",
+      "talkTitle": "Destek almak",
+      "talkBody": "Bir yakınınla, aile hekiminle ya da bir ruh sağlığı uzmanıyla konuşmak iyi gelebilir. Acil durumda 112'yi ara."
+    },
+    "emergency": {
+      "title": "Bu acil olabilir",
+      "body": "Anlattığın belirtiler (çok yoğun kanama, bayılma, şiddetli ağrı, bebeğin hareket etmemesi gibi) acil tıbbi değerlendirme gerektirebilir. Lütfen beklemeden 112'yi ara ya da en yakın acile git."
+    },
+    "rules": {
+      "title": "Topluluk kuralları",
+      "sub": "Yazmadan önce bir kez onaylaman yeterli.",
+      "kind": "Nazik ol",
+      "kindBody": "Yargılama, alay ve taciz yok. Herkesin deneyimi farklı.",
+      "noMedical": "Teşhis koyma, ilaç önerme",
+      "noMedicalBody": "Deneyimini paylaş; tıbbi kararlar için hekimine danış.",
+      "privacy": "Kişisel bilgi paylaşma",
+      "privacyBody": "Telefon, e-posta, adres, kimlik no ve doktor/hastane adı paylaşılmaz.",
+      "noAds": "Reklam yok",
+      "noAdsBody": "Ürün, hizmet ya da hesap tanıtımı yapma.",
+      "crisis": "Kriz anında yardım iste",
+      "crisisBody": "Kendine zarar verme düşüncen varsa 112'yi ara. Bu tür gönderiler yayınlanmaz, sana destek gösterilir.",
+      "report": "Gördüğünü bildir",
+      "reportBody": "Kurala aykırı içeriği şikâyet et; moderatörler inceler.",
+      "alias": "Takma adın",
+      "aliasHint": "3–20 karakter; harf, rakam, _ ve . kullanılabilir. Gerçek adını kullanma.",
+      "accept": "Kuralları kabul ediyorum",
+      "alias_invalid": "Bu takma ad uygun değil.",
+      "alias_taken": "Bu takma ad alınmış.",
+      "account_required": "Önce hesap oluşturmalısın.",
+      "error": "Kaydedilemedi."
+    },
+    "levels": {
+      "l0": "Misafir",
+      "l0Body": "Toplulukta okuyabilirsin. Yazmak için hesap oluştur.",
+      "l1": "Yeni üye",
+      "l1Body": "Yanıt yazabilirsin (günde 5); ilk 3 yazın incelenir.",
+      "l2": "Üye",
+      "l2Body": "Konu açabilir ve yanıt yazabilirsin.",
+      "l3": "Güvenilir üye",
+      "l3Body": "Topluluğun güvenilir üyelerindensin. Teşekkürler!",
+      "l9": "Ekip",
+      "l9Body": "Uzman / moderatör hesabı.",
+      "next": "Konu açabilmek için: {{n}} onaylı yanıt daha + 48 saat."
+    },
+    "sanction": {
+      "l1": "Uyarı",
+      "l2": "24 saat susturma",
+      "l3": "7 gün susturma",
+      "l4": "Kalıcı kısıtlama",
+      "muted": "{{until}} tarihine kadar yazamazsın",
+      "banned": "Topluluğa yazma iznin kalıcı olarak kaldırıldı",
+      "readOnly": "Okumaya devam edebilirsin.",
+      "appeal": "İtiraz et",
+      "appealPlaceholder": "Neden yanlış olduğunu düşündüğünü yaz…",
+      "appeal_pending": "İtirazın inceleniyor",
+      "appeal_accepted": "İtirazın kabul edildi",
+      "appeal_rejected": "İtirazın reddedildi"
+    }
+  },
+  "ads": {
+    "label": "SPONSORLU",
+    "houseSub": "Reklamsız deneyim ve sınırsız Luna için PRO'ya göz at.",
+    "house": {
+      "today": "Luna'ya sınırsız soru sor",
+      "article": "Raporunu doktoruna PDF olarak götür",
+      "community": "PRO ile reklamsız topluluk"
+    }
+  },
+  "articles": {
+    "title": "Tüm makaleler",
+    "cat": {
+      "cycle": "Döngü",
+      "pms": "PMS",
+      "fertility": "Doğurganlık",
+      "pregnancy": "Gebelik",
+      "perimenopause": "Perimenopoz",
+      "relief": "Ağrı & rahatlama",
+      "nutrition": "Beslenme",
+      "exercise": "Egzersiz",
+      "mental": "Ruh sağlığı",
+      "pcos": "PCOS",
+      "loss": "Gebelik kaybı"
+    }
+  },
+  "avatar": {
+    "title": "Avatarım",
+    "pick": "Avatarını seç",
+    "wardrobe": "Dolap",
+    "items": {
+      "scarf": "Çift atkı",
+      "cape": "Yıldız pelerini"
+    },
+    "unlock": {
+      "partner": "Partnerinle bağlanınca açılır",
+      "pro": "PRO ile açılır"
+    }
+  },
+  "donate": {
+    "title": "Bağışlarımız",
+    "headline": "Birlikte iyilik",
+    "body": "FemmeCare gelirlerinin bir kısmını her ay kadın sağlığı alanında çalışan derneklere bağışlıyor.",
+    "thisMonth": "Bu ayki bağışımız",
+    "asOf": "Güncelleme: {{date}}",
+    "learnMore": "Daha fazla bilgi"
+  },
+  "insight": {
+    "title": "Luna'dan içgörü",
+    "askLuna": "Luna'ya sor",
+    "logNudge": "Bugün henüz kayıt girmedin. Birkaç dokunuşla kaydet, tahminlerin güçlensin.",
+    "streak": "{{n}} gündür kayıt giriyorsun, harika gidiyorsun! 🔥",
+    "pattern": "Son {{n}} döngünde bu günlerde {{symptom}} yaşadın. Bugün kendine biraz daha nazik davran.",
+    "patternLocked": "Döngü örüntülerini görmek için PRO",
+    "pregnancyWeek": "{{n}}. haftadasın. Bu haftanın değişikliklerini gebelik araçlarında bulabilirsin.",
+    "periTrend": "Bu hafta {{n}} gün sıcak basması kaydettin. Tetikleyicileri takip etmek işe yarayabilir.",
+    "phase": {
+      "menstrual": "Regl dönemindesin. Dinlenmek, sıcak tutmak ve bol su içmek iyi gelebilir.",
+      "follicular": "Foliküler fazdasın: birçok kişi bu dönemde enerjisinin arttığını hisseder.",
+      "ovulation": "Yumurtlama dönemindesin. Akıntında değişiklik fark edebilirsin.",
+      "luteal": "Luteal fazdasın. PMS belirtileri bu dönemde artabilir; uyku ve beslenme düzenine dikkat et."
+    }
+  },
+  "luna": {
+    "placeholder": "Luna'ya sor…",
+    "typing": "Luna yazıyor…",
+    "hello": "Merhaba{{name}} 🌙",
+    "helloBody": "Döngün, gebeliğin ya da perimenopoz hakkında merak ettiklerini sorabilirsin. Genel bilgi veririm; tıbbi tanı koymam.",
+    "disclaimer": "Luna genel bilgi verir, tanı koymaz. Acil durumda 112'yi ara.",
+    "left": "Bugün {{n}} soru hakkın kaldı",
+    "unlimited": "Sınırsız",
+    "clear": "Sohbeti temizle",
+    "clearBody": "Luna ile tüm mesajların silinecek.",
+    "error": {
+      "unavailable": "Luna şu an yanıt veremiyor. Biraz sonra tekrar dene.",
+      "too_long": "Mesajın çok uzun.",
+      "network": "Bağlantı yok. İnternetini kontrol et.",
+      "auth": "Oturum bulunamadı. Uygulamayı yeniden aç.",
+      "model_error": "Luna yanıt üretemedi, hakkın iade edildi. Tekrar dene."
+    }
+  },
+  "pro": {
+    "title": "FemmeCare PRO",
+    "sub": "Döngünü daha derinden anla, Luna ile sınırsız konuş.",
+    "lunaLimitTitle": "Bugünlük Luna hakkın doldu",
+    "lunaLimitBody": "Ücretsiz planda günde 2 soru sorabilirsin; hakkın gece yarısı yenilenir. PRO ile sınırsız sor.",
+    "features": {
+      "luna": "Luna'ya sınırsız soru",
+      "patterns": "Döngü örüntüleri ve trendler",
+      "report": "12 döngülük rapor + doktor için PDF",
+      "insights": "Tüm Luna içgörüleri",
+      "expert": "Ayda 2 uzman sorusu",
+      "pregnancy": "Gebelik posteri, temalar ve randevu paketi",
+      "peri": "Perimenopoz analizi",
+      "partner": "Tek abonelik, iki kişi",
+      "wardrobe": "PRO dolap ve ikonlar",
+      "adFree": "Reklamsız"
+    },
+    "freeNote": "Tüm takip, tahmin, belirtiler, topluluk ve güvenlik özellikleri her zaman ücretsiz.",
+    "pkg": {
+      "ANNUAL": "Yıllık",
+      "MONTHLY": "Aylık",
+      "WEEKLY": "Haftalık",
+      "LIFETIME": "Ömür boyu"
+    },
+    "perMonth": "aylık {{price}}",
+    "cta": "Devam et",
+    "ctaAccount": "Hesap oluştur ve devam et",
+    "notNow": "Şimdi değil",
+    "restore": "Geri yükle",
+    "video": "Video izle, +1 soru kazan",
+    "legal": "Abonelik, dönem bitiminden en az 24 saat önce iptal edilmezse otomatik yenilenir. Ödeme mağaza hesabından alınır; yönetim ve iptal mağaza ayarlarından yapılır.",
+    "unavailable": "Satın alma şu an kullanılamıyor.",
+    "loadError": "Paketler yüklenemedi.",
+    "purchaseError": "Satın alma tamamlanamadı. Ödeme alınmadıysa tekrar deneyebilirsin.",
+    "successTitle": "PRO'ya hoş geldin! ✨",
+    "successBody": "Tüm PRO özellikler açıldı. Partnerin varsa o da PRO'dan yararlanır.",
+    "viaPartner": "Partnerinin aboneliği sayesinde PRO'sun."
+  },
+  "partner": {
+    "title": "Partner",
+    "intro": "Partnerinle bağlan",
+    "introBody": "Paylaşmayı seçtiğin bilgileri partnerin görür; sen de onunkileri. Tek PRO abonelik ikinizi de kapsar.",
+    "createCode": "Davet kodu oluştur",
+    "codeValid": "Kod 24 saat geçerli, tek kullanımlık.",
+    "shareCode": "Kodu paylaş",
+    "shareMessage": "FemmeCare'de partnerim ol 💞 Davet kodum: {{code}}",
+    "haveCode": "Davet kodun mu var?",
+    "connect": "Bağlan",
+    "yourPartner": "Partnerin",
+    "inPeriod": "Şu an regl döneminde",
+    "daysToPeriod_one": "Regline yaklaşık {{count}} gün",
+    "daysToPeriod_other": "Regline yaklaşık {{count}} gün",
+    "daysToPeriodRange_one": "Regline yaklaşık {{count}} gün (aralık)",
+    "daysToPeriodRange_other": "Regline yaklaşık {{count}} gün (aralık)",
+    "pregnancyWeek": "Gebeliğin {{n}}. haftasında",
+    "notSharingCycle": "Döngü bilgisini paylaşmıyor.",
+    "recent": "Son kayıt",
+    "whatIShare": "Benim paylaştıklarım",
+    "share": {
+      "cycle": "Döngü ve tahminler",
+      "mood": "Ruh hali",
+      "symptoms": "Belirtiler"
+    },
+    "neverShared": "Cinsel sağlık kayıtların, notların ve ölçümlerin hiçbir zaman paylaşılmaz.",
+    "unlink": "Bağlantıyı kaldır",
+    "unlinkBody": "İkiniz de birbirinizin verilerini artık görmeyeceksiniz. Partner üzerinden gelen PRO sona erer.",
+    "proShared": "PRO aboneliğin partnerini de kapsıyor",
+    "proFromPartner": "Partnerinin aboneliği sayesinde PRO'sun",
+    "tips": {
+      "none": "Ona nasıl hissettiğini sormak iyi bir başlangıç.",
+      "menstrual": "Regl döneminde: sıcak bir içecek ve biraz dinlenme alanı iyi gelebilir.",
+      "follicular": "Enerjinin yükseldiği bir dönem: birlikte bir aktivite planlayabilirsiniz.",
+      "ovulation": "Yumurtlama dönemi: hassasiyetlere karşı anlayışlı ol.",
+      "luteal": "PMS dönemi olabilir: sabırlı ve destekleyici olmak fark yaratır.",
+      "pregnancy": "Randevulara birlikte gitmek ve küçük işleri üstlenmek çok değerli."
+    },
+    "err": {
+      "account_required": "Önce hesap oluşturmalısın.",
+      "already_linked": "Zaten bir partnere bağlısın.",
+      "invalid_or_expired": "Kod geçersiz ya da süresi dolmuş.",
+      "self": "Kendi kodunu kullanamazsın."
+    }
+  },
+  "report": {
+    "title": "Döngü Karnem",
+    "summary": "Özet",
+    "empty": "Rapor için en az bir regl dönemi kaydetmelisin. Takvimden reglini işaretle.",
+    "avgCycle": "Ortalama döngü",
+    "avgPeriod": "Ortalama regl",
+    "range": "Döngü aralığı (gün)",
+    "regularity": "Düzen",
+    "regular": "Düzenli",
+    "irregular": "Değişken",
+    "days": "{{n}} gün",
+    "cycles": "Son {{n}} döngü",
+    "ongoing": "Sürüyor",
+    "periodDays": "Regl {{n}} gün",
+    "painDays": "{{n}} ağrılı gün",
+    "morePro": "PRO ile son {{n}} döngüyü ve örüntüleri gör",
+    "topSymptoms": "En sık belirtiler",
+    "pdf": "Doktor için PDF",
+    "disclaimer": "Bu rapor kayıtlarına dayanır ve tanı koymaz. Değerlendirme için hekimine danış.",
+    "loggedDays": "Kayıtlı gün",
+    "flagsTitle": "Hekiminle konuşmak isteyebileceğin noktalar",
+    "flagsNote": "Bunlar yalnızca kayıtlarına dayalı hatırlatmalardır, tanı değildir.",
+    "flags": {
+      "shortCycles": "21 günden kısa döngüler",
+      "longCycles": "35 günden uzun döngüler",
+      "longPeriods": "7 günden uzun süren regl",
+      "irregular": "Döngü uzunluklarında 7 günden fazla fark",
+      "heavyFlow": "Birden fazla gün yoğun akış"
+    },
+    "colStart": "Başlangıç",
+    "colCycle": "Döngü (gün)",
+    "colPeriod": "Regl (gün)",
+    "colHeavy": "Yoğun gün",
+    "colPain": "Ağrılı gün",
+    "colSymptoms": "Belirtiler"
+  },
+  "rewards": {
+    "title": "Ödüllerim",
+    "streak": "{{n}} günlük seri",
+    "sub": "Toplam {{n}} gün kayıt",
+    "locked": "kilitli",
+    "newTitle": "Yeni rozet! 🏅",
+    "badge": {
+      "first_log": "İlk adım",
+      "streak_3": "3 gün üst üste",
+      "streak_7": "7 gün üst üste",
+      "logs_30": "30 kayıt",
+      "cycles_3": "3 döngü",
+      "partner": "Birlikte"
+    },
+    "how": {
+      "first_log": "İlk kaydını gir",
+      "streak_3": "3 gün arka arkaya kayıt",
+      "streak_7": "7 gün arka arkaya kayıt",
+      "logs_30": "30 gün kayıt gir",
+      "cycles_3": "3 regl dönemi işaretle",
+      "partner": "Partnerinle bağlan"
+    }
+  },
+  "tools": {
+    "history": "Geçmiş",
+    "longPressDelete": "Silmek için basılı tut",
+    "pregnancy": {
+      "title": "Gebelik araçları",
+      "week": "{{w}}. hafta {{d}}. gün",
+      "size": "Bebeğin şu an bir {{fruit}} büyüklüğünde",
+      "trimester": "Trimester",
+      "due": "Tahmini doğum",
+      "left": "Kalan",
+      "days": "{{n}} gün",
+      "noLmp": "Gebelik haftanı görmek için profilden son adet tarihini gir.",
+      "disclaimer": "Boy ve kilo ortalama değerlerdir; her bebek farklı gelişir.",
+      "whenTitle": "Hemen başvur",
+      "whenBody": "Vajinal kanama, su gelmesi, şiddetli karın ağrısı, şiddetli baş ağrısı/görme bozukluğu, ateş ya da bebek hareketlerinde azalma fark edersen beklemeden hekimine veya 112'ye başvur."
+    },
+    "fruit": {
+      "poppy": "haşhaş tohumu",
+      "sesame": "susam tanesi",
+      "lentil": "mercimek",
+      "blueberry": "yaban mersini",
+      "raspberry": "ahududu",
+      "cherry": "kiraz",
+      "strawberry": "çilek",
+      "fig": "incir",
+      "lime": "misket limonu",
+      "lemon": "limon",
+      "peach": "şeftali",
+      "apple": "elma",
+      "avocado": "avokado",
+      "pear": "armut",
+      "bellPepper": "dolmalık biber",
+      "mango": "mango",
+      "banana": "muz",
+      "carrot": "havuç",
+      "papaya": "papaya",
+      "grapefruit": "greyfurt",
+      "corn": "mısır",
+      "cauliflower": "karnabahar",
+      "lettuce": "marul",
+      "cabbage": "lahana",
+      "eggplant": "patlıcan",
+      "squash": "bal kabağı",
+      "cucumber": "salatalık",
+      "coconut": "hindistan cevizi",
+      "pineapple": "ananas",
+      "durian": "durian",
+      "cantaloupe": "kavun",
+      "honeydew": "bal kavunu",
+      "romaine": "göbek marul",
+      "chard": "pazı",
+      "leek": "pırasa",
+      "watermelonMini": "küçük karpuz",
+      "watermelon": "karpuz"
+    },
+    "kicks": {
+      "title": "Hareket sayacı",
+      "sub": "Bebeğinin tekmelerini say",
+      "start": "Saymaya başla",
+      "stop": "Bitir",
+      "tap": "Hareket",
+      "count": "{{n}} hareket",
+      "info": "Bebeğinin en aktif olduğu bir saatte, rahat bir pozisyonda hareketleri say. Yaygın rehber: 2 saat içinde 10 hareket. ⚕️",
+      "goal": "10 harekete {{time}} içinde ulaştın.",
+      "lowWarn": "2 saatte 10 hareketin altında kaldı. Hareketlerde azalma fark edersen hekimine hemen başvur."
+    },
+    "contractions": {
+      "title": "Kasılma zamanlayıcı",
+      "sub": "Süre ve aralıkları ölç",
+      "start": "Kasılma başladı",
+      "stop": "Kasılma bitti",
+      "lastHour": "Son 1 saat",
+      "avgDuration": "Ort. süre",
+      "avgInterval": "Ort. aralık",
+      "rule511": "Kasılmaların 5 dakikada bir, 1 dakika sürüyor ve 1 saattir devam ediyor. Hekiminin önerisine göre hastaneye gitme zamanı olabilir.",
+      "note": "Suyun gelmesi, kanama ya da bebek hareketlerinde azalma varsa süreye bakmadan hastaneye başvur."
+    },
+    "appointments": {
+      "title": "Randevularım",
+      "sub": "Kontroller ve hatırlatmalar",
+      "empty": "Henüz randevu yok. Sağ üstten ekle.",
+      "add": "Randevu ekle",
+      "edit": "Randevuyu düzenle",
+      "titlePh": "Başlık (ör. 20. hafta kontrolü)",
+      "placePh": "Yer (isteğe bağlı)",
+      "notePh": "Not (isteğe bağlı)",
+      "remind": "Hatırlat",
+      "r0": "Yok",
+      "r60": "1 saat önce",
+      "r180": "3 saat önce",
+      "r1440": "1 gün önce"
+    },
+    "peri": {
+      "title": "Perimenopoz araçları",
+      "hotFlash": "Sıcak basması",
+      "nightSweat": "Gece terlemesi",
+      "started": "Sıcak basması başladı",
+      "ended": "Bitti, kaydet",
+      "intensity": "Şiddet",
+      "trigger": "Olası tetikleyici",
+      "trend": "Son 8 hafta",
+      "note": "Belirtiler yaşam kaliteni etkiliyorsa tedavi seçenekleri için hekimine danış.",
+      "triggers": {
+        "coffee": "Kahve",
+        "alcohol": "Alkol",
+        "spicy": "Baharatlı yemek",
+        "stress": "Stres",
+        "heat": "Sıcak ortam",
+        "sleep": "Uykusuzluk"
+      }
+    }
   }
 }

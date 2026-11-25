@@ -26,6 +26,8 @@ export type PlanInput = {
   settings: CycleSettings;
   pregnancyLmp: string | null;
   now: Date;
+  /** Randevu hatırlatmaları (mod bağımsız). */
+  appointments?: { id: string; starts_at: string; title: string; remind_min: number }[];
 };
 
 const at = (day: Date, hour: number) => new Date(day.getFullYear(), day.getMonth(), day.getDate(), hour, 0, 0);
@@ -35,6 +37,20 @@ export const HORIZON_DAYS = 45;
 
 export function planNotifications(i: PlanInput): PlannedNotification[] {
   if (!i.enabled) return [];
+  const appts: PlannedNotification[] = (i.appointments ?? [])
+    .filter((a) => a.remind_min > 0)
+    .map((a) => ({
+      id: `appt-${a.id}`,
+      at: new Date(new Date(a.starts_at).getTime() - a.remind_min * 60_000),
+      key: 'appointment',
+      params: { title: a.title, time: new Date(a.starts_at).toTimeString().slice(0, 5) },
+      deeplink: '/tools/appointments',
+    }))
+    .filter((n) => n.at > i.now && n.at <= addDays(i.now, HORIZON_DAYS));
+  return [...modePlan(i), ...appts].sort((a, b) => a.at.getTime() - b.at.getTime());
+}
+
+function modePlan(i: PlanInput): PlannedNotification[] {
   const out: PlannedNotification[] = [];
   const hour = SLOT_HOUR[i.slot];
   const horizon = addDays(i.now, HORIZON_DAYS);

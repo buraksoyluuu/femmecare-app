@@ -3,7 +3,7 @@ import * as Notifications from 'expo-notifications';
 import { router } from 'expo-router';
 import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Linking, Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, Linking, Platform, Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Chip } from '@/components/fc/Chip';
@@ -12,6 +12,8 @@ import { Dialog, shadow } from '@/features/cycle/components';
 import { DateField } from '@/features/onboarding/DateField';
 import { addDays, LIMITS, toISODate, type Mode, type Regularity } from '@/features/onboarding/model';
 import { OptionCard, Stepper } from '@/features/onboarding/ui';
+import { useIsPro } from '@/features/platform/api';
+import { manageSubscriptions } from '@/features/pro/purchases';
 import { useDeleteAccount, useUpdateProfile, type ProfilePatch } from '@/features/profile/api';
 import { isAnonymous, signOut } from '@/lib/auth';
 import { useAuth } from '@/providers/AuthProvider';
@@ -25,6 +27,12 @@ const MODES: { mode: Mode; emoji: string }[] = [
   { mode: 'perimenopause', emoji: '🔥' },
 ];
 
+async function manage() {
+  const url = await manageSubscriptions().catch(() => null);
+  if (url) Linking.openURL(url);
+  else Linking.openURL(Platform.OS === 'ios' ? 'https://apps.apple.com/account/subscriptions' : 'https://play.google.com/store/account/subscriptions');
+}
+
 export default function ProfileScreen() {
   const { t, i18n } = useTranslation();
   const { session } = useAuth();
@@ -32,6 +40,7 @@ export default function ProfileScreen() {
   const update = useUpdateProfile();
   const del = useDeleteAccount();
   const guest = isAnonymous(session);
+  const pro = useIsPro();
   const today = new Date();
 
   const [nameDraft, setNameDraft] = useState<string | null>(null);
@@ -107,6 +116,16 @@ export default function ProfileScreen() {
             </Pressable>
           </View>
         )}
+
+        <Section title={t('profile.me')}>
+          <Row label={`✨ ${pro ? t('profile.proActive') : t('profile.getPro')}`} onPress={() => (pro ? manage() : router.push({ pathname: '/paywall', params: { trigger: 'profile' } }))} />
+          <Row label={`🙂 ${t('avatar.title')}`} onPress={() => router.push('/avatar')} />
+          <Row label={`💞 ${t('partner.title')}`} onPress={() => router.push('/partner')} />
+          <Row label={`🏅 ${t('rewards.title')}`} onPress={() => router.push('/rewards')} />
+          <Row label={`📊 ${t('report.title')}`} onPress={() => router.push('/report')} />
+          <Row label={`🛡️ ${t('community.status')}`} onPress={() => router.push('/community/status')} />
+          <Row label={`💗 ${t('donate.title')}`} onPress={() => router.push('/donate')} />
+        </Section>
 
         <Section title={t('profile.mode')}>
           {MODES.map((m) => (

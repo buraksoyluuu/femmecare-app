@@ -17,6 +17,8 @@ export const CALENDAR_RULES = {
   averageOver: 6,
   /** Analiz grafiğindeki döngü sayısı (T1 "Son 4 Döngü"). */
   chartCycles: 4,
+  /** D rapor: "beklenen aralık" sınırları (⚕️ jinekolog onayı bekliyor). */
+  normal: { cycleMin: 21, cycleMax: 35, periodMax: 7, variationMax: 7 },
 };
 
 export type Period = { start: string; end: string };

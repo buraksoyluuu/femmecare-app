@@ -1,6 +1,6 @@
 import { Feather, MaterialCommunityIcons } from '@expo/vector-icons';
 import { router } from 'expo-router';
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -9,10 +9,19 @@ import { OfflineBanner } from '@/components/OfflineBanner';
 
 import { Button } from '@/components/fc/Button';
 import { groupStories, useStories, useStoryViews } from '@/features/content/api';
-import { useLog, usePeriods, useProfile, useSaveLog, useSavePeriods } from '@/features/cycle/api';
+import { AdSlot } from '@/features/ads/AdSlot';
+import { useLog, useLogs, usePeriods, useProfile, useSaveLog, useSavePeriods } from '@/features/cycle/api';
+import { cycleStats, effectiveSettings } from '@/features/cycle/calendar';
+import { InsightCard } from '@/features/insights/InsightCard';
+import { insightsFor } from '@/features/insights/model';
+import { partnerSummary, usePartner } from '@/features/partner/api';
+import { useEntitlements, useIsAccount, useSetting } from '@/features/platform/api';
+import { maybeOpenProactivePaywall } from '@/features/pro/paywall';
+import type { PaywallCaps } from '@/features/pro/rules';
+import { parseAvatar } from '@/features/rewards/api';
 import { shadow } from '@/features/cycle/components';
 import { toggleEntry } from '@/features/log/catalog';
-import { toISODate, type Mode } from '@/features/onboarding/model';
+import { addDays, toISODate, type Mode } from '@/features/onboarding/model';
 import { heroFor, QUICK_ITEMS, STORY_TOPICS, type Hero } from '@/features/today/model';
 import { isAnonymous } from '@/lib/auth';
 import { useAuth } from '@/providers/AuthProvider';
@@ -39,6 +48,18 @@ export default function Today() {
   const savePeriods = useSavePeriods();
   const stories = useStories(i18n.language === 'tr' ? 'tr' : 'en', mode);
   const views = useStoryViews();
+  const recentLogs = useLogs(toISODate(addDays(today, -140)), todayIso);
+  const ent = useEntitlements();
+  const account = useIsAccount();
+  const partner = usePartner(account);
+  const caps = useSetting<PaywallCaps>('paywall');
+  const pro = ent.data?.pro ?? false;
+
+  // Proaktif paywall: sıklık sınırlı; ekrana ilk girişte bir kez değerlendirilir.
+  useEffect(() => {
+    if (ent.isSuccess && caps.isSuccess) maybeOpenProactivePaywall(caps.data, pro);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ent.isSuccess, caps.isSuccess]);
 
   if (profile.isLoading || periods.isLoading) {
     return (
@@ -52,6 +73,15 @@ export default function Today() {
   const fmt = (iso: string) => new Date(iso + 'T12:00:00').toLocaleDateString(locale, { day: 'numeric', month: 'long' });
   const name = profile.data?.display_name?.trim();
   const entries = todayLog.data?.entries ?? {};
+  const insights = insightsFor({
+    mode,
+    periods: periods.data ?? [],
+    logs: recentLogs.data ?? [],
+    cycleLength: effectiveSettings(cycleStats(periods.data ?? []), settings).cycleLength,
+    today,
+    pregnancyLmp: profile.data?.pregnancy_lmp,
+  });
+  const pSum = partnerSummary(partner.data);
 
   const toggleQuick = (id: string) => {
     const l = todayLog.data;
@@ -76,7 +106,7 @@ export default function Today() {
       <View style={styles.header}>
         <View style={styles.headerRow}>
           <View style={styles.avatar}>
-            <Text style={styles.avatarText}>{(name?.[0] ?? 'F').toLocaleUpperCase(locale)}</Text>
+            <Text style={styles.avatarText}>{profile.data?.avatar ? parseAvatar(profile.data.avatar).base : (name?.[0] ?? 'F').toLocaleUpperCase(locale)}</Text>
           </View>
           <View style={styles.flex}>
             <Text style={styles.appTitle}>
@@ -85,14 +115,14 @@ export default function Today() {
             </Text>
             <Text style={styles.appSub}>{t('today.appSub')}</Text>
           </View>
-          <Pressable accessibilityRole="button" accessibilityLabel={t('today.notifications')} style={styles.iconBtn}>
+          <Pressable accessibilityRole="button" accessibilityLabel={t('today.notifications')} style={styles.iconBtn} onPress={() => router.push('/(tabs)/profile')}>
             <Feather name="bell" size={14} color={palette.ink800} />
           </Pressable>
-          <View style={styles.proPill}>
+          <Pressable accessibilityRole="button" style={styles.proPill} onPress={() => router.push({ pathname: '/paywall', params: { trigger: 'profile' } })}>
             <MaterialCommunityIcons name="crown" size={13} color="#C8901A" />
-            <Text style={styles.proText}>{t('today.pro')}</Text>
-          </View>
-          <Pressable accessibilityRole="button" accessibilityLabel={t('today.luna')} style={[styles.iconBtn, styles.wand]}>
+            <Text style={styles.proText}>{pro ? '✓ ' : ''}{t('today.pro')}</Text>
+          </Pressable>
+          <Pressable accessibilityRole="button" accessibilityLabel={t('today.luna')} style={[styles.iconBtn, styles.wand]} onPress={() => router.push('/luna')}>
             <MaterialCommunityIcons name="magic-staff" size={15} color={palette.violet600} />
           </Pressable>
         </View>
@@ -138,6 +168,9 @@ export default function Today() {
         )}
 
         <HeroCard hero={hero} fmt={fmt} onMarkPeriod={markPeriodToday} marking={savePeriods.isPending} />
+        {hero.kind === 'countdown' && hero.range && (
+          <Text style={styles.rangeWhy}>ℹ️ {t(settings.regularity === 'pcos' ? 'today.rangeWhyPcos' : 'today.rangeWhy')}</Text>
+        )}
 
         {/* Bugün nasıl hissediyorsun */}
         <View style={styles.feel}>
@@ -171,6 +204,33 @@ export default function Today() {
           </Pressable>
         </View>
 
+        <InsightCard insights={insights} pro={pro} />
+
+        {pSum && partner.data && (
+          <Pressable accessibilityRole="button" style={styles.partner} onPress={() => router.push('/partner')}>
+            <Text style={styles.partnerTitle}>💞 {partner.data.name ?? t('partner.yourPartner')}</Text>
+            <Text style={styles.partnerText}>
+              {pSum.kind === 'pregnancy'
+                ? t('partner.pregnancyWeek', { n: pSum.week })
+                : pSum.inPeriod
+                  ? t('partner.inPeriod')
+                  : pSum.daysToPeriod != null
+                    ? t(pSum.range ? 'partner.daysToPeriodRange' : 'partner.daysToPeriod', { count: pSum.daysToPeriod })
+                    : ''}
+            </Text>
+          </Pressable>
+        )}
+
+        <View style={styles.tools}>
+          {mode === 'pregnancy' && <ToolLink emoji="🤰" label={t('tools.pregnancy.title')} to="/tools/pregnancy" />}
+          {mode === 'perimenopause' && <ToolLink emoji="🔥" label={t('tools.peri.title')} to="/tools/peri" />}
+          {mode !== 'pregnancy' && <ToolLink emoji="📊" label={t('report.title')} to="/report" />}
+          <ToolLink emoji="📚" label={t('articles.title')} to="/articles" />
+          <ToolLink emoji="🌙" label={t('today.luna')} to="/luna" />
+        </View>
+
+        <AdSlot placement="today" />
+
         {isAnonymous(session) && (
           <View style={styles.guest}>
             <Text style={styles.guestText}>{t('today.guest')}</Text>
@@ -180,6 +240,17 @@ export default function Today() {
         <Text style={styles.disclaimer}>{t('today.disclaimer')}</Text>
       </ScrollView>
     </SafeAreaView>
+  );
+}
+
+function ToolLink({ emoji, label, to }: { emoji: string; label: string; to: '/tools/pregnancy' | '/tools/peri' | '/report' | '/articles' | '/luna' }) {
+  return (
+    <Pressable accessibilityRole="button" style={styles.tool} onPress={() => router.push(to)}>
+      <Text style={styles.toolEmoji}>{emoji}</Text>
+      <Text style={styles.toolLabel} numberOfLines={2}>
+        {label}
+      </Text>
+    </Pressable>
   );
 }
 
@@ -278,6 +349,14 @@ function HeroCard({ hero, fmt, onMarkPeriod, marking }: { hero: Hero; fmt: (iso:
 }
 
 const styles = StyleSheet.create({
+  rangeWhy: { fontFamily: fonts.medium, fontSize: 11, lineHeight: 16, color: palette.ink500, paddingHorizontal: 6 },
+  partner: { backgroundColor: palette.white, borderRadius: 18, padding: 14, gap: 4, ...shadow },
+  partnerTitle: { fontFamily: fonts.extrabold, fontSize: 13, color: palette.ink800 },
+  partnerText: { fontFamily: fonts.medium, fontSize: 12, color: palette.ink600 },
+  tools: { flexDirection: 'row', gap: 8 },
+  tool: { flex: 1, backgroundColor: palette.white, borderRadius: 16, paddingVertical: 12, paddingHorizontal: 6, alignItems: 'center', gap: 4, ...shadow },
+  toolEmoji: { fontSize: 20 },
+  toolLabel: { fontFamily: fonts.bold, fontSize: 10, color: palette.ink700, textAlign: 'center' },
   screen: { flex: 1, backgroundColor: palette.sand },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: palette.sand },
   flex: { flex: 1 },

@@ -31,6 +31,7 @@ export type Profile = Timestamps & {
   consent_version: string | null;
   consent_accepted_at: string | null;
   age_confirmed: boolean;
+  avatar: string | null;
 };
 
 export type Cycle = Timestamps & {
@@ -53,7 +54,9 @@ export type DailyLog = Timestamps & {
   intermenstrual: boolean;
 };
 
+export type ContentStatus = 'draft' | 'review' | 'published' | 'archived';
 export type Article = {
+  status?: ContentStatus;
   id: string;
   slug: string;
   locale: 'tr' | 'en';
@@ -70,6 +73,7 @@ export type Article = {
 
 export type StorySlide = { text: string; emoji?: string; bg?: string };
 export type Story = {
+  status?: ContentStatus;
   id: string;
   topic: string;
   locale: 'tr' | 'en';
@@ -87,6 +91,45 @@ export type MergeResult =
   | { merged: true; daily_logs: number; cycles: number }
   | { merged: false; reason: 'invalid_or_expired' | 'not_anonymous_source' };
 
+// --- Platform (20261125010000) ---------------------------------------------------------
+export type PostStatus = 'pending' | 'published' | 'held' | 'removed' | 'crisis_hold';
+export type CommunityGroup = { id: string; slug: string; title_tr: string; title_en: string; emoji: string; modes: TrackingMode[]; sensitive: boolean; sort: number; active: boolean };
+export type Author = { anonymous: true } | { anonymous: false; alias: string | null; avatar: string | null; role: string | null; title: string | null };
+export type FeedPost = {
+  id: string; group_id: string; body: string; status: PostStatus; created_at: string; reply_count: number; like_count: number;
+  author: Author | null; mine: boolean; liked: boolean;
+};
+export type ReplyItem = { id: string; body: string; status: PostStatus; created_at: string; author: Author | null; mine: boolean };
+export type PostDetail = Omit<FeedPost, 'body' | 'author'> & { body: string | null; author: Author | null; deleted: boolean; replies: ReplyItem[] };
+export type GateCode =
+  | 'auth' | 'account_required' | 'verify_email' | 'rules' | 'banned' | 'muted' | 'level' | 'rate' | 'group' | 'not_found'
+  | 'too_short' | 'too_long' | 'pii';
+export type WriteResult =
+  | { ok: true; id: string; status: PostStatus; code: 'crisis' | 'medical_name' | 'emergency' | null; http: number }
+  | { ok: false; code: GateCode; http: number; until?: string; level?: number };
+export type CommunityStatus = {
+  account: boolean; email_verified: boolean; level: number; alias: string | null; rules_accepted: boolean; approved_count: number;
+  muted_until: string | null; banned: boolean;
+  sanctions: { id: string; level: number; reason: string; created_at: string; expires_at: string | null; appeal_status: string; seen_at: string | null }[];
+};
+export type LunaMessage = { id: number; user_id: string; role: 'user' | 'assistant'; content: string; safety: boolean; created_at: string };
+export type LunaPrompt = { id: string; locale: 'tr' | 'en'; modes: TrackingMode[]; text: string; sort: number; active: boolean };
+export type LunaQuota = { pro: boolean; limit: number | null; used: number; bonus_available: boolean; max_chars: number };
+export type Entitlements = { pro: boolean; own: boolean; expires_at: string | null; partner: boolean };
+export type PartnerSnapshot = {
+  name: string | null; avatar: string | null; mode: TrackingMode;
+  my_share: { cycle: boolean; mood: boolean; symptoms: boolean };
+  shares: { cycle: boolean; mood: boolean; symptoms: boolean };
+  cycle: { avg_cycle_length: number | null; avg_period_length: number | null; regularity: CycleRegularity | null; pregnancy_lmp: string | null; periods: { start: string; end: string | null }[] } | null;
+  recent: { date: string; entries: Record<string, number> }[] | null;
+};
+export type Appointment = { id: string; user_id: string; starts_at: string; title: string; place: string | null; note: string | null; remind_min: number; created_at: string };
+export type KickSession = { id: string; user_id: string; started_at: string; ended_at: string | null; kicks: number };
+export type Contraction = { id: string; user_id: string; started_at: string; ended_at: string | null };
+export type PeriEvent = { id: string; user_id: string; kind: 'hot_flash' | 'night_sweat'; at: string; intensity: number; duration_sec: number | null; trigger_tag: string | null };
+export type UserBadge = { user_id: string; badge: string; earned_at: string };
+export type AppSetting = { key: string; value: Record<string, unknown>; updated_at: string };
+
 type Table<Row, Required extends keyof Row> = {
   Row: Row;
   Insert: Partial<Row> & Pick<Row, Required>;
@@ -103,6 +146,15 @@ export type Database = {
       articles: Table<Article, 'slug' | 'locale' | 'category' | 'title' | 'body'>;
       stories: Table<Story, 'topic' | 'locale' | 'title' | 'slides'>;
       story_views: Table<StoryView, 'user_id' | 'story_id'>;
+      community_groups: Table<CommunityGroup, 'slug' | 'title_tr' | 'title_en'>;
+      luna_messages: Table<LunaMessage, 'user_id' | 'role' | 'content'>;
+      luna_prompts: Table<LunaPrompt, 'locale' | 'text'>;
+      appointments: Table<Appointment, 'user_id' | 'starts_at' | 'title'>;
+      kick_sessions: Table<KickSession, 'user_id' | 'started_at'>;
+      contractions: Table<Contraction, 'user_id' | 'started_at'>;
+      peri_events: Table<PeriEvent, 'user_id' | 'kind' | 'at'>;
+      user_badges: Table<UserBadge, 'user_id' | 'badge'>;
+      app_settings: Table<AppSetting, 'key' | 'value'>;
     };
     Views: Record<string, never>;
     Functions: {
@@ -111,6 +163,26 @@ export type Database = {
       complete_onboarding: { Args: { payload: Record<string, unknown> }; Returns: undefined };
       delete_my_account: { Args: Record<string, never>; Returns: undefined };
       save_periods: { Args: { p_from: string; p_to: string; p_periods: { start: string; end: string }[] }; Returns: undefined };
+      get_feed: { Args: { p_group?: string | null; p_before?: string | null; p_limit?: number }; Returns: FeedPost[] };
+      get_post: { Args: { p_id: string }; Returns: PostDetail | null };
+      create_post: { Args: { p_group: string; p_body: string; p_anonymous?: boolean }; Returns: WriteResult };
+      create_reply: { Args: { p_post: string; p_body: string; p_anonymous?: boolean }; Returns: WriteResult };
+      toggle_like: { Args: { p_post: string }; Returns: { ok: boolean; liked?: boolean; code?: string } };
+      delete_my_content: { Args: { p_type: 'post' | 'reply'; p_id: string }; Returns: undefined };
+      report_content: { Args: { p_type: 'post' | 'reply'; p_id: string; p_reason: string; p_note?: string | null }; Returns: { ok: boolean } };
+      accept_community_rules: { Args: { p_alias: string }; Returns: { ok: boolean; code?: 'account_required' | 'alias_invalid' | 'alias_taken' } };
+      my_community_status: { Args: Record<string, never>; Returns: CommunityStatus };
+      submit_appeal: { Args: { p_sanction: string; p_text: string }; Returns: { ok: boolean } };
+      mark_sanctions_seen: { Args: Record<string, never>; Returns: undefined };
+      luna_quota: { Args: Record<string, never>; Returns: LunaQuota };
+      luna_claim_bonus: { Args: Record<string, never>; Returns: LunaQuota };
+      my_entitlements: { Args: Record<string, never>; Returns: Entitlements };
+      create_partner_invite: { Args: Record<string, never>; Returns: { ok: boolean; code: string; expires_at?: string } };
+      accept_partner_invite: { Args: { p_code: string }; Returns: { ok: boolean; code?: string } };
+      unlink_partner: { Args: Record<string, never>; Returns: undefined };
+      set_partner_share: { Args: { p_cycle: boolean; p_mood: boolean; p_symptoms: boolean }; Returns: undefined };
+      partner_snapshot: { Args: Record<string, never>; Returns: PartnerSnapshot | null };
+      check_badges: { Args: Record<string, never>; Returns: { new: string[]; streak: number; days: number } };
     };
     Enums: {
       tracking_mode: TrackingMode;
@@ -118,6 +190,7 @@ export type Database = {
       cycle_regularity: CycleRegularity;
       peri_last_period: PeriLastPeriod;
       notif_slot: NotifSlot;
+      post_status: PostStatus;
     };
     CompositeTypes: Record<string, never>;
   };

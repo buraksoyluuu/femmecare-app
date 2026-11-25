@@ -1,0 +1,163 @@
+import { looksLikePII, timeAgo } from '@/features/community/api';
+import { findPatterns, insightsFor, streak } from '@/features/insights/model';
+import { planNotifications } from '@/features/notifications/plan';
+import { addDays, toISODate } from '@/features/onboarding/model';
+import { partnerSummary } from '@/features/partner/api';
+import { canShowAd, canShowProactive, DEFAULT_CAPS, recordDismiss, recordShown, type PaywallHistory } from '@/features/pro/rules';
+import { buildReport } from '@/features/report/model';
+import { composeAvatar, parseAvatar } from '@/features/rewards/api';
+import { weeklyCounts } from '@/features/tools/peri';
+import { contractionStats, pregnancyInfo } from '@/features/tools/pregnancy';
+import type { DailyLog } from '@/types/database';
+
+jest.mock('@/lib/supabase', () => ({ supabase: {} }));
+jest.mock('@/providers/AuthProvider', () => ({ useAuth: () => ({ session: null }) }));
+
+const DAY = 86_400_000;
+const log = (date: string, entries: Record<string, number> = {}, flow: DailyLog['flow'] = null) => ({ log_date: date, entries, flow }) as DailyLog;
+
+describe('topluluk istemci kontrolleri', () => {
+  it('CS5 kişisel bilgi', () => {
+    expect(looksLikePII('ara beni 0532 123 45 67')).toBe(true);
+    expect(looksLikePII('mail: ayse@ornek.com')).toBe(true);
+    expect(looksLikePII('TC 12345678901')).toBe(true);
+    expect(looksLikePII('3 gündür kramp var, 2 ağrı kesici aldım')).toBe(false);
+  });
+  it('zaman', () => {
+    const now = new Date('2026-11-25T12:00:00Z');
+    expect(timeAgo('2026-11-25T11:58:00Z', now)).toEqual({ key: 'm', n: 2 });
+    expect(timeAgo('2026-11-23T12:00:00Z', now)).toEqual({ key: 'd', n: 2 });
+  });
+});
+
+describe('paywall sıklığı (PR)', () => {
+  const caps = { ...DEFAULT_CAPS, enabled: true };
+  const installed = 0;
+  const empty: PaywallHistory = { shown: [], dismissStreak: 0, lastDismissAt: null };
+  it('ilk 3 gün yok, kapalıysa hiç, hassas akışta hiç', () => {
+    expect(canShowProactive(empty, caps, installed, 2 * DAY, false)).toBe(false);
+    expect(canShowProactive(empty, caps, installed, 4 * DAY, false)).toBe(true);
+    expect(canShowProactive(empty, { ...caps, enabled: false }, installed, 4 * DAY, false)).toBe(false);
+    expect(canShowProactive(empty, caps, installed, 4 * DAY, true)).toBe(false);
+  });
+  it('günde 1, haftada 3', () => {
+    let h = recordShown(empty, 10 * DAY);
+    expect(canShowProactive(h, caps, installed, 10 * DAY + 1000, false)).toBe(false);
+    h = recordShown(recordShown(h, 11 * DAY + 10), 12 * DAY + 10);
+    expect(canShowProactive(h, caps, installed, 13 * DAY + 20, false)).toBe(false);
+    expect(canShowProactive(h, caps, installed, 17 * DAY + 20, false)).toBe(true);
+  });
+  it('3 kapatmada 7 gün ara', () => {
+    let h = empty;
+    for (const d of [10, 11, 12]) h = recordDismiss(h, d * DAY, caps);
+    expect(canShowProactive(h, caps, installed, 15 * DAY, false)).toBe(false);
+    expect(canShowProactive(h, caps, installed, 20 * DAY, false)).toBe(true);
+  });
+  it('reklam: PRO yok, ilk 7 gün yok, günde ≤3', () => {
+    const ads = { enabled: true, first_days_free: 7, max_per_day: 3 };
+    expect(canShowAd(0, ads, 0, 3 * DAY, false)).toBe(false);
+    expect(canShowAd(0, ads, 0, 8 * DAY, false)).toBe(true);
+    expect(canShowAd(3, ads, 0, 8 * DAY, false)).toBe(false);
+    expect(canShowAd(0, ads, 0, 8 * DAY, true)).toBe(false);
+  });
+});
+
+describe('döngü raporu (D)', () => {
+  const periods = [
+    { start: '2026-07-01', end: '2026-07-05' },
+    { start: '2026-07-29', end: '2026-08-02' },
+    { start: '2026-08-30', end: '2026-09-09' },
+    { start: '2026-09-15', end: '2026-09-19' },
+  ];
+  const logs = [log('2026-07-01', { cramp: 2 }, 'heavy'), log('2026-07-29', { cramp: 1, 'sex.protected': 1 }), log('2026-08-30', { headache: 1 })];
+  it('ortalama, aralık, uyarılar; cinsel kayıt rapora girmez', () => {
+    const r = buildReport(periods, logs, 12);
+    expect(r.cycles[0].start).toBe('2026-09-15');
+    expect(r.cycles[0].cycleDays).toBeNull();
+    expect(r.minCycle).toBe(16);
+    expect(r.maxCycle).toBe(32);
+    expect(r.flags).toEqual(expect.arrayContaining(['shortCycles', 'longPeriods', 'irregular']));
+    expect(r.topSymptoms.find((s) => s.id.startsWith('sex.'))).toBeUndefined();
+  });
+  it('ücretsiz 3 döngü', () => expect(buildReport(periods, logs, 3).cycles).toHaveLength(3));
+});
+
+describe('içgörüler (I)', () => {
+  const today = new Date('2026-11-25T12:00:00');
+  const iso = (d: Date) => toISODate(d);
+  it('seri ve kayıt hatırlatması', () => {
+    const logs = [0, 1, 2].map((i) => log(iso(addDays(today, -i))));
+    expect(streak(logs, today)).toBe(3);
+    expect(insightsFor({ mode: 'cycle', periods: [], logs: [], cycleLength: 28, today }).map((i) => i.kind)).toEqual(['logNudge']);
+  });
+  it('örüntü: son döngülerin aynı gününde tekrar eden belirti', () => {
+    const starts = ['2026-08-01', '2026-08-29', '2026-09-26', '2026-10-24'];
+    const periods = starts.map((s) => ({ start: s, end: iso(addDays(new Date(s + 'T12:00:00'), 4)) }));
+    const logs = starts.slice(0, 3).map((s) => log(iso(addDays(new Date(s + 'T12:00:00'), 1)), { cramp: 2 }));
+    expect(findPatterns(periods, logs, 2)[0]).toMatchObject({ symptom: 'cramp', cycles: 3 });
+  });
+});
+
+describe('gebelik / perimenopoz araçları', () => {
+  it('hafta, trimester, meyve', () => {
+    const i = pregnancyInfo('2026-06-01', new Date('2026-11-25T12:00:00'));
+    expect(i.week).toBe(25);
+    expect(i.trimester).toBe(2);
+    expect(i.card.fruit).toBe('cauliflower');
+  });
+  it('5-1-1', () => {
+    const now = Date.UTC(2026, 10, 25, 12);
+    const list = Array.from({ length: 7 }, (_, k) => ({
+      started_at: new Date(now - (60 - k * 5) * 60_000).toISOString(),
+      ended_at: new Date(now - (60 - k * 5) * 60_000 + 60_000).toISOString(),
+    }));
+    const s = contractionStats(list, now);
+    expect(s.count).toBe(7);
+    expect(s.rule511).toBe(true);
+  });
+  it('haftalık sıcak basması', () => {
+    const w = weeklyCounts([{ kind: 'hot_flash', at: '2026-11-24T10:00:00Z' }, { kind: 'night_sweat', at: '2026-11-17T03:00:00Z' }], 2, new Date('2026-11-25T12:00:00'));
+    expect(w).toEqual([
+      { weekStart: '2026-11-16', hot: 0, sweat: 1 },
+      { weekStart: '2026-11-23', hot: 1, sweat: 0 },
+    ]);
+  });
+});
+
+describe('partner ve dolap', () => {
+  it('partner özeti', () => {
+    const s = partnerSummary(
+      {
+        name: 'A', avatar: null, mode: 'cycle',
+        my_share: { cycle: true, mood: false, symptoms: false }, shares: { cycle: true, mood: false, symptoms: false },
+        cycle: { avg_cycle_length: 28, avg_period_length: 5, regularity: 'regular', pregnancy_lmp: null, periods: [{ start: '2026-11-10', end: '2026-11-14' }] },
+        recent: null,
+      },
+      new Date('2026-11-25T12:00:00'),
+    );
+    expect(s).toMatchObject({ kind: 'cycle', inPeriod: false, daysToPeriod: 13 });
+  });
+  it('PRO bitince pelerin düşer', () => {
+    const a = composeAvatar('🌙', ['cape', 'scarf'], { pro: true, partner: true });
+    expect(parseAvatar(a)).toEqual({ base: '🌙', items: ['scarf', 'cape'] });
+    expect(composeAvatar('🌙', parseAvatar(a).items, { pro: false, partner: true })).toBe('🌙🧣');
+  });
+});
+
+describe('randevu bildirimi', () => {
+  it('hatırlatma zamanı ve ufuk', () => {
+    const now = new Date('2026-11-25T08:00:00Z');
+    const plan = planNotifications({
+      enabled: true, mode: 'perimenopause', slot: 'morning', leadDays: 2, periods: [], settings: { cycleLength: 28, periodLength: 5, regularity: 'unsure' },
+      pregnancyLmp: null, now,
+      appointments: [
+        { id: 'a', starts_at: '2026-11-27T10:00:00Z', title: 'Kontrol', remind_min: 60 },
+        { id: 'b', starts_at: '2026-11-27T10:00:00Z', title: 'Yok', remind_min: 0 },
+        { id: 'c', starts_at: '2027-06-01T10:00:00Z', title: 'Uzak', remind_min: 60 },
+      ],
+    });
+    const appts = plan.filter((p) => p.key === 'appointment');
+    expect(appts).toHaveLength(1);
+    expect(appts[0].at.toISOString()).toBe('2026-11-27T09:00:00.000Z');
+  });
+});

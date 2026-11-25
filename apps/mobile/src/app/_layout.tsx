@@ -18,6 +18,7 @@ import { useEffect } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { NotificationSync } from '@/features/notifications/scheduler';
+import { PurchasesSync } from '@/features/pro/PurchasesSync';
 import { OutboxSync } from '@/features/sync/OutboxSync';
 import { AuthProvider } from '@/providers/AuthProvider';
 import { LanguageSync } from '@/providers/LanguageSync';
@@ -53,6 +54,7 @@ export default function RootLayout() {
           <LanguageSync />
           <NotificationSync />
           <OutboxSync />
+          <PurchasesSync />
           <StatusBar style="dark" />
           <Stack screenOptions={{ headerShown: false }}>
             <Stack.Screen
@@ -62,6 +64,8 @@ export default function RootLayout() {
             <Stack.Screen name="log/[date]" options={{ presentation: 'fullScreenModal' }} />
             <Stack.Screen name="story/[id]" options={{ presentation: 'fullScreenModal', animation: 'fade' }} />
             <Stack.Screen name="article/[id]" options={{ presentation: 'modal' }} />
+            <Stack.Screen name="luna" options={{ presentation: 'fullScreenModal' }} />
+            <Stack.Screen name="paywall" options={{ presentation: 'fullScreenModal', gestureEnabled: true }} />
           </Stack>
         </AuthProvider>
       </PersistQueryClientProvider>
