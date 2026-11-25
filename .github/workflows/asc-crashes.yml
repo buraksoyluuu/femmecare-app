@@ -21,7 +21,7 @@ jobs:
                            os.environ["ASC_KEY_P8"], algorithm="ES256", headers={"kid": os.environ["ASC_KEY_ID"], "typ": "JWT"})
           h = {"Authorization": f"Bearer {tok}"}
           base = "https://api.appstoreconnect.apple.com/v1"
-          r = requests.get(f"{base}/apps/{os.environ['ASC_APP_ID']}/betaFeedbackCrashSubmissions", headers=h, params={"limit": 5, "sort": "-createdDate"})
+          r = requests.get(f"{base}/apps/{os.environ['ASC_APP_ID']}/betaFeedbackCrashSubmissions", headers=h, params={"limit": 8, "sort": "-createdDate"})
           print("liste", r.status_code)
           items = r.json().get("data", [])
           for it in items:
@@ -33,7 +33,10 @@ jobs:
                   log = c.json().get("data", {}).get("attributes", {}).get("logText", "")
                   # Kişisel/cihaz kimliklerini atla; yalnızca istisna ve ilk iş parçacıkları.
                   log = re.sub(r"(Incident Identifier|CrashReporter Key|Beta Identifier|Device ID).*", "", log)
-                  print(log[:12000])
+                  head = log.split("Thread 0")[0]
+                  print(head[:4000])
+                  for m in re.finditer(r"(?im)^.*(reason|Application Specific|Unhandled JS|Error:|RCTFatal|ExceptionsManager|TypeError|ReferenceError|undefined is not).*$", log):
+                      print("  >>", m.group(0)[:400])
               else:
                   print(c.text[:500])
           PY
