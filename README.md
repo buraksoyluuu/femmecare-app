@@ -67,3 +67,5 @@ cd apps/admin && cp .env.example .env.local   # VITE_SUPABASE_ANON_KEY'i doldur
 npm install && npm run dev
 ```
 İlk kurulum: uygulamadan e-postayla hesap aç → panelde giriş yap → "İlk admin ol".
+
+Yayın: Cloudflare Pages (`femmecare-admin.pages.dev`), `admin.yml` ile otomatik. Secrets: `CLOUDFLARE_API_TOKEN` (Pages: Edit), `CLOUDFLARE_ACCOUNT_ID`. Ek koruma: Cloudflare Zero Trust → Access ile yalnızca ekip e-postalarına izin ver.

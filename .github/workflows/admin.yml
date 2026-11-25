@@ -9,6 +9,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
     defaults:
       run:
         working-directory: apps/admin
@@ -25,7 +27,15 @@ jobs:
         env:
           VITE_SUPABASE_URL: ${{ secrets.EXPO_PUBLIC_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ secrets.EXPO_PUBLIC_SUPABASE_ANON_KEY }}
-      # Barındırma seçilince (Cloudflare Pages / Vercel / Netlify) dağıtım adımı buraya eklenir.
+      - name: Cloudflare Pages'e dağıt
+        if: ${{ env.CF_TOKEN != '' }}
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          npx --yes wrangler@latest pages project create femmecare-admin --production-branch main 2>/dev/null || true
+          npx --yes wrangler@latest pages deploy dist --project-name femmecare-admin --branch main --commit-dirty=true
       - uses: actions/upload-artifact@v4
         with:
           name: femmecare-admin
