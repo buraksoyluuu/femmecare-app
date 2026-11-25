@@ -160,3 +160,13 @@ reset role;
 select pg_temp.ok((select count(*) = 1 and bool_and(deleted_at is not null and author_id is null and body = '') from public.posts where reply_count > 0), 'yanıtlı gönderi iz bırakır');
 select pg_temp.ok((select count(*) = 0 from public.posts where author_id = 'a0000000-0000-0000-0000-000000000003'), 'diğer gönderiler silinir');
 select pg_temp.ok((select count(*) = 0 from public.entitlements), 'haklar silinir');
+
+-- Panel
+set role authenticated;
+select pg_temp.as_user('a0000000-0000-0000-0000-000000000001');
+select pg_temp.ok((public.admin_stats()->>'crisis_open')::int >= 1, 'panel özeti');
+select pg_temp.ok(jsonb_typeof(public.mod_queue()) = 'array', 'moderasyon kuyruğu');
+select pg_temp.ok((public.admin_grant_pro('new@x.co', 30)->>'ok')::boolean, 'PRO hediye');
+select pg_temp.as_user('a0000000-0000-0000-0000-000000000004');
+select pg_temp.ok((public.my_entitlements()->>'pro')::boolean, 'hediye PRO aktif');
+do $$ begin perform public.admin_stats(); raise exception 'FAIL'; exception when insufficient_privilege then raise notice 'OK: üye panel özetini göremez'; end $$;

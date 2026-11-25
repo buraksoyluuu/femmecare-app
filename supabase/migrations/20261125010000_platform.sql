@@ -1188,3 +1188,78 @@ language sql security definer set search_path = '' as $$
 $$;
 revoke all on function public.luna_refund(uuid) from public, anon, authenticated;
 grant execute on function public.luna_refund(uuid) to service_role;
+
+-- 11. Panel yardımcıları ----------------------------------------------------------------------
+/** Admin: e-postaya süreli PRO ver (gün = null → süresiz); 0 gün → hakkı kaldırır. */
+create function public.admin_grant_pro(p_email text, p_days int) returns jsonb
+language plpgsql security definer set search_path = '' as $$
+declare v_uid uuid;
+begin
+  if not public.has_role('admin') then raise exception 'forbidden' using errcode = '42501'; end if;
+  select id into v_uid from auth.users where lower(email) = lower(trim(p_email)) and not coalesce(is_anonymous, false);
+  if v_uid is null then return jsonb_build_object('ok', false, 'code', 'not_found'); end if;
+  if p_days = 0 then
+    delete from public.entitlements where user_id = v_uid and source = 'grant';
+  else
+    insert into public.entitlements (user_id, source, product, expires_at)
+    values (v_uid, 'grant', 'panel', case when p_days is null then null else now() + make_interval(days => p_days) end)
+    on conflict (user_id, source) do update set expires_at = excluded.expires_at, updated_at = now();
+  end if;
+  return jsonb_build_object('ok', true);
+end $$;
+
+/** Panel özeti (yalnızca sayılar; kişisel veri yok). */
+create function public.admin_stats() returns jsonb
+language plpgsql stable security definer set search_path = '' as $$
+begin
+  if not public.has_role('editor', 'expert', 'moderator') then raise exception 'forbidden' using errcode = '42501'; end if;
+  return jsonb_build_object(
+    'users', (select count(*) from auth.users),
+    'accounts', (select count(*) from auth.users where not coalesce(is_anonymous, false)),
+    'active_7d', (select count(distinct user_id) from public.daily_logs where updated_at > now() - interval '7 days'),
+    'pro', (select count(distinct user_id) from public.entitlements where expires_at is null or expires_at > now()),
+    'crisis_open', (select count(*) from public.moderation_alerts where kind = 'crisis' and ack_at is null),
+    'alerts_open', (select count(*) from public.moderation_alerts where ack_at is null),
+    'queue', (select count(*) from public.posts where status in ('pending', 'held', 'crisis_hold'))
+           + (select count(*) from public.replies where status in ('pending', 'held', 'crisis_hold')),
+    'reports_open', (select count(*) from public.reports where status = 'open'),
+    'appeals', (select count(*) from public.sanctions where appeal_status = 'pending'),
+    'awaiting_approval', (select count(*) from public.articles where status = 'review' and approved_at is null)
+                       + (select count(*) from public.stories where status = 'review' and approved_at is null),
+    'published', (select count(*) from public.articles where status = 'published')
+  );
+end $$;
+
+/** Moderasyon kuyruğu: içerik + yazar takma adı + açık şikâyet sayısı. */
+create function public.mod_queue() returns jsonb
+language plpgsql stable security definer set search_path = '' as $$
+begin
+  if not public.has_role('moderator') then raise exception 'forbidden' using errcode = '42501'; end if;
+  return coalesce((select jsonb_agg(x order by (x->>'priority')::int, x->>'created_at') from (
+    select jsonb_build_object('type', 'post', 'id', p.id, 'body', p.body, 'status', p.status, 'reason', p.review_reason,
+      'created_at', p.created_at, 'author_id', p.author_id, 'alias', m.alias, 'level', public.community_level(p.author_id),
+      'group', g.slug, 'reports', (select count(*) from public.reports r where r.target_type = 'post' and r.target_id = p.id and r.status = 'open'),
+      'priority', case p.status when 'crisis_hold' then 0 when 'held' then 1 else 2 end) x
+    from public.posts p join public.community_groups g on g.id = p.group_id
+    left join public.community_members m on m.user_id = p.author_id
+    where p.status in ('pending', 'held', 'crisis_hold') and p.deleted_at is null
+    union all
+    select jsonb_build_object('type', 'reply', 'id', r.id, 'body', r.body, 'status', r.status, 'reason', r.review_reason,
+      'created_at', r.created_at, 'author_id', r.author_id, 'alias', m.alias, 'level', public.community_level(r.author_id),
+      'post_id', r.post_id, 'reports', (select count(*) from public.reports x where x.target_type = 'reply' and x.target_id = r.id and x.status = 'open'),
+      'priority', case r.status when 'crisis_hold' then 0 when 'held' then 1 else 2 end)
+    from public.replies r left join public.community_members m on m.user_id = r.author_id
+    where r.status in ('pending', 'held', 'crisis_hold') and r.deleted_at is null
+    union all
+    -- Yayında olup şikâyet alan içerik
+    select jsonb_build_object('type', 'post', 'id', p.id, 'body', p.body, 'status', p.status, 'reason', 'reports',
+      'created_at', p.created_at, 'author_id', p.author_id, 'alias', m.alias, 'level', public.community_level(p.author_id),
+      'reports', count(rp.id), 'priority', 3)
+    from public.posts p join public.reports rp on rp.target_type = 'post' and rp.target_id = p.id and rp.status = 'open'
+    left join public.community_members m on m.user_id = p.author_id
+    where p.status = 'published' group by p.id, m.alias
+  ) t), '[]');
+end $$;
+
+revoke all on function public.admin_grant_pro(text, int), public.admin_stats(), public.mod_queue() from public, anon;
+grant execute on function public.admin_grant_pro(text, int), public.admin_stats(), public.mod_queue() to authenticated;

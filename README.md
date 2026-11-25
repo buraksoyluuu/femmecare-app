@@ -59,3 +59,11 @@ Secrets: `SUPABASE_ACCESS_TOKEN`, `SUPABASE_DB_PASSWORD`, `SUPABASE_DEV_PROJECT_
 
 Secrets: `EXPO_TOKEN`, `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8` (.p8 içeriği), `APPLE_TEAM_ID`, `ASC_APP_ID`,
 `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_ANON_KEY`.
+
+## Yönetim paneli (`apps/admin`)
+Vite + React, doğrudan Supabase'e bağlı. Roller: admin · editör · uzman (tıbbi onay) · moderatör.
+```bash
+cd apps/admin && cp .env.example .env.local   # VITE_SUPABASE_ANON_KEY'i doldur
+npm install && npm run dev
+```
+İlk kurulum: uygulamadan e-postayla hesap aç → panelde giriş yap → "İlk admin ol".
