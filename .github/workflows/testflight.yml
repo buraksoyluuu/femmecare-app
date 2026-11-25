@@ -1,0 +1,51 @@
+name: iOS → TestFlight
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/mobile
+    env:
+      EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+      # App Store Connect API anahtarı: imzalama sertifikası/profilini EAS etkileşimsiz üretir, submit de bunu kullanır.
+      EXPO_ASC_API_KEY_PATH: ${{ github.workspace }}/asc.p8
+      EXPO_ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      EXPO_ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      EXPO_APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      EXPO_APPLE_TEAM_TYPE: COMPANY_OR_ORGANIZATION
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/mobile/package-lock.json
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+      - run: npm ci
+      - name: Kontroller
+        run: npx tsc --noEmit && npx jest --ci
+      - name: ASC anahtarı ve app id
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          ASC_APP_ID: ${{ secrets.ASC_APP_ID }}
+        run: |
+          printf '%s' "$ASC_KEY_P8" > "$EXPO_ASC_API_KEY_PATH"
+          sed -i "s/ASC_APP_ID_PLACEHOLDER/$ASC_APP_ID/" eas.json
+      - name: EAS ortam değişkenleri (dev Supabase)
+        env:
+          SB_URL: ${{ secrets.EXPO_PUBLIC_SUPABASE_URL }}
+          SB_KEY: ${{ secrets.EXPO_PUBLIC_SUPABASE_ANON_KEY }}
+        run: |
+          eas env:create preview --name EXPO_PUBLIC_SUPABASE_URL --value "$SB_URL" --visibility plaintext --force --non-interactive
+          eas env:create preview --name EXPO_PUBLIC_SUPABASE_ANON_KEY --value "$SB_KEY" --visibility plaintext --force --non-interactive
+      - name: Build + TestFlight'a gönder
+        run: eas build --platform ios --profile testflight --non-interactive --auto-submit-with-profile testflight --wait
+      - if: always()
+        run: rm -f "$EXPO_ASC_API_KEY_PATH"

@@ -1,0 +1,35 @@
+name: Supabase migrations (dev)
+
+on:
+  workflow_dispatch:
+    inputs:
+      baseline:
+        description: "İlk kez: elle uygulanmış 4 migration'ı 'applied' işaretle"
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths: ["supabase/migrations/**"]
+
+concurrency: supabase-dev
+
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+      PROJECT_REF: ${{ secrets.SUPABASE_DEV_PROJECT_REF }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with: { version: latest }
+      - run: supabase link --project-ref "$PROJECT_REF" -p "$SUPABASE_DB_PASSWORD"
+      - name: Baseline (SQL editörden uygulananlar)
+        if: ${{ inputs.baseline }}
+        run: |
+          supabase migration repair --status applied \
+            20261124000000 20261124010000 20261124020000 20261124030000 \
+            -p "$SUPABASE_DB_PASSWORD"
+      - run: supabase migration list -p "$SUPABASE_DB_PASSWORD"
+      - run: supabase db push -p "$SUPABASE_DB_PASSWORD"
