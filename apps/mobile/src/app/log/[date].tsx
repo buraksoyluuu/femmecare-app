@@ -255,6 +255,14 @@ function WarningSheet({ id, onClose }: { id: string | null; onClose: () => void 
             <Text style={styles.emergencyText}>🚨 {t('log.warn.emergency')}</Text>
           </View>
           <Button label={t('log.warn.call')} kind="light" onPress={() => Linking.openURL('tel:112')} />
+          <Button
+            label={`👩‍⚕️ ${t('expert.askDoctor')}`}
+            kind="soft"
+            onPress={() => {
+              onClose();
+              router.push('/expert');
+            }}
+          />
           <Button label={t('log.warn.ok')} kind="ghost" onPress={onClose} />
         </View>
       </View>

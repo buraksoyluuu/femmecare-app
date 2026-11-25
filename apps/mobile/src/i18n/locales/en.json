@@ -1175,7 +1175,56 @@
         "stress": "Stress",
         "heat": "Hot environment",
         "sleep": "Poor sleep"
-      }
+      },
+      "analysis": "Perimenopause analysis",
+      "analysisEmpty": "Log a few events to see your analysis.",
+      "analysisLocked": "Unlock analysis with PRO",
+      "avgIntensity": "Average intensity: {{n}}/3",
+      "avgDuration": "Average duration: ~{{n}} min",
+      "nightShare": "Night-time (22:00–06:00) share: {{n}}%"
+    },
+    "poster": {
+      "title": "My pregnancy poster",
+      "create": "Create poster (PDF)"
+    },
+    "pack": {
+      "add": "Add check-up appointments",
+      "note": "Suggested timing; confirm dates with your doctor. ⚕️",
+      "added": "{{n}} appointments added. Remember to confirm dates with your doctor.",
+      "firstVisit": "First pregnancy check-up",
+      "combinedTest": "Combined screening / NT scan",
+      "secondVisit": "2nd check-up",
+      "anatomyScan": "Anatomy scan",
+      "ogtt": "Glucose tolerance test",
+      "thirdVisit": "3rd check-up",
+      "fourthVisit": "4th check-up"
+    }
+  },
+  "expert": {
+    "title": "Ask an expert",
+    "askDoctor": "Ask a doctor / midwife",
+    "emergency": "In an emergency (heavy bleeding, severe pain, fainting, bleeding in pregnancy) don't wait: call emergency services. Expert answers usually arrive within 48 hours.",
+    "proTitle": "Ask our experts",
+    "proBody": "With PRO you can send 2 written questions a month to our OB-GYNs and midwives.",
+    "ask": "Write your question",
+    "left": "{{n}} questions left this month",
+    "placeholder": "Describe your situation and question (at least 20 characters). Don't include contact details.",
+    "attach": "Attach my cycle summary (mode, average cycle)",
+    "send": "Send",
+    "waiting": "Waiting for an expert answer",
+    "disclaimer": "This answer is general information and doesn't replace an examination.",
+    "topics": {
+      "cycle": "Cycle",
+      "symptom": "Symptom",
+      "fertility": "Fertility",
+      "pregnancy": "Pregnancy",
+      "perimenopause": "Perimenopause",
+      "other": "Other"
+    },
+    "err": {
+      "limit": "You've used this month's questions.",
+      "pii": "Please remove personal details like phone numbers or emails.",
+      "account_required": "Create an account first."
     }
   }
 }

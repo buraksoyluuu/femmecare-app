@@ -1175,7 +1175,56 @@
         "stress": "Stres",
         "heat": "Sıcak ortam",
         "sleep": "Uykusuzluk"
-      }
+      },
+      "analysis": "Perimenopoz analizi",
+      "analysisEmpty": "Analiz için birkaç kayıt gir.",
+      "analysisLocked": "Analizi PRO ile aç",
+      "avgIntensity": "Ortalama şiddet: {{n}}/3",
+      "avgDuration": "Ortalama süre: ~{{n}} dk",
+      "nightShare": "Gece (22:00–06:00) oranı: %{{n}}"
+    },
+    "poster": {
+      "title": "Gebelik posterim",
+      "create": "Posteri oluştur (PDF)"
+    },
+    "pack": {
+      "add": "Kontrol randevularını takvime ekle",
+      "note": "Önerilen zamanlama; tarihi hekiminle netleştir. ⚕️",
+      "added": "{{n}} randevu eklendi. Tarihleri hekiminle netleştirmeyi unutma.",
+      "firstVisit": "İlk gebelik kontrolü",
+      "combinedTest": "İkili tarama testi / NT ultrason",
+      "secondVisit": "2. kontrol",
+      "anatomyScan": "Detaylı ultrason",
+      "ogtt": "Şeker yükleme testi",
+      "thirdVisit": "3. kontrol",
+      "fourthVisit": "4. kontrol"
+    }
+  },
+  "expert": {
+    "title": "Uzmana sor",
+    "askDoctor": "Doktora / ebeye sor",
+    "emergency": "Acil durumda (yoğun kanama, şiddetli ağrı, bayılma, gebelikte kanama) bekleme: 112'yi ara. Uzman yanıtları genelde 48 saat içinde gelir.",
+    "proTitle": "Uzmanlarımıza soru sor",
+    "proBody": "PRO ile her ay 2 soruyu kadın doğum uzmanı ve ebelerimize yazılı olarak sorabilirsin.",
+    "ask": "Sorunu yaz",
+    "left": "Bu ay {{n}} soru hakkın kaldı",
+    "placeholder": "Durumunu ve sorunu anlat (en az 20 karakter). Kişisel iletişim bilgisi yazma.",
+    "attach": "Döngü özetimi ekle (mod, ortalama döngü)",
+    "send": "Gönder",
+    "waiting": "Uzman yanıtı bekleniyor",
+    "disclaimer": "Bu yanıt genel bilgilendirmedir, muayene yerine geçmez.",
+    "topics": {
+      "cycle": "Döngü",
+      "symptom": "Belirti",
+      "fertility": "Doğurganlık",
+      "pregnancy": "Gebelik",
+      "perimenopause": "Perimenopoz",
+      "other": "Diğer"
+    },
+    "err": {
+      "limit": "Bu ayki soru hakkını kullandın.",
+      "pii": "Telefon, e-posta gibi kişisel bilgileri kaldır.",
+      "account_required": "Önce hesap oluştur."
     }
   }
 }

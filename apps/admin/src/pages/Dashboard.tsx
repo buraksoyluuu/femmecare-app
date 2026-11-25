@@ -8,6 +8,7 @@ const CARDS: { k: string; label: string; to?: string; alert?: boolean }[] = [
   { k: 'queue', label: 'Moderasyon kuyruğu', to: '/moderation' },
   { k: 'reports_open', label: 'Açık şikâyet', to: '/moderation' },
   { k: 'appeals', label: 'Bekleyen itiraz', to: '/moderation' },
+  { k: 'expert_open', label: 'Yanıt bekleyen uzman sorusu', to: '/expert' },
   { k: 'awaiting_approval', label: 'Uzman onayı bekleyen', to: '/articles' },
   { k: 'published', label: 'Yayında makale', to: '/articles' },
   { k: 'users', label: 'Toplam kullanıcı' },

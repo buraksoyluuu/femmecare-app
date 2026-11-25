@@ -6,6 +6,7 @@ import { can, supabase, type Role } from './lib/supabase';
 import { ArticleEdit } from './pages/ArticleEdit';
 import { Articles } from './pages/Articles';
 import { Dashboard } from './pages/Dashboard';
+import { Expert } from './pages/Expert';
 import { Groups } from './pages/Groups';
 import { Login } from './pages/Login';
 import { Moderation } from './pages/Moderation';
@@ -26,10 +27,11 @@ export function App() {
   );
 }
 
-const NAV: { to: string; label: string; roles: Role[]; badge?: 'queue' | 'awaiting_approval' }[] = [
+const NAV: { to: string; label: string; roles: Role[]; badge?: 'queue' | 'awaiting_approval' | 'expert_open' }[] = [
   { to: '/', label: 'Özet', roles: ['editor', 'expert', 'moderator'] },
   { to: '/articles', label: 'Makaleler', roles: ['editor', 'expert'], badge: 'awaiting_approval' },
   { to: '/stories', label: "Story'ler", roles: ['editor', 'expert'] },
+  { to: '/expert', label: 'Uzman soruları', roles: ['expert'], badge: 'expert_open' },
   { to: '/moderation', label: 'Moderasyon', roles: ['moderator'], badge: 'queue' },
   { to: '/groups', label: 'Topluluk grupları', roles: ['admin'] },
   { to: '/prompts', label: 'Luna önerileri', roles: ['editor'] },
@@ -69,6 +71,7 @@ function Shell() {
           <Route path="/articles/:id" element={<ArticleEdit />} />
           <Route path="/stories" element={<Stories />} />
           <Route path="/stories/:id" element={<StoryEdit />} />
+          <Route path="/expert" element={<Expert />} />
           <Route path="/moderation" element={<Moderation />} />
           <Route path="/groups" element={<Groups />} />
           <Route path="/prompts" element={<Prompts />} />

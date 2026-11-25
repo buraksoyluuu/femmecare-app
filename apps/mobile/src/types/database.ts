@@ -128,6 +128,10 @@ export type KickSession = { id: string; user_id: string; started_at: string; end
 export type Contraction = { id: string; user_id: string; started_at: string; ended_at: string | null };
 export type PeriEvent = { id: string; user_id: string; kind: 'hot_flash' | 'night_sweat'; at: string; intensity: number; duration_sec: number | null; trigger_tag: string | null };
 export type UserBadge = { user_id: string; badge: string; earned_at: string };
+export type ExpertQuestion = {
+  id: string; user_id: string; topic: string; body: string; context: Record<string, unknown>; status: 'open' | 'claimed' | 'answered' | 'closed';
+  answer: string | null; answered_by: string | null; answered_at: string | null; seen_at: string | null; created_at: string;
+};
 export type AppSetting = { key: string; value: Record<string, unknown>; updated_at: string };
 
 type Table<Row, Required extends keyof Row> = {
@@ -155,6 +159,7 @@ export type Database = {
       peri_events: Table<PeriEvent, 'user_id' | 'kind' | 'at'>;
       user_badges: Table<UserBadge, 'user_id' | 'badge'>;
       app_settings: Table<AppSetting, 'key' | 'value'>;
+      expert_questions: Table<ExpertQuestion, 'user_id' | 'topic' | 'body'>;
     };
     Views: Record<string, never>;
     Functions: {
@@ -182,6 +187,9 @@ export type Database = {
       unlink_partner: { Args: Record<string, never>; Returns: undefined };
       set_partner_share: { Args: { p_cycle: boolean; p_mood: boolean; p_symptoms: boolean }; Returns: undefined };
       partner_snapshot: { Args: Record<string, never>; Returns: PartnerSnapshot | null };
+      expert_quota: { Args: Record<string, never>; Returns: { pro: boolean; limit: number; used: number } };
+      ask_expert: { Args: { p_topic: string; p_body: string; p_context?: Record<string, unknown> }; Returns: { ok: boolean; id?: string; code?: string; crisis?: boolean } };
+      mark_expert_seen: { Args: { p_id: string }; Returns: undefined };
       check_badges: { Args: Record<string, never>; Returns: { new: string[]; streak: number; days: number } };
     };
     Enums: {

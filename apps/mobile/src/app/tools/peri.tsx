@@ -6,7 +6,9 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Button } from '@/components/fc/Button';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { useToolList, useToolMutations } from '@/features/tools/api';
-import { TRIGGERS, weeklyCounts } from '@/features/tools/peri';
+import { useIsPro } from '@/features/platform/api';
+import { openPaywall } from '@/features/pro/paywall';
+import { periAnalysis, TRIGGERS, weeklyCounts } from '@/features/tools/peri';
 import { fonts, palette } from '@/theme/tokens';
 
 /** PM1–PM6 perimenopoz günlük araçları: sıcak basması zamanlayıcı, gece terlemesi, tetikleyiciler, haftalık eğilim. ⚕️ */
@@ -24,6 +26,8 @@ export default function PeriTools() {
     return () => clearInterval(id);
   }, [start]);
 
+  const pro = useIsPro();
+  const analysis = periAnalysis(events.data ?? []);
   const weeks = weeklyCounts(events.data ?? [], 8);
   const max = Math.max(1, ...weeks.map((w) => w.hot + w.sweat));
   const elapsed = start ? Math.floor((now - start) / 1000) : 0;
@@ -87,6 +91,28 @@ export default function PeriTools() {
           <Text style={styles.legend}>
             <Text style={{ color: palette.rose500 }}>■</Text> {t('tools.peri.hotFlash')}   <Text style={{ color: palette.violet500 }}>■</Text> {t('tools.peri.nightSweat')}
           </Text>
+        </View>
+
+        <View style={styles.card}>
+          <Text style={styles.cardTitle}>✨ {t('tools.peri.analysis')}</Text>
+          {pro ? (
+            analysis.total === 0 ? (
+              <Text style={styles.legend}>{t('tools.peri.analysisEmpty')}</Text>
+            ) : (
+              <>
+                <Text style={styles.legend}>{t('tools.peri.avgIntensity', { n: analysis.avgIntensity.toFixed(1) })}</Text>
+                {analysis.avgDurationMin != null && <Text style={styles.legend}>{t('tools.peri.avgDuration', { n: analysis.avgDurationMin })}</Text>}
+                <Text style={styles.legend}>{t('tools.peri.nightShare', { n: analysis.nightPct })}</Text>
+                {analysis.topTriggers.map((x) => (
+                  <Text key={x.tag} style={styles.legend}>
+                    • {t(`tools.peri.triggers.${x.tag}`)}: {x.count}
+                  </Text>
+                ))}
+              </>
+            )
+          ) : (
+            <Button label={t('tools.peri.analysisLocked')} kind="soft" onPress={() => openPaywall('peri')} />
+          )}
         </View>
 
         <View style={styles.card}>

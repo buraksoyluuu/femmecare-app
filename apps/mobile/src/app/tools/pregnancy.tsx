@@ -1,10 +1,18 @@
+import * as Print from 'expo-print';
 import { router } from 'expo-router';
+import * as Sharing from 'expo-sharing';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { useProfile } from '@/features/cycle/api';
+import { Button } from '@/components/fc/Button';
+import { useIsPro } from '@/features/platform/api';
+import { openPaywall } from '@/features/pro/paywall';
+import { useToolMutations } from '@/features/tools/api';
+import { packDates, posterHtml, POSTER_THEMES, type PosterTheme } from '@/features/tools/poster';
 import { pregnancyInfo } from '@/features/tools/pregnancy';
 import { fonts, palette } from '@/theme/tokens';
 
@@ -15,6 +23,23 @@ export default function PregnancyTools() {
   const lmp = profile.data?.pregnancy_lmp;
   const info = lmp ? pregnancyInfo(lmp, new Date()) : null;
   const locale = i18n.language === 'tr' ? 'tr-TR' : 'en-GB';
+  const pro = useIsPro();
+  const [theme, setTheme] = useState<PosterTheme>('rose');
+  const appts = useToolMutations('appointments');
+
+  const poster = async () => {
+    if (!pro) return openPaywall('pregnancy');
+    if (!lmp || !info) return;
+    const { uri } = await Print.printToFileAsync({ html: posterHtml({ lmp, currentWeek: info.week, theme, name: profile.data?.display_name ?? null, t, locale }) });
+    await Sharing.shareAsync(uri, { mimeType: 'application/pdf', UTI: 'com.adobe.pdf' });
+  };
+  const addPack = async () => {
+    if (!pro) return openPaywall('pregnancy');
+    if (!lmp) return;
+    const items = packDates(lmp, new Date());
+    for (const a of items) await appts.insert.mutateAsync({ starts_at: a.at.toISOString(), title: t(`tools.pack.${a.key}`), remind_min: 1440, note: t('tools.pack.note') });
+    Alert.alert(t('tools.pack.added', { n: items.length }));
+  };
 
   return (
     <SafeAreaView style={styles.screen}>
@@ -43,6 +68,19 @@ export default function PregnancyTools() {
         <Tool emoji="👣" title={t('tools.kicks.title')} sub={t('tools.kicks.sub')} to="/tools/kicks" />
         <Tool emoji="⏱️" title={t('tools.contractions.title')} sub={t('tools.contractions.sub')} to="/tools/contractions" />
         <Tool emoji="🗓️" title={t('tools.appointments.title')} sub={t('tools.appointments.sub')} to="/tools/appointments" />
+        {info && (
+          <View style={styles.proCard}>
+            <Text style={styles.toolTitle}>✨ {t('tools.poster.title')}</Text>
+            <View style={styles.themes}>
+              {(Object.keys(POSTER_THEMES) as PosterTheme[]).map((k) => (
+                <Pressable key={k} accessibilityRole="radio" accessibilityLabel={k} accessibilityState={{ selected: theme === k }} onPress={() => setTheme(k)}
+                  style={[styles.swatch, { backgroundColor: POSTER_THEMES[k].accent }, theme === k && styles.swatchOn]} />
+              ))}
+            </View>
+            <Button label={pro ? t('tools.poster.create') : `✨ ${t('tools.poster.create')}`} kind={pro ? 'primary' : 'soft'} onPress={poster} />
+            <Button label={pro ? t('tools.pack.add') : `✨ ${t('tools.pack.add')}`} kind="light" onPress={addPack} loading={appts.insert.isPending} />
+          </View>
+        )}
         <View style={styles.warn}>
           <Text style={styles.warnTitle}>🚨 {t('tools.pregnancy.whenTitle')}</Text>
           <Text style={styles.warnBody}>{t('tools.pregnancy.whenBody')}</Text>
@@ -91,6 +129,10 @@ const styles = StyleSheet.create({
   toolTitle: { fontFamily: fonts.extrabold, fontSize: 13.5, color: palette.ink800 },
   toolSub: { fontFamily: fonts.medium, fontSize: 11.5, color: palette.ink500 },
   chev: { fontFamily: fonts.bold, fontSize: 18, color: palette.ink400 },
+  proCard: { backgroundColor: palette.violet50, borderRadius: 18, padding: 14, gap: 10 },
+  themes: { flexDirection: 'row', gap: 10 },
+  swatch: { width: 30, height: 30, borderRadius: 15 },
+  swatchOn: { borderWidth: 3, borderColor: palette.white, shadowColor: '#000', shadowOpacity: 0.2, shadowRadius: 3, elevation: 2 },
   warn: { backgroundColor: palette.rose100, borderRadius: 16, padding: 14, gap: 4 },
   warnTitle: { fontFamily: fonts.extrabold, fontSize: 13, color: palette.red600 },
   warnBody: { fontFamily: fonts.medium, fontSize: 12, lineHeight: 18, color: palette.ink700 },

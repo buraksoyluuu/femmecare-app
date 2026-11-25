@@ -123,6 +123,7 @@ export default function ProfileScreen() {
           <Row label={`💞 ${t('partner.title')}`} onPress={() => router.push('/partner')} />
           <Row label={`🏅 ${t('rewards.title')}`} onPress={() => router.push('/rewards')} />
           <Row label={`📊 ${t('report.title')}`} onPress={() => router.push('/report')} />
+          <Row label={`👩‍⚕️ ${t('expert.title')}`} onPress={() => router.push('/expert')} />
           <Row label={`🛡️ ${t('community.status')}`} onPress={() => router.push('/community/status')} />
           <Row label={`💗 ${t('donate.title')}`} onPress={() => router.push('/donate')} />
         </Section>
