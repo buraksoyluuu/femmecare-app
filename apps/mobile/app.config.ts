@@ -62,8 +62,8 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     'expo-apple-authentication',
     'expo-notifications',
     '@react-native-community/datetimepicker',
-    // PM6 kilit ekranı widget'ı: Apple Developer'da App Group (group.<bundle id>) tanımlanınca FC_WIDGETS=1 ile açılır.
-    ...(process.env.FC_WIDGETS === '1' ? [WIDGETS_PLUGIN] : []),
+    // PM6 kilit ekranı widget'ı (App Group: group.<bundle id>, Apple Developer'da tanımlı). FC_WIDGETS=0 ile kapatılır.
+    ...(process.env.FC_WIDGETS !== '0' ? [WIDGETS_PLUGIN] : []),
     [
       'expo-media-library',
       {
