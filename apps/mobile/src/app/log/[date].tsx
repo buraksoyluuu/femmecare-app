@@ -15,6 +15,7 @@ import { MAX_FAVORITES, useUpdateProfile } from '@/features/profile/api';
 import { useCheckBadges } from '@/features/rewards/api';
 import { StreakSheet } from '@/features/rewards/StreakSheet';
 import { toISODate, type Mode } from '@/features/onboarding/model';
+import { pregnancyInfo } from '@/features/tools/pregnancy';
 import { fonts, palette, radius, spacing } from '@/theme/tokens';
 import type { DailyLog, FlowLevel } from '@/types/database';
 
@@ -101,7 +102,10 @@ function LogForm({ date, initial }: { date: string; initial: DailyLog | null }) 
     );
 
   const dateLabel = new Date(date + 'T12:00:00').toLocaleDateString(locale, { day: 'numeric', month: 'long', weekday: 'long' });
-  const sub = [dateLabel, info ? t(`day.phase.${info.phase}`) : null, info ? t('day.cycleDay', { n: info.cycleDay }) : null].filter(Boolean).join(' · ');
+  const preg = mode === 'pregnancy' && profile.data?.pregnancy_lmp ? pregnancyInfo(profile.data.pregnancy_lmp, new Date(date + 'T12:00:00')) : null;
+  const sub = preg
+    ? [t('log.pregWeek', { w: preg.week }), t('tools.week.trimester', { n: preg.trimester })].join(' · ')
+    : [dateLabel, info ? t(`day.phase.${info.phase}`) : null, info ? t('day.cycleDay', { n: info.cycleDay }) : null].filter(Boolean).join(' · ');
   const tiles = (ids: string[]) =>
     ids.filter(matches).map((id) => (
       <SymptomTile
@@ -165,6 +169,17 @@ function LogForm({ date, initial }: { date: string; initial: DailyLog | null }) 
         {categories
           .filter((c) => c.id !== 'flowExtra')
           .map((c) => {
+            if (c.id === 'pregRed') {
+              const shown = tiles(c.items.map((i) => i.id));
+              if (!shown.length) return null;
+              return (
+                <View key={c.id} style={styles.redSection}>
+                  <Text style={styles.redTitle}>{c.emoji} {t('log.cat.pregRed')}</Text>
+                  <Text style={styles.redNote}>{t('log.pregRedNote')}</Text>
+                  <View style={styles.tiles}>{shown}</View>
+                </View>
+              );
+            }
             const ids = c.items.map((i) => i.id);
             const n = ids.filter((id) => entries[id]).length;
             if (c.hidden) {
@@ -176,10 +191,25 @@ function LogForm({ date, initial }: { date: string; initial: DailyLog | null }) 
             }
             const shown = tiles(ids);
             if (!shown.length) return null;
-            return (
+            const section = (
               <Section key={c.id} title={`${c.emoji} ${t(`log.cat.${c.id}`)}`} right={n ? t('log.selected', { n }) : undefined}>
                 <View style={styles.tiles}>{shown}</View>
               </Section>
+            );
+            if (c.id !== 'pregnancy' || q) return section;
+            // K4 "Bebek & kasılmalar": sayaçlara kısa yol
+            return (
+              <View key={c.id} style={{ gap: 12 }}>
+                {section}
+                <Section title={`👶 ${t('log.babyCard')}`}>
+                  <Pressable accessibilityRole="link" onPress={() => router.push('/tools/kicks')} style={styles.linkRow}>
+                    <Text style={styles.linkText}>👶 {t('log.countKicks')} →</Text>
+                  </Pressable>
+                  <Pressable accessibilityRole="link" onPress={() => router.push('/tools/contractions')} style={styles.linkRow}>
+                    <Text style={styles.linkText}>⏱️ {t('log.openContractions')} →</Text>
+                  </Pressable>
+                </Section>
+              </View>
             );
           })}
 
@@ -371,6 +401,11 @@ function FavoritesEditor({ mode, initial, onClose }: { mode: Mode; initial: stri
 }
 
 const styles = StyleSheet.create({
+  redSection: { backgroundColor: '#FFF3F4', borderWidth: 1, borderColor: '#F8D0D6', borderRadius: 22, padding: 15, gap: 10 },
+  redTitle: { fontFamily: fonts.extrabold, fontSize: 13, color: '#B4233F' },
+  redNote: { fontFamily: fonts.medium, fontSize: 10.5, color: '#8A2A3E' },
+  linkRow: { backgroundColor: '#F3EEFD', borderRadius: 14, paddingHorizontal: 13, paddingVertical: 11 },
+  linkText: { fontFamily: fonts.extrabold, fontSize: 12, color: '#6D28D9' },
   screen: { flex: 1, backgroundColor: palette.sand },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: palette.sand },
   header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingVertical: 10, backgroundColor: palette.white },

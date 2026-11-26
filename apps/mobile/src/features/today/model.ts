@@ -97,9 +97,9 @@ export const QUICK_ITEMS: Record<Mode, { id: string; emoji: string }[]> = {
     { id: 'fatigue', emoji: '😴' },
   ],
   pregnancy: [
-    { id: 'nausea', emoji: '🤢' },
-    { id: 'fatigue', emoji: '😴' },
-    { id: 'preg.kicks', emoji: '👣' },
+    { id: 'preg.nausea', emoji: '🤢' },
+    { id: 'preg.fatigue', emoji: '🥱' },
+    { id: 'preg.backPain', emoji: '🦴' },
     { id: 'mood.sensitive', emoji: '🥺' },
   ],
   perimenopause: [
@@ -117,4 +117,16 @@ export const STORY_TOPICS = [
   { id: 'pms', emoji: '🌙', bg: '#E8EAFD' },
   { id: 'nutrition', emoji: '🥗', bg: '#E5F5EC' },
   { id: 'exercise', emoji: '🧘', bg: '#FFF3D6' },
+  { id: 'birthPrep', emoji: '🎒', bg: '#FFF1C7' },
+  { id: 'partner', emoji: '💞', bg: '#FDE9EC' },
+  { id: 'sleep', emoji: '😴', bg: '#E8F1FD' },
+  { id: 'hotFlash', emoji: '🔥', bg: '#FDE9EC' },
 ];
+
+/** Gebelikte "Senin için" → "Bu hafta" (S6); perimenopozda → "Perimenopoz 101" (PM1). */
+export const storyTopicMeta = (topic: string, mode: string) =>
+  mode === 'pregnancy' && topic === 'forYou'
+    ? { id: 'thisWeek', emoji: '👶', bg: '#EEE4FA' }
+    : mode === 'perimenopause' && topic === 'forYou'
+      ? { id: 'peri101', emoji: '🌗', bg: '#FFF1DC' }
+      : STORY_TOPICS.find((x) => x.id === topic);

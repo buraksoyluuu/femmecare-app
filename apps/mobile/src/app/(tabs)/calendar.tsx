@@ -5,6 +5,8 @@ import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { AppHeader } from '@/components/AppHeader';
+
 import { OfflineBanner } from '@/components/OfflineBanner';
 
 import { Button } from '@/components/fc/Button';
@@ -156,6 +158,7 @@ export default function CalendarScreen() {
 
   return (
     <SafeAreaView style={styles.screen} edges={['top']}>
+      <AppHeader />
       <OfflineBanner />
       <ScrollView contentContainerStyle={styles.body}>
         {editing ? (

@@ -4,7 +4,7 @@ import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/fc/Button';
 import { useToolMutations } from '@/features/tools/api';
-import { DURATIONS, TRIGGERS } from '@/features/tools/peri';
+import { DURATIONS, TRIGGER_EMOJI, TRIGGERS } from '@/features/tools/peri';
 import { fonts, palette } from '@/theme/tokens';
 
 /** PM2: "+1" ile anında kaydedilen sıcak basmasına isteğe bağlı detay. */
@@ -28,8 +28,13 @@ export function HotFlashDetailSheet({ eventId, at, onClose }: { eventId: string 
     <Modal visible={!!eventId} transparent animationType="slide" onRequestClose={close}>
       <Pressable style={styles.backdrop} onPress={close} accessibilityLabel={t('common.close')} />
       <View style={styles.sheet}>
-        <Text style={styles.title}>🔥 {t('tools.peri.quick.saved', { time })}</Text>
-        <Text style={styles.sub}>{t('tools.peri.quick.optional')}</Text>
+        <View style={styles.banner}>
+          <Text style={{ fontSize: 20 }}>🔥</Text>
+          <View style={{ flex: 1 }}>
+            <Text style={styles.title}>{t('tools.peri.quick.saved', { time })}</Text>
+            <Text style={styles.sub}>{t('tools.peri.quick.optional')}</Text>
+          </View>
+        </View>
         <Text style={styles.label}>{t('tools.peri.intensity')}</Text>
         <View style={styles.row}>
           {[1, 2, 3].map((l) => (
@@ -45,7 +50,7 @@ export function HotFlashDetailSheet({ eventId, at, onClose }: { eventId: string 
         <Text style={styles.label}>{t('tools.peri.quick.triggers')}</Text>
         <View style={styles.row}>
           {TRIGGERS.map((g) => (
-            <Chip key={g} on={tags.includes(g)} label={t(`tools.peri.triggers.${g}`)} onPress={() => setTags(tags.includes(g) ? tags.filter((x) => x !== g) : [...tags, g])} />
+            <Chip key={g} on={tags.includes(g)} label={`${TRIGGER_EMOJI[g] ?? ''} ${t(`tools.peri.triggers.${g}`)}`} onPress={() => setTags(tags.includes(g) ? tags.filter((x) => x !== g) : [...tags, g])} />
           ))}
         </View>
         <Button label={t('common.save')} onPress={save} loading={update.isPending} />
@@ -110,12 +115,13 @@ const styles = StyleSheet.create({
   backdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.35)' },
   sheet: { backgroundColor: palette.white, padding: 20, gap: 10, borderTopLeftRadius: 22, borderTopRightRadius: 22, paddingBottom: 34 },
   card: { backgroundColor: palette.white, borderRadius: 18, padding: 14, gap: 8 },
-  title: { fontFamily: fonts.extrabold, fontSize: 15, color: palette.ink800 },
-  sub: { fontFamily: fonts.medium, fontSize: 12, color: palette.ink500 },
-  label: { fontFamily: fonts.bold, fontSize: 11.5, color: palette.ink600, marginTop: 4 },
+  banner: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: '#FFF1E3', borderRadius: 16, padding: 13 },
+  title: { fontFamily: fonts.extrabold, fontSize: 12.5, color: '#B4500E' },
+  sub: { fontFamily: fonts.medium, fontSize: 10.5, color: palette.ink700, marginTop: 2 },
+  label: { fontFamily: fonts.extrabold, fontSize: 11, color: palette.ink800, marginTop: 6 },
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  chip: { paddingHorizontal: 12, paddingVertical: 7, borderRadius: 16, backgroundColor: palette.ink100 },
-  chipOn: { backgroundColor: palette.rose500 },
+  chip: { paddingHorizontal: 14, height: 30, justifyContent: 'center', borderRadius: 15, backgroundColor: '#EEF0F4' },
+  chipOn: { backgroundColor: '#E1566E' },
   chipText: { fontFamily: fonts.semibold, fontSize: 12, color: palette.ink700 },
   chipTextOn: { color: palette.white },
   face: { width: 44, height: 44, borderRadius: 22, backgroundColor: palette.ink50, alignItems: 'center', justifyContent: 'center' },

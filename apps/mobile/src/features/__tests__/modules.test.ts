@@ -103,7 +103,7 @@ describe('gebelik / perimenopoz araçları', () => {
     const i = pregnancyInfo('2026-06-01', new Date('2026-11-25T12:00:00'));
     expect(i.week).toBe(25);
     expect(i.trimester).toBe(2);
-    expect(i.card.fruit).toBe('cauliflower');
+    expect(i.card.fruit).toBe('broccoli'); // Figma FR6
   });
   it('5-1-1', () => {
     const now = Date.UTC(2026, 10, 25, 12);

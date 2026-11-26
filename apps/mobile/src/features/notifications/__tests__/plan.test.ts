@@ -53,14 +53,16 @@ describe('bildirim planı', () => {
     expect(plan.map((n) => n.key)).toEqual(['markPeriod', 'markPeriod']);
   });
 
-  it('gebelikte her pazartesi 09:00, hafta numarasıyla', () => {
+  it('gebelikte yeni haftanın ilk günü seçilen saatte, hafta + meyveyle (FR5)', () => {
     const plan = planNotifications({ ...base, mode: 'pregnancy', pregnancyLmp: '2026-09-01' });
     expect(plan.length).toBeGreaterThan(0);
     for (const n of plan) {
-      expect(n.at.getDay()).toBe(1);
+      expect(n.at.getDay()).toBe(2); // SAT salı → her hafta salı başlar
       expect(n.at.getHours()).toBe(9);
     }
-    expect(plan[0].params).toEqual({ week: 6 }); // 19 Ekim: SAT'tan 48 gün → 6. hafta
+    // 19 Ekim: SAT'tan 48 gün (6. hafta) → 20 Ekim 7. hafta başlar
+    expect(plan[0].params).toEqual({ week: 7, fruit: 'blueberry' });
+    expect(plan[0].deeplink).toBe('/tools/week/7');
   });
 
   it('perimenopozda 14 günlük günlük kontrol', () => {

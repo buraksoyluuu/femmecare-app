@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AccessibilityInfo, StyleSheet, Text, View } from 'react-native';
+import { useLocalSearchParams } from 'expo-router';
+import { AccessibilityInfo, Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/fc/Button';
+import { Ring } from '@/components/fc/Ring';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { KEGEL, kegelStart, kegelTick, type KegelState } from '@/features/tools/weeks';
 import { fonts, palette } from '@/theme/tokens';
@@ -12,8 +14,10 @@ const mmss = (s: number) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${St
 
 /** X2 Kegel egzersizi: 3 set × 10 tekrar, 5 sn kasıl / 5 sn bırak. ⚕️ */
 export default function Kegel() {
-  const { t } = useTranslation();
-  const [s, setS] = useState<KegelState | null>(null);
+  const { t, i18n } = useTranslation();
+  const locale = i18n.language === 'tr' ? 'tr-TR' : 'en-GB';
+  const { autostart } = useLocalSearchParams<{ autostart?: string }>();
+  const [s, setS] = useState<KegelState | null>(() => (autostart === '1' ? kegelStart() : null));
   const [paused, setPaused] = useState(false);
 
   useEffect(() => {
@@ -28,7 +32,8 @@ export default function Kegel() {
     }
   }, [s, t]);
 
-  const phaseColor = s?.phase === 'squeeze' ? palette.rose500 : s?.phase === 'rest' ? palette.violet500 : palette.violet100;
+  const total = s?.phase === 'squeeze' ? KEGEL.squeeze : s?.phase === 'rest' ? KEGEL.restBetweenSets : KEGEL.release;
+  const progress = s ? (total - s.left + 1) / total : 0;
 
   return (
     <SafeAreaView style={styles.screen}>
@@ -50,11 +55,24 @@ export default function Kegel() {
         ) : (
           <>
             <Text style={styles.setLabel}>{t('tools.kegel.set', { n: s.set, total: KEGEL.sets })}</Text>
-            <View style={[styles.circle, { backgroundColor: phaseColor, transform: [{ scale: s.phase === 'squeeze' ? 0.85 : 1 }] }]}>
-              <Text style={styles.phase}>{t(`tools.kegel.${s.phase}`).toUpperCase()}</Text>
-              <Text style={styles.left} accessibilityLiveRegion="polite">{s.left}</Text>
+            <View style={{ alignSelf: 'center' }}>
+              <Ring size={208} stroke={8} progress={progress} color="#7C3AED" track="#E4D8FB">
+                <View style={[styles.circle, s.phase !== 'squeeze' && styles.circleSoft]}>
+                  <Text style={[styles.phase, s.phase !== 'squeeze' && styles.phaseSoft]}>{t(`tools.kegel.${s.phase}`).toLocaleUpperCase(locale)}</Text>
+                  <Text style={[styles.left, s.phase !== 'squeeze' && styles.phaseSoft]} accessibilityLiveRegion="polite">{s.left}</Text>
+                </View>
+              </Ring>
             </View>
-            <Text style={styles.hint}>{t('tools.kegel.pattern', { a: KEGEL.squeeze, b: KEGEL.release })}</Text>
+            <View style={styles.bars}>
+              <View style={styles.barCol}>
+                <View style={[styles.bar, s.phase === 'squeeze' && styles.barOn]} />
+                <Text style={[styles.barText, s.phase === 'squeeze' && styles.barTextOn]}>{t('tools.kegel.squeeze')} · {KEGEL.squeeze} {t('tools.kegel.sec')}</Text>
+              </View>
+              <View style={styles.barCol}>
+                <View style={[styles.bar, s.phase !== 'squeeze' && styles.barOn]} />
+                <Text style={[styles.barText, s.phase !== 'squeeze' && styles.barTextOn]}>{t(s.phase === 'rest' ? 'tools.kegel.rest' : 'tools.kegel.release')} · {s.phase === 'rest' ? KEGEL.restBetweenSets : KEGEL.release} {t('tools.kegel.sec')}</Text>
+              </View>
+            </View>
             <View style={styles.stats}>
               <Stat value={`${s.rep} / ${KEGEL.reps}`} label={t('tools.kegel.rep')} />
               <Stat value={`${s.set} / ${KEGEL.sets}`} label={t('tools.kegel.setShort')} />
@@ -62,8 +80,12 @@ export default function Kegel() {
             </View>
             <Text style={styles.hint}>{t('tools.kegel.breathe')}</Text>
             <View style={styles.row}>
-              <Button style={{ flex: 1 }} kind="light" label={paused ? t('tools.kegel.resume') : t('tools.kegel.pause')} onPress={() => setPaused((p) => !p)} />
-              <Button style={{ flex: 1 }} kind="dark" label={t('tools.kegel.finish')} onPress={() => setS({ ...s, phase: 'done' })} />
+              <Pressable accessibilityRole="button" onPress={() => setPaused((p) => !p)} style={styles.pauseBtn}>
+                <Text style={styles.pauseText}>{paused ? t('tools.kegel.resume') : t('tools.kegel.pause')}</Text>
+              </Pressable>
+              <Pressable accessibilityRole="button" onPress={() => setS({ ...s, phase: 'done' })} style={styles.finishBtn}>
+                <Text style={styles.finishText}>{t('tools.kegel.finish')}</Text>
+              </Pressable>
             </View>
           </>
         )}
@@ -84,18 +106,30 @@ function Stat({ value, label }: { value: string; label: string }) {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: palette.sand },
-  body: { flex: 1, padding: 20, gap: 16, alignItems: 'stretch', justifyContent: 'center' },
+  body: { flex: 1, padding: 15, gap: 18, alignItems: 'stretch', justifyContent: 'center' },
   big: { fontSize: 64, textAlign: 'center' },
   lead: { fontFamily: fonts.bold, fontSize: 15, color: palette.ink800, textAlign: 'center', lineHeight: 22 },
-  hint: { fontFamily: fonts.medium, fontSize: 12.5, color: palette.ink600, textAlign: 'center' },
-  setLabel: { fontFamily: fonts.bold, fontSize: 13, color: palette.rose700, textAlign: 'center' },
-  circle: { alignSelf: 'center', width: 200, height: 200, borderRadius: 100, alignItems: 'center', justifyContent: 'center' },
-  phase: { fontFamily: fonts.extrabold, fontSize: 14, letterSpacing: 2, color: palette.white },
-  left: { fontFamily: fonts.extrabold, fontSize: 54, color: palette.white },
-  stats: { flexDirection: 'row', gap: 8 },
-  stat: { flex: 1, backgroundColor: palette.white, borderRadius: 14, padding: 10, alignItems: 'center' },
-  statValue: { fontFamily: fonts.extrabold, fontSize: 15, color: palette.ink800 },
-  statLabel: { fontFamily: fonts.medium, fontSize: 10.5, color: palette.ink500 },
-  row: { flexDirection: 'row', gap: 10 },
+  hint: { fontFamily: fonts.medium, fontSize: 10.5, color: '#8B91A6', textAlign: 'center' },
+  setLabel: { fontFamily: fonts.extrabold, fontSize: 11, color: '#7C3AED', textAlign: 'center' },
+  circle: { width: 168, height: 168, borderRadius: 84, backgroundColor: '#7C3AED', alignItems: 'center', justifyContent: 'center' },
+  circleSoft: { backgroundColor: '#EFE7FD' },
+  phase: { fontFamily: fonts.extrabold, fontSize: 19, letterSpacing: 0.5, color: palette.white },
+  phaseSoft: { color: '#6D28D9' },
+  left: { fontFamily: fonts.extrabold, fontSize: 40, color: palette.white },
+  bars: { flexDirection: 'row', gap: 16, paddingHorizontal: 9 },
+  barCol: { flex: 1, gap: 8, alignItems: 'center' },
+  bar: { alignSelf: 'stretch', height: 10, borderRadius: 5, backgroundColor: '#E4D8FB' },
+  barOn: { backgroundColor: '#7C3AED' },
+  barText: { fontFamily: fonts.semibold, fontSize: 9.5, color: '#8B91A6' },
+  barTextOn: { fontFamily: fonts.extrabold, color: '#7C3AED' },
+  stats: { flexDirection: 'row', backgroundColor: palette.white, borderRadius: 18, paddingVertical: 14 },
+  stat: { flex: 1, alignItems: 'center', gap: 4 },
+  statValue: { fontFamily: fonts.extrabold, fontSize: 14, color: palette.ink800 },
+  statLabel: { fontFamily: fonts.medium, fontSize: 9.5, color: '#8B91A6' },
+  row: { flexDirection: 'row', gap: 16, paddingHorizontal: 9 },
+  pauseBtn: { flex: 1, height: 46, borderRadius: 18, borderWidth: 1, borderColor: '#DDE0E8', backgroundColor: palette.white, alignItems: 'center', justifyContent: 'center' },
+  pauseText: { fontFamily: fonts.extrabold, fontSize: 11.5, color: palette.ink800 },
+  finishBtn: { flex: 1, height: 46, borderRadius: 18, backgroundColor: '#E1566E', alignItems: 'center', justifyContent: 'center' },
+  finishText: { fontFamily: fonts.extrabold, fontSize: 11.5, color: palette.white },
   disclaimer: { fontFamily: fonts.medium, fontSize: 10.5, color: palette.ink500, textAlign: 'center' },
 });

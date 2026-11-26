@@ -13,7 +13,7 @@ import { useIsPro } from '@/features/platform/api';
 import { openPaywall } from '@/features/pro/paywall';
 import { useToolMutations } from '@/features/tools/api';
 import { packDates, posterHtml, POSTER_THEMES, type PosterTheme } from '@/features/tools/poster';
-import { pregnancyInfo } from '@/features/tools/pregnancy';
+import { fmtCm, fmtWeight, pregnancyInfo } from '@/features/tools/pregnancy';
 import { fonts, palette } from '@/theme/tokens';
 
 /** Gebelik haftası (Hafta Kartı + meyve) ve gebelik araçları. ⚕️ */
@@ -53,7 +53,7 @@ export default function PregnancyTools() {
             <Text style={styles.week}>{t('tools.pregnancy.week', { w: info.week, d: info.day })}</Text>
             <Text style={styles.sub}>
               {t('tools.pregnancy.size', { fruit: t(`tools.fruit.${info.card.fruit}`) })}
-              {info.card.g > 0 ? ` · ~${info.card.cm} cm · ~${info.card.g >= 1000 ? `${(info.card.g / 1000).toFixed(1)} kg` : `${info.card.g} g`}` : ''}
+              {` · ~${fmtCm(info.card.cm)} cm · ${fmtWeight(info.card.g)}`}
             </Text>
             <View style={styles.stats}>
               <Stat label={t('tools.pregnancy.trimester')} value={`${info.trimester}.`} />

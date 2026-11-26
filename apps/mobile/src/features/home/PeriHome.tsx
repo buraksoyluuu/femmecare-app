@@ -1,9 +1,11 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { Luna } from '@/components/fc/Luna';
 import { useToolList, useToolMutations } from '@/features/tools/api';
 import { periToday, splitTags } from '@/features/tools/peri';
 import { HotFlashDetailSheet, MorningCheck } from '@/features/tools/PeriQuick';
@@ -42,10 +44,17 @@ export function PeriHome({ lastPeriodStart }: { lastPeriodStart: string | null }
     setDetail({ id: row.id, at });
   };
 
+  const rated = s.nights.filter((n) => n.quality != null);
+  const avgQ = rated.length ? Math.round((rated.reduce((x, n) => x + (n.quality ?? 0), 0) / rated.length) * 10) / 10 : null;
+  const sweaty = s.nights.filter((x) => x.sweat).length;
+
   return (
-    <View style={{ gap: 12 }}>
+    <View style={{ gap: 12, marginHorizontal: 15 }}>
       {/* Üst kart */}
-      <View style={styles.hero}>
+      <LinearGradient colors={['#F2A24E', '#C4621B']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.hero}>
+        <View style={styles.heroLuna} pointerEvents="none">
+          <Luna size={64} bg="transparent" />
+        </View>
         <Text style={styles.heroKicker}>{t('periHome.kicker')}</Text>
         <Text style={styles.heroTitle}>{t('periHome.today', { count: s.todayCount })}</Text>
         <Text style={styles.heroSub}>
@@ -61,7 +70,7 @@ export function PeriHome({ lastPeriodStart }: { lastPeriodStart: string | null }
             <Text style={styles.heroBtnText}>{t('periHome.logToday')}</Text>
           </Pressable>
         </View>
-      </View>
+      </LinearGradient>
 
       {/* Hızlı kayıt */}
       <View style={styles.card}>
@@ -75,21 +84,24 @@ export function PeriHome({ lastPeriodStart }: { lastPeriodStart: string | null }
           <Quick emoji="😴" label={t('periHome.sleep')} onPress={() => setMorning(true)} />
           <Quick emoji="🎢" label={t('periHome.mood')} onPress={() => router.push({ pathname: '/log/[date]', params: { date: todayIso } })} />
         </View>
-        {todays.length > 0 && (
-          <View style={{ gap: 6, marginTop: 4 }}>
-            <Text style={styles.muted}>{t('periHome.entries', { count: todays.length })}</Text>
-            {todays.map((e) => (
-              <View key={e.id} style={styles.entry}>
-                <Text style={styles.entryTime}>{new Date(e.at).toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' })}</Text>
-                <Text style={styles.entryText}>
-                  {e.kind === 'hot_flash' ? '🔥' : '💦'} {t(`log.severity.l${e.intensity}`)}
-                  {splitTags(e.trigger_tag).map((g) => ` · ${t(`tools.peri.triggers.${g}`)}`).join('')}
-                </Text>
-              </View>
-            ))}
-          </View>
-        )}
       </View>
+
+      {/* Bugün zaman çizelgesi */}
+      {todays.length > 0 && (
+        <View style={styles.card}>
+          <View style={styles.rowBetween}>
+            <Text style={styles.cardTitle}>{t('periHome.todayTitle')}</Text>
+            <Text style={styles.muted}>{t('periHome.entries', { count: todays.length })}</Text>
+          </View>
+          {todays.map((e) => (
+            <View key={e.id} style={styles.entry}>
+              <Text style={styles.entryTime}>{new Date(e.at).toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' })}</Text>
+              <Text style={styles.entryText}>{e.kind === 'hot_flash' ? '🔥' : '💦'} {t(`log.severity.l${e.intensity}`)}</Text>
+              <Text style={styles.entryTags} numberOfLines={1}>{splitTags(e.trigger_tag).map((g) => t(`tools.peri.triggers.${g}`)).join(' · ')}</Text>
+            </View>
+          ))}
+        </View>
+      )}
 
       {morning && (
         <MorningCheck
@@ -100,29 +112,33 @@ export function PeriHome({ lastPeriodStart }: { lastPeriodStart: string | null }
         />
       )}
 
-      {/* Serinleme */}
-      <Pressable accessibilityRole="button" onPress={() => router.push('/tools/cooling')} style={styles.cool}>
-        <Text style={{ fontSize: 22 }}>🧊</Text>
-        <View style={{ flex: 1 }}>
-          <Text style={styles.cardTitle}>{t('tools.peri.cool.cta')}</Text>
-          <Text style={styles.muted}>{t('tools.peri.cool.ctaSub')}</Text>
-        </View>
-        <Text style={styles.coolBtn}>{t('periHome.start')}</Text>
+      {/* Serinleme (PM3) */}
+      <Pressable accessibilityRole="button" onPress={() => router.push('/tools/cooling')}>
+        <LinearGradient colors={['#7DB7EC', '#3F74D6']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.cool}>
+          <View style={{ flex: 1 }}>
+            <Text style={styles.coolTitle}>{t('tools.peri.cool.cta')}</Text>
+            <Text style={styles.coolSub}>{t('tools.peri.cool.ctaSub')}</Text>
+          </View>
+          <Text style={styles.coolBtn}>{t('periHome.start')}</Text>
+        </LinearGradient>
       </Pressable>
 
       {/* Luna örüntü */}
       {s.afternoonPct != null && s.afternoonPct >= 50 && (
         <Pressable accessibilityRole="button" onPress={() => router.push('/tools/peri')} style={styles.luna}>
-          <Text style={styles.lunaKicker}>{t('periHome.lunaKicker')}</Text>
-          <Text style={styles.cardTitle}>{t('periHome.afternoonTitle')}</Text>
-          <Text style={styles.muted}>{t('periHome.afternoonBody', { pct: s.afternoonPct })}</Text>
-          <Text style={styles.link}>{t('periHome.seeTriggers')} →</Text>
+          <Luna size={52} bg="transparent" />
+          <View style={{ flex: 1, gap: 4 }}>
+            <Text style={styles.lunaKicker}>{t('periHome.lunaKicker')}</Text>
+            <Text style={styles.cardTitle}>{t('periHome.afternoonTitle')}</Text>
+            <Text style={styles.muted}>{t('periHome.afternoonBody', { pct: s.afternoonPct })}</Text>
+            <Text style={styles.link}>{t('periHome.seeTriggers')} →</Text>
+          </View>
         </Pressable>
       )}
 
-      {/* Tetikleyiciler */}
+      {/* Tetikleyiciler (PM5) */}
       {s.triggers.length > 0 && (
-        <View style={styles.card}>
+        <Pressable accessibilityRole="button" onPress={() => router.push('/tools/peri')} style={styles.card}>
           <View style={styles.rowBetween}>
             <Text style={styles.cardTitle}>{t('periHome.triggers')}</Text>
             <Text style={styles.muted}>{t('periHome.triggersSub', { n: s.total30 })}</Text>
@@ -137,36 +153,40 @@ export function PeriHome({ lastPeriodStart }: { lastPeriodStart: string | null }
             </View>
           ))}
           <Text style={styles.note}>{t('periHome.triggersNote')}</Text>
-        </View>
+        </Pressable>
       )}
 
       {/* Uyku · son 7 gece */}
-      <View style={styles.card}>
-        <Text style={styles.cardTitle}>{t('periHome.sleepTitle')}</Text>
+      <Pressable accessibilityRole="button" onPress={() => setMorning(true)} style={styles.card}>
+        <View style={styles.rowBetween}>
+          <Text style={styles.cardTitle}>{t('periHome.sleepTitleShort')}</Text>
+          <Text style={styles.muted}>{t('periHome.last7')}</Text>
+        </View>
         <View style={styles.nights}>
           {s.nights.map((n) => (
             <View key={n.date} style={styles.night}>
-              <Text style={styles.nightDay}>{WEEKDAYS[lang][parseISODate(n.date).getDay()]}</Text>
-              <View style={[styles.nightDot, n.quality != null && { backgroundColor: palette.violet100 }]}>
-                <Text style={{ fontSize: 13 }}>{n.sweat ? '💦' : n.quality != null ? '✓' : ''}</Text>
+              <Text style={styles.sweat}>{n.sweat ? '💦' : ' '}</Text>
+              <View style={styles.barBox}>
+                <View style={[styles.sleepBar, { height: n.quality != null ? 18 + n.quality * 12 : 10 }, n.quality != null && n.quality <= 2 && styles.sleepBarLow, n.quality == null && styles.sleepBarEmpty]} />
               </View>
+              <Text style={styles.nightDay}>{WEEKDAYS[lang][parseISODate(n.date).getDay()]}</Text>
             </View>
           ))}
         </View>
-        <Text style={styles.muted}>{t('periHome.sleepSub', { n: s.nights.filter((x) => x.sweat).length })}</Text>
-      </View>
+        <Text style={styles.sleepSub}>{avgQ != null ? t('periHome.sleepAvg', { q: avgQ, n: sweaty }) : t('periHome.sleepSub', { n: sweaty })}</Text>
+      </Pressable>
 
       {/* Son regl */}
-      <View style={styles.card}>
+      <Pressable accessibilityRole="button" onPress={() => router.push('/(tabs)/calendar')} style={styles.card}>
         <View style={styles.rowBetween}>
           <Text style={styles.cardTitle}>{t('periHome.lastPeriod')}</Text>
-          <Text style={styles.big}>{sinceLast != null ? t('periHome.daysAgo', { count: sinceLast }) : '—'}</Text>
+          <Text style={styles.muted}>{sinceLast != null ? t('periHome.daysAgo', { count: sinceLast }) : '—'}</Text>
+        </View>
+        <View style={styles.progress}>
+          <View style={[styles.progressFill, { width: `${Math.min(100, Math.max(3, ((sinceLast ?? 0) / 365) * 100))}%` }]} />
         </View>
         <Text style={styles.muted}>{t('periHome.menopauseNote')}</Text>
-        <Pressable accessibilityRole="link" onPress={() => router.push('/(tabs)/calendar')}>
-          <Text style={styles.link}>{t('periHome.toCalendar')} ›</Text>
-        </Pressable>
-      </View>
+      </Pressable>
 
       <HotFlashDetailSheet eventId={detail?.id ?? null} at={detail?.at ?? null} onClose={() => setDetail(null)} />
     </View>
@@ -183,40 +203,50 @@ function Quick({ emoji, label, onPress, accent }: { emoji: string; label: string
 }
 
 const styles = StyleSheet.create({
-  hero: { backgroundColor: '#B65A3C', borderRadius: 22, padding: 18, gap: 6 },
-  heroKicker: { fontFamily: fonts.bold, fontSize: 11, letterSpacing: 0.8, color: 'rgba(255,255,255,0.8)', textTransform: 'uppercase' },
-  heroTitle: { fontFamily: fonts.extrabold, fontSize: 24, color: palette.white },
-  heroSub: { fontFamily: fonts.medium, fontSize: 12.5, color: 'rgba(255,255,255,0.9)' },
+  hero: { borderRadius: 24, padding: 18, gap: 6, overflow: 'hidden' },
+  heroLuna: { position: 'absolute', right: 10, top: -2 },
+  heroKicker: { alignSelf: 'flex-start', fontFamily: fonts.bold, fontSize: 9.5, color: palette.white, backgroundColor: 'rgba(255,255,255,0.22)', borderRadius: 12, paddingHorizontal: 10, paddingVertical: 4, overflow: 'hidden' },
+  heroTitle: { fontFamily: fonts.extrabold, fontSize: 21, color: palette.white, marginTop: 4, paddingRight: 60 },
+  heroSub: { fontFamily: fonts.medium, fontSize: 11, color: 'rgba(255,255,255,0.92)' },
   heroRow: { flexDirection: 'row', gap: 8, marginTop: 8 },
-  heroBtnGlass: { flex: 1, backgroundColor: 'rgba(255,255,255,0.2)', borderRadius: 14, paddingVertical: 11, alignItems: 'center' },
-  heroBtnGlassText: { fontFamily: fonts.bold, fontSize: 13, color: palette.white },
-  heroBtn: { flex: 1, backgroundColor: palette.white, borderRadius: 14, paddingVertical: 11, alignItems: 'center' },
-  heroBtnText: { fontFamily: fonts.extrabold, fontSize: 13, color: '#B65A3C' },
-  card: { backgroundColor: palette.white, borderRadius: 18, padding: 14, gap: 8 },
+  heroBtnGlass: { flex: 1, backgroundColor: 'rgba(255,255,255,0.22)', borderRadius: 16, height: 33, alignItems: 'center', justifyContent: 'center' },
+  heroBtnGlassText: { fontFamily: fonts.extrabold, fontSize: 11, color: palette.white },
+  heroBtn: { flex: 1, backgroundColor: palette.white, borderRadius: 16, height: 33, alignItems: 'center', justifyContent: 'center' },
+  heroBtnText: { fontFamily: fonts.extrabold, fontSize: 11, color: '#C4621B' },
+  card: { backgroundColor: palette.white, borderRadius: 20, padding: 15, gap: 9 },
   rowBetween: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  cardTitle: { fontFamily: fonts.extrabold, fontSize: 13.5, color: palette.ink800 },
-  muted: { fontFamily: fonts.medium, fontSize: 11.5, color: palette.ink500 },
+  cardTitle: { fontFamily: fonts.extrabold, fontSize: 12, color: palette.ink800 },
+  muted: { fontFamily: fonts.medium, fontSize: 10, color: '#8B91A6' },
   quickRow: { flexDirection: 'row', gap: 8 },
-  quick: { flex: 1, alignItems: 'center', gap: 4, paddingVertical: 10, borderRadius: 14, backgroundColor: palette.ink50 },
-  quickAccent: { backgroundColor: palette.rose100 },
-  quickText: { fontFamily: fonts.bold, fontSize: 10.5, color: palette.ink700, textAlign: 'center' },
+  quick: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 4, height: 70, borderRadius: 14, backgroundColor: '#F4F5F8' },
+  quickAccent: { backgroundColor: '#FFF1E3', borderWidth: 1.5, borderColor: '#F2A24E' },
+  quickText: { fontFamily: fonts.bold, fontSize: 9.5, color: palette.ink700, textAlign: 'center' },
   entry: { flexDirection: 'row', gap: 10, alignItems: 'center' },
-  entryTime: { fontFamily: fonts.bold, fontSize: 12, color: palette.ink800, width: 44 },
-  entryText: { flex: 1, fontFamily: fonts.medium, fontSize: 12, color: palette.ink700 },
-  cool: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: '#E6F3FB', borderRadius: 18, padding: 14 },
-  coolBtn: { fontFamily: fonts.extrabold, fontSize: 12, color: palette.white, backgroundColor: '#3D8FC2', paddingHorizontal: 12, paddingVertical: 7, borderRadius: 12, overflow: 'hidden' },
-  luna: { backgroundColor: palette.violet50, borderRadius: 18, padding: 14, gap: 4 },
-  lunaKicker: { fontFamily: fonts.bold, fontSize: 10.5, letterSpacing: 0.8, color: palette.violet600 },
-  link: { fontFamily: fonts.bold, fontSize: 12, color: palette.violet600, marginTop: 2 },
+  entryTime: { fontFamily: fonts.extrabold, fontSize: 11, color: '#C4621B', width: 40 },
+  entryText: { fontFamily: fonts.bold, fontSize: 11, color: palette.ink800 },
+  entryTags: { flex: 1, fontFamily: fonts.medium, fontSize: 9.5, color: '#8B91A6' },
+  cool: { flexDirection: 'row', alignItems: 'center', gap: 12, borderRadius: 20, padding: 15 },
+  coolTitle: { fontFamily: fonts.extrabold, fontSize: 12.5, color: palette.white },
+  coolSub: { fontFamily: fonts.medium, fontSize: 10, color: 'rgba(255,255,255,0.92)', marginTop: 3 },
+  coolBtn: { fontFamily: fonts.extrabold, fontSize: 11, color: '#3F74D6', backgroundColor: palette.white, paddingHorizontal: 14, paddingVertical: 8, borderRadius: 14, overflow: 'hidden' },
+  luna: { flexDirection: 'row', gap: 12, alignItems: 'center', backgroundColor: '#F3EEFD', borderRadius: 20, padding: 15 },
+  lunaKicker: { fontFamily: fonts.extrabold, fontSize: 8.5, letterSpacing: 0.4, color: '#7C3AED' },
+  link: { fontFamily: fonts.extrabold, fontSize: 10.5, color: '#7C3AED', marginTop: 2 },
   barRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  barLabel: { width: 96, fontFamily: fonts.semibold, fontSize: 12, color: palette.ink700 },
-  barTrack: { flex: 1, height: 8, borderRadius: 4, backgroundColor: palette.ink100, overflow: 'hidden' },
-  barFill: { height: 8, borderRadius: 4, backgroundColor: '#E08A5A' },
-  barPct: { width: 40, textAlign: 'right', fontFamily: fonts.bold, fontSize: 12, color: palette.ink800 },
-  note: { fontFamily: fonts.medium, fontSize: 10.5, color: palette.ink500 },
-  nights: { flexDirection: 'row', justifyContent: 'space-between' },
+  barLabel: { width: 92, fontFamily: fonts.semibold, fontSize: 10.5, color: palette.ink800 },
+  barTrack: { flex: 1, height: 8, borderRadius: 4, backgroundColor: '#EEF0F4', overflow: 'hidden' },
+  barFill: { height: 8, borderRadius: 4, backgroundColor: '#F2A24E' },
+  barPct: { width: 36, textAlign: 'right', fontFamily: fonts.bold, fontSize: 10.5, color: palette.ink800 },
+  note: { fontFamily: fonts.medium, fontSize: 9, color: '#8B91A6' },
+  nights: { flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 4 },
   night: { alignItems: 'center', gap: 4 },
-  nightDay: { fontFamily: fonts.semibold, fontSize: 10.5, color: palette.ink500 },
-  nightDot: { width: 32, height: 32, borderRadius: 16, backgroundColor: palette.ink50, alignItems: 'center', justifyContent: 'center' },
-  big: { fontFamily: fonts.extrabold, fontSize: 15, color: palette.ink800 },
+  sweat: { fontSize: 10, height: 14 },
+  barBox: { height: 80, justifyContent: 'flex-end' },
+  sleepBar: { width: 20, borderRadius: 6, backgroundColor: '#8D9CF0' },
+  sleepBarLow: { backgroundColor: '#C9D0FA' },
+  sleepBarEmpty: { backgroundColor: '#EEF0F4' },
+  nightDay: { fontFamily: fonts.semibold, fontSize: 9.5, color: '#8B91A6' },
+  sleepSub: { fontFamily: fonts.medium, fontSize: 10.5, color: palette.ink700 },
+  progress: { height: 8, borderRadius: 4, backgroundColor: '#EEF0F4', overflow: 'hidden' },
+  progressFill: { height: 8, borderRadius: 4, backgroundColor: '#F2A24E' },
 });

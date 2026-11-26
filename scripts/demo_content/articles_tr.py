@@ -387,4 +387,63 @@ Uyku sorunları uzun sürüyorsa ya da gündüz işlevini bozuyorsa hekiminle te
 ## Hekime başvur
 Hiç sıvı tutamıyorsan, kilo kaybediyorsan, idrarın koyulaştıysa ya da baş dönmesi varsa beklemeden başvur; hiperemezis gravidarum tedavi gerektirir.
 """),
+('hastane-cantasi', 'pregnancy', ['pregnancy'], '🎒', 4,
+ 'Hastane çantasına neler koymalı?',
+ 'Doğumdan birkaç hafta önce hazırlanan çanta son dakika telaşını azaltır. Senin, bebeğin ve partnerin için kısa liste.',
+ """Hastane çantasını 34–36. haftalar arasında hazırlamak, beklenmedik erken doğumda da hazırlıklı olmanı sağlar. Doğum yapacağın kurumun ne sağladığını önceden sormak listeyi kısaltır.
+
+## Senin için
+- Kimlik, sağlık kartı ve gebelik takip dosyan
+- Önden açılan gecelik, rahat bir sabahlık ve kaymaz terlik
+- Emzirme sütyeni ve göğüs pedleri
+- Doğum sonrası ped ve birkaç yüksek belli iç çamaşırı
+- Diş fırçası, dudak nemlendirici, saç tokası
+
+## Bebek için
+- 2–3 zıbın ve tulum, şapka, çorap
+- Hastaneden çıkışta hava durumuna uygun kıyafet ve battaniye
+- Araç için bebek koltuğu (eve dönüşte gerekli)
+
+## Partnerin için
+- Şarj aleti ve uzun kablo, atıştırmalık ve su
+- Bir yedek kıyafet
+
+## Ne zaman yola çıkmalı?
+Düzenli kasılmalar, suyun gelmesi, kanama ya da bebek hareketlerinde azalma olduğunda beklemeden doğum yapacağın kuruma başvur. Uygulamadaki kasılma sayacı aralıkları takip etmene yardımcı olur.
+"""),
+('gebelikte-partner-destegi', 'pregnancy', ['pregnancy'], '💞', 3,
+ 'Partnerler gebelikte nasıl destek olabilir?',
+ 'Küçük, düzenli dokunuşlar büyük fark yaratır. Partnerler için pratik öneriler.',
+ """Gebelik iki kişinin birlikte yaşadığı bir dönem. Partnerin desteği hem duygusal hem de pratik olarak yükü hafifletir.
+
+## Pratik destek
+- Kontrollere birlikte gitmek ve soruları not almak
+- Ev işlerini ve alışverişi daha çok üstlenmek
+- Hastane çantası ve doğum planını birlikte hazırlamak
+
+## Duygusal destek
+- Belirtileri ve kaygıları yargılamadan dinlemek
+- Uyku ve dinlenme için alan açmak
+- Bedendeki değişimlere sabırla eşlik etmek
+
+## Birlikte takip
+FemmeCare Partner ile, paylaşmayı seçtiğin bilgiler (ör. gebelik haftası) partnerinin ekranında görünür. Neyi paylaşacağına sen karar verirsin ve istediğin an kapatabilirsin.
+"""),
+('gebelikte-uyku', 'pregnancy', ['pregnancy'], '😴', 3,
+ 'Gebelikte daha iyi uyumak için',
+ 'Büyüyen karın, mide yanması ve sık tuvalet ihtiyacı uykuyu bölebilir. İşe yarayan küçük adımlar.',
+ """Gebelikte uykunun bölünmesi çok yaygındır; özellikle son trimesterde rahat pozisyon bulmak zorlaşır.
+
+## Pozisyon
+- Özellikle 28. haftadan sonra yan yatmak, tercihen sol yana, önerilir
+- Dizlerin arasına ve karnının altına yastık koymak destek sağlar
+
+## Akşam alışkanlıkları
+- Mide yanması varsa yattıktan hemen önce yemek yeme, başını biraz yükselt
+- Sıvıyı gün içine yay, yatmadan önce azalt
+- Ekranı yatmadan bir saat önce bırak
+
+## Hekime danış
+Horlama ile birlikte gün içi aşırı uykululuk, bacaklarda huzursuzluk ya da uykusuzluğun günlük yaşamı zorlaması durumunda hekiminle konuş. Uyku ilacı kullanmadan önce mutlaka danış.
+"""),
 ]

@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import * as DocumentPicker from 'expo-document-picker';
+import { useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, Switch, Text, TextInput, View, Pressable } from 'react-native';
@@ -39,8 +40,9 @@ export default function Expert() {
       return data ?? [];
     },
   });
-  const [topic, setTopic] = useState<(typeof TOPICS)[number]>('cycle');
-  const [body, setBody] = useState('');
+  const params = useLocalSearchParams<{ topic?: string; prefill?: string }>();
+  const [topic, setTopic] = useState<(typeof TOPICS)[number]>(() => ((TOPICS as readonly string[]).includes(params.topic ?? '') ? (params.topic as (typeof TOPICS)[number]) : 'cycle'));
+  const [body, setBody] = useState(() => params.prefill ?? '');
   const [ctx, setCtx] = useState(true);
   const [err, setErr] = useState<string | null>(null);
   const [safety, setSafety] = useState(false);

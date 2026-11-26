@@ -385,4 +385,63 @@ If sleep problems persist or affect your days, discuss treatment options with yo
 ## See a doctor
 If you can't keep fluids down, are losing weight, have dark urine or feel dizzy, get help without delay — hyperemesis gravidarum needs treatment.
 """),
+('hospital-bag', 'pregnancy', ['pregnancy'], '🎒', 4,
+ 'What to pack in your hospital bag',
+ 'A bag packed a few weeks early takes the stress out of the last minute. A short list for you, your baby and your partner.',
+ """Packing your hospital bag between weeks 34 and 36 means you're ready even if your baby arrives early. Ask your birth unit what they provide to keep the list short.
+
+## For you
+- ID, health card and your pregnancy notes
+- A front-opening nightgown, a comfy robe and non-slip slippers
+- A nursing bra and breast pads
+- Maternity pads and a few high-waisted pairs of underwear
+- Toothbrush, lip balm, hair ties
+
+## For your baby
+- 2–3 bodysuits and sleepsuits, a hat, socks
+- A going-home outfit and blanket suited to the weather
+- A car seat (needed for the drive home)
+
+## For your partner
+- A charger with a long cable, snacks and water
+- A change of clothes
+
+## When to go
+Go to your birth unit without waiting if you have regular contractions, your waters break, you bleed or your baby moves less. The in-app contraction timer helps you track intervals.
+"""),
+('partner-support-in-pregnancy', 'pregnancy', ['pregnancy'], '💞', 3,
+ 'How partners can help during pregnancy',
+ 'Small, steady gestures make a big difference. Practical tips for partners.',
+ """Pregnancy is something two people go through together. A partner's support lightens the load both emotionally and practically.
+
+## Practical support
+- Going to appointments together and noting questions
+- Taking on more housework and shopping
+- Preparing the hospital bag and birth plan together
+
+## Emotional support
+- Listening to symptoms and worries without judgement
+- Making room for sleep and rest
+- Being patient with the changes in her body
+
+## Tracking together
+With FemmeCare Partner, the information you choose to share (e.g. pregnancy week) appears on your partner's screen. You decide what to share and can turn it off at any time.
+"""),
+('sleep-in-pregnancy', 'pregnancy', ['pregnancy'], '😴', 3,
+ 'Sleeping better in pregnancy',
+ 'A growing bump, heartburn and night-time bathroom trips can break up sleep. Small steps that help.',
+ """Broken sleep is very common in pregnancy, and finding a comfortable position gets harder in the third trimester.
+
+## Position
+- Especially after week 28, sleeping on your side — ideally the left — is recommended
+- A pillow between your knees and under your bump adds support
+
+## Evening habits
+- If you have heartburn, avoid eating right before bed and raise your head slightly
+- Spread fluids through the day and cut back before bed
+- Put screens away an hour before sleep
+
+## Talk to your doctor
+Talk to your doctor about snoring with heavy daytime sleepiness, restless legs, or insomnia that affects daily life. Always ask before taking any sleep medicine.
+"""),
 ]

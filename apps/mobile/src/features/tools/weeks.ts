@@ -67,3 +67,31 @@ export function kegelTick(s: KegelState): KegelState {
   // rest → sonraki set
   return { set: s.set + 1, rep: 1, phase: 'squeeze', left: KEGEL.squeeze, elapsed };
 }
+
+/**
+ * FR2 "Karşılaştır" teması: meyve (varsayılan, WEEKS) / sebze / hayvan. Haftalar boy aralığına göre gruplanır.
+ * ⚕️ Yaklaşık benzetmelerdir; tıbbi ölçü değildir.
+ */
+export type CompareTheme = 'fruit' | 'veg' | 'animal';
+
+const band = (ranges: [number, number, string, string][]) => (week: number) => {
+  const w = clampWeek(week);
+  const r = ranges.find(([a, b]) => w >= a && w <= b) ?? ranges[ranges.length - 1];
+  return { key: r[2], emoji: r[3] };
+};
+
+export const vegFor = band([
+  [4, 5, 'mustardSeed', '🌱'], [6, 7, 'pea', '🫛'], [8, 8, 'broadBean', '🫘'], [9, 9, 'olive', '🫒'],
+  [10, 11, 'garlic', '🧄'], [12, 12, 'mushroom', '🍄'], [13, 14, 'chili', '🌶️'], [15, 16, 'tomato', '🍅'],
+  [17, 17, 'onion', '🧅'], [18, 19, 'potato', '🥔'], [20, 22, 'carrot', '🥕'], [23, 25, 'corn', '🌽'],
+  [26, 27, 'broccoli', '🥦'], [28, 30, 'eggplant', '🍆'], [31, 33, 'lettuce', '🥬'], [34, 40, 'pumpkin', '🎃'],
+]);
+
+export const animalFor = band([
+  [4, 5, 'ant', '🐜'], [6, 7, 'ladybug', '🐞'], [8, 9, 'bee', '🐝'], [10, 11, 'snail', '🐌'],
+  [12, 15, 'hamster', '🐹'], [16, 19, 'chick', '🐥'], [20, 23, 'hedgehog', '🦔'], [24, 27, 'squirrel', '🐿️'],
+  [28, 31, 'rabbit', '🐇'], [32, 36, 'cat', '🐈'], [37, 40, 'puppy', '🐕'],
+]);
+
+/** A2 "Bu hafta yapılacaklar": her evre için 3 madde (i18n: tools.week.todo.<stage>.<0..2>). ⚕️ */
+export const TODO_COUNT = 3;

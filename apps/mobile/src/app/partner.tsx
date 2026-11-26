@@ -1,4 +1,5 @@
 import { Feather } from '@expo/vector-icons';
+import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -8,10 +9,11 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Button } from '@/components/fc/Button';
 import { cycleDayInfo } from '@/features/cycle/calendar';
 import { usePeriods, useProfile } from '@/features/cycle/api';
-import { toISODate } from '@/features/onboarding/model';
+import { PREGNANCY_DAYS, toISODate } from '@/features/onboarding/model';
 import { partnerSummary, useAcceptInvite, useCreateInvite, usePartner, useSetShare, useUnlink } from '@/features/partner/api';
 import { useEntitlements, useIsAccount } from '@/features/platform/api';
 import { openAccountGate } from '@/lib/gate';
+import { WEEKS } from '@/features/tools/pregnancy';
 import { fonts, palette } from '@/theme/tokens';
 
 /** Partner bağlantısı: davet kodu, paylaşım ayarları, tek abonelik iki kişi. Cinsel sağlık kayıtları asla paylaşılmaz. */
@@ -61,7 +63,7 @@ export default function PartnerScreen() {
               <Text style={styles.cardTitle}>
                 {p.avatar ?? '💗'} {p.name ?? t('partner.yourPartner')}
               </Text>
-              {sum?.kind === 'pregnancy' && <Text style={styles.text}>{t('partner.pregnancyWeek', { n: sum.week })}</Text>}
+              {sum?.kind === 'pregnancy' && <PartnerWeekCard week={sum.week} />}
               {sum?.kind === 'cycle' && (
                 <Text style={styles.text}>
                   {sum.inPeriod
@@ -197,4 +199,32 @@ const styles = StyleSheet.create({
   code: { fontFamily: fonts.extrabold, fontSize: 32, letterSpacing: 6, textAlign: 'center', color: palette.rose700 },
   input: { backgroundColor: palette.sand, borderRadius: 14, height: 50, fontFamily: fonts.extrabold, fontSize: 22, letterSpacing: 6, textAlign: 'center', color: palette.ink800 },
   err: { fontFamily: fonts.semibold, fontSize: 12, color: palette.red600, textAlign: 'center' },
+});
+
+/** FR5 partner uygulamasında hafta kartı (izin "Gebelik haftası" açıksa görünür). ⚕️ */
+function PartnerWeekCard({ week }: { week: number }) {
+  const { t } = useTranslation();
+  const w = Math.min(40, Math.max(4, week));
+  const card = WEEKS[w];
+  const left = Math.max(0, PREGNANCY_DAYS - week * 7);
+  return (
+    <LinearGradient colors={['#8B5CF6', '#4C1D95']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={weekStyles.card}>
+      <View style={weekStyles.circle}>
+        <Text style={{ fontSize: 34 }}>{card.emoji}</Text>
+      </View>
+      <View style={{ flex: 1 }}>
+        <Text style={weekStyles.kicker}>{t('partner.weekKicker')}</Text>
+        <Text style={weekStyles.title}>{t('partner.weekSize', { fruit: t(`tools.fruit.${card.fruit}`) })}</Text>
+        <Text style={weekStyles.sub}>{t('partner.weekSub', { w: week, n: left })}</Text>
+      </View>
+    </LinearGradient>
+  );
+}
+
+const weekStyles = StyleSheet.create({
+  card: { flexDirection: 'row', alignItems: 'center', gap: 14, borderRadius: 24, padding: 16, marginVertical: 4 },
+  circle: { width: 64, height: 64, borderRadius: 32, backgroundColor: 'rgba(255,255,255,0.16)', alignItems: 'center', justifyContent: 'center' },
+  kicker: { fontFamily: fonts.semibold, fontSize: 10.5, color: 'rgba(255,255,255,0.85)' },
+  title: { fontFamily: fonts.extrabold, fontSize: 14, color: '#FFFFFF', marginTop: 2 },
+  sub: { fontFamily: fonts.medium, fontSize: 10, color: 'rgba(255,255,255,0.85)', marginTop: 2 },
 });

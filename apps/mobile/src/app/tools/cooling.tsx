@@ -1,11 +1,11 @@
+import { Feather } from '@expo/vector-icons';
+import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AccessibilityInfo, Animated, Easing, StyleSheet, Text, View } from 'react-native';
+import { AccessibilityInfo, ActivityIndicator, Animated, Easing, Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { Button } from '@/components/fc/Button';
-import { ScreenHeader } from '@/components/ScreenHeader';
 import { useToolMutations } from '@/features/tools/api';
 import { fonts, palette } from '@/theme/tokens';
 
@@ -56,35 +56,59 @@ export default function Cooling() {
     router.back();
   };
 
+  const TIP_EMOJI = { water: '🧊', layer: '👕', air: '🌬️' } as const;
   return (
-    <SafeAreaView style={styles.screen}>
-      <ScreenHeader title={t('tools.peri.cool.title')} />
-      <View style={styles.body}>
-        <Text style={styles.sub}>{t('tools.peri.cool.sub')}</Text>
-        <Animated.View style={[styles.circle, { transform: [{ scale }] }]}>
-          <Text style={styles.phase}>{t(inPhase ? 'relief.inhale' : 'relief.exhale')}</Text>
-          <Text style={styles.count}>{phaseLeft}</Text>
-        </Animated.View>
-        <Text style={styles.left}>{t('tools.peri.cool.left', { time: `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}` })}</Text>
-        <View style={styles.tips}>
-          {(['water', 'layer', 'air'] as const).map((k) => (
-            <Text key={k} style={styles.tip}>{t(`tools.peri.cool.tips.${k}`)}</Text>
-          ))}
+    <LinearGradient colors={['#8FC3F2', '#2F5EC4']} start={{ x: 0.5, y: 0 }} end={{ x: 0.5, y: 1 }} style={styles.screen}>
+      <SafeAreaView style={styles.flex}>
+        <Pressable accessibilityRole="button" accessibilityLabel={t('common.close')} onPress={() => router.back()} style={styles.close} hitSlop={10}>
+          <Feather name="x" size={20} color="#FFFFFF" />
+        </Pressable>
+        <View style={styles.body}>
+          <Text style={styles.title}>{t('tools.peri.cool.title')}</Text>
+          <Text style={styles.sub}>{t('tools.peri.cool.sub')}</Text>
+          <View style={styles.rings}>
+            <View style={styles.ring1} />
+            <Animated.View style={[styles.ring2, { transform: [{ scale }] }]} />
+            <View style={styles.circle}>
+              <Text style={styles.phase}>{t(inPhase ? 'relief.inhale' : 'relief.exhale')}</Text>
+              <Text style={styles.count}>{phaseLeft}</Text>
+            </View>
+          </View>
+          <Text style={styles.left}>{t('tools.peri.cool.left', { time: `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}` })}</Text>
+          <View style={styles.tips}>
+            {(['water', 'layer', 'air'] as const).map((k) => (
+              <View key={k} style={styles.tip}>
+                <Text style={{ fontSize: 15 }}>{TIP_EMOJI[k]}</Text>
+                <Text style={styles.tipText}>{t(`tools.peri.cool.tips.${k}`).replace(/^\S+\s/, '')}</Text>
+              </View>
+            ))}
+          </View>
+          <Pressable accessibilityRole="button" onPress={save} disabled={insert.isPending} style={styles.cta}>
+            {insert.isPending ? <ActivityIndicator color="#2F5EC4" /> : <Text style={styles.ctaText}>{t('tools.peri.cool.done')}</Text>}
+          </Pressable>
         </View>
-        <Button label={t('tools.peri.cool.done')} onPress={save} loading={insert.isPending} />
-      </View>
-    </SafeAreaView>
+      </SafeAreaView>
+    </LinearGradient>
   );
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: '#EEF7FC' },
-  body: { flex: 1, padding: 20, gap: 16, justifyContent: 'center' },
-  sub: { fontFamily: fonts.medium, fontSize: 13, color: palette.ink600, textAlign: 'center' },
-  circle: { alignSelf: 'center', width: 210, height: 210, borderRadius: 105, backgroundColor: '#9ED3EE', alignItems: 'center', justifyContent: 'center' },
-  phase: { fontFamily: fonts.extrabold, fontSize: 15, color: palette.white },
-  count: { fontFamily: fonts.extrabold, fontSize: 48, color: palette.white },
-  left: { fontFamily: fonts.bold, fontSize: 13, color: palette.ink700, textAlign: 'center' },
-  tips: { backgroundColor: palette.white, borderRadius: 16, padding: 14, gap: 8 },
-  tip: { fontFamily: fonts.medium, fontSize: 12.5, color: palette.ink700 },
+  screen: { flex: 1 },
+  flex: { flex: 1 },
+  close: { alignSelf: 'flex-end', padding: 18 },
+  body: { flex: 1, paddingHorizontal: 24, gap: 14, paddingBottom: 24 },
+  title: { fontFamily: fonts.extrabold, fontSize: 20, color: palette.white },
+  sub: { fontFamily: fonts.medium, fontSize: 11, color: 'rgba(255,255,255,0.92)', marginTop: -6 },
+  rings: { alignSelf: 'center', width: 250, height: 250, alignItems: 'center', justifyContent: 'center', marginVertical: 14 },
+  ring1: { position: 'absolute', width: 250, height: 250, borderRadius: 125, backgroundColor: 'rgba(255,255,255,0.14)' },
+  ring2: { position: 'absolute', width: 190, height: 190, borderRadius: 95, backgroundColor: 'rgba(255,255,255,0.22)' },
+  circle: { width: 130, height: 130, borderRadius: 65, backgroundColor: palette.white, alignItems: 'center', justifyContent: 'center' },
+  phase: { fontFamily: fonts.extrabold, fontSize: 14, color: '#2F5EC4' },
+  count: { fontFamily: fonts.extrabold, fontSize: 26, color: '#2F5EC4' },
+  left: { fontFamily: fonts.bold, fontSize: 11.5, color: palette.white, textAlign: 'center' },
+  tips: { gap: 8 },
+  tip: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: 'rgba(255,255,255,0.18)', borderRadius: 18, paddingHorizontal: 15, height: 37 },
+  tipText: { flex: 1, fontFamily: fonts.bold, fontSize: 11, color: palette.white },
+  cta: { marginTop: 'auto', height: 42, borderRadius: 21, backgroundColor: palette.white, alignItems: 'center', justifyContent: 'center' },
+  ctaText: { fontFamily: fonts.extrabold, fontSize: 12, color: '#2F5EC4' },
 });

@@ -123,14 +123,37 @@ export const CATEGORIES: Category[] = [
     ],
   },
   {
+    // K4 Gebelik seti
     id: 'pregnancy',
     emoji: '🤰',
     modes: ['pregnancy'],
     items: [
-      { id: 'preg.kicks', emoji: '👣' },
+      { id: 'preg.nausea', emoji: '🤢' },
+      { id: 'preg.vomiting', emoji: '🤮' },
+      { id: 'preg.heartburn', emoji: '🔥' },
+      { id: 'preg.constipation', emoji: '🧱' },
       { id: 'preg.swelling', emoji: '🦶' },
-      { id: 'preg.contractions', emoji: '⏱️' },
+      { id: 'preg.backPain', emoji: '🦴' },
+      { id: 'preg.legCramp', emoji: '🦵' },
+      { id: 'preg.fatigue', emoji: '🥱' },
+      { id: 'preg.insomnia', emoji: '🌙' },
+      { id: 'preg.urination', emoji: '🚻' },
+      { id: 'preg.congestion', emoji: '👃' },
+      { id: 'preg.moodSwings', emoji: '🎢' },
+    ],
+  },
+  {
+    // K4 "Beklemeden doktoruna başvur": her biri K3 yönlendirme kartını açar. ⚕️
+    id: 'pregRed',
+    emoji: '🚨',
+    modes: ['pregnancy'],
+    items: [
       { id: 'preg.bleeding', emoji: '🩸', warning: true },
+      { id: 'preg.fluid', emoji: '💧', warning: true },
+      { id: 'preg.headache', emoji: '🤕', warning: true },
+      { id: 'preg.vision', emoji: '👁️', warning: true },
+      { id: 'preg.faceSwelling', emoji: '🎈', warning: true },
+      { id: 'preg.lessMovement', emoji: '📉', warning: true },
       { id: 'preg.severePain', emoji: '⚠️', warning: true },
     ],
   },
@@ -159,10 +182,13 @@ export const CATEGORIES: Category[] = [
 ];
 
 export function categoriesFor(mode: Mode): Category[] {
-  return CATEGORIES.filter((c) => !c.modes || c.modes.includes(mode)).map((c) =>
+  const list = CATEGORIES.filter((c) => !c.modes || c.modes.includes(mode)).map((c) =>
     // Aynı öğe birden çok kategoride görünmesin (moda özel kategori önceliklidir).
     c.id === 'other' && mode === 'perimenopause' ? { ...c, items: c.items.filter((i) => i.id !== 'hotFlash' && i.id !== 'palpitations') } : c,
   );
+  // K4/K5: moda özel set en üstte.
+  const first = mode === 'pregnancy' ? ['pregnancy', 'pregRed'] : mode === 'perimenopause' ? ['peri'] : [];
+  return [...first.map((id) => list.find((c) => c.id === id)).filter((c): c is Category => !!c), ...list.filter((c) => !first.includes(c.id))];
 }
 
 export const ALL_ITEMS: Record<string, LogItem> = Object.fromEntries(CATEGORIES.flatMap((c) => c.items.map((i) => [i.id, i])));

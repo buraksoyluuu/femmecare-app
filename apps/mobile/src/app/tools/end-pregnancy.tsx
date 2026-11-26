@@ -1,61 +1,42 @@
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import { useQueryClient } from '@tanstack/react-query';
+import { Feather } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { Button } from '@/components/fc/Button';
 import { ScreenHeader } from '@/components/ScreenHeader';
-import { toISODate } from '@/features/onboarding/model';
-import { useUpdateProfile } from '@/features/profile/api';
-import { supabase } from '@/lib/supabase';
+import { useGroupList } from '@/features/community/api';
+import { useEndPregnancy } from '@/features/tools/endPregnancy';
+import { RadioRow } from '@/features/tools/ui';
 import { fonts, palette } from '@/theme/tokens';
 
 type Reason = 'birth' | 'ended' | 'mistake';
-export const BIRTH_KEY = 'fc.pregnancy.birth';
 
 /**
- * G3 gebelik takibini sonlandır (hassas akış) + G2 doğum sonrası geçiş.
- * Sebep sunucuya gönderilmez; doğum bilgisi yalnızca cihazda saklanır.
+ * G3 Gebelik takibini sonlandır (hassas akış). "Doğum yaptım" → G2 doğum bilgisi.
  * ⚕️⚖️ Metinler psikolog ve tıp ekibiyle son haline getirilmeli.
  */
 export default function EndPregnancy() {
   const { t } = useTranslation();
-  const qc = useQueryClient();
-  const update = useUpdateProfile();
+  const end = useEndPregnancy();
+  const groups = useGroupList();
+  const loss = groups.data?.find((g) => g.slug === 'loss');
   const [reason, setReason] = useState<Reason | null>(null);
   const [keep, setKeep] = useState(true);
-  const [birthDate, setBirthDate] = useState(toISODate(new Date()));
-  const [baby, setBaby] = useState('');
-  const [after, setAfter] = useState<'cycle' | 'pause'>('cycle');
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
 
-  const finish = async () => {
+  const next = async () => {
     if (!reason) return;
+    if (reason === 'birth') {
+      router.push({ pathname: '/tools/birth', params: { keep: keep ? '1' : '0' } });
+      return;
+    }
     setBusy(true);
     setErr(null);
     try {
-      if (reason === 'birth') {
-        if (!/^\d{4}-\d{2}-\d{2}$/.test(birthDate)) throw new Error('date');
-        await AsyncStorage.setItem(BIRTH_KEY, JSON.stringify({ date: birthDate, baby: baby.trim() || null }));
-      }
-      if (!keep) {
-        const { data } = await supabase.auth.getSession();
-        const uid = data.session?.user.id;
-        if (uid) {
-          for (const table of ['kick_sessions', 'contractions'] as const) {
-            await supabase.from(table).delete().eq('user_id', uid);
-          }
-        }
-        await AsyncStorage.removeItem(BIRTH_KEY);
-      }
-      await update.mutateAsync({ mode: 'cycle', ...(reason === 'birth' && after === 'pause' ? { notif_enabled: false } : {}) });
-      void qc.invalidateQueries({ queryKey: ['tool'] });
-      router.dismissAll();
-      router.replace('/(tabs)/today');
+      await end({ keep });
     } catch {
       setErr(t('tools.end.error'));
     } finally {
@@ -66,76 +47,68 @@ export default function EndPregnancy() {
   return (
     <SafeAreaView style={styles.screen}>
       <ScreenHeader title={t('tools.end.title')} />
-      <ScrollView contentContainerStyle={styles.body} keyboardShouldPersistTaps="handled">
+      <ScrollView contentContainerStyle={styles.body}>
         <Text style={styles.h1}>{t('tools.end.heading')}</Text>
         <Text style={styles.sub}>{t('tools.end.sub')}</Text>
-        {(['birth', 'ended', 'mistake'] as const).map((r) => (
-          <Pressable key={r} accessibilityRole="radio" accessibilityState={{ selected: reason === r }} onPress={() => setReason(r)} style={[styles.option, reason === r && styles.optionOn]}>
-            <Text style={styles.optionTitle}>{t(`tools.end.${r}`)}</Text>
-            <Text style={styles.optionSub}>{t(`tools.end.${r}Sub`)}</Text>
-          </Pressable>
-        ))}
 
-        {reason === 'birth' && (
-          <View style={styles.card}>
-            <Text style={styles.label}>{t('tools.end.birthDate')}</Text>
-            <TextInput value={birthDate} onChangeText={setBirthDate} placeholder="2027-01-08" style={styles.input} keyboardType="numbers-and-punctuation" maxLength={10} />
-            <Text style={styles.label}>{t('tools.end.babyName')}</Text>
-            <TextInput value={baby} onChangeText={setBaby} placeholder={t('tools.end.babyPlaceholder')} style={styles.input} maxLength={30} />
-            {(['cycle', 'pause'] as const).map((a) => (
-              <Pressable key={a} accessibilityRole="radio" accessibilityState={{ selected: after === a }} onPress={() => setAfter(a)} style={[styles.option, after === a && styles.optionOn]}>
-                <Text style={styles.optionTitle}>{t(`tools.end.after.${a}`)}</Text>
-              </Pressable>
-            ))}
-            <Text style={styles.note}>⚕️ {t('tools.end.postpartumNote')}</Text>
-          </View>
-        )}
+        <View style={styles.card} accessibilityRole="radiogroup">
+          {(['birth', 'ended', 'mistake'] as const).map((r, i) => (
+            <RadioRow key={r} title={t(`tools.end.${r}`)} sub={t(`tools.end.${r}Sub`)} on={reason === r} onPress={() => setReason(r)} last={i === 2} />
+          ))}
+        </View>
 
-        {reason && (
-          <>
-            <Text style={styles.section}>{t('tools.end.dataTitle')}</Text>
-            <Pressable accessibilityRole="radio" accessibilityState={{ selected: keep }} onPress={() => setKeep(true)} style={[styles.option, keep && styles.optionOn]}>
-              <Text style={styles.optionTitle}>{t('tools.end.keep')}</Text>
-            </Pressable>
-            <Pressable accessibilityRole="radio" accessibilityState={{ selected: !keep }} onPress={() => setKeep(false)} style={[styles.option, !keep && styles.optionOn]}>
-              <Text style={styles.optionTitle}>{t('tools.end.delete')}</Text>
-            </Pressable>
-          </>
-        )}
+        <View style={styles.card} accessibilityRole="radiogroup">
+          <Text style={styles.cardTitle}>{t('tools.end.dataTitle')}</Text>
+          <RadioRow title={t('tools.end.keep')} on={keep} onPress={() => setKeep(true)} />
+          <RadioRow title={t('tools.end.delete')} on={!keep} onPress={() => setKeep(false)} last />
+        </View>
 
         {reason === 'ended' && (
           <View style={styles.support}>
-            <Text style={styles.optionTitle}>🤍 {t('tools.end.supportTitle')}</Text>
-            <Text style={styles.optionSub}>{t('tools.end.supportBody')}</Text>
-            <Pressable accessibilityRole="link" onPress={() => router.push('/(tabs)/community')}>
-              <Text style={styles.link}>{t('tools.end.supportLink')} ›</Text>
-            </Pressable>
+            <View style={styles.heart}>
+              <Feather name="heart" size={16} color="#7C3AED" />
+            </View>
+            <View style={{ flex: 1, gap: 4 }}>
+              <Text style={styles.supportTitle}>{t('tools.end.supportTitle')}</Text>
+              <Text style={styles.supportBody}>{t('tools.end.supportBody')}</Text>
+              <Pressable
+                accessibilityRole="link"
+                onPress={() => (loss ? router.push({ pathname: '/community/group/[id]', params: { id: loss.id } }) : router.push('/expert'))}
+                hitSlop={6}
+              >
+                <Text style={styles.link}>{t('tools.end.supportLink')} ›</Text>
+              </Pressable>
+            </View>
           </View>
         )}
 
         {err && <Text style={styles.err}>{err}</Text>}
-        <Button label={t('common.continue')} disabled={!reason} loading={busy} onPress={finish} />
-        <Button kind="ghost" label={t('common.cancel')} onPress={() => router.back()} />
+        <Pressable accessibilityRole="button" disabled={!reason || busy} onPress={next} style={[styles.cta, (!reason || busy) && { opacity: 0.5 }]}>
+          <Text style={styles.ctaText}>{t('common.continue')}</Text>
+        </Pressable>
+        <Pressable accessibilityRole="button" onPress={() => router.back()} style={styles.ghost}>
+          <Text style={styles.ghostText}>{t('common.cancel')}</Text>
+        </Pressable>
       </ScrollView>
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: palette.sand },
-  body: { padding: 18, gap: 10, paddingBottom: 40 },
-  h1: { fontFamily: fonts.extrabold, fontSize: 19, color: palette.ink800 },
-  sub: { fontFamily: fonts.medium, fontSize: 13, color: palette.ink600, marginBottom: 4 },
-  option: { backgroundColor: palette.white, borderRadius: 16, padding: 14, borderWidth: 1.5, borderColor: palette.line, gap: 2 },
-  optionOn: { borderColor: palette.rose500, backgroundColor: palette.rose100 },
-  optionTitle: { fontFamily: fonts.bold, fontSize: 13.5, color: palette.ink800 },
-  optionSub: { fontFamily: fonts.medium, fontSize: 11.5, color: palette.ink600 },
-  card: { backgroundColor: palette.white, borderRadius: 16, padding: 14, gap: 8 },
-  label: { fontFamily: fonts.semibold, fontSize: 12, color: palette.ink600 },
-  input: { borderWidth: 1, borderColor: palette.line, borderRadius: 12, padding: 12, fontFamily: fonts.medium, fontSize: 14, color: palette.ink800 },
-  note: { fontFamily: fonts.medium, fontSize: 11, color: palette.ink500 },
-  section: { fontFamily: fonts.bold, fontSize: 11, letterSpacing: 0.6, color: palette.ink500, marginTop: 8, textTransform: 'uppercase' },
-  support: { backgroundColor: palette.violet50, borderRadius: 16, padding: 14, gap: 4 },
-  link: { fontFamily: fonts.bold, fontSize: 12.5, color: palette.violet600, marginTop: 4 },
+  screen: { flex: 1, backgroundColor: '#F5F3F3' },
+  body: { padding: 15, paddingTop: 22, gap: 16, paddingBottom: 40 },
+  h1: { fontFamily: fonts.extrabold, fontSize: 18, color: palette.ink800, paddingHorizontal: 9 },
+  sub: { fontFamily: fonts.medium, fontSize: 11, lineHeight: 16, color: '#8B91A6', paddingHorizontal: 9, marginTop: -8 },
+  card: { backgroundColor: palette.white, borderRadius: 24, paddingHorizontal: 16, paddingVertical: 10 },
+  cardTitle: { fontFamily: fonts.extrabold, fontSize: 11.5, color: palette.ink800, marginTop: 6 },
+  support: { flexDirection: 'row', gap: 13, backgroundColor: '#F3EEFD', borderRadius: 22, padding: 16 },
+  heart: { width: 36, height: 36, borderRadius: 10, backgroundColor: palette.white, alignItems: 'center', justifyContent: 'center' },
+  supportTitle: { fontFamily: fonts.extrabold, fontSize: 11.5, color: '#4C1D95' },
+  supportBody: { fontFamily: fonts.medium, fontSize: 10.5, lineHeight: 15, color: '#4C1D95' },
+  link: { fontFamily: fonts.extrabold, fontSize: 10.5, color: '#7C3AED' },
   err: { fontFamily: fonts.semibold, fontSize: 12, color: palette.red600, textAlign: 'center' },
+  cta: { height: 46, borderRadius: 16, backgroundColor: '#E1566E', alignItems: 'center', justifyContent: 'center', marginHorizontal: 9 },
+  ctaText: { fontFamily: fonts.extrabold, fontSize: 12, color: palette.white },
+  ghost: { height: 32, alignItems: 'center', justifyContent: 'center' },
+  ghostText: { fontFamily: fonts.extrabold, fontSize: 12, color: '#E1566E' },
 });

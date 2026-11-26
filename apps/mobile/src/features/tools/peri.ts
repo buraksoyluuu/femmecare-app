@@ -16,7 +16,10 @@ export function weeklyCounts(events: { kind: string; at: string }[], weeks: numb
   return out;
 }
 
-export const TRIGGERS = ['coffee', 'hotDrink', 'spicy', 'alcohol', 'stress', 'heat', 'smoking', 'sleep'] as const;
+export const TRIGGERS = ['coffee', 'hotDrink', 'spicy', 'alcohol', 'stress', 'heat', 'smoking', 'unknown'] as const;
+
+/** PM2 tetikleyici simgeleri ('sleep' eski kayıtlar için). */
+export const TRIGGER_EMOJI: Record<string, string> = { coffee: '☕', hotDrink: '🍵', spicy: '🌶️', alcohol: '🍷', stress: '😰', heat: '🌡️', smoking: '🚬', unknown: '🤷‍♀️', sleep: '😴' };
 
 /** PM2 süre seçenekleri → saniye. */
 export const DURATIONS = { lt1: 40, m1to5: 180, m5plus: 420 } as const;
@@ -97,4 +100,48 @@ export function periToday(events: Ev[], today = new Date()) {
   });
 
   return { todayCount, yesterdayCount, diff: todayCount - yesterdayCount, avg7, afternoonPct, triggers, total30: last30.length, nights };
+}
+
+/** PM5 saat dilimleri (yerel saat). */
+export const DAY_PARTS = [
+  { id: 'morning', emoji: '🌅', from: 6, to: 12 },
+  { id: 'noon', emoji: '☀️', from: 12, to: 17 },
+  { id: 'evening', emoji: '🌆', from: 17, to: 22 },
+  { id: 'night', emoji: '🌙', from: 22, to: 6 },
+] as const;
+
+const partOf = (h: number) => DAY_PARTS.find((p) => (p.from < p.to ? h >= p.from && h < p.to : h >= p.from || h < p.to))!.id;
+
+/**
+ * PM5 sıcak basması analizi (son N gün): toplam, günlük ortalama, önceki N güne göre değişim, günlük sayılar,
+ * gün içi dağılım ve tetikleyici yüzdeleri. Saatler cihazın yerel saatine göredir.
+ */
+export function hotFlashStats(events: Ev[], days: number, today = new Date()) {
+  const hot = events.filter((e) => e.kind === 'hot_flash');
+  const dayIso = (at: string) => toISODate(new Date(at));
+  const start = toISODate(addDays(today, -(days - 1)));
+  const prevStart = toISODate(addDays(today, -(2 * days - 1)));
+  const cur = hot.filter((e) => dayIso(e.at) >= start);
+  const prev = hot.filter((e) => dayIso(e.at) >= prevStart && dayIso(e.at) < start);
+  const daily = Array.from({ length: days }, (_, i) => {
+    const d = toISODate(addDays(today, i - (days - 1)));
+    return { date: d, count: cur.filter((e) => dayIso(e.at) === d).length };
+  });
+  const parts = DAY_PARTS.map((p) => ({ id: p.id, emoji: p.emoji, pct: cur.length ? Math.round((cur.filter((e) => partOf(new Date(e.at).getHours()) === p.id).length / cur.length) * 100) : 0 }));
+  const tags = new Map<string, number>();
+  cur.forEach((e) => splitTags(e.trigger_tag).forEach((g) => tags.set(g, (tags.get(g) ?? 0) + 1)));
+  const triggers = [...tags.entries()]
+    .filter(([g]) => g !== 'unknown')
+    .map(([tag, n]) => ({ tag, pct: Math.round((n / cur.length) * 100) }))
+    .sort((a, b) => b.pct - a.pct)
+    .slice(0, 5);
+  return {
+    total: cur.length,
+    avg: Math.round((cur.length / days) * 10) / 10,
+    change: prev.length ? Math.round(((cur.length - prev.length) / prev.length) * 100) : null,
+    daily,
+    parts,
+    peak: [...parts].sort((a, b) => b.pct - a.pct)[0],
+    triggers,
+  };
 }

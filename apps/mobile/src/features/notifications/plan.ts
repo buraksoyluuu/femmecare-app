@@ -5,6 +5,7 @@
 import { cycleStats, effectiveSettings, type CycleSettings, type Period } from '@/features/cycle/calendar';
 import { predictNext } from '@/features/cycle/predict';
 import { addDays, daysBetween, parseISODate, toISODate, type Mode } from '@/features/onboarding/model';
+import { WEEKS } from '@/features/tools/pregnancy';
 import type { NotifSlot } from '@/types/database';
 
 export const SLOT_HOUR: Record<NotifSlot, number> = { morning: 9, noon: 13, evening: 20 };
@@ -130,13 +131,15 @@ function modePlan(i: PlanInput): PlannedNotification[] {
   }
 
   if (i.mode === 'pregnancy' && i.pregnancyLmp) {
-    // Her pazartesi 09:00 (OB-AKIŞ: N11 önizleme).
+    // FR5: yeni haftaya girildiği gün, seçilen saatte (varsayılan sabah) tek bildirim; partner kartıyla aynı içerik.
     const lmp = parseISODate(i.pregnancyLmp);
-    let d = addDays(i.now, (8 - i.now.getDay()) % 7 || 7);
-    for (let k = 0; k < 6; k++, d = addDays(d, 7)) {
-      const week = Math.floor(daysBetween(lmp, d) / 7);
+    const days = daysBetween(lmp, i.now);
+    for (let k = 1; k <= 6; k++) {
+      const week = Math.floor(days / 7) + k;
       if (week > 42) break;
-      push({ id: `week-${toISODate(d)}`, at: at(d, 9), key: 'pregnancyWeek', params: { week }, deeplink: '/(tabs)/today' });
+      const d = addDays(lmp, week * 7);
+      const card = WEEKS[Math.min(40, Math.max(4, week))];
+      push({ id: `week-${toISODate(d)}`, at: at(d, hour), key: 'pregnancyWeek', params: { week, fruit: card.fruit }, deeplink: `/tools/week/${Math.min(40, Math.max(4, week))}` });
     }
     return out;
   }

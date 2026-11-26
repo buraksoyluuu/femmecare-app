@@ -4,6 +4,8 @@ import { useTranslation } from 'react-i18next';
 import { AccessibilityInfo, Animated, Easing, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { AppHeader } from '@/components/AppHeader';
+
 import { Button } from '@/components/fc/Button';
 import { useArticles } from '@/features/content/api';
 import { useProfile } from '@/features/cycle/api';
@@ -25,6 +27,7 @@ export default function Relief() {
 
   return (
     <SafeAreaView style={styles.screen} edges={['top']}>
+      <AppHeader />
       <ScrollView contentContainerStyle={styles.body}>
         <Text style={styles.title} accessibilityRole="header">
           {t('relief.title')}

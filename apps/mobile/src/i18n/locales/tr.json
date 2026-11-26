@@ -36,7 +36,13 @@
       "period101": "Regl 101",
       "pms": "PMS",
       "nutrition": "Beslenme",
-      "exercise": "Egzersiz"
+      "exercise": "Egzersiz",
+      "birthPrep": "Doğuma hazırlık",
+      "partner": "Partner",
+      "sleep": "Uyku",
+      "thisWeek": "Bu hafta",
+      "peri101": "Perimenopoz 101",
+      "hotFlash": "Sıcak basması"
     },
     "phaseDay": "{{phase}} • {{n}}. Gün",
     "daysLeft_one": "{{count}} Gün Kaldı",
@@ -85,7 +91,12 @@
     },
     "doctorTitle": "Doktora / Ebeye Danış",
     "doctorSub": "Tahlil & ultrason yüklemeli soru",
-    "doctorCta": "Soru Sor"
+    "doctorCta": "Soru Sor",
+    "modeCycleShort": "Siklus",
+    "modePregnancyShort": "Gebelik",
+    "toCycleTitle": "Siklus takibine geçilsin mi?",
+    "toCycleBody": "Perimenopoz kayıtların silinmez; istediğin zaman geri dönebilirsin.",
+    "toCycleOk": "Geç"
   },
   "legal": {
     "medicalDisclaimer": "FemmeCare tıbbi tanı veya tedavi sunmaz. Sağlığınla ilgili kararlar için doktoruna danış.",
@@ -472,9 +483,10 @@
       "discharge": "Vajinal akıntı",
       "sexual": "Cinsel sağlık",
       "tests": "Testler & ilaç",
-      "pregnancy": "Gebelik",
+      "pregnancy": "Gebelik belirtileri",
       "peri": "Perimenopoz",
-      "other": "Diğer"
+      "other": "Diğer",
+      "pregRed": "Beklemeden doktoruna başvur"
     },
     "item": {
       "clots": "Pıhtı",
@@ -540,10 +552,26 @@
       },
       "preg": {
         "kicks": "Bebek tekmesi",
-        "swelling": "Ödem",
+        "swelling": "Ayak / bilek ödemi",
         "contractions": "Kasılma",
-        "bleeding": "Kanama",
-        "severePain": "Şiddetli karın ağrısı"
+        "bleeding": "Vajinal kanama",
+        "severePain": "Şiddetli karın ağrısı",
+        "nausea": "Bulantı",
+        "vomiting": "Kusma",
+        "heartburn": "Mide yanması",
+        "constipation": "Kabızlık",
+        "backPain": "Bel ağrısı",
+        "legCramp": "Bacak krampı",
+        "fatigue": "Yorgunluk",
+        "insomnia": "Uykusuzluk",
+        "urination": "Sık idrara çıkma",
+        "congestion": "Burun tıkanıklığı",
+        "moodSwings": "Ruh hali dalgalı",
+        "fluid": "Sıvı gelmesi",
+        "headache": "Şiddetli baş ağrısı",
+        "vision": "Görme bulanıklığı",
+        "faceSwelling": "Yüz / elde ani şişlik",
+        "lessMovement": "Bebek hareketi azaldı"
       },
       "hotFlash": "Sıcak basması",
       "nightSweats": "Gece terlemesi",
@@ -558,7 +586,12 @@
         "very_heavy": "Çok yoğun kanama seçtin",
         "discharge.unusual": "Olağandışı akıntı seçtin",
         "preg.bleeding": "Gebelikte kanama seçtin",
-        "preg.severePain": "Şiddetli karın ağrısı seçtin"
+        "preg.severePain": "Şiddetli karın ağrısı seçtin",
+        "preg.fluid": "Sıvı gelmesi seçtin",
+        "preg.headache": "Şiddetli baş ağrısı seçtin",
+        "preg.vision": "Görme bulanıklığı seçtin",
+        "preg.faceSwelling": "Yüz / elde ani şişlik seçtin",
+        "preg.lessMovement": "Bebek hareketi azaldı seçtin"
       },
       "intro": "Aşağıdakilerden biri varsa bir hekime başvurman önerilir:",
       "items": {
@@ -580,6 +613,26 @@
         "preg.severePain": [
           "Ağrı geçmiyor ya da artıyorsa",
           "Kanama, ateş ya da baş dönmesi eşlik ediyorsa"
+        ],
+        "preg.fluid": [
+          "Suyun gelmiş olabilir; renk ve miktarı not et",
+          "Beklemeden doğum yapacağın kuruma başvur"
+        ],
+        "preg.headache": [
+          "Geçmeyen şiddetli baş ağrısı gebelik tansiyonunun belirtisi olabilir",
+          "Tansiyonunu ölçtür ve hekimine hemen ulaş"
+        ],
+        "preg.vision": [
+          "Görme bozukluğu gebelik tansiyonuyla ilişkili olabilir",
+          "Beklemeden hekimine ya da acile başvur"
+        ],
+        "preg.faceSwelling": [
+          "Ani başlayan yüz ve el şişliği preeklampsi belirtisi olabilir",
+          "Tansiyonunu ölçtür, hekimine hemen ulaş"
+        ],
+        "preg.lessMovement": [
+          "Hareketler her zamankinden belirgin azsa sol yanına uzanıp say",
+          "2 saatte 10 hareket hissetmiyorsan beklemeden başvur"
         ]
       },
       "emergency": "Bayılma hissi ya da çok hızlı kanama varsa beklemeden 112’yi ara.",
@@ -596,7 +649,12 @@
       "l2": "Orta",
       "l3": "Şiddetli",
       "remove": "Kaydı kaldır"
-    }
+    },
+    "pregRedNote": "Bunlardan birini seçersen yönlendirme kartı açılır.",
+    "babyCard": "Bebek & kasılmalar",
+    "countKicks": "Bebek hareketlerini say",
+    "openContractions": "Kasılma sayacını aç",
+    "pregWeek": "{{w}}. hafta"
   },
   "profile": {
     "guest": "Misafir kullanıcı",
@@ -666,8 +724,8 @@
       "body": "Bugün tahmini yumurtlama günün."
     },
     "pregnancyWeek": {
-      "title": "Yeni haftan başladı! 🎉",
-      "body": "{{week}}. haftadasın. Bu haftanın bilgileri hazır."
+      "title": "{{week}}. haftaya girdin! 🎉",
+      "body": "Bebeğin artık bir $t(tools.fruit.{{fruit}}) boyunda. Bu haftanın yeniliklerine bak."
     },
     "periCheckin": {
       "title": "Bugün nasılsın? 🌿",
@@ -937,7 +995,12 @@
       "joinSensitive": "Gruba katıl",
       "readOnly": "Şimdilik sadece oku",
       "sensitiveGuest": "Bu grubun gönderilerini okumak için hesabınla giriş yap."
-    }
+    },
+    "myWeek": "SENİN HAFTAN",
+    "myWeekTitle": "{{w}}. Hafta · {{group}}",
+    "newPosts_one": "{{count}} yeni gönderi",
+    "newPosts_other": "{{count}} yeni gönderi",
+    "open": "Aç"
   },
   "ads": {
     "label": "SPONSORLU",
@@ -1147,7 +1210,10 @@
       "noCycle": "Döngü bilgisi paylaşılmıyor",
       "gestures": "Önerilen küçük jestler",
       "gestureList": "• 15 dakikalık omuz masajı teklif edin.\n• Akşam yemeği planını üzerinize alın.\n• Sevdiği bir içeceği hazırlayın."
-    }
+    },
+    "weekKicker": "Bebeğiniz bu hafta",
+    "weekSize": "bir {{fruit}} boyunda",
+    "weekSub": "{{w}}. hafta · {{n}} gün kaldı"
   },
   "report": {
     "title": "Döngü Karnem",
@@ -1267,7 +1333,7 @@
       "carrot": "havuç",
       "papaya": "papaya",
       "grapefruit": "greyfurt",
-      "corn": "mısır",
+      "corn": "mısır koçanı",
       "cauliflower": "karnabahar",
       "lettuce": "marul",
       "cabbage": "lahana",
@@ -1278,12 +1344,21 @@
       "pineapple": "ananas",
       "durian": "durian",
       "cantaloupe": "kavun",
-      "honeydew": "bal kavunu",
+      "honeydew": "ballı kavun",
       "romaine": "göbek marul",
       "chard": "pazı",
       "leek": "pırasa",
-      "watermelonMini": "küçük karpuz",
-      "watermelon": "karpuz"
+      "watermelonMini": "mini karpuz",
+      "watermelon": "karpuz",
+      "grape": "üzüm tanesi",
+      "kiwi": "kivi",
+      "tangerine": "mandalina",
+      "tomato": "domates",
+      "sweetPotato": "tatlı patates",
+      "broccoli": "brokoli",
+      "zucchini": "sakız kabağı",
+      "winterSquash": "kış kabağı",
+      "pumpkin": "bal kabağı"
     },
     "kicks": {
       "title": "Hareket sayacı",
@@ -1305,7 +1380,41 @@
       "avgDuration": "Ort. süre",
       "avgInterval": "Ort. aralık",
       "rule511": "Kasılmaların 5 dakikada bir, 1 dakika sürüyor ve 1 saattir devam ediyor. Hekiminin önerisine göre hastaneye gitme zamanı olabilir.",
-      "note": "Suyun gelmesi, kanama ya da bebek hareketlerinde azalma varsa süreye bakmadan hastaneye başvur."
+      "note": "Suyun gelmesi, kanama ya da bebek hareketlerinde azalma varsa süreye bakmadan hastaneye başvur.",
+      "fullTitle": "Doğum Sancı & Kasılma Sayacı",
+      "fullSub": "Sancı başladığında büyük butona dokunun",
+      "state": {
+        "idle": "Dinlenme Evresi • Derin nefes alıp verin",
+        "running": "Kasılma Devam Ediyor",
+        "ended": "Kasılma Tamamlandı • Dinlenin"
+      },
+      "startBig": "SANCI BAŞLADI",
+      "stopBig": "SANCI BİTTİ",
+      "newBig": "YENİ SANCI BAŞLADI",
+      "history": "Geçmiş Sancı Kayıtları:",
+      "summaryLink": "Özet ›",
+      "empty": "Henüz kayıt yok.",
+      "rowDur": "{{n}}. Sancı: {{s}} saniye",
+      "rowGap": "Aralık: {{m}} dakika",
+      "warnShort": "Kasılmaların sıklaşıyor olabilir — özete bak",
+      "summaryTitle": "Sancı Özeti",
+      "summarySub": "Son 1 saat · {{n}} kasılma",
+      "countLabel": "Kasılma",
+      "warnTitle": "Kasılmaların sıklaşıyor olabilir",
+      "warnBody": "Kasılmalar düzenli ve birbirine yakınsa doktorunla ya da ebenle iletişime geç; gerekirse hastaneye başvur.",
+      "notAdvice": "Bu bilgi tıbbi tavsiye değildir.",
+      "recent": "Son kayıtlar",
+      "colDur": "Süre",
+      "colGap": "Aralık",
+      "nth": "{{n}}. Sancı",
+      "secShort": "sn",
+      "minShort": "dk",
+      "toDoctor": "Doktora / Ebeye Gönder",
+      "toPartner": "Partnere Bildir",
+      "reset": "Kaydı Sıfırla",
+      "resetTitle": "Tüm sancı kayıtları silinsin mi?",
+      "resetBody": "Bu işlem geri alınamaz.",
+      "reportHead": "Sancı özeti (son 1 saat): {{n}} kasılma"
     },
     "appointments": {
       "title": "Randevularım",
@@ -1335,12 +1444,13 @@
       "triggers": {
         "coffee": "Kahve",
         "alcohol": "Alkol",
-        "spicy": "Baharatlı yemek",
+        "spicy": "Baharat",
         "stress": "Stres",
         "heat": "Sıcak ortam",
         "sleep": "Uykusuzluk",
         "hotDrink": "Sıcak içecek",
-        "smoking": "Sigara"
+        "smoking": "Sigara",
+        "unknown": "Bilmiyorum"
       },
       "analysis": "Perimenopoz analizi",
       "analysisEmpty": "Analiz için birkaç kayıt gir.",
@@ -1387,7 +1497,31 @@
         "quality": "Uyku kalitesi",
         "summaryTitle": "Uyku · son 7 gece",
         "summary": "{{nights}} gece kaydı · ortalama kalite {{q}}/5 · {{sweaty}} terlemeli gece"
-      }
+      },
+      "analysisTitle": "Sıcak basması analizi",
+      "days": "{{n}} gün",
+      "total": "Toplam",
+      "dailyAvg": "Günlük ort.",
+      "vsPrev": "Önceki {{n}} güne göre",
+      "dailyCount": "Günlük sayı",
+      "lastDays": "Son {{n}} gün",
+      "todayShort": "Bugün",
+      "whenTitle": "Günün hangi saatinde?",
+      "part": {
+        "morning": "Sabah (06–12)",
+        "noon": "Öğle (12–17)",
+        "evening": "Akşam (17–22)",
+        "night": "Gece (22–06)"
+      },
+      "triggersTitle": "Tetikleyiciler",
+      "triggersHint": "İşaretlenen sıcak basmalarının oranı",
+      "tipsTitle": "Deneyebileceklerin",
+      "tip": {
+        "coffee": "☕ Öğleden sonra kahveyi bitki çayıyla değiştirmeyi dene; 2 hafta sonra karşılaştıralım.",
+        "peak": "🌬️ En yoğun zamanın {{part}}: o saatlerde katmanlı giyin, yanında yelpaze ya da su bulundur.",
+        "stress": "🧘 Stresli anlarda 2 dakikalık serinleme nefesini kullan."
+      },
+      "toReport": "Doktor raporuna ekle"
     },
     "poster": {
       "title": "Gebelik posterim",
@@ -1406,7 +1540,7 @@
       "fourthVisit": "4. kontrol"
     },
     "week": {
-      "title": "{{w}}. hafta",
+      "title": "{{w}}. Hafta",
       "kicker": "{{w}}. HAFTA",
       "trimester": "{{n}}. trimester",
       "size": "Bebeğin bir {{fruit}} boyunda",
@@ -1489,14 +1623,98 @@
           "body2": "Yorgunluk ve sabırsızlık normal.",
           "tip": "Bebek hareketleri azalırsa beklemeden doğum hizmeti aldığın kuruma başvur."
         }
-      }
+      },
+      "compare": "Karşılaştır:",
+      "theme": {
+        "fruit": "Meyve",
+        "veg": "Sebze",
+        "animal": "Hayvan"
+      },
+      "measure": "Boy ~{{cm}} cm ({{how}}) · ~{{g}}",
+      "crl": "baş-popo",
+      "chl": "baş-topuk",
+      "chip": "H{{w}}",
+      "todoTitle": "Bu hafta yapılacaklar",
+      "todo": {
+        "s1": {
+          "0": "İlk muayene randevunu al",
+          "1": "Folik asit kullanmaya başla ya da devam et",
+          "2": "Alkol ve sigaradan uzak dur"
+        },
+        "s2": {
+          "0": "İlk ultrason randevunu planla",
+          "1": "Bulantı için az ve sık beslen",
+          "2": "Kan tahlili sonuçlarını hekiminle konuş"
+        },
+        "s3": {
+          "0": "İkili tarama testini hekiminle planla",
+          "1": "Günde 8–10 bardak su iç",
+          "2": "Hafif yürüyüşlere başla"
+        },
+        "s4": {
+          "0": "Dişçi kontrolünü planla",
+          "1": "Hamile yogası ya da pilates araştır",
+          "2": "Rahat bir sutyen ve kıyafet edin"
+        },
+        "s5": {
+          "0": "Detaylı ultrason randevunu kontrol et",
+          "1": "Bebek hareketlerini not et",
+          "2": "Sol yanına yatarak dinlenmeyi dene"
+        },
+        "s6": {
+          "0": "Şeker yükleme testini planla",
+          "1": "Demir ve folik asit takibini yap",
+          "2": "Kegel egzersizi: günde 10 tekrar"
+        },
+        "s7": {
+          "0": "Bebek hareketlerini günlük say",
+          "1": "Doğum hazırlık kursuna kaydol",
+          "2": "Tansiyonunu düzenli ölçtür"
+        },
+        "s8": {
+          "0": "Hastane çantasını hazırlamaya başla",
+          "1": "Doğum planını hekiminle konuş",
+          "2": "Bebek odası ve araç koltuğunu hazırla"
+        },
+        "s9": {
+          "0": "Hastane çantasını tamamla",
+          "1": "Sancı sayacını denemeye al",
+          "2": "Doğumhaneye ulaşım planını yap"
+        },
+        "s10": {
+          "0": "Doğum belirtilerini gözden geçir",
+          "1": "Bol dinlen ve hafif yürüyüş yap",
+          "2": "Hekiminle kontrol takvimini netleştir"
+        }
+      },
+      "daysLeftShort": "{{n}} gün kaldı",
+      "toPartner": "Partnerime",
+      "save": "Kaydet",
+      "saved": "Kart galerine kaydedildi.",
+      "saveDenied": "Kaydetmek için fotoğraf izni gerekiyor. Ayarlar’dan izin verebilirsin.",
+      "chlNote": "Bu haftadan itibaren boyu baştan topuğa ölçüyoruz; bu yüzden ölçü birden büyüdü."
     },
     "months": {
       "title": "Ay Ay Gelişim",
       "intro": "40 haftalık rehber: bir haftaya dokun, bebeğin ve senin için o haftayı gör.",
-      "month": "{{m}}. Ay ({{from}}–{{to}}. haftalar)",
-      "active": "Aktif dönem",
-      "weekShort": "{{w}}. hf"
+      "month": "{{m}}. Ay ({{from}} – {{to}}. Haftalar)",
+      "active": "Aktif Dönem",
+      "weekShort": "{{w}}. hf",
+      "guide": "40 Hafta & Ay Ay Gebelik Rehberi",
+      "done": "Tamamlandı",
+      "locked": "Henüz gelmedi",
+      "desc": {
+        "1": "Rahme yerleşme gerçekleşti; nöral tüp ve kalp oluşmaya başlıyor.",
+        "2": "Kol ve bacak tomurcukları belirdi; hayati organlar şekilleniyor.",
+        "3": "Yüz hatları belirginleşiyor; refleksler gelişiyor.",
+        "4": "İskelet sertleşiyor; bebek esneyip yutkunabiliyor.",
+        "5": "İlk tekmeleri hissedebilirsin; bebek sesleri duymaya başlıyor.",
+        "6": "Bebeğin kaşları ve kirpikleri oluştu. İşitme duyusu gelişti; sesine tepki verebilir.",
+        "7": "Gözlerini açıp kapayabiliyor; uyku düzeni oluşuyor.",
+        "8": "Kilo alımı hızlanıyor; beyin gelişimi sürüyor.",
+        "9": "Akciğerler olgunlaşıyor; bebek doğum pozisyonuna geçebilir.",
+        "10": "Bebek doğuma hazır; her gün biraz daha kilo alıyor."
+      }
     },
     "collection": {
       "title": "Yolculuğumuz",
@@ -1528,7 +1746,8 @@
       "finish": "Bitir",
       "done": "Harika! {{time}} sürede tamamladın.",
       "again": "Tekrar başla",
-      "disclaimer": "Ağrı, kanama ya da erken doğum riskin varsa önce hekimine danış."
+      "disclaimer": "Ağrı, kanama ya da erken doğum riskin varsa önce hekimine danış.",
+      "sec": "sn"
     },
     "end": {
       "entry": "Gebelik takibini sonlandır",
@@ -1540,7 +1759,7 @@
       "ended": "Gebelik sona erdi",
       "endedSub": "Bunu paylaşmak zorunda değilsin",
       "mistake": "Yanlışlıkla açtım",
-      "mistakeSub": "Modu kapatıp döngü takibine dönelim",
+      "mistakeSub": "Modu kapatıp Siklus takibine dönelim",
       "birthDate": "Doğum tarihi (YYYY-AA-GG)",
       "babyName": "Bebeğinin adı (isteğe bağlı)",
       "babyPlaceholder": "Örn. Defne",
@@ -1551,11 +1770,53 @@
       "postpartumNote": "Doğum sonrası ilk haftalarda kontrollerini aksatma; ilk regl emzirmeye göre gecikebilir.",
       "dataTitle": "Verilerin ne olsun?",
       "keep": "Sakla (yalnızca bende)",
-      "delete": "Gebelik verilerimi sil (tekme ve kasılma kayıtları)",
+      "delete": "Gebelik verilerimi sil",
       "supportTitle": "Destek almak istersen",
-      "supportBody": "Doktorunla ya da bir uzmanla konuşabilirsin. Toplulukta korunaklı Gebelik Kaybı grubu da var.",
-      "supportLink": "Destek gruplarına bak",
+      "supportBody": "Doktorunla ya da bir uzmanla konuşabilirsin.",
+      "supportLink": "Destek kaynakları",
       "error": "Kaydedilemedi, tekrar dene."
+    },
+    "veg": {
+      "mustardSeed": "hardal tohumu",
+      "pea": "bezelye tanesi",
+      "broadBean": "bakla",
+      "olive": "zeytin",
+      "garlic": "sarımsak",
+      "mushroom": "mantar",
+      "chili": "sivri biber",
+      "tomato": "domates",
+      "onion": "soğan",
+      "potato": "patates",
+      "carrot": "havuç",
+      "corn": "mısır",
+      "broccoli": "brokoli",
+      "eggplant": "patlıcan",
+      "lettuce": "marul",
+      "pumpkin": "bal kabağı"
+    },
+    "animal": {
+      "ant": "karınca",
+      "ladybug": "uğur böceği",
+      "bee": "arı",
+      "snail": "salyangoz",
+      "hamster": "hamster",
+      "chick": "civciv",
+      "hedgehog": "kirpi",
+      "squirrel": "sincap",
+      "rabbit": "tavşan",
+      "cat": "kedi yavrusu",
+      "puppy": "köpek yavrusu"
+    },
+    "birth": {
+      "title": "Doğum bilgisi",
+      "heading": "Doğum yaptın mı?",
+      "sub": "Doğumunu kaydedelim; takibini buna göre güncelleyelim.",
+      "date": "Doğum tarihi",
+      "backToCycle": "Siklus takibine geri dön",
+      "none": "Şimdilik hiçbirini açma",
+      "note": "Doğum sonrası ilk haftalarda doktoruna danışmayı unutma.",
+      "cta": "Kaydet ve Devam Et",
+      "notYet": "Henüz değil"
     }
   },
   "expert": {
@@ -1798,11 +2059,12 @@
     "shareCode": "Kodu paylaş",
     "allTools": "Tüm gebelik araçları",
     "setDate": "Gebelik tarihini ekle",
-    "setDateSub": "Son adet ya da tahmini doğum tarihini gir; haftanı hesaplayalım."
+    "setDateSub": "Son adet ya da tahmini doğum tarihini gir; haftanı hesaplayalım.",
+    "partnerSees": "Partnerim Ne Görecek?"
   },
   "periHome": {
     "appSub": "Perimenopoz Takibi",
-    "kicker": "Geçiş dönemi · bugün",
+    "kicker": "Geçiş Dönemi · Bugün",
     "today_one": "Bugün {{count}} sıcak basması",
     "today_other": "Bugün {{count}} sıcak basması",
     "same": "Dünle aynı · son 7 günün ortalaması {{avg}}",
@@ -1831,7 +2093,11 @@
     "daysAgo_one": "{{count}} gün önce",
     "daysAgo_other": "{{count}} gün önce",
     "menopauseNote": "12 ay boyunca hiç regl olmazsa menopoza girmiş sayılırsın. Düzensiz regllerini takvimden kaydetmeye devam et.",
-    "toCalendar": "Takvime git"
+    "toCalendar": "Takvime git",
+    "todayTitle": "Bugün",
+    "sleepTitleShort": "Uyku",
+    "last7": "Son 7 gece",
+    "sleepAvg": "Ortalama uyku kalitesi {{q}}/5 · {{n}} gece terlemeli gece (💦)"
   },
   "labor": {
     "title": "Sancı & Egzersiz",
@@ -1845,6 +2111,31 @@
     "breathTitle": "Nefes egzersizi",
     "breathSub": "Sakinleşmek ve kasılmalarda nefesini düzenlemek için",
     "whenTitle": "Ne zaman hastaneye gitmeli?",
-    "whenBody": "Düzenli kasılmalar (5 dakikada bir, 1 dakika süren, 1 saattir), su gelmesi, kanama ya da bebek hareketlerinde azalma olursa beklemeden başvur."
+    "whenBody": "Düzenli kasılmalar (5 dakikada bir, 1 dakika süren, 1 saattir), su gelmesi, kanama ya da bebek hareketlerinde azalma olursa beklemeden başvur.",
+    "kegelTitle": "Pelvik Taban (Kegel) Egzersizi",
+    "kegelSub": "Canlı rehberlik ve ritmik kasma sayacı",
+    "kegelReady": "Hazır olduğunuzda başlatın",
+    "kegelStart": "Kegel Egzersizini Başlat",
+    "urgentTitle": "Acil Sancı & Kasılma Sayacı",
+    "urgentSub": "Büyük butonlar ile doğum sancılarınızı tek tıkla kaydedin.",
+    "urgentOpen": "Tam Ekran Sayacı Aç"
+  },
+  "startPreg": {
+    "title": "Gebelik takibini başlat",
+    "sub": "Doğru tahminler için tarih bilgisini girelim.",
+    "by": {
+      "lmp": "Son regl tarihi",
+      "due": "Tahmini doğum tarihi"
+    },
+    "lmpLabel": "Son regl başlangıcın",
+    "dueLabel": "Doktorunun verdiği doğum tarihi",
+    "pick": "Tarih seç",
+    "nowWeek": "Şu an {{w}}. hafta",
+    "left": "{{tri}}. trimester · {{n}} gün kaldı",
+    "invalid": "Bu tarihle gebelik haftası hesaplanamıyor. Lütfen tarihi kontrol et.",
+    "pause": "Siklus takibini duraklat",
+    "pauseSub": "Gebelik boyunca regl tahmini gösterilmez.",
+    "note": "Ultrason tarihin farklıysa doktorunun verdiği doğum tarihini “Tahmini doğum tarihi” ile girebilirsin.",
+    "cta": "Gebelik Modunu Aç"
   }
 }

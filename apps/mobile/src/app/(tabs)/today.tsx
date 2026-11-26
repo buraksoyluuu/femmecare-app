@@ -4,7 +4,9 @@ import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { LinearGradient } from 'expo-linear-gradient';
 
+import { AppHeader } from '@/components/AppHeader';
 import { OfflineBanner } from '@/components/OfflineBanner';
 
 import { Button } from '@/components/fc/Button';
@@ -27,7 +29,7 @@ import { parseAvatar } from '@/features/rewards/api';
 import { shadow } from '@/features/cycle/components';
 import { toggleEntry } from '@/features/log/catalog';
 import { addDays, toISODate, type Mode } from '@/features/onboarding/model';
-import { heroFor, QUICK_ITEMS, STORY_TOPICS, type Hero } from '@/features/today/model';
+import { heroFor, QUICK_ITEMS, storyTopicMeta, type Hero } from '@/features/today/model';
 import { isAnonymous } from '@/lib/auth';
 import { useAuth } from '@/providers/AuthProvider';
 import { fonts, palette } from '@/theme/tokens';
@@ -112,47 +114,13 @@ export default function Today() {
 
   return (
     <SafeAreaView style={styles.screen} edges={['top']}>
-      {/* Header */}
-      <View style={styles.header}>
-        <View style={styles.headerRow}>
-          <View style={styles.avatar}>
-            <Text style={styles.avatarText}>{profile.data?.avatar ? parseAvatar(profile.data.avatar).base : (name?.[0] ?? 'F').toLocaleUpperCase(locale)}</Text>
-          </View>
-          <View style={styles.flex}>
-            <Text style={styles.appTitle}>
-              {t('today.appTitle')}
-              <Text style={styles.appAccent}>{t('today.appAccent')}</Text>
-            </Text>
-            <Text style={styles.appSub}>{t(mode === 'pregnancy' ? 'pregHome.appSub' : mode === 'perimenopause' ? 'periHome.appSub' : 'today.appSub')}</Text>
-          </View>
-          <Pressable accessibilityRole="button" accessibilityLabel={t('today.notifications')} style={styles.iconBtn} onPress={() => router.push('/(tabs)/profile')}>
-            <Feather name="bell" size={14} color={palette.ink800} />
-          </Pressable>
-          <Pressable accessibilityRole="button" style={styles.proPill} onPress={() => router.push({ pathname: '/paywall', params: { trigger: 'profile' } })}>
-            <MaterialCommunityIcons name="crown" size={13} color="#C8901A" />
-            <Text style={styles.proText}>{pro ? '✓ ' : ''}{t('today.pro')}</Text>
-          </Pressable>
-          <Pressable accessibilityRole="button" accessibilityLabel={t('today.luna')} style={[styles.iconBtn, styles.wand]} onPress={() => router.push('/luna')}>
-            <MaterialCommunityIcons name="magic-staff" size={15} color={palette.violet600} />
-          </Pressable>
-        </View>
-        <View style={styles.segment} accessibilityRole="tablist">
-          <View style={[styles.segItem, mode !== 'pregnancy' && styles.segActive]}>
-            <Text style={[styles.segText, mode !== 'pregnancy' && styles.segTextActive]}>
-              {mode === 'perimenopause' ? t('today.modePeri') : t('today.modeCycle')}
-            </Text>
-          </View>
-          <View style={[styles.segItem, mode === 'pregnancy' && styles.segActive]}>
-            <Text style={[styles.segText, mode === 'pregnancy' && styles.segTextActive]}>🤰 {t('today.modePregnancy')}</Text>
-          </View>
-        </View>
-      </View>
+      <AppHeader />
 
       <OfflineBanner />
       <ScrollView contentContainerStyle={styles.body}>
         {/* Story şeridi — yalnızca yayınlanmış içerik varsa */}
         {stories.data && stories.data.length > 0 && (
-          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.stories}>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.storyBand} contentContainerStyle={styles.stories}>
             {/* LB1: şeridin başında sabit "Tümü" → makale kütüphanesi */}
             <Pressable accessibilityRole="button" style={styles.story} onPress={() => router.push('/articles')}>
               <View style={[styles.storyRing, styles.storyRingRead]}>
@@ -163,7 +131,7 @@ export default function Today() {
               <Text style={styles.storyLabel}>{t('today.storyAll')}</Text>
             </Pressable>
             {groupStories(stories.data, views.data ?? new Set()).map((g) => {
-              const meta = STORY_TOPICS.find((x) => x.id === g.topic);
+              const meta = storyTopicMeta(g.topic, mode);
               return (
                 <Pressable
                   key={g.topic}
@@ -172,13 +140,20 @@ export default function Today() {
                   style={styles.story}
                   onPress={() => router.push({ pathname: '/story/[id]', params: { id: g.firstUnread.id } })}
                 >
-                  <View style={[styles.storyRing, !g.unread && styles.storyRingRead]}>
-                    <View style={[styles.storyInner, { backgroundColor: meta?.bg ?? palette.violet50 }]}>
-                      <Text style={styles.storyEmoji}>{meta?.emoji ?? '📖'}</Text>
+                  <LinearGradient
+                    colors={g.unread ? ['#F0506B', '#7C3AED'] : ['#D9DCE3', '#D9DCE3']}
+                    start={{ x: 0, y: 0 }}
+                    end={{ x: 1, y: 1 }}
+                    style={styles.storyRing}
+                  >
+                    <View style={styles.storyGap}>
+                      <View style={[styles.storyInner, { backgroundColor: meta?.bg ?? palette.violet50 }]}>
+                        <Text style={styles.storyEmoji}>{meta?.emoji ?? '📖'}</Text>
+                      </View>
                     </View>
-                  </View>
+                  </LinearGradient>
                   <Text style={[styles.storyLabel, !g.unread && styles.storyLabelRead]}>
-                    {t(`today.story.${g.topic}`, { defaultValue: g.stories[0].title })}
+                    {t(`today.story.${meta?.id ?? g.topic}`, { defaultValue: g.stories[0].title })}
                   </Text>
                 </Pressable>
               );
@@ -267,11 +242,15 @@ export default function Today() {
         </View>
         )}
 
-        <InsightCard insights={insights} pro={pro} />
+        <View style={{ marginHorizontal: 15 }}>
+          <InsightCard insights={insights} pro={pro} />
+        </View>
 
         {/* Doktora / Ebeye danış (E5) */}
         <Pressable accessibilityRole="button" onPress={() => router.push('/expert')} style={styles.doctor}>
-          <Text style={{ fontSize: 22 }}>🩺</Text>
+          <View style={styles.doctorTile}>
+            <Feather name="user" size={20} color={palette.white} />
+          </View>
           <View style={styles.flex}>
             <Text style={styles.doctorTitle}>{t('today.doctorTitle')}</Text>
             <Text style={styles.doctorSub}>{t('today.doctorSub')}</Text>
@@ -427,24 +406,25 @@ function HeroCard({ hero, fmt, onMarkPeriod, marking, onTest }: { hero: Hero; fm
 }
 
 const styles = StyleSheet.create({
-  doctor: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: palette.white, borderRadius: 16, padding: 12, borderWidth: 1, borderColor: palette.line },
-  doctorTitle: { fontFamily: fonts.extrabold, fontSize: 13, color: palette.ink800 },
-  doctorSub: { fontFamily: fonts.medium, fontSize: 11.5, color: palette.ink500 },
-  doctorBtn: { fontFamily: fonts.extrabold, fontSize: 12, color: palette.white, backgroundColor: palette.violet600, paddingHorizontal: 12, paddingVertical: 7, borderRadius: 12, overflow: 'hidden' },
-  doneCard: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: palette.violet50, borderRadius: 16, padding: 12 },
+  doctor: { marginHorizontal: 15, flexDirection: 'row', alignItems: 'center', gap: 11, backgroundColor: '#E8FAF1', borderRadius: 18, padding: 15, borderWidth: 1, borderColor: '#CDEFE0' },
+  doctorTile: { width: 41, height: 41, borderRadius: 12, backgroundColor: '#10AE71', alignItems: 'center', justifyContent: 'center' },
+  doctorTitle: { fontFamily: fonts.extrabold, fontSize: 12, color: palette.ink800 },
+  doctorSub: { fontFamily: fonts.medium, fontSize: 10, color: '#8B91A6', marginTop: 2 },
+  doctorBtn: { fontFamily: fonts.extrabold, fontSize: 11, color: palette.white, backgroundColor: '#0E8F63', paddingHorizontal: 14, paddingVertical: 7, borderRadius: 14, overflow: 'hidden' },
+  doneCard: { marginHorizontal: 15, flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: palette.violet50, borderRadius: 16, padding: 12 },
   doneTitle: { fontFamily: fonts.extrabold, fontSize: 13, color: palette.ink800 },
   doneSub: { fontFamily: fonts.medium, fontSize: 11.5, color: palette.ink600 },
   doneCta: { fontFamily: fonts.bold, fontSize: 12, color: palette.violet600 },
-  streakBand: { flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: '#FFF3D6', borderRadius: 14, paddingHorizontal: 12, paddingVertical: 10 },
+  streakBand: { marginHorizontal: 15, flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: '#FFF3D6', borderRadius: 14, paddingHorizontal: 12, paddingVertical: 10 },
   streakText: { flex: 1, fontFamily: fonts.semibold, fontSize: 12, color: palette.ink800 },
   streakCount: { fontFamily: fonts.extrabold, fontSize: 12, color: '#C8901A' },
   testLink: { marginTop: 8, alignSelf: 'flex-start', backgroundColor: 'rgba(255,255,255,0.22)', paddingHorizontal: 12, paddingVertical: 6, borderRadius: 12 },
   testLinkText: { fontFamily: fonts.bold, fontSize: 12, color: palette.white },
   rangeWhy: { fontFamily: fonts.medium, fontSize: 11, lineHeight: 16, color: palette.ink500, paddingHorizontal: 6 },
-  partner: { backgroundColor: palette.white, borderRadius: 18, padding: 14, gap: 4, ...shadow },
+  partner: { marginHorizontal: 15, backgroundColor: palette.white, borderRadius: 18, padding: 14, gap: 4, ...shadow },
   partnerTitle: { fontFamily: fonts.extrabold, fontSize: 13, color: palette.ink800 },
   partnerText: { fontFamily: fonts.medium, fontSize: 12, color: palette.ink600 },
-  tools: { flexDirection: 'row', gap: 8 },
+  tools: { marginHorizontal: 15, flexDirection: 'row', gap: 8 },
   tool: { flex: 1, backgroundColor: palette.white, borderRadius: 16, paddingVertical: 12, paddingHorizontal: 6, alignItems: 'center', gap: 4, ...shadow },
   toolEmoji: { fontSize: 20 },
   toolLabel: { fontFamily: fonts.bold, fontSize: 10, color: palette.ink700, textAlign: 'center' },
@@ -467,15 +447,17 @@ const styles = StyleSheet.create({
   segActive: { backgroundColor: palette.white, ...shadow },
   segText: { fontFamily: fonts.bold, fontSize: 12, color: '#6B7286' },
   segTextActive: { color: palette.ink800 },
-  body: { paddingBottom: 30, gap: 16 },
-  stories: { paddingHorizontal: 15, paddingTop: 14, gap: 12 },
-  story: { alignItems: 'center', gap: 6 },
-  storyRing: { width: 62, height: 62, borderRadius: 31, borderWidth: 2.5, borderColor: palette.violet600, padding: 3 },
-  storyRingRead: { borderColor: palette.ink200 },
-  storyInner: { flex: 1, borderRadius: 28, alignItems: 'center', justifyContent: 'center' },
+  body: { paddingBottom: 30, gap: 12 },
+  stories: { paddingHorizontal: 15, paddingVertical: 10, gap: 12 },
+  storyBand: { backgroundColor: palette.white, flexGrow: 0 },
+  story: { alignItems: 'center', gap: 5, width: 66 },
+  storyRing: { width: 62, height: 62, borderRadius: 31, padding: 2 },
+  storyRingRead: { backgroundColor: '#D9DCE3' },
+  storyGap: { flex: 1, borderRadius: 29, backgroundColor: palette.white, padding: 3 },
+  storyInner: { flex: 1, borderRadius: 26, alignItems: 'center', justifyContent: 'center' },
   storyEmoji: { fontSize: 24 },
-  storyLabel: { fontFamily: fonts.bold, fontSize: 10, color: palette.ink800 },
-  storyLabelRead: { color: palette.ink500, fontFamily: fonts.medium },
+  storyLabel: { fontFamily: fonts.bold, fontSize: 9.5, color: palette.ink800, textAlign: 'center' },
+  storyLabelRead: { color: palette.ink500, fontFamily: fonts.semibold },
   hero: { marginHorizontal: 15, borderRadius: 24, padding: 18, gap: 14, backgroundColor: '#E2607A', ...shadow },
   heroTop: { flexDirection: 'row', gap: 10 },
   heroChip: { alignSelf: 'flex-start', backgroundColor: 'rgba(255,255,255,0.22)', borderRadius: 12, paddingHorizontal: 12, paddingVertical: 5, marginBottom: 8 },

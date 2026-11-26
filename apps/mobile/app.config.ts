@@ -45,6 +45,15 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     'expo-notifications',
     '@react-native-community/datetimepicker',
     [
+      'expo-media-library',
+      {
+        photosPermission: 'Bebeğinin haftalık kartını galerine kaydedebilmek için.',
+        savePhotosPermission: 'Bebeğinin haftalık kartını galerine kaydedebilmek için.',
+        isAccessMediaLocationEnabled: false,
+        granularPermissions: ['photo'],
+      },
+    ],
+    [
       'expo-splash-screen',
       {
         image: './assets/splash-icon.png',

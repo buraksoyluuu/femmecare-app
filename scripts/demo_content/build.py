@@ -38,7 +38,7 @@ STORIES = [
    ('🍂', '#FFF3D6', 'Perimenopoz, menopoz öncesi birkaç yıl sürebilen geçiş dönemidir.', 'Perimenopause is a transition that can last several years before menopause.'),
    ('🔄', '#EFE7FD', 'Döngüler kısalabilir, uzayabilir ya da atlanabilir.', 'Cycles may get shorter, longer or skipped.'),
    ('📊', '#E5F5EC', 'Belirtilerini kaydet; haftalık rapor hekiminle konuşmanı kolaylaştırır.', 'Log symptoms — the weekly report makes doctor visits easier.')]),
- ('forYou', PERI, 2, 'sicak-basmalari', 'managing-hot-flashes', 'Sıcak basmaları', 'Hot flashes', [
+ ('hotFlash', PERI, 1, 'sicak-basmalari', 'managing-hot-flashes', 'Sıcak basmaları', 'Hot flashes', [
    ('🔥', '#FDE9EC', 'Sıcak içecekler, alkol, kafein ve stres sıcak basmalarını tetikleyebilir.', 'Hot drinks, alcohol, caffeine and stress can trigger hot flashes.'),
    ('🧥', '#E8EAFD', 'Katmanlı giyin ve yatak odanı serin tut.', 'Dress in layers and keep your bedroom cool.'),
    ('🌬️', '#E5F5EC', 'Yavaş, derin nefes egzersizleri ataklar sırasında iyi gelebilir.', 'Slow, deep breathing can help during a flash.')]),
@@ -71,6 +71,18 @@ STORIES = [
    ('🧘', '#FFF3D6', 'Reglde yoga ve yürüyüş iyi gelebilir.', 'Yoga and walking can feel good during your period.'),
    ('🏋️‍♀️', '#E8EAFD', 'Foliküler evrede enerji artar; yoğun antrenman için iyi zaman.', 'Energy rises in the follicular phase — great for harder workouts.'),
    ('🌿', '#E5F5EC', 'Luteal evrede orta tempo ve esneme tercih edebilirsin.', 'In the luteal phase, try moderate pace and stretching.')]),
+ ('birthPrep', PREG, 1, 'hastane-cantasi', 'hospital-bag', 'Hastane çantası', 'Your hospital bag', [
+   ('🎒', '#FFF1C7', 'Çantanı 34–36. haftalar arasında hazırla.', 'Pack your bag between weeks 34 and 36.'),
+   ('🧾', '#EFE7FD', 'Kimlik, sağlık kartı ve gebelik dosyanı unutma.', 'Don’t forget your ID, health card and pregnancy notes.'),
+   ('🚗', '#E5F5EC', 'Eve dönüş için araç koltuğunu önceden tak.', 'Fit the car seat before the big day.')]),
+ ('partner', PREG, 1, 'gebelikte-partner-destegi', 'partner-support-in-pregnancy', 'Partnerinle birlikte', 'Together with your partner', [
+   ('💞', '#FDE9EC', 'Kontrollere birlikte gitmek bağı güçlendirir.', 'Going to check-ups together strengthens your bond.'),
+   ('🛁', '#E8EAFD', 'Küçük jestler: bir masaj, bir çay, biraz dinlenme alanı.', 'Small gestures: a massage, a cup of tea, room to rest.'),
+   ('📲', '#EFE7FD', 'Partnerin, paylaşmayı seçtiğin haftalık kartı kendi ekranında görür.', 'Your partner sees the weekly card you choose to share.')]),
+ ('sleep', PREG, 1, 'gebelikte-uyku', 'sleep-in-pregnancy', 'Gebelikte uyku', 'Sleep in pregnancy', [
+   ('😴', '#E8F1FD', 'Son trimesterde yan yatmak, tercihen sol yana, önerilir.', 'In the third trimester, side sleeping — ideally left — is recommended.'),
+   ('🛏️', '#EFE7FD', 'Dizlerinin arasına yastık koymak belini rahatlatır.', 'A pillow between your knees eases your lower back.'),
+   ('🌙', '#FFF3D6', 'Mide yanmasında yatmadan önce yemekten kaçın.', 'With heartburn, avoid eating right before bed.')]),
  ('exercise', PREG, 2, 'gebelikte-egzersiz', 'safe-exercise-in-pregnancy', 'Gebelikte hareket', 'Moving in pregnancy', [
    ('🏊‍♀️', '#E8EAFD', 'Yürüyüş, yüzme ve gebelik yogası genellikle uygundur.', 'Walking, swimming and prenatal yoga are usually suitable.'),
    ('🚫', '#FDE9EC', 'Düşme riski olan ve temas sporlarından kaçın.', 'Avoid contact sports and those with a fall risk.'),
@@ -128,6 +140,8 @@ def main():
     print(articles_sql(TR, 'tr'))
     print(articles_sql(EN, 'en'))
     print(stories_sql())
+    # PM1: perimenopoz şeridinde ayrı "Sıcak basması" halkası (eski kayıtlar için de).
+    print("update public.stories set topic = 'hotFlash' where title in ('Sıcak basmaları', 'Hot flashes') and topic = 'forYou';")
     print("select (select count(*) from public.articles where status='published') as articles, (select count(*) from public.stories where status='published') as stories;")
     print('commit;')
 

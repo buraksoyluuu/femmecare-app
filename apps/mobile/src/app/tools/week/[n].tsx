@@ -1,101 +1,209 @@
+import { Feather } from '@expo/vector-icons';
+import { LinearGradient } from 'expo-linear-gradient';
+import * as MediaLibrary from 'expo-media-library/legacy';
 import { router, useLocalSearchParams } from 'expo-router';
 import * as Sharing from 'expo-sharing';
 import { type ComponentRef, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Modal, Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
+import { Alert, Modal, Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { captureRef } from 'react-native-view-shot';
 
-import { Button } from '@/components/fc/Button';
+import { Luna } from '@/components/fc/Luna';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { useProfile } from '@/features/cycle/api';
-import { pregnancyInfo, WEEKS } from '@/features/tools/pregnancy';
-import { clampWeek, MAX_WEEK, MIN_WEEK, stageFor, trimesterOf } from '@/features/tools/weeks';
+import { fmtCm, fmtWeight, headHeel, pregnancyInfo, WEEKS } from '@/features/tools/pregnancy';
+import { usePregPrefs } from '@/features/tools/pregPrefs';
+import { animalFor, clampWeek, type CompareTheme, MAX_WEEK, MIN_WEEK, stageFor, TODO_COUNT, trimesterOf, vegFor } from '@/features/tools/weeks';
 import { fonts, palette } from '@/theme/tokens';
 
-const fmtWeight = (g: number) => (g >= 1000 ? `${(g / 1000).toFixed(1)} kg` : `${g} g`);
+const THEMES: { id: CompareTheme; emoji: string }[] = [
+  { id: 'fruit', emoji: '🍓' },
+  { id: 'veg', emoji: '🥕' },
+  { id: 'animal', emoji: '🐹' },
+];
 
-/** FR2/A2 hafta detayı + FR4 paylaşım kartı (9:16). ⚕️ */
+/**
+ * FR2 hafta detayı (karşılaştırma teması dahil) + A2 hafta şeridi ve "Bu hafta yapılacaklar" + FR4 paylaşım kartı.
+ * ⚕️ Ölçüler ve öneriler genel bilgidir; jinekolog onayı gerekir.
+ */
 export default function WeekDetail() {
-  const { n } = useLocalSearchParams<{ n: string }>();
-  const { t } = useTranslation();
+  const { n, share: shareParam } = useLocalSearchParams<{ n: string; share?: string }>();
+  const { t, i18n } = useTranslation();
+  const locale = i18n.language === 'tr' ? 'tr-TR' : 'en-GB';
   const profile = useProfile();
   const lmp = profile.data?.pregnancy_lmp;
-  const info = lmp ? pregnancyInfo(lmp, new Date()) : null;
+  const [now] = useState(() => new Date());
+  const info = lmp ? pregnancyInfo(lmp, now) : null;
   const week = clampWeek(Number(n) || info?.week || MIN_WEEK);
   const card = WEEKS[week];
   const stage = stageFor(week);
   const isCurrent = info?.week === week;
-  const [share, setShare] = useState(false);
-  const [hideNumbers, setHideNumbers] = useState(true);
+  const theme = usePregPrefs((s) => s.theme);
+  const setTheme = usePregPrefs((s) => s.setTheme);
+  const done = usePregPrefs((s) => s.done);
+  const toggle = usePregPrefs((s) => s.toggle);
+  const [share, setShare] = useState(shareParam === '1');
+  const [hideNumbers, setHideNumbers] = useState(true); // FR4: sağlık verisi varsayılan minimum
   const shot = useRef<ComponentRef<typeof View>>(null);
-  const fruit = t(`tools.fruit.${card.fruit}`);
 
+  const item =
+    theme === 'veg'
+      ? { emoji: vegFor(week).emoji, name: t(`tools.veg.${vegFor(week).key}`) }
+      : theme === 'animal'
+        ? { emoji: animalFor(week).emoji, name: t(`tools.animal.${animalFor(week).key}`) }
+        : { emoji: card.emoji, name: t(`tools.fruit.${card.fruit}`) };
+  const cap = (s: string) => s.charAt(0).toLocaleUpperCase(locale) + s.slice(1);
   const go = (w: number) => router.setParams({ n: String(clampWeek(w)) });
-  const doShare = async () => {
-    if (!shot.current) return;
-    const uri = await captureRef(shot.current as never, { format: 'png', quality: 1 });
-    await Sharing.shareAsync(uri, { mimeType: 'image/png', dialogTitle: t('tools.week.share') });
+  const chips = Array.from({ length: 5 }, (_, i) => Math.min(MAX_WEEK - 4, Math.max(MIN_WEEK, week - 2)) + i);
+
+  const capture = async () => (shot.current ? captureRef(shot.current as never, { format: 'png', quality: 1 }) : null);
+  const shareImage = async () => {
+    const uri = await capture();
+    if (uri) await Sharing.shareAsync(uri, { mimeType: 'image/png', dialogTitle: t('tools.week.share') });
+  };
+  const save = async () => {
+    const perm = await MediaLibrary.requestPermissionsAsync(true, ['photo']);
+    if (!perm.granted) return Alert.alert(t('tools.week.saveDenied'));
+    const uri = await capture();
+    if (!uri) return;
+    await MediaLibrary.saveToLibraryAsync(uri);
+    Alert.alert(t('tools.week.saved'));
   };
 
   return (
     <SafeAreaView style={styles.screen}>
       <ScreenHeader title={t('tools.week.title', { w: week })} />
       <ScrollView contentContainerStyle={styles.body}>
-        <View style={styles.nav}>
-          <Pressable accessibilityRole="button" disabled={week <= MIN_WEEK} onPress={() => go(week - 1)} hitSlop={10}>
-            <Text style={[styles.navText, week <= MIN_WEEK && styles.navOff]}>‹ {week - 1 >= MIN_WEEK ? `${week - 1} · ${WEEKS[week - 1].emoji}` : ''}</Text>
-          </Pressable>
-          <Text style={styles.navNow}>{t('tools.week.trimester', { n: trimesterOf(week) })}</Text>
-          <Pressable accessibilityRole="button" disabled={week >= MAX_WEEK} onPress={() => go(week + 1)} hitSlop={10}>
-            <Text style={[styles.navText, week >= MAX_WEEK && styles.navOff]}>{week + 1 <= MAX_WEEK ? `${week + 1} · ${WEEKS[week + 1].emoji}` : ''} ›</Text>
-          </Pressable>
+        <View style={styles.head}>
+          <View style={styles.circle}>
+            <Text style={styles.emoji} accessibilityLabel={item.name}>{item.emoji}</Text>
+          </View>
+          <View style={styles.flex}>
+            <Text style={styles.kicker}>{t('tools.week.kicker', { w: week })} · {t('tools.week.trimester', { n: trimesterOf(week) })}</Text>
+            <Text style={styles.title}>{t('tools.week.size', { fruit: item.name })}</Text>
+            <Text style={styles.sub}>
+              {t('tools.week.measure', { cm: fmtCm(card.cm), how: t(headHeel(week) ? 'tools.week.chl' : 'tools.week.crl'), g: fmtWeight(card.g) })}
+            </Text>
+            {isCurrent && info && <Text style={styles.badge}>{t('tools.week.left', { n: info.daysLeft })}</Text>}
+          </View>
         </View>
 
-        <View style={styles.hero}>
-          <Text style={styles.emoji} accessibilityLabel={fruit}>{card.emoji}</Text>
-          <Text style={styles.kicker}>{t('tools.week.kicker', { w: week })}</Text>
-          <Text style={styles.title}>{t('tools.week.size', { fruit })}</Text>
-          {card.g > 0 && <Text style={styles.sub}>📏 ~{card.cm} cm · ⚖️ ~{fmtWeight(card.g)}</Text>}
-          {isCurrent && info && <Text style={styles.badge}>{t('tools.week.left', { n: info.daysLeft })}</Text>}
+        {week === 20 && <Text style={styles.chlNote}>📏 {t('tools.week.chlNote')}</Text>}
+
+        <View style={styles.compare}>
+          <Text style={styles.compareLabel}>{t('tools.week.compare')}</Text>
+          {THEMES.map((th) => (
+            <Pressable
+              key={th.id}
+              accessibilityRole="button"
+              accessibilityState={{ selected: theme === th.id }}
+              onPress={() => setTheme(th.id)}
+              style={[styles.pill, theme === th.id && styles.pillOn]}
+            >
+              <Text style={[styles.pillText, theme === th.id && styles.pillTextOn]}>{th.emoji} {t(`tools.week.theme.${th.id}`)}</Text>
+            </Pressable>
+          ))}
+        </View>
+
+        <View style={styles.chips}>
+          {chips.map((w) => (
+            <Pressable key={w} accessibilityRole="button" accessibilityState={{ selected: w === week }} onPress={() => go(w)} style={[styles.chip, w === week && styles.chipOn]}>
+              <Text style={[styles.chipText, w === week && styles.chipTextOn]}>{t('tools.week.chip', { w })}</Text>
+            </Pressable>
+          ))}
         </View>
 
         <Section icon="👶" title={t('tools.week.babyTitle')} lines={[t(`tools.week.stage.${stage.id}.baby1`), t(`tools.week.stage.${stage.id}.baby2`)]} />
         <Section icon="🤰" title={t('tools.week.bodyTitle')} lines={[t(`tools.week.stage.${stage.id}.body1`), t(`tools.week.stage.${stage.id}.body2`)]} />
+
+        <View style={styles.todoCard}>
+          <Text style={styles.cardTitle}>{t('tools.week.todoTitle')}</Text>
+          {Array.from({ length: TODO_COUNT }, (_, i) => {
+            const key = `${week}:${i}`;
+            const on = !!done[key];
+            return (
+              <Pressable key={key} accessibilityRole="checkbox" accessibilityState={{ checked: on }} onPress={() => toggle(key)} style={styles.todo}>
+                <View style={[styles.box, on && styles.boxOn]}>{on && <Feather name="check" size={12} color={palette.white} />}</View>
+                <Text style={styles.todoText}>{t(`tools.week.todo.${stage.id}.${i}`)}</Text>
+              </Pressable>
+            );
+          })}
+        </View>
+
         <View style={styles.tip}>
           <Text style={styles.tipText}>💡 {t('tools.week.tip')}: {t(`tools.week.stage.${stage.id}.tip`)}</Text>
         </View>
 
         <View style={styles.row}>
-          <Button style={{ flex: 1 }} kind="light" label={`↗ ${t('tools.week.share')}`} onPress={() => setShare(true)} />
-          <Button style={{ flex: 1 }} kind="soft" label={t('tools.months.title')} onPress={() => router.push('/tools/months')} />
+          <Pressable accessibilityRole="button" onPress={() => setShare(true)} style={styles.shareBtn}>
+            <Text style={styles.shareBtnText}>↗ {t('tools.week.share')}</Text>
+          </Pressable>
+          <Pressable accessibilityRole="button" onPress={() => router.push('/(tabs)/months')} style={styles.monthsBtn}>
+            <Text style={styles.monthsBtnText}>{t('tools.months.title')}</Text>
+          </Pressable>
         </View>
+        <Pressable accessibilityRole="link" onPress={() => router.push('/tools/collection')} style={styles.journey}>
+          <Text style={styles.journeyText}>🍓 {t('tools.collection.title')} ›</Text>
+        </Pressable>
         <Text style={styles.disclaimer}>⚕️ {t('tools.pregnancy.disclaimer')}</Text>
       </ScrollView>
 
-      {/* FR4 paylaşım kartı */}
-      <Modal visible={share} transparent animationType="slide" onRequestClose={() => setShare(false)}>
-        <Pressable style={styles.backdrop} onPress={() => setShare(false)} />
-        <View style={styles.sheet}>
-          <View ref={shot} collapsable={false} style={styles.story}>
-            <Text style={styles.storyKicker}>{t('tools.week.kicker', { w: week })}</Text>
-            <Text style={styles.storyEmoji}>{card.emoji}</Text>
-            <Text style={styles.storyTitle}>{t('tools.week.storyTitle', { fruit })} 💜</Text>
-            {!hideNumbers && card.g > 0 && (
-              <Text style={styles.storySub}>
-                ~{card.cm} cm{isCurrent && info ? ` · ${t('tools.week.left', { n: info.daysLeft })}` : ''}
-              </Text>
-            )}
-            <Text style={styles.storyBrand}>FemmeCare</Text>
+      {/* FR4 paylaşım kartı + paylaş menüsü */}
+      <Modal visible={share} animationType="fade" onRequestClose={() => setShare(false)}>
+        <View style={styles.shareScreen}>
+          <SafeAreaView style={styles.flex} edges={['top']}>
+            <Pressable accessibilityRole="button" accessibilityLabel={t('common.close')} onPress={() => setShare(false)} style={styles.close} hitSlop={10}>
+              <Feather name="x" size={20} color={palette.white} />
+            </Pressable>
+            <View style={styles.storyWrap}>
+              <View ref={shot} collapsable={false}>
+                <LinearGradient colors={['#8B5CF6', '#5B21B6']} start={{ x: 0.5, y: 0 }} end={{ x: 0.5, y: 1 }} style={styles.story}>
+                  <Text style={styles.storyKicker}>{t('tools.week.kicker', { w: week })}</Text>
+                  <View style={styles.storyCircle}>
+                    <Text style={styles.storyEmoji}>{item.emoji}</Text>
+                  </View>
+                  <Text style={styles.storyTitle}>{cap(t('tools.week.storyTitle', { fruit: item.name }))} 💜</Text>
+                  {!hideNumbers && (
+                    <Text style={styles.storySub}>
+                      ~{fmtCm(card.cm)} cm{isCurrent && info ? ` · ${t('tools.week.daysLeftShort', { n: info.daysLeft })}` : ''}
+                    </Text>
+                  )}
+                  <View style={styles.brand}>
+                    <Luna size={26} bg="transparent" />
+                    <Text style={styles.brandText}>FemmeCare & Pair</Text>
+                  </View>
+                </LinearGradient>
+              </View>
+            </View>
+          </SafeAreaView>
+          <View style={styles.sheet}>
+            <Text style={styles.sheetTitle}>{t('tools.week.share')}</Text>
+            <View style={styles.targets}>
+              <Target emoji="📸" label="Instagram" onPress={shareImage} />
+              <Target emoji="💬" label="WhatsApp" onPress={shareImage} />
+              <Target emoji="💞" label={t('tools.week.toPartner')} onPress={() => { setShare(false); router.push('/partner'); }} />
+              <Target emoji="⬇️" label={t('tools.week.save')} onPress={save} />
+            </View>
+            <View style={styles.toggle}>
+              <Text style={styles.toggleText}>{t('tools.week.hideNumbers')}</Text>
+              <Switch value={hideNumbers} onValueChange={setHideNumbers} trackColor={{ true: palette.violet600 }} />
+            </View>
           </View>
-          <View style={styles.toggle}>
-            <Text style={styles.toggleText}>{t('tools.week.hideNumbers')}</Text>
-            <Switch value={hideNumbers} onValueChange={setHideNumbers} trackColor={{ true: palette.rose500 }} />
-          </View>
-          <Button label={t('tools.week.share')} onPress={doShare} />
         </View>
       </Modal>
     </SafeAreaView>
+  );
+}
+
+function Target({ emoji, label, onPress }: { emoji: string; label: string; onPress: () => void }) {
+  return (
+    <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={onPress} style={styles.target}>
+      <View style={styles.targetIcon}>
+        <Text style={{ fontSize: 22 }}>{emoji}</Text>
+      </View>
+      <Text style={styles.targetText}>{label}</Text>
+    </Pressable>
   );
 }
 
@@ -111,33 +219,63 @@ function Section({ icon, title, lines }: { icon: string; title: string; lines: s
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: palette.sand },
-  body: { padding: 15, gap: 12, paddingBottom: 40 },
-  nav: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  navText: { fontFamily: fonts.bold, fontSize: 12.5, color: palette.ink700 },
-  navOff: { color: palette.ink300 },
-  navNow: { fontFamily: fonts.bold, fontSize: 11, color: palette.rose700 },
-  hero: { backgroundColor: palette.white, borderRadius: 22, padding: 20, alignItems: 'center', gap: 6 },
-  emoji: { fontSize: 72 },
-  kicker: { fontFamily: fonts.bold, fontSize: 11, letterSpacing: 1, color: palette.rose500 },
-  title: { fontFamily: fonts.extrabold, fontSize: 19, color: palette.ink800, textAlign: 'center' },
-  sub: { fontFamily: fonts.medium, fontSize: 12.5, color: palette.ink600 },
-  badge: { fontFamily: fonts.bold, fontSize: 11.5, color: palette.rose700, backgroundColor: palette.rose100, paddingHorizontal: 10, paddingVertical: 4, borderRadius: 10, overflow: 'hidden' },
-  card: { backgroundColor: palette.white, borderRadius: 18, padding: 14, gap: 6 },
-  cardTitle: { fontFamily: fonts.extrabold, fontSize: 13.5, color: palette.ink800 },
-  cardLine: { fontFamily: fonts.medium, fontSize: 12.5, lineHeight: 19, color: palette.ink700 },
-  tip: { backgroundColor: palette.violet50, borderRadius: 16, padding: 14 },
-  tipText: { fontFamily: fonts.semibold, fontSize: 12.5, lineHeight: 19, color: palette.ink800 },
-  row: { flexDirection: 'row', gap: 10 },
-  disclaimer: { fontFamily: fonts.medium, fontSize: 10.5, color: palette.ink500, textAlign: 'center' },
-  backdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.4)' },
-  sheet: { backgroundColor: palette.white, padding: 20, gap: 12, borderTopLeftRadius: 22, borderTopRightRadius: 22, paddingBottom: 34, alignItems: 'stretch' },
-  story: { alignSelf: 'center', width: 216, height: 384, borderRadius: 22, backgroundColor: '#F6E3F0', alignItems: 'center', justifyContent: 'center', gap: 10, padding: 18 },
-  storyKicker: { fontFamily: fonts.bold, fontSize: 12, letterSpacing: 1.5, color: palette.rose700 },
-  storyEmoji: { fontSize: 88 },
-  storyTitle: { fontFamily: fonts.extrabold, fontSize: 18, color: palette.ink800, textAlign: 'center' },
-  storySub: { fontFamily: fonts.semibold, fontSize: 12.5, color: palette.ink600 },
-  storyBrand: { position: 'absolute', bottom: 14, fontFamily: fonts.extrabold, fontSize: 11, color: palette.rose500 },
+  screen: { flex: 1, backgroundColor: palette.white },
+  flex: { flex: 1 },
+  body: { padding: 19, gap: 12, paddingBottom: 40 },
+  head: { flexDirection: 'row', alignItems: 'center', gap: 14 },
+  circle: { width: 76, height: 76, borderRadius: 38, backgroundColor: '#FDE8EC', alignItems: 'center', justifyContent: 'center' },
+  emoji: { fontSize: 38 },
+  kicker: { fontFamily: fonts.extrabold, fontSize: 9.5, letterSpacing: 0.4, color: '#6D28D9' },
+  title: { fontFamily: fonts.extrabold, fontSize: 17, lineHeight: 22, color: palette.ink800, marginTop: 2 },
+  sub: { fontFamily: fonts.medium, fontSize: 10.5, color: '#8B91A6', marginTop: 2 },
+  badge: { alignSelf: 'flex-start', marginTop: 6, fontFamily: fonts.bold, fontSize: 10.5, color: '#6D28D9', backgroundColor: '#F1EAFE', paddingHorizontal: 8, paddingVertical: 3, borderRadius: 8, overflow: 'hidden' },
+  chlNote: { fontFamily: fonts.semibold, fontSize: 10, lineHeight: 15, color: '#6D28D9', backgroundColor: '#F3EEFD', borderRadius: 12, padding: 10, overflow: 'hidden' },
+  compare: { flexDirection: 'row', alignItems: 'center', gap: 8, flexWrap: 'wrap' },
+  compareLabel: { fontFamily: fonts.semibold, fontSize: 10.5, color: '#8B91A6' },
+  pill: { height: 28, paddingHorizontal: 12, borderRadius: 14, backgroundColor: '#EEF0F4', justifyContent: 'center' },
+  pillOn: { backgroundColor: '#E1566E' },
+  pillText: { fontFamily: fonts.bold, fontSize: 11, color: palette.ink700 },
+  pillTextOn: { color: palette.white },
+  chips: { flexDirection: 'row', gap: 6 },
+  chip: { flex: 1, height: 30, borderRadius: 15, backgroundColor: '#EEF0F4', alignItems: 'center', justifyContent: 'center' },
+  chipOn: { backgroundColor: '#7C3AED' },
+  chipText: { fontFamily: fonts.extrabold, fontSize: 11, color: palette.ink600 },
+  chipTextOn: { color: palette.white },
+  card: { backgroundColor: '#F5F2FD', borderRadius: 14, padding: 13, gap: 6 },
+  cardTitle: { fontFamily: fonts.extrabold, fontSize: 12, color: palette.ink800 },
+  cardLine: { fontFamily: fonts.medium, fontSize: 10.5, lineHeight: 16, color: palette.ink700 },
+  todoCard: { backgroundColor: palette.white, borderRadius: 18, padding: 15, gap: 10, borderWidth: 1, borderColor: '#EEF0F4' },
+  todo: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 28 },
+  box: { width: 16, height: 16, borderRadius: 4, borderWidth: 1.5, borderColor: '#8B91A6', alignItems: 'center', justifyContent: 'center' },
+  boxOn: { backgroundColor: '#1E7BF2', borderColor: '#1E7BF2' },
+  todoText: { flex: 1, fontFamily: fonts.semibold, fontSize: 11, color: palette.ink800 },
+  tip: { backgroundColor: '#FFF6DC', borderRadius: 14, padding: 13 },
+  tipText: { fontFamily: fonts.semibold, fontSize: 10.5, lineHeight: 16, color: '#7A5200' },
+  row: { flexDirection: 'row', gap: 8 },
+  shareBtn: { flex: 1, height: 45, borderRadius: 22, borderWidth: 1.5, borderColor: '#DDE0E8', alignItems: 'center', justifyContent: 'center' },
+  shareBtnText: { fontFamily: fonts.extrabold, fontSize: 11.5, color: palette.ink800 },
+  monthsBtn: { flex: 1, height: 45, borderRadius: 22, backgroundColor: '#E1566E', alignItems: 'center', justifyContent: 'center' },
+  monthsBtnText: { fontFamily: fonts.extrabold, fontSize: 11.5, color: palette.white },
+  journey: { alignSelf: 'center', paddingVertical: 6 },
+  journeyText: { fontFamily: fonts.extrabold, fontSize: 11, color: '#6D28D9' },
+  disclaimer: { fontFamily: fonts.medium, fontSize: 10, color: '#8B91A6', textAlign: 'center' },
+  shareScreen: { flex: 1, backgroundColor: '#1B2033' },
+  close: { alignSelf: 'flex-end', padding: 16 },
+  storyWrap: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+  story: { width: 252, height: 448, borderRadius: 26, paddingVertical: 26, paddingHorizontal: 18, alignItems: 'center', justifyContent: 'center', gap: 14 },
+  storyKicker: { fontFamily: fonts.extrabold, fontSize: 11, letterSpacing: 0.4, color: 'rgba(255,255,255,0.85)' },
+  storyCircle: { width: 150, height: 150, borderRadius: 75, backgroundColor: 'rgba(255,255,255,0.16)', alignItems: 'center', justifyContent: 'center' },
+  storyEmoji: { fontSize: 76 },
+  storyTitle: { fontFamily: fonts.extrabold, fontSize: 21, color: palette.white, textAlign: 'center' },
+  storySub: { fontFamily: fonts.medium, fontSize: 10.5, color: 'rgba(255,255,255,0.85)' },
+  brand: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 6 },
+  brandText: { fontFamily: fonts.extrabold, fontSize: 10.5, color: palette.white },
+  sheet: { backgroundColor: palette.white, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 19, paddingBottom: 36, gap: 14 },
+  sheetTitle: { fontFamily: fonts.extrabold, fontSize: 14, color: palette.ink800 },
+  targets: { flexDirection: 'row', gap: 14 },
+  target: { alignItems: 'center', gap: 6 },
+  targetIcon: { width: 52, height: 52, borderRadius: 26, backgroundColor: '#F4F5F8', alignItems: 'center', justifyContent: 'center' },
+  targetText: { fontFamily: fonts.semibold, fontSize: 9.5, color: palette.ink600 },
   toggle: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  toggleText: { fontFamily: fonts.medium, fontSize: 12.5, color: palette.ink700 },
+  toggleText: { fontFamily: fonts.semibold, fontSize: 11, color: palette.ink800 },
 });

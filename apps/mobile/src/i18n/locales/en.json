@@ -36,7 +36,13 @@
       "period101": "Period 101",
       "pms": "PMS",
       "nutrition": "Nutrition",
-      "exercise": "Exercise"
+      "exercise": "Exercise",
+      "birthPrep": "Birth prep",
+      "partner": "Partner",
+      "sleep": "Sleep",
+      "thisWeek": "This week",
+      "peri101": "Perimenopause 101",
+      "hotFlash": "Hot flashes"
     },
     "phaseDay": "{{phase}} • Day {{n}}",
     "daysLeft_one": "{{count}} Day Left",
@@ -85,7 +91,12 @@
     },
     "doctorTitle": "Ask a doctor / midwife",
     "doctorSub": "Questions with test or ultrasound upload",
-    "doctorCta": "Ask"
+    "doctorCta": "Ask",
+    "modeCycleShort": "Cycle",
+    "modePregnancyShort": "Pregnancy",
+    "toCycleTitle": "Switch to cycle tracking?",
+    "toCycleBody": "Your perimenopause records are kept; you can switch back any time.",
+    "toCycleOk": "Switch"
   },
   "legal": {
     "medicalDisclaimer": "FemmeCare does not provide medical diagnosis or treatment. Consult your doctor for health decisions.",
@@ -472,9 +483,10 @@
       "discharge": "Vaginal discharge",
       "sexual": "Sexual health",
       "tests": "Tests & meds",
-      "pregnancy": "Pregnancy",
+      "pregnancy": "Pregnancy symptoms",
       "peri": "Perimenopause",
-      "other": "Other"
+      "other": "Other",
+      "pregRed": "Contact your doctor right away"
     },
     "item": {
       "clots": "Clots",
@@ -540,10 +552,26 @@
       },
       "preg": {
         "kicks": "Baby kicks",
-        "swelling": "Swelling",
+        "swelling": "Foot / ankle swelling",
         "contractions": "Contractions",
-        "bleeding": "Bleeding",
-        "severePain": "Severe abdominal pain"
+        "bleeding": "Vaginal bleeding",
+        "severePain": "Severe abdominal pain",
+        "nausea": "Nausea",
+        "vomiting": "Vomiting",
+        "heartburn": "Heartburn",
+        "constipation": "Constipation",
+        "backPain": "Back pain",
+        "legCramp": "Leg cramp",
+        "fatigue": "Fatigue",
+        "insomnia": "Insomnia",
+        "urination": "Frequent urination",
+        "congestion": "Nasal congestion",
+        "moodSwings": "Mood swings",
+        "fluid": "Fluid leaking",
+        "headache": "Severe headache",
+        "vision": "Blurred vision",
+        "faceSwelling": "Sudden face / hand swelling",
+        "lessMovement": "Fewer baby movements"
       },
       "hotFlash": "Hot flashes",
       "nightSweats": "Night sweats",
@@ -558,7 +586,12 @@
         "very_heavy": "You selected very heavy bleeding",
         "discharge.unusual": "You selected unusual discharge",
         "preg.bleeding": "You selected bleeding in pregnancy",
-        "preg.severePain": "You selected severe abdominal pain"
+        "preg.severePain": "You selected severe abdominal pain",
+        "preg.fluid": "You selected fluid leaking",
+        "preg.headache": "You selected a severe headache",
+        "preg.vision": "You selected blurred vision",
+        "preg.faceSwelling": "You selected sudden swelling",
+        "preg.lessMovement": "You selected fewer baby movements"
       },
       "intro": "If any of the following apply, we recommend seeing a doctor:",
       "items": {
@@ -580,6 +613,26 @@
         "preg.severePain": [
           "Pain doesn’t ease or gets worse",
           "Bleeding, fever or dizziness come with it"
+        ],
+        "preg.fluid": [
+          "Your waters may have broken; note the colour and amount",
+          "Go to your birth unit without waiting"
+        ],
+        "preg.headache": [
+          "A persistent severe headache can be a sign of high blood pressure in pregnancy",
+          "Have your blood pressure checked and contact your doctor now"
+        ],
+        "preg.vision": [
+          "Vision changes can be linked to high blood pressure in pregnancy",
+          "Contact your doctor or go to the emergency department now"
+        ],
+        "preg.faceSwelling": [
+          "Sudden swelling of the face and hands can be a sign of pre-eclampsia",
+          "Have your blood pressure checked and contact your doctor now"
+        ],
+        "preg.lessMovement": [
+          "If movements are clearly fewer than usual, lie on your left side and count",
+          "If you don’t feel 10 movements in 2 hours, seek care without waiting"
         ]
       },
       "emergency": "If you feel faint or bleeding is very fast, call 112 right away.",
@@ -596,7 +649,12 @@
       "l2": "Moderate",
       "l3": "Severe",
       "remove": "Remove entry"
-    }
+    },
+    "pregRedNote": "Choosing any of these opens a guidance card.",
+    "babyCard": "Baby & contractions",
+    "countKicks": "Count baby movements",
+    "openContractions": "Open contraction timer",
+    "pregWeek": "Week {{w}}"
   },
   "profile": {
     "guest": "Guest user",
@@ -666,8 +724,8 @@
       "body": "Today is your predicted ovulation day."
     },
     "pregnancyWeek": {
-      "title": "A new week has started! 🎉",
-      "body": "You’re in week {{week}}. This week’s info is ready."
+      "title": "You’re in week {{week}}! 🎉",
+      "body": "Your baby is now the size of a $t(tools.fruit.{{fruit}}). See what’s new this week."
     },
     "periCheckin": {
       "title": "How are you today? 🌿",
@@ -937,7 +995,12 @@
       "joinSensitive": "Join group",
       "readOnly": "Just read for now",
       "sensitiveGuest": "Sign in with your account to read this group's posts."
-    }
+    },
+    "myWeek": "YOUR WEEK",
+    "myWeekTitle": "Week {{w}} · {{group}}",
+    "newPosts_one": "{{count}} new post",
+    "newPosts_other": "{{count}} new posts",
+    "open": "Open"
   },
   "ads": {
     "label": "SPONSORED",
@@ -1147,7 +1210,10 @@
       "noCycle": "Cycle info isn't shared",
       "gestures": "Small gestures to try",
       "gestureList": "• Offer a 15-minute shoulder massage.\n• Take over tonight's dinner plan.\n• Make them a favourite drink."
-    }
+    },
+    "weekKicker": "Your baby this week",
+    "weekSize": "is the size of a {{fruit}}",
+    "weekSub": "Week {{w}} · {{n}} days to go"
   },
   "report": {
     "title": "My Cycle Report",
@@ -1283,7 +1349,16 @@
       "chard": "Swiss chard",
       "leek": "leek",
       "watermelonMini": "mini watermelon",
-      "watermelon": "watermelon"
+      "watermelon": "watermelon",
+      "grape": "grape",
+      "kiwi": "kiwi",
+      "tangerine": "tangerine",
+      "tomato": "tomato",
+      "sweetPotato": "sweet potato",
+      "broccoli": "broccoli",
+      "zucchini": "zucchini",
+      "winterSquash": "winter squash",
+      "pumpkin": "pumpkin"
     },
     "kicks": {
       "title": "Kick counter",
@@ -1305,7 +1380,41 @@
       "avgDuration": "Avg. duration",
       "avgInterval": "Avg. interval",
       "rule511": "Your contractions are 5 minutes apart, lasting 1 minute, for 1 hour. Following your doctor's advice, it may be time to go to the hospital.",
-      "note": "If your waters break, you bleed or your baby moves less, go to the hospital regardless of timing."
+      "note": "If your waters break, you bleed or your baby moves less, go to the hospital regardless of timing.",
+      "fullTitle": "Labour Contraction Timer",
+      "fullSub": "Tap the big button when a contraction starts",
+      "state": {
+        "idle": "Resting • Breathe in and out deeply",
+        "running": "Contraction in progress",
+        "ended": "Contraction finished • Rest"
+      },
+      "startBig": "CONTRACTION STARTED",
+      "stopBig": "CONTRACTION ENDED",
+      "newBig": "NEW CONTRACTION STARTED",
+      "history": "Past contractions:",
+      "summaryLink": "Summary ›",
+      "empty": "No records yet.",
+      "rowDur": "Contraction {{n}}: {{s}} seconds",
+      "rowGap": "Interval: {{m}} min",
+      "warnShort": "Your contractions may be getting closer — see summary",
+      "summaryTitle": "Contraction summary",
+      "summarySub": "Last hour · {{n}} contractions",
+      "countLabel": "Contractions",
+      "warnTitle": "Your contractions may be getting closer",
+      "warnBody": "If contractions are regular and close together, contact your doctor or midwife; go to hospital if needed.",
+      "notAdvice": "This is not medical advice.",
+      "recent": "Recent records",
+      "colDur": "Duration",
+      "colGap": "Interval",
+      "nth": "Contraction {{n}}",
+      "secShort": "s",
+      "minShort": "min",
+      "toDoctor": "Send to doctor / midwife",
+      "toPartner": "Tell my partner",
+      "reset": "Reset records",
+      "resetTitle": "Delete all contraction records?",
+      "resetBody": "This can’t be undone.",
+      "reportHead": "Contraction summary (last hour): {{n}} contractions"
     },
     "appointments": {
       "title": "My appointments",
@@ -1340,7 +1449,8 @@
         "heat": "Hot environment",
         "sleep": "Poor sleep",
         "hotDrink": "Hot drink",
-        "smoking": "Smoking"
+        "smoking": "Smoking",
+        "unknown": "Not sure"
       },
       "analysis": "Perimenopause analysis",
       "analysisEmpty": "Log a few events to see your analysis.",
@@ -1387,7 +1497,31 @@
         "quality": "Sleep quality",
         "summaryTitle": "Sleep · last 7 nights",
         "summary": "{{nights}} nights logged · avg quality {{q}}/5 · {{sweaty}} sweaty nights"
-      }
+      },
+      "analysisTitle": "Hot flash analysis",
+      "days": "{{n}} days",
+      "total": "Total",
+      "dailyAvg": "Daily avg.",
+      "vsPrev": "vs previous {{n}} days",
+      "dailyCount": "Daily count",
+      "lastDays": "Last {{n}} days",
+      "todayShort": "Today",
+      "whenTitle": "What time of day?",
+      "part": {
+        "morning": "Morning (06–12)",
+        "noon": "Midday (12–17)",
+        "evening": "Evening (17–22)",
+        "night": "Night (22–06)"
+      },
+      "triggersTitle": "Triggers",
+      "triggersHint": "Share of flashes where it was marked",
+      "tipsTitle": "Things to try",
+      "tip": {
+        "coffee": "☕ Swap your afternoon coffee for herbal tea; let’s compare in 2 weeks.",
+        "peak": "🌬️ Your busiest time is {{part}}: dress in layers then and keep a fan or water handy.",
+        "stress": "🧘 In stressful moments, use the 2-minute cooling breath."
+      },
+      "toReport": "Add to doctor report"
     },
     "poster": {
       "title": "My pregnancy poster",
@@ -1489,14 +1623,98 @@
           "body2": "Tiredness and impatience are normal.",
           "tip": "If movements slow down, contact your maternity unit without waiting."
         }
-      }
+      },
+      "compare": "Compare:",
+      "theme": {
+        "fruit": "Fruit",
+        "veg": "Veggie",
+        "animal": "Animal"
+      },
+      "measure": "Length ~{{cm}} cm ({{how}}) · ~{{g}}",
+      "crl": "crown-rump",
+      "chl": "crown-heel",
+      "chip": "W{{w}}",
+      "todoTitle": "To do this week",
+      "todo": {
+        "s1": {
+          "0": "Book your first prenatal visit",
+          "1": "Start or keep taking folic acid",
+          "2": "Avoid alcohol and smoking"
+        },
+        "s2": {
+          "0": "Plan your first ultrasound",
+          "1": "Eat small, frequent meals for nausea",
+          "2": "Go over blood test results with your doctor"
+        },
+        "s3": {
+          "0": "Plan the first-trimester screening with your doctor",
+          "1": "Drink 8–10 glasses of water a day",
+          "2": "Start gentle walks"
+        },
+        "s4": {
+          "0": "Book a dental check-up",
+          "1": "Look into prenatal yoga or pilates",
+          "2": "Get a comfortable bra and clothes"
+        },
+        "s5": {
+          "0": "Check your anatomy scan appointment",
+          "1": "Note your baby's movements",
+          "2": "Try resting on your left side"
+        },
+        "s6": {
+          "0": "Plan the glucose screening test",
+          "1": "Keep up with iron and folic acid",
+          "2": "Kegel exercises: 10 reps a day"
+        },
+        "s7": {
+          "0": "Count baby's movements daily",
+          "1": "Sign up for a birth class",
+          "2": "Have your blood pressure checked regularly"
+        },
+        "s8": {
+          "0": "Start packing your hospital bag",
+          "1": "Talk through your birth plan with your doctor",
+          "2": "Set up the nursery and car seat"
+        },
+        "s9": {
+          "0": "Finish your hospital bag",
+          "1": "Try out the contraction timer",
+          "2": "Plan your route to the hospital"
+        },
+        "s10": {
+          "0": "Review the signs of labour",
+          "1": "Rest well and take light walks",
+          "2": "Confirm your check-up schedule with your doctor"
+        }
+      },
+      "daysLeftShort": "{{n}} days to go",
+      "toPartner": "My partner",
+      "save": "Save",
+      "saved": "Card saved to your photos.",
+      "saveDenied": "Photo permission is needed to save. You can allow it in Settings.",
+      "chlNote": "From this week we measure from head to heel, which is why the length jumps."
     },
     "months": {
       "title": "Month by month",
       "intro": "A 40-week guide: tap a week to see what's happening for you and your baby.",
-      "month": "Month {{m}} (weeks {{from}}–{{to}})",
+      "month": "Month {{m}} (weeks {{from}} – {{to}})",
       "active": "Current",
-      "weekShort": "Wk {{w}}"
+      "weekShort": "Wk {{w}}",
+      "guide": "40-Week & Month-by-Month Pregnancy Guide",
+      "done": "Completed",
+      "locked": "Not yet",
+      "desc": {
+        "1": "Implantation has happened; the neural tube and heart start forming.",
+        "2": "Arm and leg buds appear; vital organs are taking shape.",
+        "3": "Facial features become clearer; reflexes develop.",
+        "4": "The skeleton hardens; your baby can yawn and swallow.",
+        "5": "You may feel the first kicks; your baby starts hearing sounds.",
+        "6": "Eyebrows and lashes have formed. Hearing has developed; your baby may respond to your voice.",
+        "7": "Your baby can open and close their eyes; sleep cycles are forming.",
+        "8": "Weight gain speeds up; the brain keeps developing.",
+        "9": "The lungs are maturing; your baby may move into birth position.",
+        "10": "Your baby is ready for birth and gains a little weight every day."
+      }
     },
     "collection": {
       "title": "Our journey",
@@ -1528,7 +1746,8 @@
       "finish": "Finish",
       "done": "Great! You finished in {{time}}.",
       "again": "Start again",
-      "disclaimer": "If you have pain, bleeding or a risk of preterm birth, ask your doctor first."
+      "disclaimer": "If you have pain, bleeding or a risk of preterm birth, ask your doctor first.",
+      "sec": "s"
     },
     "end": {
       "entry": "End pregnancy tracking",
@@ -1551,11 +1770,53 @@
       "postpartumNote": "Keep up your postpartum check-ups; your first period may be delayed while breastfeeding.",
       "dataTitle": "What should happen to your data?",
       "keep": "Keep it (only for me)",
-      "delete": "Delete my pregnancy data (kick and contraction logs)",
+      "delete": "Delete my pregnancy data",
       "supportTitle": "If you'd like support",
-      "supportBody": "You can talk to your doctor or a specialist. The community also has a protected Pregnancy loss group.",
-      "supportLink": "See support groups",
+      "supportBody": "You can talk to your doctor or a specialist.",
+      "supportLink": "Support resources",
       "error": "Couldn't save, please try again."
+    },
+    "veg": {
+      "mustardSeed": "mustard seed",
+      "pea": "pea",
+      "broadBean": "broad bean",
+      "olive": "olive",
+      "garlic": "garlic bulb",
+      "mushroom": "mushroom",
+      "chili": "chili pepper",
+      "tomato": "tomato",
+      "onion": "onion",
+      "potato": "potato",
+      "carrot": "carrot",
+      "corn": "ear of corn",
+      "broccoli": "broccoli",
+      "eggplant": "eggplant",
+      "lettuce": "lettuce",
+      "pumpkin": "pumpkin"
+    },
+    "animal": {
+      "ant": "ant",
+      "ladybug": "ladybug",
+      "bee": "bee",
+      "snail": "snail",
+      "hamster": "hamster",
+      "chick": "chick",
+      "hedgehog": "hedgehog",
+      "squirrel": "squirrel",
+      "rabbit": "rabbit",
+      "cat": "kitten",
+      "puppy": "puppy"
+    },
+    "birth": {
+      "title": "Birth details",
+      "heading": "Have you given birth?",
+      "sub": "Let’s record the birth and update your tracking.",
+      "date": "Date of birth",
+      "backToCycle": "Go back to cycle tracking",
+      "none": "Don’t turn anything on for now",
+      "note": "Remember to check in with your doctor in the first weeks after birth.",
+      "cta": "Save and continue",
+      "notYet": "Not yet"
     }
   },
   "expert": {
@@ -1798,7 +2059,8 @@
     "shareCode": "Share code",
     "allTools": "All pregnancy tools",
     "setDate": "Add your pregnancy date",
-    "setDateSub": "Enter your last period or due date and we'll calculate your week."
+    "setDateSub": "Enter your last period or due date and we'll calculate your week.",
+    "partnerSees": "What will my partner see?"
   },
   "periHome": {
     "appSub": "Perimenopause tracking",
@@ -1831,7 +2093,11 @@
     "daysAgo_one": "{{count}} day ago",
     "daysAgo_other": "{{count}} days ago",
     "menopauseNote": "Menopause is confirmed after 12 months without a period. Keep logging irregular periods in the calendar.",
-    "toCalendar": "Go to calendar"
+    "toCalendar": "Go to calendar",
+    "todayTitle": "Today",
+    "sleepTitleShort": "Sleep",
+    "last7": "Last 7 nights",
+    "sleepAvg": "Average sleep quality {{q}}/5 · {{n}} nights with sweats (💦)"
   },
   "labor": {
     "title": "Labor & exercise",
@@ -1845,6 +2111,31 @@
     "breathTitle": "Breathing exercise",
     "breathSub": "To calm down and pace your breathing through contractions",
     "whenTitle": "When to go to hospital?",
-    "whenBody": "Get care without waiting for regular contractions (every 5 minutes, lasting 1 minute, for 1 hour), waters breaking, bleeding or fewer baby movements."
+    "whenBody": "Get care without waiting for regular contractions (every 5 minutes, lasting 1 minute, for 1 hour), waters breaking, bleeding or fewer baby movements.",
+    "kegelTitle": "Pelvic Floor (Kegel) Exercise",
+    "kegelSub": "Live guidance and a rhythmic squeeze timer",
+    "kegelReady": "Start whenever you’re ready",
+    "kegelStart": "Start Kegel exercise",
+    "urgentTitle": "Contraction Timer",
+    "urgentSub": "Log your contractions with one tap on big buttons.",
+    "urgentOpen": "Open full-screen timer"
+  },
+  "startPreg": {
+    "title": "Start pregnancy tracking",
+    "sub": "Let’s add a date for accurate estimates.",
+    "by": {
+      "lmp": "Last period",
+      "due": "Due date"
+    },
+    "lmpLabel": "First day of your last period",
+    "dueLabel": "Due date from your doctor",
+    "pick": "Pick a date",
+    "nowWeek": "Week {{w}} now",
+    "left": "Trimester {{tri}} · {{n}} days to go",
+    "invalid": "We can’t calculate a pregnancy week from this date. Please check it.",
+    "pause": "Pause cycle tracking",
+    "pauseSub": "Period predictions are hidden during pregnancy.",
+    "note": "If your ultrasound date differs, enter the due date your doctor gave you under “Due date”.",
+    "cta": "Turn on pregnancy mode"
   }
 }
