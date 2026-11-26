@@ -17,7 +17,9 @@ jobs:
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           VOICE: ${{ inputs.voice }}
-        run: python3 scripts/voice/generate.py
+        run: |
+          python3 scripts/voice/generate.py
+          cp -r apps/mobile/assets/audio /tmp/raw-audio && python3 scripts/voice/soften.py /tmp/raw-audio apps/mobile/assets/audio
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"

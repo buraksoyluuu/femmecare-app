@@ -19,7 +19,8 @@ let modeSet = false;
 
 /**
  * Egzersizler için sesli koç: önceden kaydedilmiş doğal sesli klipleri (OpenAI TTS, scripts/voice) çalar.
- * Diğer sesleri kısar (duck), sessiz modda da çalar. Yeni klip öncekini keser.
+ * Diğer sesleri kısar (duck), sessiz modda da çalar. Sayılar, çalmakta olan bir klibi asla kesmez (atlanır);
+ * yalnızca yeni faz komutu öncekinin yerini alır.
  */
 export function useVoiceCoach() {
   const { i18n } = useTranslation();
@@ -55,6 +56,8 @@ export function useVoiceCoach() {
       const p = players.current[key];
       if (!p) return;
       try {
+        const busy = current.current?.playing ?? false;
+        if (busy && isNumber(key)) return;
         if (current.current && current.current !== p) current.current.pause();
         void p.seekTo(0);
         p.play();
@@ -77,13 +80,15 @@ export function useVoiceCoach() {
   return { say, stop, enabled };
 }
 
+const isNumber = (k: ClipKey) => /^n\d+$/.test(k);
+
 /**
- * Faz başında faz adını, ardından her saniye geri sayımı söyler (ör. "Nefes al", "3", "2", "1").
- * Uzun fazlarda (10 sn üstü) yalnızca son 3 saniye sayılır.
+ * Faz başında faz adını söyler ("Nefes al"), ardından fazın son 3 saniyesini sakin bir geri sayımla verir (3-2-1).
+ * Geri sayım, faz komutu bitsin diye fazın en az 2. saniyesinden sonra başlar; kısa fazlarda yalnızca komut söylenir.
  */
 export function cueFor(phaseKey: ClipKey, left: number, total: number): ClipKey | null {
   if (left === total) return phaseKey;
-  if (left < 1 || left > 10) return null;
-  if (total > 10 && left > 3) return null;
+  if (left < 1 || left > 3) return null;
+  if (total - left < 2) return null;
   return `n${left}` as ClipKey;
 }
