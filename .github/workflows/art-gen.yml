@@ -1,0 +1,32 @@
+name: Meyve illüstrasyonlarını üret
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: Yalnızca bu anahtarlar (virgüllü, boş = eksikler + hepsi)
+        default: ""
+      quality:
+        description: low | medium | high
+        default: medium
+permissions:
+  contents: write
+jobs:
+  gen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pillow
+      - name: Üret
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ONLY: ${{ inputs.only }}
+          QUALITY: ${{ inputs.quality }}
+        run: python3 scripts/art/generate.py
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git add apps/mobile/assets/fruits apps/mobile/src/features/tools/fruitArt.ts
+          git commit -m "chore: meyve illüstrasyonları" || echo "değişiklik yok"
+          git pull --rebase
+          git push
