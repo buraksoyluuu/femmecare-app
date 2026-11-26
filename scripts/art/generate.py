@@ -7,6 +7,8 @@ import base64
 import io
 import json
 import os
+import sys
+import urllib.error
 import urllib.request
 
 from PIL import Image
@@ -21,22 +23,49 @@ quality = os.environ.get('QUALITY') or 'medium'
 os.makedirs(OUT, exist_ok=True)
 
 
-def gen(subject: str) -> bytes:
-    body = json.dumps({
-        'model': 'gpt-image-1', 'prompt': cfg['style'].format(subject=subject), 'size': '1024x1024',
-        'background': 'transparent', 'quality': quality, 'output_format': 'png', 'n': 1,
-    }).encode()
-    req = urllib.request.Request('https://api.openai.com/v1/images/generations', data=body,
+MODELS = [m for m in (os.environ.get('MODEL') or 'gpt-image-1,gpt-image-1-mini,dall-e-3').split(',') if m]
+
+
+def call(model: str, subject: str) -> bytes:
+    payload = {'model': model, 'prompt': cfg['style'].format(subject=subject), 'size': '1024x1024', 'n': 1}
+    if model.startswith('gpt-image'):
+        payload.update({'background': 'transparent', 'quality': quality, 'output_format': 'png'})
+    else:
+        payload['prompt'] = payload['prompt'].replace('isolated on a fully transparent background', 'isolated on a plain pure white background')
+        payload.update({'response_format': 'b64_json', 'quality': 'standard'})
+    req = urllib.request.Request('https://api.openai.com/v1/images/generations', data=json.dumps(payload).encode(),
                                  headers={'Authorization': f'Bearer {key}', 'Content-Type': 'application/json'})
     with urllib.request.urlopen(req, timeout=300) as r:
         return base64.b64decode(json.load(r)['data'][0]['b64_json'])
+
+
+def white_to_alpha(img: Image.Image) -> Image.Image:
+    # dall-e-3 şeffaf arka plan vermez: kenardan erişilen beyazı şeffaf yap.
+    from PIL import ImageDraw
+    img = img.convert('RGBA')
+    for xy in ((0, 0), (img.width - 1, 0), (0, img.height - 1), (img.width - 1, img.height - 1)):
+        ImageDraw.floodfill(img, xy, (255, 255, 255, 0), thresh=40)
+    return img
+
+
+def gen(subject: str) -> Image.Image:
+    last = None
+    for m in MODELS:
+        try:
+            data = call(m, subject)
+            img = Image.open(io.BytesIO(data)).convert('RGBA')
+            return img if m.startswith('gpt-image') else white_to_alpha(img)
+        except urllib.error.HTTPError as e:
+            last = f'{m}: {e.code} {e.read().decode(errors="ignore")[:300]}'
+            print(last, file=sys.stderr)
+    raise SystemExit(last)
 
 
 for k, subject in cfg['items'].items():
     dst = os.path.join(OUT, f'{k}.png')
     if only and k not in only:
         continue
-    img = Image.open(io.BytesIO(gen(subject))).convert('RGBA')
+    img = gen(subject)
     bbox = img.getbbox()
     if bbox:
         img = img.crop(bbox)
