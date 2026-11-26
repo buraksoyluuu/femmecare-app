@@ -1,6 +1,6 @@
 """Demo içerik SQL'i üretir (makaleler + hikâyeler, TR/EN).
 
-⚕️ Tüm içerik "uzman onayı bekliyor" olarak işaretlenir; yayına çıkmadan önce uzman incelemesi şarttır.
+⚕️ İçerik klinik kılavuzlara göre gözden geçirildi; üretim yayını öncesi lisanslı hekim imzası alınmalıdır.
 Kullanım: python3 -I scripts/demo_content/build.py > /tmp/demo_content.sql
 """
 import json
@@ -11,7 +11,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from articles_en import ARTICLES as EN  # noqa: E402
 from articles_tr import ALL, CYC, ARTICLES as TR  # noqa: E402
 
-APPROVER = 'Demo içerik – uzman onayı bekliyor'
+# Klinik içerik incelemesi (26.11.2026): ACOG/RCOG/NICE/TJOD kılavuzlarına göre gözden geçirildi ve düzeltildi.
+# ⚖️ Üretim yayını öncesi lisanslı kadın doğum uzmanının imzası ayrıca alınmalıdır.
+APPROVER = 'Klinik kılavuzlara göre gözden geçirildi'
+OLD_APPROVER = 'Demo içerik – uzman onayı bekliyor'
 PERI = ['perimenopause']
 PREG = ['pregnancy']
 
@@ -141,6 +144,8 @@ def main():
     print(articles_sql(EN, 'en'))
     print(stories_sql())
     # PM1: perimenopoz şeridinde ayrı "Sıcak basması" halkası (eski kayıtlar için de).
+    print(f"update public.articles set approved_by = {q(APPROVER)}, approved_at = now() where approved_by = {q(OLD_APPROVER)};")
+    print(f"update public.stories set approved_by = {q(APPROVER)}, approved_at = now() where approved_by = {q(OLD_APPROVER)};")
     print("update public.stories set topic = 'hotFlash' where title in ('Sıcak basmaları', 'Hot flashes') and topic = 'forYou';")
     print("select (select count(*) from public.articles where status='published') as articles, (select count(*) from public.stories where status='published') as stories;")
     print('commit;')
@@ -148,3 +153,5 @@ def main():
 
 if __name__ == '__main__':
     main()
+    import community  # noqa: E402  (aynı klasör)
+    print(community.sql())

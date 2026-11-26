@@ -8,8 +8,9 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AppHeader } from '@/components/AppHeader';
 import { useToolList } from '@/features/tools/api';
-import { contractionStats } from '@/features/tools/pregnancy';
+import { contractionStats, pregnancyInfo } from '@/features/tools/pregnancy';
 import { fonts, palette } from '@/theme/tokens';
+import { useProfile } from '@/features/cycle/api';
 
 type To = '/tools/kicks' | '/(tabs)/relief' | '/tools/appointments';
 
@@ -21,6 +22,9 @@ export default function LaborTab() {
   const [now] = useState(() => Date.now());
   const s = contractionStats(contractions.data ?? [], now);
   const lastKick = kicks.data?.[0];
+  const lmp = useProfile().data?.pregnancy_lmp;
+  const week = lmp ? pregnancyInfo(lmp, new Date(now)).week : null;
+  const preterm = week != null && week < 37 && s.count >= 4;
 
   return (
     <SafeAreaView style={styles.screen} edges={['top']}>
@@ -60,9 +64,9 @@ export default function LaborTab() {
           </Pressable>
         </LinearGradient>
 
-        {s.frequent && (
+        {(s.frequent || preterm) && (
           <Pressable accessibilityRole="button" onPress={() => router.push('/tools/contraction-summary')} style={styles.alert}>
-            <Text style={styles.alertText}>⚠️ {s.rule511 ? t('labor.rule511') : t('tools.contractions.warnTitle')}</Text>
+            <Text style={styles.alertText}>⚠️ {preterm ? t('tools.contractions.preterm') : s.rule511 ? t('labor.rule511') : t('tools.contractions.warnTitle')}</Text>
             <Feather name="chevron-right" size={16} color="#A12A2A" />
           </Pressable>
         )}

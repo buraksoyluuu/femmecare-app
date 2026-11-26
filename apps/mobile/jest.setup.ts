@@ -12,3 +12,6 @@ jest.mock('expo-audio', () => ({
   createAudioPlayer: () => ({ play: jest.fn(), pause: jest.fn(), seekTo: jest.fn(() => Promise.resolve()), remove: jest.fn() }),
   setAudioModeAsync: jest.fn(() => Promise.resolve()),
 }));
+
+// expo-widgets / @expo/ui yerel modülleri testte yok.
+jest.mock('expo-widgets', () => ({ createWidget: () => ({ getTimeline: () => Promise.resolve([]), updateSnapshot: jest.fn() }), addUserInteractionListener: () => ({ remove: jest.fn() }) }));

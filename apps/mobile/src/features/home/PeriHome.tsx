@@ -1,7 +1,8 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { LinearGradient } from 'expo-linear-gradient';
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
+import { AppState } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
@@ -11,6 +12,8 @@ import { periToday, splitTags } from '@/features/tools/peri';
 import { HotFlashDetailSheet, MorningCheck } from '@/features/tools/PeriQuick';
 import { daysBetween, parseISODate, toISODate } from '@/features/onboarding/model';
 import { fonts, palette } from '@/theme/tokens';
+import { usePeriReminders } from '@/features/tools/periReminders';
+import { syncHotFlashWidget } from '@/widgets/sync';
 
 const WEEKDAYS = { tr: ['Pz', 'Pt', 'Sa', 'Ça', 'Pe', 'Cu', 'Ct'], en: ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'] };
 
@@ -23,7 +26,9 @@ export function PeriHome({ lastPeriodStart }: { lastPeriodStart: string | null }
   const events = useToolList('peri_events', { limit: 500 });
   const { insert } = useToolMutations('peri_events');
   const [detail, setDetail] = useState<{ id: string; at: string } | null>(null);
-  const [morning, setMorning] = useState(false);
+  const params = useLocalSearchParams<{ morning?: string }>();
+  const [morningState, setMorning] = useState(false);
+  const morning = morningState || params.morning === '1'; // PM4 bildiriminden açılır
   const today = new Date();
   const todayIso = toISODate(today);
   const s = periToday(events.data ?? [], today);
@@ -37,6 +42,22 @@ export function PeriHome({ lastPeriodStart }: { lastPeriodStart: string | null }
   useEffect(() => {
     void AsyncStorage.getItem('fc.peri.morning').then((d) => setMorning(d !== todayIso && new Date().getHours() < 14));
   }, [todayIso]);
+
+  // PM6 widget: bekleyen "+1"leri kaydet, sayıyı güncelle (uygulama açılınca ve öne gelince).
+  const iconOnly = usePeriReminders((x) => x.widgetIconOnly);
+  const todayCount = s.todayCount;
+  useEffect(() => {
+    if (!events.data) return;
+    const run = () => {
+      void syncHotFlashWidget({ todayCount, insert: insert.mutateAsync, iconOnly, labelHot: t('periHome.widgetHot'), labelToday: t('periHome.widgetToday') });
+    };
+    run();
+    const sub = AppState.addEventListener('change', (st) => {
+      if (st === 'active') run();
+    });
+    return () => sub.remove();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [events.data, iconOnly, todayCount]);
 
   const plusOne = async () => {
     const at = new Date().toISOString();
@@ -107,6 +128,7 @@ export function PeriHome({ lastPeriodStart }: { lastPeriodStart: string | null }
         <MorningCheck
           onDone={() => {
             setMorning(false);
+            if (params.morning) router.setParams({ morning: '' });
             void AsyncStorage.setItem('fc.peri.morning', todayIso);
           }}
         />
@@ -176,6 +198,10 @@ export function PeriHome({ lastPeriodStart }: { lastPeriodStart: string | null }
         <Text style={styles.sleepSub}>{avgQ != null ? t('periHome.sleepAvg', { q: avgQ, n: sweaty }) : t('periHome.sleepSub', { n: sweaty })}</Text>
       </Pressable>
 
+      <Pressable accessibilityRole="link" onPress={() => router.push('/tools/peri-reminders')} style={styles.remLink}>
+        <Text style={styles.link}>⏰ {t('tools.peri.rem.link')} ›</Text>
+      </Pressable>
+
       {/* Son regl */}
       <Pressable accessibilityRole="button" onPress={() => router.push('/(tabs)/calendar')} style={styles.card}>
         <View style={styles.rowBetween}>
@@ -186,6 +212,7 @@ export function PeriHome({ lastPeriodStart }: { lastPeriodStart: string | null }
           <View style={[styles.progressFill, { width: `${Math.min(100, Math.max(3, ((sinceLast ?? 0) / 365) * 100))}%` }]} />
         </View>
         <Text style={styles.muted}>{t('periHome.menopauseNote')}</Text>
+        {sinceLast != null && sinceLast >= 365 && <Text style={styles.redFlag}>⚠️ {t('periHome.postMenoBleed')}</Text>}
       </Pressable>
 
       <HotFlashDetailSheet eventId={detail?.id ?? null} at={detail?.at ?? null} onClose={() => setDetail(null)} />
@@ -247,6 +274,8 @@ const styles = StyleSheet.create({
   sleepBarEmpty: { backgroundColor: '#EEF0F4' },
   nightDay: { fontFamily: fonts.semibold, fontSize: 9.5, color: '#8B91A6' },
   sleepSub: { fontFamily: fonts.medium, fontSize: 10.5, color: palette.ink700 },
+  remLink: { alignSelf: 'center', paddingVertical: 4 },
+  redFlag: { fontFamily: fonts.bold, fontSize: 10.5, lineHeight: 15, color: '#B4233F' },
   progress: { height: 8, borderRadius: 4, backgroundColor: '#EEF0F4', overflow: 'hidden' },
   progressFill: { height: 8, borderRadius: 4, backgroundColor: '#F2A24E' },
 });

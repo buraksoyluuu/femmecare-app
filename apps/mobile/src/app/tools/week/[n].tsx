@@ -16,6 +16,7 @@ import { fmtCm, fmtWeight, headHeel, pregnancyInfo, WEEKS } from '@/features/too
 import { usePregPrefs } from '@/features/tools/pregPrefs';
 import { animalFor, clampWeek, type CompareTheme, MAX_WEEK, MIN_WEEK, stageFor, TODO_COUNT, trimesterOf, vegFor } from '@/features/tools/weeks';
 import { fonts, palette } from '@/theme/tokens';
+import { FruitArt } from '@/features/tools/FruitArt';
 
 const THEMES: { id: CompareTheme; emoji: string }[] = [
   { id: 'fruit', emoji: '🍓' },
@@ -77,7 +78,7 @@ export default function WeekDetail() {
       <ScrollView contentContainerStyle={styles.body}>
         <View style={styles.head}>
           <View style={styles.circle}>
-            <Text style={styles.emoji} accessibilityLabel={item.name}>{item.emoji}</Text>
+            <FruitArt fruit={theme === 'fruit' ? card.fruit : undefined} emoji={item.emoji} size={52} label={item.name} />
           </View>
           <View style={styles.flex}>
             <Text style={styles.kicker}>{t('tools.week.kicker', { w: week })} · {t('tools.week.trimester', { n: trimesterOf(week) })}</Text>
@@ -161,7 +162,7 @@ export default function WeekDetail() {
                 <LinearGradient colors={['#8B5CF6', '#5B21B6']} start={{ x: 0.5, y: 0 }} end={{ x: 0.5, y: 1 }} style={styles.story}>
                   <Text style={styles.storyKicker}>{t('tools.week.kicker', { w: week })}</Text>
                   <View style={styles.storyCircle}>
-                    <Text style={styles.storyEmoji}>{item.emoji}</Text>
+                    <FruitArt fruit={theme === 'fruit' ? card.fruit : undefined} emoji={item.emoji} size={110} />
                   </View>
                   <Text style={styles.storyTitle}>{cap(t('tools.week.storyTitle', { fruit: item.name }))} 💜</Text>
                   {!hideNumbers && (

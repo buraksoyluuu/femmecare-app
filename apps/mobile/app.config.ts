@@ -45,6 +45,23 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     'expo-notifications',
     '@react-native-community/datetimepicker',
     [
+      'expo-widgets',
+      {
+        widgets: [
+          {
+            name: 'HotFlashWidget',
+            displayName: 'Sıcak basması +1',
+            description: 'Uygulamayı açmadan sıcak basması kaydet.',
+            ios: {
+              supportedFamilies: ['accessoryCircular', 'accessoryRectangular', 'systemSmall'],
+              initialLayout: './src/widgets/HotFlashWidget.tsx',
+            },
+            android: null,
+          },
+        ],
+      },
+    ],
+    [
       'expo-media-library',
       {
         photosPermission: 'Bebeğinin haftalık kartını galerine kaydedebilmek için.',

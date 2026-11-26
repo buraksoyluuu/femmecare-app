@@ -29,6 +29,7 @@ export function useEndPregnancy() {
     }
     await update.mutateAsync({ mode: 'cycle', ...(notifOff ? { notif_enabled: false } : {}) });
     void qc.invalidateQueries({ queryKey: ['tool'] });
+    void qc.invalidateQueries({ queryKey: ['local', 'birth'] });
     router.dismissAll();
     router.replace('/(tabs)/today');
   };

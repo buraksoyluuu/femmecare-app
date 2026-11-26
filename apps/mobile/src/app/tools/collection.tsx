@@ -10,6 +10,7 @@ import { useProfile } from '@/features/cycle/api';
 import { pregnancyInfo } from '@/features/tools/pregnancy';
 import { collection } from '@/features/tools/weeks';
 import { fonts, palette } from '@/theme/tokens';
+import { FruitArt } from '@/features/tools/FruitArt';
 
 /** FR3 meyve koleksiyonu: geçilen haftalar açık, sıradaki geri sayımla, sonrakiler "?". */
 export default function Collection() {
@@ -40,7 +41,7 @@ export default function Collection() {
                 style={styles.cell}
               >
                 <View style={[styles.circle, i.state === 'open' && styles.circleOpen, current && styles.circleNow, i.state === 'next' && styles.circleNext]}>
-                  <Text style={[styles.emoji, i.state === 'next' && { opacity: 0.35 }]}>{i.state === 'locked' ? '?' : i.emoji}</Text>
+                  {i.state === 'locked' ? <Text style={styles.emoji}>?</Text> : <FruitArt fruit={i.fruit} emoji={i.emoji} size={34} dim={i.state === 'next'} />}
                 </View>
                 <Text style={[styles.week, (current || i.state === 'next') && styles.weekNow]}>
                   {i.state === 'next' ? t('tools.collection.inDays', { n: i.daysLeft }) : t('tools.collection.week', { w: i.week })}
@@ -54,6 +55,7 @@ export default function Collection() {
             {t('tools.collection.next', { w: next.week, fruit: `${next.emoji} ${t(`tools.fruit.${next.fruit}`)}`, n: next.daysLeft })}
           </Text>
         )}
+        <Pressable accessibilityRole="button" onPress={() => router.push('/tools/poster')}>
         <LinearGradient colors={['#FBE4EC', '#ECE3FB']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={styles.poster}>
           <Text style={{ fontSize: 26 }}>🖼️</Text>
           <View style={{ flex: 1 }}>
@@ -61,6 +63,7 @@ export default function Collection() {
             <Text style={styles.posterSub}>{t('tools.collection.posterSub')}</Text>
           </View>
         </LinearGradient>
+        </Pressable>
       </ScrollView>
     </SafeAreaView>
   );

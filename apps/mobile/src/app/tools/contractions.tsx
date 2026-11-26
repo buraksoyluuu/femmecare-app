@@ -6,8 +6,9 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useToolList, useToolMutations } from '@/features/tools/api';
-import { contractionStats } from '@/features/tools/pregnancy';
+import { contractionStats, pregnancyInfo } from '@/features/tools/pregnancy';
 import { fonts } from '@/theme/tokens';
+import { useProfile } from '@/features/cycle/api';
 
 const mmss = (s: number) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 const REST_SHOW_SEC = 120;
@@ -29,6 +30,9 @@ export default function Contractions() {
     return () => clearInterval(id);
   }, []);
   const stats = contractionStats(list.data ?? [], now);
+  const lmp = useProfile().data?.pregnancy_lmp;
+  const week = lmp ? pregnancyInfo(lmp, new Date(now)).week : null;
+  const preterm = week != null && week < 37 && stats.count >= 4;
 
   const sinceEnd = last && !active ? (now - new Date(last.ended_at!).getTime()) / 1000 : null;
   const phase: 'idle' | 'running' | 'ended' = active ? 'running' : sinceEnd != null && sinceEnd < REST_SHOW_SEC ? 'ended' : 'idle';
@@ -76,9 +80,9 @@ export default function Contractions() {
           </Text>
         </Pressable>
 
-        {stats.frequent && (
+        {(stats.frequent || preterm) && (
           <Pressable accessibilityRole="button" onPress={() => router.push('/tools/contraction-summary')} style={styles.warn}>
-            <Text style={styles.warnText}>⚠️ {t('tools.contractions.warnShort')}</Text>
+            <Text style={styles.warnText}>⚠️ {preterm ? t('tools.contractions.preterm') : t('tools.contractions.warnShort')}</Text>
             <Feather name="chevron-right" size={16} color="#F5C451" />
           </Pressable>
         )}

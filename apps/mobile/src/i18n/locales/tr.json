@@ -631,8 +631,8 @@
           "Tansiyonunu ölçtür, hekimine hemen ulaş"
         ],
         "preg.lessMovement": [
-          "Hareketler her zamankinden belirgin azsa sol yanına uzanıp say",
-          "2 saatte 10 hareket hissetmiyorsan beklemeden başvur"
+          "Bebeğinin hareketleri her zamankinden az ya da farklıysa bu önemli bir işarettir",
+          "Beklemeden doğum yapacağın kurumu ara; ertesi güne bırakma, kendi kendine sayarak bekleme"
         ]
       },
       "emergency": "Bayılma hissi ya da çok hızlı kanama varsa beklemeden 112’yi ara.",
@@ -754,12 +754,28 @@
     "actions": {
       "started": "🩸 Başladı, işaretle",
       "notYet": "Henüz başlamadı"
+    },
+    "periMorning": {
+      "title": "Günaydın 🌤️ Gece nasıl geçti?",
+      "body": "Üç dokunuşla uykunu kaydet: terleme, uyanma ve uyku kalitesi."
+    },
+    "periEvening": {
+      "title": "Bugünü kaydedelim mi?",
+      "body": "Sıcak basmaları ve belirtilerini kaydetmek bir dakika sürer."
+    },
+    "water": {
+      "title": "Bir bardak su 💧",
+      "body": "Düzenli su içmek sıcak basmalarında rahatlatabilir."
+    },
+    "periWeekly": {
+      "title": "Haftalık özetin hazır 📊",
+      "body": "Sıcak basmaların ve tetikleyicilerin bu hafta nasıl değişti, birlikte bakalım."
     }
   },
   "content": {
     "readMore": "Devamını oku",
     "minutes": "{{n}} dk okuma",
-    "approvedBy": "Uzman onayı: {{name}}",
+    "approvedBy": "İnceleme: {{name}}",
     "disclaimer": "Bu içerik bilgilendirme amaçlıdır; tıbbi tanı veya tedavi yerine geçmez. Şikâyetlerin için doktoruna danış.",
     "notFound": "İçerik bulunamadı.",
     "close": "Kapat",
@@ -1373,9 +1389,9 @@
       "stop": "Bitir",
       "tap": "Hareket",
       "count": "{{n}} hareket",
-      "info": "Bebeğinin en aktif olduğu bir saatte, rahat bir pozisyonda hareketleri say. Yaygın rehber: 2 saat içinde 10 hareket. ⚕️",
+      "info": "Bebeğinin her günkü hareket düzenini tanı. Sayaç hareketleri not etmene yardım eder; önemli olan sabit bir sayı değil, bebeğinin olağan düzenidir. ⚕️",
       "goal": "10 harekete {{time}} içinde ulaştın.",
-      "lowWarn": "2 saatte 10 hareketin altında kaldı. Hareketlerde azalma fark edersen hekimine hemen başvur."
+      "lowWarn": "Hareketler her zamankinden az ya da farklıysa beklemeden doğum yapacağın kurumu ara; ertesi güne bırakma."
     },
     "contractions": {
       "title": "Kasılma zamanlayıcı",
@@ -1385,7 +1401,7 @@
       "lastHour": "Son 1 saat",
       "avgDuration": "Ort. süre",
       "avgInterval": "Ort. aralık",
-      "rule511": "Kasılmaların 5 dakikada bir, 1 dakika sürüyor ve 1 saattir devam ediyor. Hekiminin önerisine göre hastaneye gitme zamanı olabilir.",
+      "rule511": "Kasılmaların 5 dakikada bir geliyor, yaklaşık 1 dakika sürüyor ve 1 saattir devam ediyor. Doğum yapacağın kurumu ara; daha önce doğum yaptıysan daha erken gitmen önerilebilir.",
       "note": "Suyun gelmesi, kanama ya da bebek hareketlerinde azalma varsa süreye bakmadan hastaneye başvur.",
       "fullTitle": "Doğum Sancı & Kasılma Sayacı",
       "fullSub": "Sancı başladığında büyük butona dokunun",
@@ -1420,7 +1436,8 @@
       "reset": "Kaydı Sıfırla",
       "resetTitle": "Tüm sancı kayıtları silinsin mi?",
       "resetBody": "Bu işlem geri alınamaz.",
-      "reportHead": "Sancı özeti (son 1 saat): {{n}} kasılma"
+      "reportHead": "Sancı özeti (son 1 saat): {{n}} kasılma",
+      "preterm": "37. haftadan önce düzenli kasılmalar erken doğum belirtisi olabilir. Süreye bakmadan hemen doğum yapacağın kurumu ara."
     },
     "appointments": {
       "title": "Randevularım",
@@ -1527,7 +1544,26 @@
         "peak": "🌬️ En yoğun zamanın {{part}}: o saatlerde katmanlı giyin, yanında yelpaze ya da su bulundur.",
         "stress": "🧘 Stresli anlarda 2 dakikalık serinleme nefesini kullan."
       },
-      "toReport": "Doktor raporuna ekle"
+      "toReport": "Doktor raporuna ekle",
+      "rem": {
+        "title": "Günlük araçlar",
+        "morning": "Sabah uyku kontrolü",
+        "morningSub": "Her gün 08:00",
+        "evening": "Akşam belirti hatırlatıcısı",
+        "eveningSub": "Her gün 21:00",
+        "water": "Su hatırlatıcısı",
+        "waterSub": "2 saatte bir, 10:00–20:00",
+        "weekly": "Haftalık özet",
+        "weeklySub": "Pazar 19:00",
+        "note": "Hatırlatıcılar telefonunda yerel bildirim olarak çalışır; hesabın olmasa da gelir. Bildirim izni kapalıysa Ayarlar’dan açabilirsin.",
+        "link": "Hatırlatıcılar & widget",
+        "widgetTitle": "Kilit ekranı widget’ı",
+        "widgetAndroid": "Android: yakında",
+        "widgetSub": "Telefonu açmadan tek dokunuşla sıcak basması kaydet.",
+        "iconOnly": "Widget’ta yalnızca 🔥 göster",
+        "iconOnlySub": "Kilit ekranında “sıcak basması” yazısı görünmez.",
+        "widgetHow": "Eklemek için: kilit ekranına uzun bas → Özelleştir → Widget ekle → FemmeCare. Kayıtlar uygulamayı açtığında listene işlenir."
+      }
     },
     "poster": {
       "title": "Gebelik posterim",
@@ -1673,14 +1709,14 @@
           "2": "Kegel egzersizi: günde 10 tekrar"
         },
         "s7": {
-          "0": "Bebek hareketlerini günlük say",
-          "1": "Doğum hazırlık kursuna kaydol",
+          "0": "Bebeğinin hareket düzenini tanı",
+          "1": "Boğmaca (Tdap) ve grip aşısını hekiminle konuş",
           "2": "Tansiyonunu düzenli ölçtür"
         },
         "s8": {
           "0": "Hastane çantasını hazırlamaya başla",
           "1": "Doğum planını hekiminle konuş",
-          "2": "Bebek odası ve araç koltuğunu hazırla"
+          "2": "Grup B streptokok (GBS) testini hekiminle planla"
         },
         "s9": {
           "0": "Hastane çantasını tamamla",
@@ -1710,7 +1746,7 @@
       "done": "Tamamlandı",
       "locked": "Henüz gelmedi",
       "desc": {
-        "1": "Rahme yerleşme gerçekleşti; nöral tüp ve kalp oluşmaya başlıyor.",
+        "1": "Döllenme ve rahme yerleşme bu ayda olur; ayın sonunda nöral tüp ve kalp oluşmaya başlar.",
         "2": "Kol ve bacak tomurcukları belirdi; hayati organlar şekilleniyor.",
         "3": "Yüz hatları belirginleşiyor; refleksler gelişiyor.",
         "4": "İskelet sertleşiyor; bebek esneyip yutkunabiliyor.",
@@ -1759,7 +1795,7 @@
       "entry": "Gebelik takibini sonlandır",
       "title": "Gebelik takibi",
       "heading": "Takibi sonlandırmak istiyorsun",
-      "sub": "Bunu senin için kolaylaştıralım. Hangisi durumunu en iyi anlatıyor?",
+      "sub": "Bunu senin için kolaylaştıralım. Hangisi durumunu en iyi anlatıyor? Açıklama yapmak zorunda değilsin.",
       "birth": "Doğum yaptım",
       "birthSub": "Doğum bilgisini kaydedelim",
       "ended": "Gebelik sona erdi",
@@ -1778,7 +1814,7 @@
       "keep": "Sakla (yalnızca bende)",
       "delete": "Gebelik verilerimi sil",
       "supportTitle": "Destek almak istersen",
-      "supportBody": "Doktorunla ya da bir uzmanla konuşabilirsin.",
+      "supportBody": "Doktorunla ya da bir ruh sağlığı uzmanıyla konuşabilirsin. Kendini çok kötü hissedersen yalnız kalma; 112’yi arayabilirsin.",
       "supportLink": "Destek kaynakları",
       "error": "Kaydedilemedi, tekrar dene."
     },
@@ -1823,6 +1859,15 @@
       "note": "Doğum sonrası ilk haftalarda doktoruna danışmayı unutma.",
       "cta": "Kaydet ve Devam Et",
       "notYet": "Henüz değil"
+    },
+    "journeyPoster": {
+      "title": "40 haftalık yolculuk posteri",
+      "kicker": "40 HAFTALIK YOLCULUĞUMUZ",
+      "named": "{{name}} geldi! 💜",
+      "unnamed": "Bebeğimiz geldi! 💜",
+      "born": "{{date}}",
+      "locked": "Poster, doğum bilgisini kaydettiğinde açılır. Gebelik takibini sonlandırırken “Doğum yaptım”ı seçebilirsin.",
+      "note": "Baskıya uygun yüksek çözünürlüklü görsel olarak kaydedilir (A4)."
     }
   },
   "expert": {
@@ -2098,12 +2143,15 @@
     "lastPeriod": "Son regl",
     "daysAgo_one": "{{count}} gün önce",
     "daysAgo_other": "{{count}} gün önce",
-    "menopauseNote": "12 ay boyunca hiç regl olmazsa menopoza girmiş sayılırsın. Düzensiz regllerini takvimden kaydetmeye devam et.",
+    "menopauseNote": "12 ay boyunca hiç regl olmazsa menopoza girmiş sayılırsın. Çok yoğun, sık ya da ilişki sonrası kanamalar perimenopozda da hekime gösterilmeli.",
     "toCalendar": "Takvime git",
     "todayTitle": "Bugün",
     "sleepTitleShort": "Uyku",
     "last7": "Son 7 gece",
-    "sleepAvg": "Ortalama uyku kalitesi {{q}}/5 · {{n}} gece terlemeli gece (💦)"
+    "sleepAvg": "Ortalama uyku kalitesi {{q}}/5 · {{n}} gece terlemeli gece (💦)",
+    "postMenoBleed": "12 aydır regl olmadın. Bundan sonra olan her kanama (lekelenme dahil) mutlaka hekime gösterilmeli.",
+    "widgetHot": "Sıcak basması",
+    "widgetToday": "bugün"
   },
   "labor": {
     "title": "Sancı & Egzersiz",

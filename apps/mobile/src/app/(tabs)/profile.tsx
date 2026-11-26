@@ -19,6 +19,7 @@ import { isAnonymous, signOut } from '@/lib/auth';
 import { useAuth } from '@/providers/AuthProvider';
 import { fonts, palette, radius } from '@/theme/tokens';
 import type { NotifSlot } from '@/types/database';
+import { useBirthRecord } from '@/features/tools/birth';
 
 const MODES: { mode: Mode; emoji: string }[] = [
   { mode: 'cycle', emoji: '🌸' },
@@ -34,6 +35,7 @@ async function manage() {
 }
 
 export default function ProfileScreen() {
+  const birth = useBirthRecord();
   const { t, i18n } = useTranslation();
   const { session } = useAuth();
   const profile = useProfile();
@@ -122,6 +124,7 @@ export default function ProfileScreen() {
           <Row label={`🙂 ${t('avatar.title')}`} onPress={() => router.push('/avatar')} />
           <Row label={`💞 ${t('partner.title')}`} onPress={() => router.push('/partner')} />
           <Row label={`🏅 ${t('rewards.title')}`} onPress={() => router.push('/rewards')} />
+          {birth.data && <Row label={`🖼️ ${t('tools.journeyPoster.title')}`} onPress={() => router.push('/tools/poster')} />}
           <Row label={`📊 ${t('report.title')}`} onPress={() => router.push('/report')} />
           <Row label={`👩‍⚕️ ${t('expert.title')}`} onPress={() => router.push('/expert')} />
           <Row label={`🛡️ ${t('community.status')}`} onPress={() => router.push('/community/status')} />

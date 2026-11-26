@@ -8,6 +8,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { fmtCm, fmtWeight, pregnancyInfo, WEEKS } from '@/features/tools/pregnancy';
 import { clampWeek } from '@/features/tools/weeks';
 import { fonts, palette } from '@/theme/tokens';
+import { FruitArt } from '@/features/tools/FruitArt';
 
 const openWeek = (w: number, share?: boolean) =>
   router.push({ pathname: '/tools/week/[n]', params: share ? { n: String(w), share: '1' } : { n: String(w) } });
@@ -53,7 +54,7 @@ export function PregnancyHome({ lmp }: { lmp: string | null }) {
             </View>
           </View>
           <View style={styles.fruit}>
-            <Text style={styles.fruitEmoji} accessibilityLabel={fruit}>{info.card.emoji}</Text>
+            <FruitArt fruit={info.card.fruit} emoji={info.card.emoji} size={84} label={fruit} />
           </View>
         </Pressable>
         <View style={styles.weeks}>

@@ -6,8 +6,9 @@ import { Alert, Pressable, ScrollView, Share, StyleSheet, Text, View } from 'rea
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useToolList, useToolMutations } from '@/features/tools/api';
-import { contractionStats } from '@/features/tools/pregnancy';
+import { contractionStats, pregnancyInfo } from '@/features/tools/pregnancy';
 import { fonts } from '@/theme/tokens';
+import { useProfile } from '@/features/cycle/api';
 
 /** E7 Sancı özeti & uyarı. ⚕️ Bilgi tıbbi tavsiye değildir; kanama/su gelmesinde doğrudan hastane. */
 export default function ContractionSummary() {
@@ -16,6 +17,10 @@ export default function ContractionSummary() {
   const { remove } = useToolMutations('contractions');
   const [now] = useState(() => Date.now());
   const s = contractionStats(list.data ?? [], now);
+  const lmp = useProfile().data?.pregnancy_lmp;
+  const week = lmp ? pregnancyInfo(lmp, new Date(now)).week : null;
+  // ⚕️ 37. haftadan önce düzenli kasılma → erken doğum uyarısı (süre kuralı beklenmez)
+  const preterm = week != null && week < 37 && s.count >= 4;
   const done = (list.data ?? []).filter((c) => c.ended_at);
   const rows = done.slice(0, 8).map((c, i) => {
     const dur = (new Date(c.ended_at!).getTime() - new Date(c.started_at).getTime()) / 1000;
@@ -63,7 +68,7 @@ export default function ContractionSummary() {
           <Stat value={avgInt} label={t('tools.contractions.avgInterval')} />
         </View>
 
-        {s.frequent && (
+        {(s.frequent || preterm) && (
           <View style={styles.warn}>
             <View style={styles.warnRow}>
               <View style={styles.bang}>
@@ -71,7 +76,7 @@ export default function ContractionSummary() {
               </View>
               <View style={{ flex: 1, gap: 4 }}>
                 <Text style={styles.warnTitle}>{t('tools.contractions.warnTitle')}</Text>
-                <Text style={styles.warnBody}>{s.rule511 ? t('tools.contractions.rule511') : t('tools.contractions.warnBody')}</Text>
+                <Text style={styles.warnBody}>{preterm ? t('tools.contractions.preterm') : s.rule511 ? t('tools.contractions.rule511') : t('tools.contractions.warnBody')}</Text>
               </View>
             </View>
             <Text style={styles.warnNote}>{t('tools.contractions.notAdvice')}</Text>

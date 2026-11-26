@@ -123,3 +123,32 @@ describe('bildirim planı', () => {
     }
   });
 });
+
+describe('PM6 perimenopoz araç hatırlatıcıları', () => {
+  const { periToolPlan, planNotifications: plan } = jest.requireActual('@/features/notifications/plan') as typeof import('@/features/notifications/plan');
+  const now = new Date(2026, 10, 26, 7, 0); // perşembe 07:00
+  const input = (r: Partial<{ morning: boolean; evening: boolean; water: boolean; weekly: boolean }>) => ({
+    enabled: true, mode: 'perimenopause' as const, slot: 'morning' as const, leadDays: 2, periods: [], settings: { cycleLength: 28, periodLength: 5, regularity: 'unsure' as const },
+    pregnancyLmp: null, now, periReminders: { morning: false, evening: false, water: false, weekly: false, ...r },
+  });
+  it('sabah 08:00 ve akşam 21:00, 10 gün', () => {
+    const p = periToolPlan(input({ morning: true, evening: true }));
+    expect(p.filter((n) => n.key === 'periMorning')).toHaveLength(10);
+    expect(p.find((n) => n.key === 'periMorning')!.at.getHours()).toBe(8);
+    expect(p.find((n) => n.key === 'periEvening')!.at.getHours()).toBe(21);
+    expect(p.find((n) => n.key === 'periMorning')!.deeplink).toBe('/(tabs)/today?morning=1');
+  });
+  it('su: 2 saatte bir 10–20, iki gün; haftalık pazar 19:00', () => {
+    const p = periToolPlan(input({ water: true, weekly: true }));
+    expect(p.filter((n) => n.key === 'water')).toHaveLength(12);
+    const w = p.filter((n) => n.key === 'periWeekly');
+    expect(w).toHaveLength(4);
+    expect(w[0].at.getDay()).toBe(0);
+    expect(w[0].at.getHours()).toBe(19);
+  });
+  it('hatırlatıcı tercihi varken eski günlük check-in planlanmaz ve günlük sınıra takılmaz', () => {
+    const all = plan(input({ morning: true, evening: true, water: true }));
+    expect(all.some((n) => n.key === 'periCheckin')).toBe(false);
+    expect(all.filter((n) => n.key === 'water').length).toBe(12);
+  });
+});

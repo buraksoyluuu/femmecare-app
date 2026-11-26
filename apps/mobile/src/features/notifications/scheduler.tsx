@@ -12,6 +12,7 @@ import type { Mode } from '@/features/onboarding/model';
 import { useAuth } from '@/providers/AuthProvider';
 
 import { planNotifications } from './plan';
+import { usePeriReminders } from '@/features/tools/periReminders';
 
 const CATEGORY = 'femmecare-discreet';
 const PERIOD_CATEGORY = 'femmecare-period-start';
@@ -55,7 +56,8 @@ function Sync() {
   }, []);
 
   const loggedToday = !!todayLog.data;
-  const signature = JSON.stringify([loggedToday, p?.notif_private, p?.notif_muted, p?.notif_enabled, p?.notif_slot, p?.notif_lead_days, p?.mode, p?.pregnancy_lmp, p?.avg_cycle_length, p?.regularity, periods.data, appts.data?.map((a) => [a.id, a.starts_at, a.title, a.remind_min]), t('notif.lockPlaceholder')]);
+  const periRem = usePeriReminders();
+  const signature = JSON.stringify([periRem.morning, periRem.evening, periRem.water, periRem.weekly, loggedToday, p?.notif_private, p?.notif_muted, p?.notif_enabled, p?.notif_slot, p?.notif_lead_days, p?.mode, p?.pregnancy_lmp, p?.avg_cycle_length, p?.regularity, periods.data, appts.data?.map((a) => [a.id, a.starts_at, a.title, a.remind_min]), t('notif.lockPlaceholder')]);
 
   useEffect(() => {
     if (!p || !periods.data) return;
@@ -74,6 +76,7 @@ function Sync() {
         muted: p.notif_muted ?? [],
         private: p.notif_private ?? false,
         loggedToday,
+        periReminders: p.mode === 'perimenopause' ? { morning: periRem.morning, evening: periRem.evening, water: periRem.water, weekly: periRem.weekly } : undefined,
       });
       if (Platform.OS === 'ios') {
         // Kilit ekranında önizleme gizliyse sağlık bilgisi yerine nötr metin görünür.

@@ -631,8 +631,8 @@
           "Have your blood pressure checked and contact your doctor now"
         ],
         "preg.lessMovement": [
-          "If movements are clearly fewer than usual, lie on your left side and count",
-          "If you don’t feel 10 movements in 2 hours, seek care without waiting"
+          "Fewer or different movements than usual is an important sign",
+          "Call your maternity unit now; don’t wait until tomorrow or keep counting on your own"
         ]
       },
       "emergency": "If you feel faint or bleeding is very fast, call 112 right away.",
@@ -754,12 +754,28 @@
     "actions": {
       "started": "🩸 Started, mark it",
       "notYet": "Not yet"
+    },
+    "periMorning": {
+      "title": "Good morning 🌤️ How was your night?",
+      "body": "Log your sleep in three taps: sweats, wake-ups and sleep quality."
+    },
+    "periEvening": {
+      "title": "Shall we log today?",
+      "body": "Logging hot flashes and symptoms takes a minute."
+    },
+    "water": {
+      "title": "A glass of water 💧",
+      "body": "Staying hydrated can ease hot flashes."
+    },
+    "periWeekly": {
+      "title": "Your weekly summary is ready 📊",
+      "body": "See how your hot flashes and triggers changed this week."
     }
   },
   "content": {
     "readMore": "Read more",
     "minutes": "{{n}} min read",
-    "approvedBy": "Reviewed by: {{name}}",
+    "approvedBy": "Review: {{name}}",
     "disclaimer": "This content is for information only and does not replace medical diagnosis or treatment. Talk to your doctor about your symptoms.",
     "notFound": "Content not found.",
     "close": "Close",
@@ -1373,9 +1389,9 @@
       "stop": "Finish",
       "tap": "Movement",
       "count": "{{n}} movements",
-      "info": "At a time your baby is usually active, get comfortable and count movements. A common guide: 10 movements within 2 hours. ⚕️",
+      "info": "Get to know your baby’s usual pattern of movements. The counter helps you note them; what matters is your baby’s normal pattern, not a fixed number. ⚕️",
       "goal": "You reached 10 movements in {{time}}.",
-      "lowWarn": "Fewer than 10 movements in 2 hours. If you notice fewer movements, contact your doctor right away."
+      "lowWarn": "If movements are fewer or different from usual, call your maternity unit now — don’t wait until tomorrow."
     },
     "contractions": {
       "title": "Contraction timer",
@@ -1385,7 +1401,7 @@
       "lastHour": "Last hour",
       "avgDuration": "Avg. duration",
       "avgInterval": "Avg. interval",
-      "rule511": "Your contractions are 5 minutes apart, lasting 1 minute, for 1 hour. Following your doctor's advice, it may be time to go to the hospital.",
+      "rule511": "Your contractions come every 5 minutes, last about 1 minute and have gone on for an hour. Call your maternity unit; if you’ve given birth before, you may be advised to go sooner.",
       "note": "If your waters break, you bleed or your baby moves less, go to the hospital regardless of timing.",
       "fullTitle": "Labour Contraction Timer",
       "fullSub": "Tap the big button when a contraction starts",
@@ -1420,7 +1436,8 @@
       "reset": "Reset records",
       "resetTitle": "Delete all contraction records?",
       "resetBody": "This can’t be undone.",
-      "reportHead": "Contraction summary (last hour): {{n}} contractions"
+      "reportHead": "Contraction summary (last hour): {{n}} contractions",
+      "preterm": "Regular contractions before 37 weeks can be a sign of preterm labour. Call your maternity unit now, whatever the timing."
     },
     "appointments": {
       "title": "My appointments",
@@ -1527,7 +1544,26 @@
         "peak": "🌬️ Your busiest time is {{part}}: dress in layers then and keep a fan or water handy.",
         "stress": "🧘 In stressful moments, use the 2-minute cooling breath."
       },
-      "toReport": "Add to doctor report"
+      "toReport": "Add to doctor report",
+      "rem": {
+        "title": "Daily tools",
+        "morning": "Morning sleep check",
+        "morningSub": "Every day 08:00",
+        "evening": "Evening symptom reminder",
+        "eveningSub": "Every day 21:00",
+        "water": "Water reminder",
+        "waterSub": "Every 2 hours, 10:00–20:00",
+        "weekly": "Weekly summary",
+        "weeklySub": "Sunday 19:00",
+        "note": "Reminders run as local notifications on your phone, even without an account. If notifications are off, enable them in Settings.",
+        "link": "Reminders & widget",
+        "widgetTitle": "Lock Screen widget",
+        "widgetAndroid": "Android: coming soon",
+        "widgetSub": "Log a hot flash with one tap without unlocking your phone.",
+        "iconOnly": "Show only 🔥 on the widget",
+        "iconOnlySub": "The words “hot flash” won’t appear on your Lock Screen.",
+        "widgetHow": "To add: long-press the Lock Screen → Customize → Add widget → FemmeCare. Taps are added to your log when you open the app."
+      }
     },
     "poster": {
       "title": "My pregnancy poster",
@@ -1673,14 +1709,14 @@
           "2": "Kegel exercises: 10 reps a day"
         },
         "s7": {
-          "0": "Count baby's movements daily",
-          "1": "Sign up for a birth class",
+          "0": "Get to know your baby’s movement pattern",
+          "1": "Ask your doctor about whooping cough (Tdap) and flu vaccines",
           "2": "Have your blood pressure checked regularly"
         },
         "s8": {
           "0": "Start packing your hospital bag",
           "1": "Talk through your birth plan with your doctor",
-          "2": "Set up the nursery and car seat"
+          "2": "Plan the group B strep (GBS) test with your doctor"
         },
         "s9": {
           "0": "Finish your hospital bag",
@@ -1710,7 +1746,7 @@
       "done": "Completed",
       "locked": "Not yet",
       "desc": {
-        "1": "Implantation has happened; the neural tube and heart start forming.",
+        "1": "Fertilisation and implantation happen this month; by its end the neural tube and heart start forming.",
         "2": "Arm and leg buds appear; vital organs are taking shape.",
         "3": "Facial features become clearer; reflexes develop.",
         "4": "The skeleton hardens; your baby can yawn and swallow.",
@@ -1759,7 +1795,7 @@
       "entry": "End pregnancy tracking",
       "title": "Pregnancy tracking",
       "heading": "You want to end tracking",
-      "sub": "Let's make this easy for you. Which best describes your situation?",
+      "sub": "Let us make this easier for you. Which best describes your situation? You don’t have to explain.",
       "birth": "I gave birth",
       "birthSub": "Let's save your birth details",
       "ended": "My pregnancy ended",
@@ -1778,7 +1814,7 @@
       "keep": "Keep it (only for me)",
       "delete": "Delete my pregnancy data",
       "supportTitle": "If you'd like support",
-      "supportBody": "You can talk to your doctor or a specialist.",
+      "supportBody": "You can talk to your doctor or a mental health professional. If you feel very low, don’t stay alone — you can call emergency services.",
       "supportLink": "Support resources",
       "error": "Couldn't save, please try again."
     },
@@ -1823,6 +1859,15 @@
       "note": "Remember to check in with your doctor in the first weeks after birth.",
       "cta": "Save and continue",
       "notYet": "Not yet"
+    },
+    "journeyPoster": {
+      "title": "40-week journey poster",
+      "kicker": "OUR 40-WEEK JOURNEY",
+      "named": "{{name}} is here! 💜",
+      "unnamed": "Our baby is here! 💜",
+      "born": "{{date}}",
+      "locked": "The poster unlocks once you record the birth. Choose “I gave birth” when ending pregnancy tracking.",
+      "note": "Saved as a high-resolution, print-ready image (A4)."
     }
   },
   "expert": {
@@ -2098,12 +2143,15 @@
     "lastPeriod": "Last period",
     "daysAgo_one": "{{count}} day ago",
     "daysAgo_other": "{{count}} days ago",
-    "menopauseNote": "Menopause is confirmed after 12 months without a period. Keep logging irregular periods in the calendar.",
+    "menopauseNote": "After 12 months without a period you’re considered to be in menopause. Very heavy, frequent or post-sex bleeding should be checked by a doctor even in perimenopause.",
     "toCalendar": "Go to calendar",
     "todayTitle": "Today",
     "sleepTitleShort": "Sleep",
     "last7": "Last 7 nights",
-    "sleepAvg": "Average sleep quality {{q}}/5 · {{n}} nights with sweats (💦)"
+    "sleepAvg": "Average sleep quality {{q}}/5 · {{n}} nights with sweats (💦)",
+    "postMenoBleed": "It’s been 12 months since your last period. Any bleeding from now on (even spotting) should be checked by a doctor.",
+    "widgetHot": "Hot flash",
+    "widgetToday": "today"
   },
   "labor": {
     "title": "Labor & exercise",

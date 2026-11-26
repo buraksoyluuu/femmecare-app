@@ -15,6 +15,7 @@ import { useEntitlements, useIsAccount } from '@/features/platform/api';
 import { openAccountGate } from '@/lib/gate';
 import { WEEKS } from '@/features/tools/pregnancy';
 import { fonts, palette } from '@/theme/tokens';
+import { FruitArt } from '@/features/tools/FruitArt';
 
 /** Partner bağlantısı: davet kodu, paylaşım ayarları, tek abonelik iki kişi. Cinsel sağlık kayıtları asla paylaşılmaz. */
 export default function PartnerScreen() {
@@ -210,7 +211,7 @@ function PartnerWeekCard({ week }: { week: number }) {
   return (
     <LinearGradient colors={['#8B5CF6', '#4C1D95']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={weekStyles.card}>
       <View style={weekStyles.circle}>
-        <Text style={{ fontSize: 34 }}>{card.emoji}</Text>
+        <FruitArt fruit={card.fruit} emoji={card.emoji} size={46} />
       </View>
       <View style={{ flex: 1 }}>
         <Text style={weekStyles.kicker}>{t('partner.weekKicker')}</Text>
