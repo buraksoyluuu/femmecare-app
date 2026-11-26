@@ -12,6 +12,24 @@ const IS_PROD = VARIANT === 'production';
 const BUNDLE_ID_BASE = 'app.femmecare.pair';
 const EAS_PROJECT_ID = '9e3faa55-f32f-4869-9bf1-b4bda081f406';
 
+const WIDGETS_PLUGIN = [
+      'expo-widgets',
+      {
+        widgets: [
+          {
+            name: 'HotFlashWidget',
+            displayName: 'Sıcak basması +1',
+            description: 'Uygulamayı açmadan sıcak basması kaydet.',
+            ios: {
+              supportedFamilies: ['accessoryCircular', 'accessoryRectangular', 'systemSmall'],
+              initialLayout: './src/widgets/HotFlashWidget.tsx',
+            },
+            android: null,
+          },
+        ],
+      },
+    ] as [string, Record<string, unknown>];
+
 export default ({ config }: ConfigContext): ExpoConfig => ({
   ...config,
   name: IS_PROD ? 'FemmeCare' : 'FemmeCare Dev',
@@ -44,23 +62,8 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     'expo-apple-authentication',
     'expo-notifications',
     '@react-native-community/datetimepicker',
-    [
-      'expo-widgets',
-      {
-        widgets: [
-          {
-            name: 'HotFlashWidget',
-            displayName: 'Sıcak basması +1',
-            description: 'Uygulamayı açmadan sıcak basması kaydet.',
-            ios: {
-              supportedFamilies: ['accessoryCircular', 'accessoryRectangular', 'systemSmall'],
-              initialLayout: './src/widgets/HotFlashWidget.tsx',
-            },
-            android: null,
-          },
-        ],
-      },
-    ],
+    // PM6 kilit ekranı widget'ı: Apple Developer'da App Group (group.<bundle id>) tanımlanınca FC_WIDGETS=1 ile açılır.
+    ...(process.env.FC_WIDGETS === '1' ? [WIDGETS_PLUGIN] : []),
     [
       'expo-media-library',
       {

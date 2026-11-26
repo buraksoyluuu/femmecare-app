@@ -14,4 +14,4 @@ jest.mock('expo-audio', () => ({
 }));
 
 // expo-widgets / @expo/ui yerel modülleri testte yok.
-jest.mock('expo-widgets', () => ({ createWidget: () => ({ getTimeline: () => Promise.resolve([]), updateSnapshot: jest.fn() }), addUserInteractionListener: () => ({ remove: jest.fn() }) }));
+jest.mock('expo-widgets', () => ({ widgetsDirectory: null, createWidget: () => ({ getTimeline: () => Promise.resolve([]), updateSnapshot: jest.fn() }), addUserInteractionListener: () => ({ remove: jest.fn() }) }));

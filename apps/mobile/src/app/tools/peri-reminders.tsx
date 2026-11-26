@@ -1,11 +1,12 @@
 import { useTranslation } from 'react-i18next';
 import { LinearGradient } from 'expo-linear-gradient';
-import { Platform, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { type PeriReminders, usePeriReminders } from '@/features/tools/periReminders';
 import { fonts, palette } from '@/theme/tokens';
+import { widgetAvailable } from '@/widgets/sync';
 
 const ROWS: { k: keyof PeriReminders; emoji: string }[] = [
   { k: 'morning', emoji: '☀️' },
@@ -18,6 +19,7 @@ const ROWS: { k: keyof PeriReminders; emoji: string }[] = [
 export default function PeriReminderSettings() {
   const { t, i18n } = useTranslation();
   const r = usePeriReminders();
+  const hasWidget = widgetAvailable();
   return (
     <SafeAreaView style={styles.screen}>
       <ScreenHeader title={t('tools.peri.rem.title')} />
@@ -44,7 +46,7 @@ export default function PeriReminderSettings() {
         <View style={styles.card}>
           <View style={styles.widgetHead}>
             <Text style={styles.rowTitle}>{t('tools.peri.rem.widgetTitle')}</Text>
-            <Text style={styles.rowSub}>{Platform.OS === 'ios' ? 'iOS 17+' : t('tools.peri.rem.widgetAndroid')}</Text>
+            <Text style={styles.rowSub}>{hasWidget ? 'iOS 17+' : t('tools.peri.rem.widgetSoon')}</Text>
           </View>
           <Text style={styles.widgetSub}>{t('tools.peri.rem.widgetSub')}</Text>
           <LinearGradient colors={['#2C3358', '#151A2C']} style={styles.lock}>
@@ -68,7 +70,7 @@ export default function PeriReminderSettings() {
             </View>
             <Switch value={r.widgetIconOnly} onValueChange={(v) => r.set('widgetIconOnly', v)} trackColor={{ true: '#E1566E', false: '#D5D9E2' }} thumbColor={palette.white} />
           </View>
-          <Text style={styles.rowSub}>{t('tools.peri.rem.widgetHow')}</Text>
+          {hasWidget && <Text style={styles.rowSub}>{t('tools.peri.rem.widgetHow')}</Text>}
         </View>
       </ScrollView>
     </SafeAreaView>

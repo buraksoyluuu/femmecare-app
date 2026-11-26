@@ -1562,7 +1562,8 @@
         "widgetSub": "Telefonu açmadan tek dokunuşla sıcak basması kaydet.",
         "iconOnly": "Widget’ta yalnızca 🔥 göster",
         "iconOnlySub": "Kilit ekranında “sıcak basması” yazısı görünmez.",
-        "widgetHow": "Eklemek için: kilit ekranına uzun bas → Özelleştir → Widget ekle → FemmeCare. Kayıtlar uygulamayı açtığında listene işlenir."
+        "widgetHow": "Eklemek için: kilit ekranına uzun bas → Özelleştir → Widget ekle → FemmeCare. Kayıtlar uygulamayı açtığında listene işlenir.",
+        "widgetSoon": "Yakında"
       }
     },
     "poster": {

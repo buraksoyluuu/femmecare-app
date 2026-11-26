@@ -44,3 +44,13 @@ export async function syncHotFlashWidget(opts: { todayCount: number; insert: Ins
   }
   return added;
 }
+
+/** Widget eklentisi bu derlemede var mı (App Group yapılandırılmışsa iOS'ta true). */
+export function widgetAvailable(): boolean {
+  if (Platform.OS !== 'ios') return false;
+  try {
+    return !!require('expo-widgets').widgetsDirectory;
+  } catch {
+    return false;
+  }
+}

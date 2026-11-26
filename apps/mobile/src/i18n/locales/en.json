@@ -1562,7 +1562,8 @@
         "widgetSub": "Log a hot flash with one tap without unlocking your phone.",
         "iconOnly": "Show only 🔥 on the widget",
         "iconOnlySub": "The words “hot flash” won’t appear on your Lock Screen.",
-        "widgetHow": "To add: long-press the Lock Screen → Customize → Add widget → FemmeCare. Taps are added to your log when you open the app."
+        "widgetHow": "To add: long-press the Lock Screen → Customize → Add widget → FemmeCare. Taps are added to your log when you open the app.",
+        "widgetSoon": "Coming soon"
       }
     },
     "poster": {
