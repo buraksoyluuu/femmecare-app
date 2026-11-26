@@ -1,0 +1,26 @@
+# Expo Workflows: Android AAB build + Google Play "Dahili test" kanalına gönderim.
+# Expo panelinden: Workflows › Run workflow › "Android → Play dahili test (Expo)".
+# Not: Play, bir uygulamanın İLK sürümünü API ile kabul etmez; ilk AAB Play Console'dan elle yüklenir.
+# Uygulama "taslak" durumundayken releaseStatus 'draft' olmalı; ilk inceleme sonrası 'completed' yapılır.
+name: Android → Play dahili test (Expo)
+
+on:
+  push:
+    branches: ['main']
+    paths: ['.eas/triggers/play.txt']
+
+jobs:
+  build_android:
+    name: Android AAB
+    type: build
+    environment: preview
+    params:
+      platform: android
+      profile: play
+  submit_android:
+    name: Play dahili teste gönder
+    needs: [build_android]
+    type: submit
+    params:
+      build_id: ${{ needs.build_android.outputs.build_id }}
+      profile: play

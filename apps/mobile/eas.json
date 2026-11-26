@@ -48,6 +48,18 @@
       "android": {
         "buildType": "apk"
       }
+    },
+    "play": {
+      "distribution": "store",
+      "autoIncrement": true,
+      "channel": "preview",
+      "environment": "preview",
+      "env": {
+        "APP_VARIANT": "development"
+      },
+      "android": {
+        "buildType": "app-bundle"
+      }
     }
   },
   "submit": {
@@ -64,6 +76,12 @@
     "expo": {
       "ios": {
         "ascAppId": "6839194294"
+      }
+    },
+    "play": {
+      "android": {
+        "track": "internal",
+        "releaseStatus": "draft"
       }
     }
   }
