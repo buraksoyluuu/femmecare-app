@@ -47,6 +47,8 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   },
   android: {
     package: IS_PROD ? BUNDLE_ID_BASE : `${BUNDLE_ID_BASE}.dev`,
+    // FCM (sunucu push): EAS "file" ortam değişkeni GOOGLE_SERVICES_JSON yüklenince Android push token alınır.
+    ...(process.env.GOOGLE_SERVICES_JSON ? { googleServicesFile: process.env.GOOGLE_SERVICES_JSON } : {}),
     adaptiveIcon: {
       backgroundImage: './assets/android-icon-background.png',
       foregroundImage: './assets/android-icon-foreground.png',
