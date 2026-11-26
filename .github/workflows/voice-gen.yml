@@ -1,0 +1,27 @@
+name: Sesli rehberlik kliplerini üret
+on:
+  workflow_dispatch:
+    inputs:
+      voice:
+        description: OpenAI ses (shimmer, coral, nova, sage…)
+        default: shimmer
+permissions:
+  contents: write
+jobs:
+  gen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Klipleri üret
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          VOICE: ${{ inputs.voice }}
+        run: python3 scripts/voice/generate.py
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git add apps/mobile/assets/audio apps/mobile/src/features/voice/clips.ts
+          git commit -m "chore: sesli rehberlik klipleri (${{ inputs.voice }})" || echo "değişiklik yok"
+          git push

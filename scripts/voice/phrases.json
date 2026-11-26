@@ -1,0 +1,34 @@
+{
+  "instructions": {
+    "tr": "Türkçe konuş. Sakin, sıcak ve güven veren, profesyonel bir nefes ve pilates eğitmeni gibi; yavaş, yumuşak ve doğal bir tonla. Abartılı vurgu yapma, fısıldama.",
+    "en": "Speak English. Calm, warm and reassuring, like a professional breathing and pilates coach; slow, soft and natural. No exaggerated emphasis, no whispering."
+  },
+  "phrases": {
+    "tr": {
+      "inhale": "Nefes al.",
+      "exhale": "Nefes ver.",
+      "hold": "Tut.",
+      "squeeze": "Kasıl.",
+      "release": "Bırak.",
+      "rest": "Dinlen.",
+      "start": "Başlıyoruz. Rahat bir pozisyon al.",
+      "nextSet": "Sıradaki set.",
+      "done": "Harika, tamamladın.",
+      "n1": "Bir.", "n2": "İki.", "n3": "Üç.", "n4": "Dört.", "n5": "Beş.",
+      "n6": "Altı.", "n7": "Yedi.", "n8": "Sekiz.", "n9": "Dokuz.", "n10": "On."
+    },
+    "en": {
+      "inhale": "Breathe in.",
+      "exhale": "Breathe out.",
+      "hold": "Hold.",
+      "squeeze": "Squeeze.",
+      "release": "Release.",
+      "rest": "Rest.",
+      "start": "Let's begin. Find a comfortable position.",
+      "nextSet": "Next set.",
+      "done": "Well done, you've finished.",
+      "n1": "One.", "n2": "Two.", "n3": "Three.", "n4": "Four.", "n5": "Five.",
+      "n6": "Six.", "n7": "Seven.", "n8": "Eight.", "n9": "Nine.", "n10": "Ten."
+    }
+  }
+}
