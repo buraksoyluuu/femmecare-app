@@ -18,6 +18,14 @@ voice = os.environ.get('VOICE') or 'shimmer'
 model = os.environ.get('MODEL') or 'gpt-4o-mini-tts'
 
 
+def duration(path: str):
+    r = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', path], capture_output=True, text=True)
+    try:
+        return float(r.stdout.strip())
+    except ValueError:
+        return None
+
+
 def tts(text: str, instructions: str) -> bytes:
     body = json.dumps({'model': model, 'voice': voice, 'input': text, 'instructions': instructions, 'response_format': 'mp3'}).encode()
     req = urllib.request.Request('https://api.openai.com/v1/audio/speech', data=body, headers={'Authorization': f'Bearer {key}', 'Content-Type': 'application/json'})
@@ -32,14 +40,24 @@ for lang, phrases in cfg['phrases'].items():
     for k, text in phrases.items():
         raw = os.path.join(OUT, lang, f'{k}.raw.mp3')
         dst = os.path.join(OUT, lang, f'{k}.mp3')
-        open(raw, 'wb').write(tts(text, cfg['instructions'][lang]))
-        # Baştaki/sondaki sessizliği kırp, sesi normalize et → zamanlama sayaçla örtüşsün.
-        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', raw, '-af',
-                        'silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.1,areverse,loudnorm=I=-16:TP=-1.5',
-                        '-ac', '1', '-ar', '44100', '-b:a', '64k', dst], check=True)
+        ok = False
+        for attempt in range(3):
+            open(raw, 'wb').write(tts(text, cfg['instructions'][lang]))
+            # Baştaki/sondaki sessizliği kırp, sesi normalize et → zamanlama sayaçla örtüşsün.
+            trim = 'silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.05,areverse,silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.15,areverse,'
+            for af in (trim + 'loudnorm=I=-16:TP=-1.5', 'loudnorm=I=-16:TP=-1.5'):
+                subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', raw, '-af', af, '-ac', '1', '-ar', '44100', '-b:a', '64k', dst], check=True)
+                d = duration(dst)
+                if d is not None and 0.25 <= d <= max(1.6, len(text) * 0.1):
+                    ok = True
+                    break
+            if ok:
+                break
+        if not ok:
+            sys.exit(f'{lang}/{k}: geçerli ses üretilemedi')
         os.remove(raw)
         lines.append(f"    {k}: require('../../../assets/audio/{lang}/{k}.mp3'),")
-        print(lang, k, os.path.getsize(dst), file=sys.stderr)
+        print(lang, k, round(duration(dst) or 0, 2), file=sys.stderr)
     lines.append('  },')
 lines.append('} as const;')
 lines.append('')
