@@ -1,0 +1,37 @@
+# Expo Workflows: Android APK build + Firebase App Distribution ("App Tester") ile "testers" grubuna dağıtım.
+# Expo panelinden: Workflows › Run workflow › "Android → Firebase App Tester (Expo)".
+# Gerekli EAS ortam değişkeni (preview, Secret, File): FIREBASE_SERVICE_ACCOUNT — Firebase admin SDK servis hesabı JSON'u.
+name: Android → Firebase App Tester (Expo)
+
+on:
+  push:
+    branches: ['main']
+    paths: ['.eas/triggers/firebase.txt']
+
+jobs:
+  build_android:
+    name: Android APK
+    type: build
+    environment: preview
+    params:
+      platform: android
+      profile: apk
+  distribute:
+    name: App Tester'a dağıt
+    needs: [build_android]
+    environment: preview
+    steps:
+      - uses: eas/checkout
+      - uses: eas/download_build
+        id: apk
+        with:
+          build_id: ${{ needs.build_android.outputs.build_id }}
+      - name: Firebase App Distribution
+        run: |
+          set -e
+          export GOOGLE_APPLICATION_CREDENTIALS="$FIREBASE_SERVICE_ACCOUNT"
+          NOTES="$(git log -1 --pretty=%s) ($(git rev-parse --short HEAD))"
+          npx -y firebase-tools@14 appdistribution:distribute "${{ steps.apk.outputs.artifact_path }}" \
+            --app 1:477945156552:android:4df8477e13e7299cf3a6fd \
+            --groups testers \
+            --release-notes "$NOTES"
