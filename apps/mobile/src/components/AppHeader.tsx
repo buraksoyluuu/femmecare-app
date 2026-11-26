@@ -5,6 +5,7 @@ import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 
 import { useProfile } from '@/features/cycle/api';
+import { useUnreadCount } from '@/features/notifications/inbox';
 import { shadow } from '@/features/cycle/components';
 import type { Mode } from '@/features/onboarding/model';
 import { useEntitlements } from '@/features/platform/api';
@@ -27,6 +28,7 @@ export function AppHeader() {
   const initial = profile.data?.avatar ? parseAvatar(profile.data.avatar).base : (name?.[0] ?? 'F').toLocaleUpperCase(locale);
   const preg = mode === 'pregnancy';
   const update = useUpdateProfile();
+  const unread = useUnreadCount();
   const toCycle = () =>
     Alert.alert(t('today.toCycleTitle'), t('today.toCycleBody'), [
       { text: t('common.cancel'), style: 'cancel' },
@@ -48,9 +50,14 @@ export function AppHeader() {
           </Text>
           <Text style={styles.sub}>{t(preg ? 'pregHome.appSub' : mode === 'perimenopause' ? 'periHome.appSub' : 'today.appSub')}</Text>
         </View>
-        <Pressable accessibilityRole="button" accessibilityLabel={t('today.notifications')} style={styles.bell} onPress={() => router.push('/settings/notifications')}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={unread ? `${t('today.notifications')} (${unread})` : t('today.notifications')}
+          style={styles.bell}
+          onPress={() => router.push('/notifications')}
+        >
           <Feather name="bell" size={14} color="#4B5570" />
-          <View style={styles.dot} />
+          {unread > 0 && <View style={styles.dot} />}
         </Pressable>
         <Pressable accessibilityRole="button" style={styles.pro} onPress={() => router.push({ pathname: '/paywall', params: { trigger: 'profile' } })}>
           <MaterialCommunityIcons name="crown" size={13} color="#D98A0B" />

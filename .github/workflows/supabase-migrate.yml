@@ -68,6 +68,7 @@ jobs:
         run: |
           supabase functions deploy luna-chat --project-ref "$PROJECT_REF" --yes
           supabase functions deploy revenuecat-webhook --project-ref "$PROJECT_REF" --no-verify-jwt --yes
+          supabase functions deploy push-dispatch --project-ref "$PROJECT_REF" --no-verify-jwt --yes
       - name: Demo içerik
         if: ${{ inputs.demo_content }}
         run: |

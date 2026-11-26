@@ -149,10 +149,26 @@ type Table<Row, Required extends keyof Row> = {
   Relationships: [];
 };
 
+export type AppNotification = {
+  id: string;
+  user_id: string;
+  type: 'expert' | 'community' | 'moderation' | 'partner' | 'announcement';
+  title: string;
+  body: string;
+  deeplink: string | null;
+  scheduled_at: string;
+  status: 'planned' | 'sending' | 'sent' | 'skipped' | 'failed';
+  reason: string | null;
+  sent_at: string | null;
+  read_at: string | null;
+  created_at: string;
+};
+
 export type Database = {
   public: {
     Tables: {
       profiles: Table<Profile, 'id'>;
+      notifications: Table<AppNotification, 'user_id' | 'type' | 'title' | 'body'>;
       cycles: Table<Cycle, 'user_id' | 'start_date'>;
       daily_logs: Table<DailyLog, 'user_id' | 'log_date'>;
       articles: Table<Article, 'slug' | 'locale' | 'category' | 'title' | 'body'>;
@@ -208,6 +224,9 @@ export type Database = {
       ask_expert: { Args: { p_topic: string; p_body: string; p_context?: Record<string, unknown> }; Returns: { ok: boolean; id?: string; code?: string; crisis?: boolean } };
       mark_expert_seen: { Args: { p_id: string }; Returns: undefined };
       check_badges: { Args: Record<string, never>; Returns: { new: string[]; streak: number; days: number } };
+      register_push_token: { Args: { p_token: string; p_platform: string }; Returns: undefined };
+      unregister_push_token: { Args: { p_token: string }; Returns: undefined };
+      mark_notifications_read: { Args: { p_ids: string[] | null }; Returns: undefined };
     };
     Enums: {
       tracking_mode: TrackingMode;

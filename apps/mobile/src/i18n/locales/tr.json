@@ -1916,7 +1916,8 @@
       "pregnancy": "Gebelik",
       "peri": "Perimenopoz",
       "streak": "Seri",
-      "privacy": "Gizlilik"
+      "privacy": "Gizlilik",
+      "remote": "Haberler ve yanıtlar"
     },
     "type": {
       "periodSoon": {
@@ -1956,7 +1957,29 @@
       "title": "Kilit ekranında içeriği gizle",
       "sub": "\"FemmeCare'den yeni bir hatırlatma\" olarak görünür"
     },
-    "cap": "Günde en fazla {{n}} bildirim alırsın. Randevu hatırlatıcıları bu sınıra dahil değildir."
+    "cap": "Günde en fazla {{n}} bildirim alırsın. Randevu hatırlatıcıları bu sınıra dahil değildir.",
+    "remote": {
+      "expert": {
+        "title": "Uzman yanıtları",
+        "sub": "Sorduğun soru yanıtlandığında"
+      },
+      "community": {
+        "title": "Topluluk",
+        "sub": "Gönderine yanıt, grup katılım onayı"
+      },
+      "moderation": {
+        "title": "Topluluk güvenliği",
+        "sub": "Gönderin yayınlandığında ya da kaldırıldığında"
+      },
+      "partner": {
+        "title": "Partner",
+        "sub": "Eşleşme, kart ve ruh hali tahminleri"
+      },
+      "announcement": {
+        "title": "Duyurular",
+        "sub": "Yeni özellikler ve FemmeCare haberleri"
+      }
+    }
   },
   "myData": {
     "title": "Verilerim",
@@ -2195,5 +2218,26 @@
   },
   "voice": {
     "toggle": "Sesli rehberlik"
+  },
+  "inbox": {
+    "title": "Bildirim Merkezi",
+    "readAll": "Tümünü okundu yap",
+    "tab": {
+      "all": "Tümü",
+      "health": "Sağlık",
+      "community": "Topluluk",
+      "partner": "Partner",
+      "news": "Duyurular"
+    },
+    "type": {
+      "expert": "UZMAN YANITI",
+      "community": "TOPLULUK",
+      "moderation": "TOPLULUK GÜVENLİĞİ",
+      "partner": "PARTNER",
+      "announcement": "DUYURU"
+    },
+    "new": "YENİ",
+    "empty": "Henüz bildirimin yok. Uzman yanıtları, topluluk ve partner haberleri burada görünecek.",
+    "prefs": "Bildirim tercihleri"
   }
 }

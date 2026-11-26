@@ -12,6 +12,7 @@ import type { Mode } from '@/features/onboarding/model';
 import { useAuth } from '@/providers/AuthProvider';
 
 import { planNotifications } from './plan';
+import { usePushRegistration } from './push';
 import { usePeriReminders } from '@/features/tools/periReminders';
 
 const CATEGORY = 'femmecare-discreet';
@@ -30,6 +31,8 @@ export function NotificationSync() {
 
 function Sync() {
   const { t } = useTranslation();
+  const { session } = useAuth();
+  usePushRegistration(session?.user.id);
   const profile = useProfile();
   const p = profile.data;
   const periods = usePeriods(p?.avg_period_length ?? 5);

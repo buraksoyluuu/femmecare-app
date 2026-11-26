@@ -1916,7 +1916,8 @@
       "pregnancy": "Pregnancy",
       "peri": "Perimenopause",
       "streak": "Streak",
-      "privacy": "Privacy"
+      "privacy": "Privacy",
+      "remote": "News and replies"
     },
     "type": {
       "periodSoon": {
@@ -1956,7 +1957,29 @@
       "title": "Hide content on the lock screen",
       "sub": "Shows as \"A new reminder from FemmeCare\""
     },
-    "cap": "You'll get at most {{n}} notifications a day. Appointment reminders don't count."
+    "cap": "You'll get at most {{n}} notifications a day. Appointment reminders don't count.",
+    "remote": {
+      "expert": {
+        "title": "Expert answers",
+        "sub": "When your question is answered"
+      },
+      "community": {
+        "title": "Community",
+        "sub": "Replies to your posts, group approvals"
+      },
+      "moderation": {
+        "title": "Community safety",
+        "sub": "When your post is published or removed"
+      },
+      "partner": {
+        "title": "Partner",
+        "sub": "Linking, cards and mood guesses"
+      },
+      "announcement": {
+        "title": "Announcements",
+        "sub": "New features and FemmeCare news"
+      }
+    }
   },
   "myData": {
     "title": "My data",
@@ -2195,5 +2218,26 @@
   },
   "voice": {
     "toggle": "Voice guidance"
+  },
+  "inbox": {
+    "title": "Notification Center",
+    "readAll": "Mark all as read",
+    "tab": {
+      "all": "All",
+      "health": "Health",
+      "community": "Community",
+      "partner": "Partner",
+      "news": "News"
+    },
+    "type": {
+      "expert": "EXPERT ANSWER",
+      "community": "COMMUNITY",
+      "moderation": "COMMUNITY SAFETY",
+      "partner": "PARTNER",
+      "announcement": "ANNOUNCEMENT"
+    },
+    "new": "NEW",
+    "empty": "No notifications yet. Expert answers, community and partner news will show up here.",
+    "prefs": "Notification preferences"
   }
 }

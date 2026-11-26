@@ -2,6 +2,7 @@ import type { Session } from '@supabase/supabase-js';
 import * as Linking from 'expo-linking';
 
 import { supabase } from './supabase';
+import { unregisterPushToken } from '@/features/notifications/push';
 
 /**
  * Tek akış: Uygulama her zaman bir oturumla açılır.
@@ -64,6 +65,7 @@ export async function signIn(email: string, password: string) {
 
 /** Çıkış: ardından yeni bir anonim oturum açılır, uygulama hesapsız devam eder. */
 export async function signOut() {
+  await unregisterPushToken();
   await supabase.auth.signOut();
   return ensureSession();
 }

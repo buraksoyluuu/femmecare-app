@@ -14,6 +14,8 @@ const GROUPS: { id: string; types: NotifType[] }[] = [
   { id: 'peri', types: ['periCheckin'] },
   { id: 'streak', types: ['streak'] },
 ];
+/** Sunucu push türleri (NT8): kapatılınca push gitmez, Bildirim Merkezi'nde yine görünür. */
+const REMOTE = ['expert', 'community', 'moderation', 'partner', 'announcement'] as const;
 
 /** NT5 Profil › Bildirimler: tür bazlı aç/kapat + NT3 kilit ekranında içeriği gizle. */
 export default function NotificationSettings() {
@@ -31,7 +33,13 @@ export default function NotificationSettings() {
     const next = new Set(muted);
     if (on) next.delete(k);
     else next.add(k);
-    update.mutate({ notif_muted: [...next].filter((x) => (NOTIF_TYPES as readonly string[]).includes(x)) });
+    update.mutate({ notif_muted: [...next].filter((x) => (NOTIF_TYPES as readonly string[]).includes(x) || (REMOTE as readonly string[]).includes(x)) });
+  };
+  const toggleRemote = (k: string, on: boolean) => {
+    const next = new Set(muted);
+    if (on) next.delete(k);
+    else next.add(k);
+    update.mutate({ notif_muted: [...next] });
   };
 
   return (
@@ -51,6 +59,12 @@ export default function NotificationSettings() {
               </View>
             </View>
           ))}
+        <Text style={styles.section}>{t('notifSettings.group.remote')}</Text>
+        <View style={styles.card}>
+          {REMOTE.map((k) => (
+            <Row key={k} title={t(`notifSettings.remote.${k}.title`)} sub={t(`notifSettings.remote.${k}.sub`)} value={!muted.has(k)} onChange={(v) => toggleRemote(k, v)} />
+          ))}
+        </View>
         <Text style={styles.section}>{t('notifSettings.group.privacy')}</Text>
         <View style={styles.card}>
           <Row title={t('notifSettings.private.title')} sub={t('notifSettings.private.sub')} value={!!p?.notif_private} onChange={(v) => update.mutate({ notif_private: v })} />

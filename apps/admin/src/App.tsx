@@ -11,6 +11,7 @@ import { Groups } from './pages/Groups';
 import { Login } from './pages/Login';
 import { Moderation } from './pages/Moderation';
 import { Prompts } from './pages/Prompts';
+import { Push } from './pages/Push';
 import { Settings } from './pages/Settings';
 import { Staff } from './pages/Staff';
 import { Stories } from './pages/Stories';
@@ -35,6 +36,7 @@ const NAV: { to: string; label: string; roles: Role[]; badge?: 'queue' | 'awaiti
   { to: '/moderation', label: 'Moderasyon', roles: ['moderator'], badge: 'queue' },
   { to: '/groups', label: 'Topluluk grupları', roles: ['admin'] },
   { to: '/prompts', label: 'Luna önerileri', roles: ['editor'] },
+  { to: '/push', label: 'Bildirim gönder', roles: ['admin'] },
   { to: '/users', label: 'Kullanıcılar & PRO', roles: ['admin'] },
   { to: '/staff', label: 'Ekip & roller', roles: ['admin'] },
   { to: '/settings', label: 'Uygulama ayarları', roles: ['admin'] },
@@ -75,6 +77,7 @@ function Shell() {
           <Route path="/moderation" element={<Moderation />} />
           <Route path="/groups" element={<Groups />} />
           <Route path="/prompts" element={<Prompts />} />
+          <Route path="/push" element={<Push />} />
           <Route path="/users" element={<Users />} />
           <Route path="/staff" element={<Staff />} />
           <Route path="/settings" element={<Settings />} />
