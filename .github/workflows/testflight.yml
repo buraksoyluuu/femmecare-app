@@ -52,10 +52,12 @@ jobs:
           if [ -n "$RC_IOS" ]; then eas env:create preview --name EXPO_PUBLIC_REVENUECAT_IOS_KEY --value "$RC_IOS" --visibility plaintext --force --non-interactive; fi
           eas env:create preview --name EXPO_PUBLIC_SUPABASE_URL --value "$SB_URL" --visibility plaintext --force --non-interactive
           eas env:create preview --name EXPO_PUBLIC_SUPABASE_ANON_KEY --value "$SB_KEY" --visibility plaintext --force --non-interactive
-      - name: Build
+      # Beklemeden: build ve TestFlight gönderimi EAS sunucusunda sürer (--auto-submit), Actions dakikası harcanmaz.
+      - name: Build + otomatik TestFlight gönderimi
         if: ${{ !inputs.submit_only }}
-        run: eas build --platform ios --profile testflight --non-interactive --wait
-      - name: TestFlight'a gönder
-        run: eas submit --platform ios --profile testflight --latest --non-interactive --wait
+        run: eas build --platform ios --profile testflight --non-interactive --no-wait --auto-submit
+      - name: Yalnızca son build'i gönder
+        if: ${{ inputs.submit_only }}
+        run: eas submit --platform ios --profile testflight --latest --non-interactive --no-wait
       - if: always()
         run: rm -f "$EXPO_ASC_API_KEY_PATH"

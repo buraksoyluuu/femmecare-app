@@ -29,5 +29,6 @@ jobs:
       # İlk çalıştırmada EAS imzalama anahtarını (keystore) kendisi üretir ve saklar.
       - name: Build (APK)
         run: |
-          eas build --platform android --profile apk --non-interactive --wait --json > build.json
-          python3 -c "import json;b=json.load(open('build.json'))[0];print('APK:', b['artifacts']['buildUrl']);print('Sayfa: https://expo.dev/accounts/femmecares-team/projects/femmecare/builds/'+b['id'])" | tee -a "$GITHUB_STEP_SUMMARY"
+          # Beklemeden: derleme EAS'ta sürer, Actions dakikası harcanmaz. APK bitince build sayfasında.
+          eas build --platform android --profile apk --non-interactive --no-wait --json > build.json
+          python3 -c "import json;b=json.load(open('build.json'))[0];print('Build sayfası (APK bitince burada): https://expo.dev/accounts/femmecares-team/projects/femmecare/builds/'+b['id'])" | tee -a "$GITHUB_STEP_SUMMARY"
