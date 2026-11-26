@@ -60,6 +60,11 @@
         "ascApiKeyId": "ASC_KEY_ID_PLACEHOLDER",
         "appleTeamId": "APPLE_TEAM_ID_PLACEHOLDER"
       }
+    },
+    "expo": {
+      "ios": {
+        "ascAppId": "6839194294"
+      }
     }
   }
 }

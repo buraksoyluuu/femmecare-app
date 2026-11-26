@@ -1,0 +1,16 @@
+# Expo Workflows: Android iç test APK'sı. Tetikleme: .eas/triggers/apk.txt değişip main'e push edilince.
+name: Android → APK (Expo)
+
+on:
+  push:
+    branches: ['main']
+    paths: ['.eas/triggers/apk.txt']
+
+jobs:
+  build_android:
+    name: Android APK
+    type: build
+    environment: preview
+    params:
+      platform: android
+      profile: apk

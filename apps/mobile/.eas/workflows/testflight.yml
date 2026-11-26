@@ -1,0 +1,25 @@
+# Expo Workflows (GitHub Actions dakikası harcamaz): iOS build + TestFlight'a otomatik gönderim.
+# Tetikleme: .eas/triggers/testflight.txt dosyası değişip main'e push edilince.
+# ASC API anahtarı Expo'da kayıtlı (Credentials › app.femmecare.pair.dev › App Store Connect API key).
+name: iOS → TestFlight (Expo)
+
+on:
+  push:
+    branches: ['main']
+    paths: ['.eas/triggers/testflight.txt']
+
+jobs:
+  build_ios:
+    name: iOS build
+    type: build
+    environment: preview
+    params:
+      platform: ios
+      profile: testflight
+  submit_ios:
+    name: TestFlight'a gönder
+    needs: [build_ios]
+    type: submit
+    params:
+      build_id: ${{ needs.build_ios.outputs.build_id }}
+      profile: expo
