@@ -1,8 +1,6 @@
 -- Sunucu push altyapısı (Figma NT8/NT10/N6): cihaz token'ları, bildirim kuyruğu + uygulama içi Bildirim Merkezi,
 -- olay tetikleyicileri (uzman yanıtı, topluluk, moderasyon, partner), panel duyurusu ve dakikalık gönderici (edge: push-dispatch).
 
-create extension if not exists pg_net;
-create extension if not exists pg_cron;
 
 -- Cihaz push token'ları --------------------------------------------------
 create table public.push_tokens (
@@ -200,11 +198,19 @@ end $$;
 revoke all on function public.admin_push_stats() from public, anon;
 grant execute on function public.admin_push_stats() to authenticated;
 
--- Gönderici: her dakika edge function'ı tetikle (idempotent; kuyruktan zamanı gelenleri işler) -----
-select cron.unschedule(jobid) from cron.job where jobname = 'push-dispatch';
-select cron.schedule('push-dispatch', '* * * * *',
-  $$select net.http_post(url := 'https://uprttltlpjciwizmsvsi.supabase.co/functions/v1/push-dispatch',
-                         headers := '{"Content-Type":"application/json"}'::jsonb, body := '{}'::jsonb)$$);
+-- Gönderici: her dakika edge function'ı tetikle (idempotent). Yerel test Postgres'inde pg_cron/pg_net yoksa atlanır.
+do $do$
+begin
+  if exists (select 1 from pg_available_extensions where name = 'pg_cron')
+     and exists (select 1 from pg_available_extensions where name = 'pg_net') then
+    create extension if not exists pg_net;
+    create extension if not exists pg_cron;
+    perform cron.unschedule(jobid) from cron.job where jobname = 'push-dispatch';
+    perform cron.schedule('push-dispatch', '* * * * *',
+      $job$select net.http_post(url := 'https://uprttltlpjciwizmsvsi.supabase.co/functions/v1/push-dispatch',
+                                headers := '{"Content-Type":"application/json"}'::jsonb, body := '{}'::jsonb)$job$);
+  end if;
+end $do$;
 
 -- Gönderici için: zamanı gelenleri kilitleyerek al (yalnızca service role) ----------------
 create function public.push_claim(p_limit int default 300) returns setof public.notifications
