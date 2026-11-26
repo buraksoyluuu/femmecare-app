@@ -794,7 +794,13 @@
     "water": "Su iç",
     "waterSub": "Gün boyu düzenli",
     "articles": "Okumalar",
-    "doctor": "Ağrın günlük hayatını engelliyorsa, ağrı kesiciye rağmen geçmiyorsa ya da her ay artıyorsa bir hekime başvur."
+    "doctor": "Ağrın günlük hayatını engelliyorsa, ağrı kesiciye rağmen geçmiyorsa ya da her ay artıyorsa bir hekime başvur.",
+    "cycle": "Döngü {{n}} / {{total}}",
+    "inhaleShort": "Nefes al",
+    "holdShort": "Tut",
+    "exhaleShort": "Ver",
+    "hint": "Rahat bir pozisyonda otur, gözlerini kapatabilirsin.",
+    "done": "Tamamlandı"
   },
   "gate": {
     "default": "Bu özellik için hesap gerekiyor. Verilerin hesabına taşınır.",
@@ -2137,5 +2143,8 @@
     "pauseSub": "Gebelik boyunca regl tahmini gösterilmez.",
     "note": "Ultrason tarihin farklıysa doktorunun verdiği doğum tarihini “Tahmini doğum tarihi” ile girebilirsin.",
     "cta": "Gebelik Modunu Aç"
+  },
+  "voice": {
+    "toggle": "Sesli rehberlik"
   }
 }

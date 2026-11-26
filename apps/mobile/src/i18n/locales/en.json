@@ -794,7 +794,13 @@
     "water": "Drink water",
     "waterSub": "Regularly through the day",
     "articles": "Reads",
-    "doctor": "If pain stops your daily life, doesn’t ease with painkillers or gets worse every month, see a doctor."
+    "doctor": "If pain stops your daily life, doesn’t ease with painkillers or gets worse every month, see a doctor.",
+    "cycle": "Cycle {{n}} / {{total}}",
+    "inhaleShort": "Breathe in",
+    "holdShort": "Hold",
+    "exhaleShort": "Out",
+    "hint": "Sit comfortably; you can close your eyes.",
+    "done": "Done"
   },
   "gate": {
     "default": "This feature needs an account. Your data moves to your account.",
@@ -2137,5 +2143,8 @@
     "pauseSub": "Period predictions are hidden during pregnancy.",
     "note": "If your ultrasound date differs, enter the due date your doctor gave you under “Due date”.",
     "cta": "Turn on pregnancy mode"
+  },
+  "voice": {
+    "toggle": "Voice guidance"
   }
 }

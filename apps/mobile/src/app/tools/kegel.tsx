@@ -8,6 +8,8 @@ import { Button } from '@/components/fc/Button';
 import { Ring } from '@/components/fc/Ring';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { KEGEL, kegelStart, kegelTick, type KegelState } from '@/features/tools/weeks';
+import { VoiceToggle } from '@/features/voice/VoiceToggle';
+import { cueFor, useVoiceCoach } from '@/features/voice/coach';
 import { fonts, palette } from '@/theme/tokens';
 
 const mmss = (s: number) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
@@ -26,18 +28,28 @@ export default function Kegel() {
     return () => clearInterval(id);
   }, [s, paused]);
 
+  const coach = useVoiceCoach();
   useEffect(() => {
-    if (s && s.left === (s.phase === 'squeeze' ? KEGEL.squeeze : KEGEL.release)) {
-      AccessibilityInfo.announceForAccessibility(t(`tools.kegel.${s.phase}`));
+    if (!s || paused) return;
+    if (s.phase === 'done') {
+      coach.say('done');
+      return;
     }
-  }, [s, t]);
+    const total = s.phase === 'squeeze' ? KEGEL.squeeze : s.phase === 'rest' ? KEGEL.restBetweenSets : KEGEL.release;
+    if (s.left === total) AccessibilityInfo.announceForAccessibility(t(`tools.kegel.${s.phase}`));
+    const cue = cueFor(s.phase, s.left, total);
+    if (cue) coach.say(cue);
+    // Sesli koç yalnızca saniye değişiminde konuşur.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [s, paused]);
+  useEffect(() => () => coach.stop(), [coach]);
 
   const total = s?.phase === 'squeeze' ? KEGEL.squeeze : s?.phase === 'rest' ? KEGEL.restBetweenSets : KEGEL.release;
   const progress = s ? (total - s.left + 1) / total : 0;
 
   return (
     <SafeAreaView style={styles.screen}>
-      <ScreenHeader title={t('tools.kegel.title')} />
+      <ScreenHeader title={t('tools.kegel.title')} right={<VoiceToggle />} />
       <View style={styles.body}>
         {!s ? (
           <>

@@ -1,7 +1,6 @@
 import { router } from 'expo-router';
-import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { AccessibilityInfo, Animated, Easing, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AppHeader } from '@/components/AppHeader';
@@ -14,8 +13,6 @@ import type { Mode } from '@/features/onboarding/model';
 import { fonts, palette } from '@/theme/tokens';
 
 /** Kutu nefes: 4 sn al · 4 tut · 4 ver · 4 tut. */
-const PHASES = ['inhale', 'hold', 'exhale', 'hold'] as const;
-const PHASE_MS = 4000;
 
 /**
  * Ağrı & Sakinleşme. ⚕️ Kramp ipuçları ve hekime başvuru metni jinekolog onayına tabidir.
@@ -70,42 +67,18 @@ export default function Relief() {
   );
 }
 
+/** X1 nefes egzersizine giriş kartı (tam ekran, sesli rehberlik). */
 function Breathing() {
   const { t } = useTranslation();
-  const [running, setRunning] = useState(false);
-  const [step, setStep] = useState(0);
-  const [scale] = useState(() => new Animated.Value(0.6));
-
-  useEffect(() => {
-    if (!running) return;
-    const phase = PHASES[step % 4];
-    AccessibilityInfo.announceForAccessibility?.(t(`relief.${phase}`));
-    if (phase !== 'hold') {
-      Animated.timing(scale, { toValue: phase === 'inhale' ? 1 : 0.6, duration: PHASE_MS, easing: Easing.inOut(Easing.ease), useNativeDriver: true }).start();
-    }
-    const id = setTimeout(() => setStep((s) => s + 1), PHASE_MS);
-    return () => clearTimeout(id);
-  }, [running, step, scale, t]);
-
-  const stop = () => {
-    setRunning(false);
-    setStep(0);
-    scale.stopAnimation();
-    scale.setValue(0.6);
-  };
-
   return (
     <View style={styles.card}>
       <Text style={styles.cardTitle}>{t('relief.breath')}</Text>
       <Text style={styles.tipSub}>{t('relief.breathSub')}</Text>
       <View style={styles.stage}>
-        <Animated.View style={[styles.circle, { transform: [{ scale }] }]} />
-        <Text style={styles.phase} accessibilityLiveRegion="polite">
-          {running ? t(`relief.${PHASES[step % 4]}`) : '🫁'}
-        </Text>
+        <View style={styles.circle} />
+        <Text style={styles.phase}>🫁</Text>
       </View>
-      {running && <Text style={styles.round}>{t('relief.rounds', { n: Math.floor(step / 4) + 1 })}</Text>}
-      <Button label={running ? t('relief.stop') : t('relief.start')} kind={running ? 'soft' : 'primary'} onPress={running ? stop : () => setRunning(true)} />
+      <Button label={t('relief.start')} onPress={() => router.push('/tools/breathe')} />
     </View>
   );
 }

@@ -7,6 +7,8 @@ import { AccessibilityInfo, ActivityIndicator, Animated, Easing, Pressable, Styl
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useToolMutations } from '@/features/tools/api';
+import { VoiceToggle } from '@/features/voice/VoiceToggle';
+import { cueFor, useVoiceCoach } from '@/features/voice/coach';
 import { fonts, palette } from '@/theme/tokens';
 
 const TOTAL = 120;
@@ -41,9 +43,18 @@ export default function Cooling() {
     return () => loop.stop();
   }, [scale]);
 
+  const coach = useVoiceCoach();
   useEffect(() => {
+    if (elapsed >= TOTAL) {
+      coach.say('done');
+      return;
+    }
     if (elapsed % cycle === 0 || elapsed % cycle === IN) AccessibilityInfo.announceForAccessibility(t(inPhase ? 'relief.inhale' : 'relief.exhale'));
-  }, [elapsed, cycle, inPhase, t]);
+    const cue = cueFor(inPhase ? 'inhale' : 'exhale', phaseLeft, inPhase ? IN : OUT);
+    if (cue) coach.say(cue);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [elapsed]);
+  useEffect(() => () => coach.stop(), [coach]);
 
   const left = Math.max(0, TOTAL - elapsed);
   const save = async () => {
@@ -60,9 +71,12 @@ export default function Cooling() {
   return (
     <LinearGradient colors={['#8FC3F2', '#2F5EC4']} start={{ x: 0.5, y: 0 }} end={{ x: 0.5, y: 1 }} style={styles.screen}>
       <SafeAreaView style={styles.flex}>
-        <Pressable accessibilityRole="button" accessibilityLabel={t('common.close')} onPress={() => router.back()} style={styles.close} hitSlop={10}>
-          <Feather name="x" size={20} color="#FFFFFF" />
-        </Pressable>
+        <View style={styles.top}>
+          <VoiceToggle light />
+          <Pressable accessibilityRole="button" accessibilityLabel={t('common.close')} onPress={() => router.back()} style={styles.close} hitSlop={10}>
+            <Feather name="x" size={20} color="#FFFFFF" />
+          </Pressable>
+        </View>
         <View style={styles.body}>
           <Text style={styles.title}>{t('tools.peri.cool.title')}</Text>
           <Text style={styles.sub}>{t('tools.peri.cool.sub')}</Text>
@@ -95,7 +109,8 @@ export default function Cooling() {
 const styles = StyleSheet.create({
   screen: { flex: 1 },
   flex: { flex: 1 },
-  close: { alignSelf: 'flex-end', padding: 18 },
+  top: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 18, paddingTop: 8 },
+  close: { padding: 8 },
   body: { flex: 1, paddingHorizontal: 24, gap: 14, paddingBottom: 24 },
   title: { fontFamily: fonts.extrabold, fontSize: 20, color: palette.white },
   sub: { fontFamily: fonts.medium, fontSize: 11, color: 'rgba(255,255,255,0.92)', marginTop: -6 },
