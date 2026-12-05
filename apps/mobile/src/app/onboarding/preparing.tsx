@@ -1,3 +1,4 @@
+import { useQueryClient } from '@tanstack/react-query';
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -18,6 +19,7 @@ export default function OB10() {
   const [phase, setPhase] = useState(0);
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
+  const qc = useQueryClient();
 
   useEffect(() => {
     let alive = true;
@@ -25,6 +27,8 @@ export default function OB10() {
     const ticker = setInterval(() => setPhase((p) => Math.min(2, p + 1)), 450);
     completeOnboarding(answers)
       .then(async () => {
+        // Onboarding öncesi önbelleğe alınmış profil (varsayılan mod) yeni modu gölgelemesin.
+        await qc.invalidateQueries();
         const wait = Math.max(0, MIN_MS - (Date.now() - started));
         await new Promise((r) => setTimeout(r, wait));
         if (alive) router.replace('/onboarding/plan');

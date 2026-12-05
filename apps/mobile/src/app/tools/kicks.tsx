@@ -31,7 +31,7 @@ export default function Kicks() {
     if (timer.current) clearTimeout(timer.current);
     timer.current = setTimeout(() => update.mutate({ id: active.id, kicks: n }), 800);
   };
-  const elapsed = active ? Math.floor((now - new Date(active.started_at).getTime()) / 1000) : 0;
+  const elapsed = active ? Math.max(0, Math.floor((now - new Date(active.started_at).getTime()) / 1000)) : 0;
   const mmss = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
   const locale = i18n.language === 'tr' ? 'tr-TR' : 'en-GB';
 
