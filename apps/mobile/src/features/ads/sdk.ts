@@ -1,3 +1,4 @@
+import { Platform } from 'react-native';
 import mobileAds, { AdsConsent, MaxAdContentRating, TestIds } from 'react-native-google-mobile-ads';
 
 import { isProd } from '@/config/env';
@@ -5,11 +6,17 @@ import { isProd } from '@/config/env';
 /**
  * AdMob. ⚖️ Yalnızca kişiselleştirilmemiş (bağlamsal) reklam: sağlık verisi, kullanıcı kimliği ya da anahtar kelime
  * reklam isteğine eklenmez. Onay (UMP) gerekiyorsa önce Google'ın onay penceresi gösterilir.
- * Birim kimlikleri yoksa: geliştirmede Google test reklamları, üretimde reklam yerine kendi tanıtım kartımız.
+ * Üretim derlemesinde gerçek birimler, diğerlerinde Google test reklamları (kendi reklamına tıklama yasağı).
  */
+// AdMob birimleri (gizli değil). Geliştirme/test derlemelerinde Google test reklamları gösterilir (politika gereği).
+const LIVE = {
+  ios: { banner: 'ca-app-pub-4872066441384078/4891630252', rewarded: 'ca-app-pub-4872066441384078/4059049830' },
+  android: { banner: 'ca-app-pub-4872066441384078/3348603396', rewarded: 'ca-app-pub-4872066441384078/4219491077' },
+};
+const live = Platform.OS === 'ios' ? LIVE.ios : LIVE.android;
 const units = {
-  banner: process.env.EXPO_PUBLIC_ADMOB_BANNER_ID || (isProd ? '' : TestIds.ADAPTIVE_BANNER),
-  rewarded: process.env.EXPO_PUBLIC_ADMOB_REWARDED_ID || (isProd ? '' : TestIds.REWARDED),
+  banner: isProd ? live.banner : TestIds.ADAPTIVE_BANNER,
+  rewarded: isProd ? live.rewarded : TestIds.REWARDED,
 };
 
 export const adUnit = (k: keyof typeof units) => units[k] || null;

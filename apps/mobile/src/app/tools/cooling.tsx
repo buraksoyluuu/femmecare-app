@@ -8,7 +8,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useToolMutations } from '@/features/tools/api';
 import { VoiceToggle } from '@/features/voice/VoiceToggle';
-import { cueFor, useVoiceCoach } from '@/features/voice/coach';
+import { cueFor, showCount, useVoiceCoach } from '@/features/voice/coach';
 import { fonts, palette } from '@/theme/tokens';
 
 const TOTAL = 120;
@@ -85,7 +85,7 @@ export default function Cooling() {
             <Animated.View style={[styles.ring2, { transform: [{ scale }] }]} />
             <View style={styles.circle}>
               <Text style={styles.phase}>{t(inPhase ? 'relief.inhale' : 'relief.exhale')}</Text>
-              <Text style={styles.count}>{phaseLeft}</Text>
+              <Text style={styles.count}>{showCount(phaseLeft, inPhase ? IN : OUT) ? phaseLeft : '·'}</Text>
             </View>
           </View>
           <Text style={styles.left}>{t('tools.peri.cool.left', { time: `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}` })}</Text>

@@ -64,12 +64,12 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     'expo-apple-authentication',
     'expo-notifications',
     '@react-native-community/datetimepicker',
-    // Reklam (AdMob): yalnızca kişiselleştirilmemiş, bağlamsal reklam. Kimlik verilmezse Google test kimlikleri kullanılır.
+    // Reklam (AdMob): yalnızca kişiselleştirilmemiş, bağlamsal reklam. Kimlikler AdMob hesabı buraksoyluu@gmail.com (FemmeCare & Pair).
     [
       'react-native-google-mobile-ads',
       {
-        androidAppId: process.env.ADMOB_ANDROID_APP_ID ?? 'ca-app-pub-3940256099942544~3347511713',
-        iosAppId: process.env.ADMOB_IOS_APP_ID ?? 'ca-app-pub-3940256099942544~1458002511',
+        androidAppId: process.env.ADMOB_ANDROID_APP_ID ?? 'ca-app-pub-4872066441384078~9471817752',
+        iosAppId: process.env.ADMOB_IOS_APP_ID ?? 'ca-app-pub-4872066441384078~8158736088',
         delayAppMeasurementInit: true,
       },
     ],

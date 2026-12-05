@@ -9,7 +9,7 @@ import { Ring } from '@/components/fc/Ring';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { KEGEL, kegelStart, kegelTick, type KegelState } from '@/features/tools/weeks';
 import { VoiceToggle } from '@/features/voice/VoiceToggle';
-import { cueFor, useVoiceCoach } from '@/features/voice/coach';
+import { cueFor, showCount, useVoiceCoach } from '@/features/voice/coach';
 import { fonts, palette } from '@/theme/tokens';
 
 const mmss = (s: number) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
@@ -71,7 +71,7 @@ export default function Kegel() {
               <Ring size={208} stroke={8} progress={progress} color="#7C3AED" track="#E4D8FB">
                 <View style={[styles.circle, s.phase !== 'squeeze' && styles.circleSoft]}>
                   <Text style={[styles.phase, s.phase !== 'squeeze' && styles.phaseSoft]}>{t(`tools.kegel.${s.phase}`).toLocaleUpperCase(locale)}</Text>
-                  <Text style={[styles.left, s.phase !== 'squeeze' && styles.phaseSoft]} accessibilityLiveRegion="polite">{s.left}</Text>
+                  <Text style={[styles.left, s.phase !== 'squeeze' && styles.phaseSoft]} accessibilityLiveRegion="polite">{showCount(s.left, total) ? s.left : '·'}</Text>
                 </View>
               </Ring>
             </View>

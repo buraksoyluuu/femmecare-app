@@ -18,9 +18,8 @@ export const useVoicePref = create<{ enabled: boolean; toggle: () => void }>()(
 let modeSet = false;
 
 /**
- * Egzersizler için sesli koç: önceden kaydedilmiş doğal sesli klipleri (OpenAI TTS, scripts/voice) çalar.
- * Diğer sesleri kısar (duck), sessiz modda da çalar. Sayılar, çalmakta olan bir klibi asla kesmez (atlanır);
- * yalnızca yeni faz komutu öncekinin yerini alır.
+ * Egzersizler için sesli koç: önceden üretilmiş doğal kadın sesi kliplerini çalar (EN: Kokoro af_heart, TR: Chatterbox, aynı tını).
+ * Diğer sesleri kısar (duck), sessiz modda da çalar. Yeni klip öncekinin yerini alır.
  */
 export function useVoiceCoach() {
   const { i18n } = useTranslation();
@@ -56,8 +55,6 @@ export function useVoiceCoach() {
       const p = players.current[key];
       if (!p) return;
       try {
-        const busy = current.current?.playing ?? false;
-        if (busy && isNumber(key)) return;
         if (current.current && current.current !== p) current.current.pause();
         void p.seekTo(0);
         p.play();
@@ -80,15 +77,15 @@ export function useVoiceCoach() {
   return { say, stop, enabled };
 }
 
-const isNumber = (k: ClipKey) => /^n\d+$/.test(k);
-
 /**
- * Faz başında faz adını söyler ("Nefes al"), ardından fazın son 3 saniyesini sakin bir geri sayımla verir (3-2-1).
- * Geri sayım, faz komutu bitsin diye fazın en az 2. saniyesinden sonra başlar; kısa fazlarda yalnızca komut söylenir.
+ * Ekranla birebir: fazın ilk saniyesinde faz adı ("Nefes al"), sonraki her saniyede ekrandaki sayı (3, 2, 1).
+ * Ekran da ilk saniyede sayı yerine faz adını gösterir (showCount). Klipler <1 sn olduğu için birbirini kesmez.
  */
 export function cueFor(phaseKey: ClipKey, left: number, total: number): ClipKey | null {
   if (left === total) return phaseKey;
-  if (left < 1 || left > 3) return null;
-  if (total - left < 2) return null;
+  if (left < 1 || left > 10) return null;
   return `n${left}` as ClipKey;
 }
+
+/** Ekranda sayı gösterilsin mi: fazın ilk saniyesinde faz adı okunur, sayı gösterilmez. */
+export const showCount = (left: number, total: number) => left < total;

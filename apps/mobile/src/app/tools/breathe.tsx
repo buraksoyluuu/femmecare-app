@@ -7,7 +7,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Ring } from '@/components/fc/Ring';
 import { VoiceToggle } from '@/features/voice/VoiceToggle';
-import { cueFor, useVoiceCoach } from '@/features/voice/coach';
+import { cueFor, showCount, useVoiceCoach } from '@/features/voice/coach';
 import { fonts } from '@/theme/tokens';
 
 /** Kutu nefes: 4 saniye al · 4 tut · 4 ver · 4 tut (relief kartındaki tarif ile aynı). */
@@ -80,8 +80,8 @@ export default function Breathe() {
         <Ring size={236} stroke={12} progress={done ? 1 : (phase.sec - left + 1) / phase.sec} color="#EB5A73" track="#3A1E2E">
           <View style={styles.inner}>
             <Text style={styles.phase}>{done ? t('relief.done') : t(`relief.${phase.id}`)}</Text>
-            {!done && <Text style={styles.count} accessibilityLiveRegion="polite">{left}</Text>}
-            {!done && <Text style={styles.unit}>{t('tools.kegel.sec')}</Text>}
+            {!done && <Text style={styles.count} accessibilityLiveRegion="polite">{showCount(left, phase.sec) ? left : '·'}</Text>}
+            {!done && <Text style={styles.unit}>{showCount(left, phase.sec) ? t('tools.kegel.sec') : ' '}</Text>}
           </View>
         </Ring>
       </View>
