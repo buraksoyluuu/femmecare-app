@@ -34,13 +34,14 @@ export default function NotificationCenter() {
   const [tab, setTab] = useState<Tab>('all');
   const items = (inbox.data ?? []).filter((n) => !TAB_TYPES[tab] || TAB_TYPES[tab]!.includes(n.type));
   const unread = (inbox.data ?? []).some((n) => !n.read_at);
-  const rtf = new Intl.RelativeTimeFormat(i18n.language === 'tr' ? 'tr' : 'en', { numeric: 'auto' });
   const [now] = useState(() => new Date().getTime());
+  // Hermes'te Intl.RelativeTimeFormat yok ("undefined cannot be used as a constructor"); metni kendimiz kuruyoruz.
   const ago = (iso: string) => {
-    const m = Math.round((new Date(iso).getTime() - now) / 60000);
-    if (Math.abs(m) < 60) return rtf.format(m, 'minute');
-    if (Math.abs(m) < 1440) return rtf.format(Math.round(m / 60), 'hour');
-    return rtf.format(Math.round(m / 1440), 'day');
+    const m = Math.max(0, Math.round((now - new Date(iso).getTime()) / 60000));
+    if (m < 1) return t('inbox.ago.now');
+    if (m < 60) return t('inbox.ago.min', { n: m });
+    if (m < 1440) return t('inbox.ago.hour', { n: Math.round(m / 60) });
+    return t('inbox.ago.day', { n: Math.round(m / 1440) });
   };
   const open = (n: InboxItem) => {
     if (!n.read_at) mark.mutate([n.id]);

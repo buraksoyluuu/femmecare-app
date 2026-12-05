@@ -25,11 +25,12 @@ export default function ContractionSummary() {
   const rows = done.slice(0, 8).map((c, i) => {
     const dur = (new Date(c.ended_at!).getTime() - new Date(c.started_at).getTime()) / 1000;
     const prev = done[i + 1];
-    const gap = prev ? (new Date(c.started_at).getTime() - new Date(prev.started_at).getTime()) / 60000 : null;
-    return { id: c.id, n: done.length - i, dur: Math.round(dur), gap: gap == null ? null : Math.round(gap) };
+    const gapSec = prev ? (new Date(c.started_at).getTime() - new Date(prev.started_at).getTime()) / 1000 : null;
+    return { id: c.id, n: done.length - i, dur: Math.round(dur), gap: gapSec == null || gapSec > 7200 ? null : fmtGap(gapSec) };
   });
+  const fmtGap = (sec: number) => (sec < 60 ? `${Math.round(sec)} ${t('tools.contractions.secShort')}` : `${Math.floor(sec / 60)} ${t('tools.contractions.minShort')} ${Math.round(sec % 60)} ${t('tools.contractions.secShort')}`);
   const avgDur = s.avgDurationSec == null ? '—' : `${Math.round(s.avgDurationSec)} ${t('tools.contractions.secShort')}`;
-  const avgInt = s.avgIntervalSec == null ? '—' : `${Math.round(s.avgIntervalSec / 60)} ${t('tools.contractions.minShort')}`;
+  const avgInt = s.avgIntervalSec == null ? '—' : fmtGap(s.avgIntervalSec);
   const report = [
     t('tools.contractions.reportHead', { n: s.count }),
     `${t('tools.contractions.avgDuration')}: ${avgDur} · ${t('tools.contractions.avgInterval')}: ${avgInt}`,
@@ -94,7 +95,7 @@ export default function ContractionSummary() {
             <View key={r.id} style={styles.tr}>
               <Text style={[styles.td, styles.c1]}>{t('tools.contractions.nth', { n: r.n })}</Text>
               <Text style={[styles.td, styles.c2, styles.green]}>{r.dur} {t('tools.contractions.secShort')}</Text>
-              <Text style={[styles.td, styles.c3]}>{r.gap != null ? `${r.gap} ${t('tools.contractions.minShort')}` : '—'}</Text>
+              <Text style={[styles.td, styles.c3]}>{r.gap ?? '—'}</Text>
             </View>
           ))}
           {rows.length === 0 && <Text style={styles.td}>{t('tools.contractions.empty')}</Text>}

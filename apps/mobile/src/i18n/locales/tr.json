@@ -898,7 +898,7 @@
     },
     "newMember": {
       "title": "Yeni üyesin, hoş geldin!",
-      "body": "İlk günlerde konu açamazsın; diğer gönderilere yanıt yazabilirsin. {{n}} yanıtın onaylandıktan ve 48 saat geçtikten sonra konu açabileceksin.",
+      "body": "Konu açabilirsin. Topluluğu güvende tutmak için ilk {{n}} gönderin yayınlanmadan önce kısa bir incelemeden geçer.",
       "band": "Yeni üye: yanıtların yayından önce incelenir ({{n}} kaldı)."
     },
     "done": {
@@ -1484,7 +1484,8 @@
       "summaryLink": "Özet ›",
       "empty": "Henüz kayıt yok.",
       "rowDur": "{{n}}. Sancı: {{s}} saniye",
-      "rowGap": "Aralık: {{m}} dakika",
+      "rowGap": "Aralık: {{m}}",
+      "min": "dk",
       "warnShort": "Kasılmaların sıklaşıyor olabilir — özete bak",
       "summaryTitle": "Sancı Özeti",
       "summarySub": "Son 1 saat · {{n}} kasılma",
@@ -2283,15 +2284,16 @@
     "nowWeek": "Şu an {{w}}. hafta",
     "left": "{{tri}}. trimester · {{n}} gün kaldı",
     "invalid": "Bu tarihle gebelik haftası hesaplanamıyor. Lütfen tarihi kontrol et.",
-    "pause": "Döngü takibini duraklat",
-    "pauseSub": "Gebelik boyunca regl tahmini gösterilmez.",
-    "note": "Ultrason tarihin farklıysa doktorunun verdiği doğum tarihini “Tahmini doğum tarihi” ile girebilirsin.",
+    "pause": "Döngü takibi gebelik boyunca duraklatılır",
+    "pauseSub": "Regl tahmini ve doğurganlık bilgisi gösterilmez; gebelik takibini sonlandırınca kaldığın yerden devam eder.",
+    "note": "Ultrason tarihin farklıysa yukarıdan “Tahmini doğum tarihi”ni seçip doktorunun verdiği tarihi gir.",
     "cta": "Gebelik Modunu Aç"
   },
   "voice": {
     "toggle": "Sesli rehberlik"
   },
   "inbox": {
+    "ago": {"now": "Şimdi", "min": "{{n}} dk önce", "hour": "{{n}} sa önce", "day": "{{n}} gün önce"},
     "title": "Bildirim Merkezi",
     "readAll": "Tümünü okundu yap",
     "tab": {

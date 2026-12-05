@@ -898,7 +898,7 @@
     },
     "newMember": {
       "title": "Welcome, new member!",
-      "body": "In your first days you can't start topics, but you can reply to others. You can start topics after {{n}} approved replies and 48 hours.",
+      "body": "You can start a topic. To keep the community safe, your first {{n}} posts are briefly reviewed before they go live.",
       "band": "New member: your replies are reviewed before publishing ({{n}} to go)."
     },
     "done": {
@@ -1484,7 +1484,8 @@
       "summaryLink": "Summary ›",
       "empty": "No records yet.",
       "rowDur": "Contraction {{n}}: {{s}} seconds",
-      "rowGap": "Interval: {{m}} min",
+      "rowGap": "Interval: {{m}}",
+      "min": "min",
       "warnShort": "Your contractions may be getting closer — see summary",
       "summaryTitle": "Contraction summary",
       "summarySub": "Last hour · {{n}} contractions",
@@ -2283,15 +2284,16 @@
     "nowWeek": "Week {{w}} now",
     "left": "Trimester {{tri}} · {{n}} days to go",
     "invalid": "We can’t calculate a pregnancy week from this date. Please check it.",
-    "pause": "Pause cycle tracking",
-    "pauseSub": "Period predictions are hidden during pregnancy.",
-    "note": "If your ultrasound date differs, enter the due date your doctor gave you under “Due date”.",
+    "pause": "Cycle tracking pauses during pregnancy",
+    "pauseSub": "Period and fertility predictions are hidden; they resume when you end pregnancy tracking.",
+    "note": "If your scan date differs, choose “Due date” above and enter the date your doctor gave you.",
     "cta": "Turn on pregnancy mode"
   },
   "voice": {
     "toggle": "Voice guidance"
   },
   "inbox": {
+    "ago": {"now": "Just now", "min": "{{n}} min ago", "hour": "{{n}} h ago", "day": "{{n}} d ago"},
     "title": "Notification Center",
     "readAll": "Mark all as read",
     "tab": {

@@ -48,8 +48,10 @@ export default function Contractions() {
   const rows = done.slice(0, 6).map((c, i) => {
     const dur = (new Date(c.ended_at!).getTime() - new Date(c.started_at).getTime()) / 1000;
     const prev = done[i + 1];
-    const gap = prev ? (new Date(c.started_at).getTime() - new Date(prev.started_at).getTime()) / 60000 : null;
-    return { id: c.id, n: done.length - i, dur: Math.round(dur), gap: gap == null ? null : Math.round(gap) };
+    // Aralık: önceki kasılmanın başlangıcından bu kasılmanın başlangıcına. 2 saatten uzunsa ayrı oturumdur, gösterilmez.
+    const gapSec = prev ? (new Date(c.started_at).getTime() - new Date(prev.started_at).getTime()) / 1000 : null;
+    const gap = gapSec == null || gapSec > 7200 ? null : gapSec < 60 ? `${Math.round(gapSec)} ${t('tools.kegel.sec')}` : `${Math.floor(gapSec / 60)} ${t('tools.contractions.min')} ${Math.round(gapSec % 60)} ${t('tools.kegel.sec')}`;
+    return { id: c.id, n: done.length - i, dur: Math.round(dur), gap };
   });
 
   return (
@@ -74,7 +76,7 @@ export default function Contractions() {
           onPress={press}
           style={[styles.big, active ? styles.bigGreen : styles.bigRed]}
         >
-          <Feather name="play" size={20} color="#FFFFFF" />
+          <Feather name={active ? 'square' : 'play'} size={20} color="#FFFFFF" />
           <Text style={styles.bigText}>
             {active ? t('tools.contractions.stopBig') : phase === 'ended' ? t('tools.contractions.newBig') : t('tools.contractions.startBig')}
           </Text>

@@ -72,7 +72,7 @@ export default function Compose() {
     );
   }
 
-  // CS4: yeni üye (L1) konu açamaz — yanıt yazabilir.
+  // CS4: yeni üye konu açabilir; ilk gönderileri yayından önce incelenir.
   const lowLevel = s && s.level < 2;
   const pii = looksLikePII(body);
 
@@ -113,7 +113,6 @@ export default function Compose() {
             maxLength={MAX}
             style={styles.input}
             accessibilityLabel={t('community.compose')}
-            editable={!lowLevel}
           />
           <Text style={styles.counter}>{body.length}/{MAX}</Text>
           {pii && <Text style={styles.warn}>🔒 {t('community.gate.pii')}</Text>}
@@ -125,7 +124,7 @@ export default function Compose() {
           {err && <Text style={styles.error}>{err}</Text>}
         </ScrollView>
         <View style={styles.footer}>
-          <Button label={t('community.publish')} onPress={submit} loading={create.isPending} disabled={!!lowLevel || body.trim().length < 10 || pii || !group} />
+          <Button label={t('community.publish')} onPress={submit} loading={create.isPending} disabled={body.trim().length < 10 || pii || !group} />
         </View>
       </KeyboardAvoidingView>
       <SafetySheet

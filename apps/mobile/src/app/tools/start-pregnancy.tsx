@@ -75,9 +75,9 @@ export default function StartPregnancy() {
         )}
         {info && !valid && <Text style={styles.err}>{t('startPreg.invalid')}</Text>}
 
-        {/* Gebelik modunda regl tahmini zaten gösterilmez; bu satır bilgilendirir (değiştirilemez). */}
-        <View accessible accessibilityRole="checkbox" accessibilityState={{ checked: true, disabled: true }} aria-checked={true} aria-disabled={true} style={styles.check}>
-          <View style={[styles.box, styles.boxOn]}><Feather name="check" size={11} color={palette.white} /></View>
+        {/* Bilgi satırı: değiştirilemeyen bir onay kutusu yanıltıcıydı. */}
+        <View style={styles.check}>
+          <Text style={styles.infoIcon}>ℹ️</Text>
           <View style={{ flex: 1 }}>
             <Text style={styles.checkTitle}>{t('startPreg.pause')}</Text>
             <Text style={styles.checkSub}>{t('startPreg.pauseSub')}</Text>
@@ -121,8 +121,9 @@ const styles = StyleSheet.create({
   check: { flexDirection: 'row', gap: 11, paddingHorizontal: 16, paddingTop: 6 },
   box: { width: 16, height: 16, borderRadius: 4, borderWidth: 1.5, borderColor: palette.ink300, alignItems: 'center', justifyContent: 'center', marginTop: 2 },
   boxOn: { backgroundColor: '#1A7AF7', borderColor: '#1A7AF7' },
-  checkTitle: { fontFamily: fonts.extrabold, fontSize: 11, color: palette.ink800 },
-  checkSub: { fontFamily: fonts.medium, fontSize: 11, color: '#62687C', marginTop: 2 },
+  infoIcon: { fontSize: 16 },
+  checkTitle: { fontFamily: fonts.extrabold, fontSize: 13, color: palette.ink800 },
+  checkSub: { fontFamily: fonts.medium, fontSize: 12, color: '#62687C', marginTop: 2 },
   note: { fontFamily: fonts.medium, fontSize: 11, lineHeight: 15, color: '#62687C', paddingHorizontal: 9 },
   cta: { height: 48, borderRadius: 14, backgroundColor: palette.rose500, alignItems: 'center', justifyContent: 'center', marginHorizontal: 9, marginTop: 10 },
   ctaText: { fontFamily: fonts.extrabold, fontSize: 12, color: palette.white },
