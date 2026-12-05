@@ -3,6 +3,7 @@
     "continue": "Continue",
     "skip": "Skip",
     "back": "Back",
+    "loadError": "We couldn't load your data. Check your connection and try again.",
     "retry": "Try again",
     "loading": "Loading…",
     "error": "Something went wrong.",

@@ -69,10 +69,20 @@ export default function Today() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ent.isSuccess, caps.isSuccess]);
 
-  if (profile.isLoading || periods.isLoading) {
+  if (profile.isLoading || periods.isLoading || (!profile.data && profile.isFetching)) {
     return (
       <View style={styles.center}>
         <ActivityIndicator color={palette.violet600} />
+      </View>
+    );
+  }
+
+  // Profil okunamadıysa yanlış modda (varsayılan döngü) ekran göstermek yerine tekrar dene.
+  if (profile.isError && !profile.data) {
+    return (
+      <View style={styles.center}>
+        <Text style={styles.errText}>{t('common.loadError')}</Text>
+        <Button label={t('common.retry')} kind="soft" onPress={() => profile.refetch()} />
       </View>
     );
   }
@@ -430,7 +440,7 @@ const styles = StyleSheet.create({
   toolEmoji: { fontSize: 20 },
   toolLabel: { fontFamily: fonts.bold, fontSize: 11, color: palette.ink700, textAlign: 'center' },
   screen: { flex: 1, backgroundColor: palette.sand },
-  center: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: palette.sand },
+  center: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: palette.sand, padding: 24 },
   flex: { flex: 1 },
   header: { backgroundColor: palette.white, paddingHorizontal: 15, paddingTop: 8, paddingBottom: 10, gap: 12, borderBottomWidth: 1, borderBottomColor: '#F0F0F3' },
   headerRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
@@ -470,6 +480,7 @@ const styles = StyleSheet.create({
   progressWrap: { gap: 6 },
   progressLabels: { flexDirection: 'row', justifyContent: 'space-between' },
   progressText: { fontFamily: fonts.medium, fontSize: 11, color: 'rgba(255,255,255,0.92)' },
+  errText: { fontFamily: fonts.medium, fontSize: 14, color: palette.ink600, textAlign: 'center', marginBottom: 12 },
   fertNote: { fontFamily: fonts.medium, fontSize: 11, color: 'rgba(255,255,255,0.85)', marginTop: 6 },
   track: { height: 7, borderRadius: 4, backgroundColor: 'rgba(255,255,255,0.3)' },
   fill: { height: 7, borderRadius: 4, backgroundColor: palette.white },

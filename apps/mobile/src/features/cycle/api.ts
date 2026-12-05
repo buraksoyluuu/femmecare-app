@@ -3,6 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { addDays, parseISODate, toISODate } from '@/features/onboarding/model';
 import { isNetworkError, useOutbox } from '@/features/sync/outbox';
 import { supabase } from '@/lib/supabase';
+import { useAuth } from '@/providers/AuthProvider';
 import type { DailyLog, FlowLevel, Profile } from '@/types/database';
 
 import type { Period } from './calendar';
@@ -15,8 +16,11 @@ export const qk = {
 };
 
 export function useProfile() {
+  // Kullanıcıya bağlı anahtar: oturum değişince (anonim → yeni anonim, giriş) eski profil hiç gösterilmez.
+  const uid = useAuth().session?.user.id ?? null;
   return useQuery({
-    queryKey: qk.profile,
+    queryKey: [...qk.profile, uid],
+    enabled: Boolean(uid),
     queryFn: async (): Promise<Profile | null> => {
       const { data, error } = await supabase.from('profiles').select('*').maybeSingle();
       if (error) throw error;
