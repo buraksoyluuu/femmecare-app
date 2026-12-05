@@ -392,9 +392,14 @@ function HeroCard({ hero, fmt, onMarkPeriod, marking, onTest }: { hero: Hero; fm
         </View>
       )}
       {hero.kind === 'late' && (
+        <>
         <Pressable accessibilityRole="button" onPress={onTest} style={styles.testLink}>
           <Text style={styles.testLinkText}>🧪 {t('insight.test.cta')} →</Text>
         </Pressable>
+        <Pressable accessibilityRole="button" onPress={() => router.push('/tools/start-pregnancy')} style={styles.testLink}>
+          <Text style={styles.testLinkText}>🤰 {t('today.startPregnancyLink')} →</Text>
+        </Pressable>
+        </>
       )}
       <View style={styles.heroActions}>
         {markable ? (
@@ -429,7 +434,7 @@ const styles = StyleSheet.create({
   streakBand: { marginHorizontal: 15, flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: '#FFF3D6', borderRadius: 14, paddingHorizontal: 12, paddingVertical: 10 },
   streakText: { flex: 1, fontFamily: fonts.semibold, fontSize: 12, color: palette.ink800 },
   streakCount: { fontFamily: fonts.extrabold, fontSize: 12, color: '#C8901A' },
-  testLink: { marginTop: 8, alignSelf: 'flex-start', backgroundColor: 'rgba(255,255,255,0.22)', paddingHorizontal: 12, paddingVertical: 6, borderRadius: 12 },
+  testLink: { marginTop: 8, alignSelf: 'flex-start', backgroundColor: 'rgba(255,255,255,0.22)', paddingHorizontal: 12, paddingVertical: 9, minHeight: 36, justifyContent: 'center', borderRadius: 12 },
   testLinkText: { fontFamily: fonts.bold, fontSize: 12, color: palette.white },
   rangeWhy: { fontFamily: fonts.medium, fontSize: 11, lineHeight: 16, color: palette.ink500, paddingHorizontal: 6 },
   partner: { marginHorizontal: 15, backgroundColor: palette.white, borderRadius: 18, padding: 14, gap: 4, ...shadow },
