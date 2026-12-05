@@ -123,7 +123,7 @@ const styles = StyleSheet.create({
   count: { fontFamily: fonts.extrabold, fontSize: 48, color: '#FFFFFF', lineHeight: 56 },
   unit: { fontFamily: fonts.medium, fontSize: 11, color: '#62687C' },
   chips: { flexDirection: 'row', gap: 8, paddingHorizontal: 24, flexWrap: 'wrap' },
-  chip: { height: 28, paddingHorizontal: 14, borderRadius: 14, backgroundColor: '#252B3D', justifyContent: 'center' },
+  chip: { height: 36, paddingHorizontal: 14, borderRadius: 18, backgroundColor: '#252B3D', justifyContent: 'center' },
   chipOn: { backgroundColor: '#EB5A73' },
   chipText: { fontFamily: fonts.bold, fontSize: 11, color: '#D5D9E4' },
   chipTextOn: { color: '#FFFFFF' },

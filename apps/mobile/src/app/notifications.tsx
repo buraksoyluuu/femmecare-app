@@ -111,7 +111,7 @@ const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: palette.sand },
   readAll: { fontFamily: fonts.bold, fontSize: 11, color: '#6D28D9' },
   tabs: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, paddingHorizontal: 15, paddingBottom: 8 },
-  tab: { height: 28, paddingHorizontal: 12, borderRadius: 14, backgroundColor: '#EEF0F4', justifyContent: 'center' },
+  tab: { height: 36, paddingHorizontal: 12, borderRadius: 18, backgroundColor: '#EEF0F4', justifyContent: 'center' },
   tabOn: { backgroundColor: '#E1566E' },
   tabText: { fontFamily: fonts.bold, fontSize: 11, color: palette.ink700 },
   tabTextOn: { color: palette.white },

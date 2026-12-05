@@ -263,7 +263,7 @@ const styles = StyleSheet.create({
   read: { fontFamily: fonts.bold, fontSize: 11, color: palette.violet600 },
   stepper: { backgroundColor: palette.white, borderRadius: radius.md, padding: 14, gap: 10 },
   stepperRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  stepBtn: { width: 40, height: 40, borderRadius: 20, backgroundColor: palette.violet50, alignItems: 'center', justifyContent: 'center' },
+  stepBtn: { width: 44, height: 44, borderRadius: 22, backgroundColor: palette.violet50, alignItems: 'center', justifyContent: 'center' },
   stepBtnOff: { opacity: 0.4 },
   stepBtnText: { fontFamily: fonts.extrabold, fontSize: 18, color: palette.violet600 },
   stepValue: { fontFamily: fonts.extrabold, fontSize: 20, color: palette.ink800 },

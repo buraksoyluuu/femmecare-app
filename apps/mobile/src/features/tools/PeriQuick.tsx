@@ -120,7 +120,7 @@ const styles = StyleSheet.create({
   sub: { fontFamily: fonts.medium, fontSize: 11, color: palette.ink700, marginTop: 2 },
   label: { fontFamily: fonts.extrabold, fontSize: 11, color: palette.ink800, marginTop: 6 },
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  chip: { paddingHorizontal: 14, height: 30, justifyContent: 'center', borderRadius: 15, backgroundColor: '#EEF0F4' },
+  chip: { paddingHorizontal: 14, height: 36, justifyContent: 'center', borderRadius: 18, backgroundColor: '#EEF0F4' },
   chipOn: { backgroundColor: '#E1566E' },
   chipText: { fontFamily: fonts.semibold, fontSize: 12, color: palette.ink700 },
   chipTextOn: { color: palette.white },

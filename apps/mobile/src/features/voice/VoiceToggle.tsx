@@ -25,7 +25,7 @@ export function VoiceToggle({ dark, light }: { dark?: boolean; light?: boolean }
 }
 
 const styles = StyleSheet.create({
-  btn: { width: 36, height: 36, borderRadius: 18, backgroundColor: '#EEF0F4', alignItems: 'center', justifyContent: 'center' },
+  btn: { width: 44, height: 44, borderRadius: 22, backgroundColor: '#EEF0F4', alignItems: 'center', justifyContent: 'center' },
   dark: { backgroundColor: '#252B3D' },
   light: { backgroundColor: 'rgba(255,255,255,0.22)' },
 });

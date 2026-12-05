@@ -38,6 +38,6 @@ const text = StyleSheet.create({
 });
 
 const styles = StyleSheet.create({
-  base: { height: 28, paddingHorizontal: 13, borderRadius: radius.md, alignItems: 'center', justifyContent: 'center' },
+  base: { height: 36, paddingHorizontal: 13, borderRadius: radius.md, alignItems: 'center', justifyContent: 'center' },
   label: { ...typography.label },
 });
