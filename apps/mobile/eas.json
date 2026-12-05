@@ -89,6 +89,12 @@
         "track": "internal",
         "releaseStatus": "completed"
       }
+    },
+    "playClosed": {
+      "android": {
+        "track": "alpha",
+        "releaseStatus": "completed"
+      }
     }
   }
 }
