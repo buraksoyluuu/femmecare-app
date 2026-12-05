@@ -11,11 +11,10 @@
 export const LEGAL_VERSION = '2026-12-v1';
 export const LEGAL_UPDATED = { tr: '5 Aralık 2026', en: '5 December 2026' };
 
+/** Veri sorumlusu gerçek kişidir (şahıs geliştirici hesabı). Şirket kurulursa burası ve metinler güncellenir. */
 export const CONTROLLER = {
-  name: '[Şirket unvanı]',
-  address: '[Açık adres]',
-  email: '[kvkk@alanadiniz.com]',
-  kep: '[KEP adresi]',
+  name: 'Burak Soylu',
+  email: '[iletişim e-postası]',
 };
 
 export type LegalDocId = 'kvkk' | 'health' | 'privacy' | 'terms' | 'luna';
@@ -30,7 +29,7 @@ const tr: Record<LegalDocId, LegalDoc> = {
     sections: [
       {
         p: [
-          `6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") uyarınca, FemmeCare & Pair uygulaması ("Uygulama") kapsamında kişisel verileriniz veri sorumlusu sıfatıyla ${C.name} ("Şirket") tarafından aşağıda açıklanan şekilde işlenir.`,
+          `6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") uyarınca, FemmeCare & Pair uygulaması ("Uygulama") kapsamında kişisel verileriniz veri sorumlusu sıfatıyla ${C.name} ("Veri Sorumlusu") tarafından aşağıda açıklanan şekilde işlenir.`,
         ],
       },
       {
@@ -78,14 +77,14 @@ const tr: Record<LegalDocId, LegalDoc> = {
       {
         h: '6. Saklama süresi',
         p: [
-          'Verileriniz hesabınız/anonim profiliniz devam ettiği sürece saklanır. "Hesabımı ve verilerimi sil" ile tüm kayıtlarınız ve yüklediğiniz belgeler derhal silinir; sistem yedeklerinden en geç 30 gün içinde kalkar. Hukuken saklanması zorunlu kayıtlar (ör. abonelik işlemleri) ilgili süre boyunca saklanır.',
+          'Verileriniz hesabınız/anonim profiliniz devam ettiği sürece saklanır. "Hesabımı ve verilerimi sil" ile tüm kayıtlarınız ve yüklediğiniz belgeler derhal silinir; sistem yedeklerinden en geç 30 gün içinde kalkar. Kanunen saklanması zorunlu kayıtlar (ör. abonelik işlemleri) ilgili süre boyunca saklanır.',
         ],
       },
       {
         h: '7. Haklarınız (KVKK m.11)',
         p: [
           'Verilerinizin işlenip işlenmediğini öğrenme, bilgi talep etme, amacına uygun kullanılıp kullanılmadığını öğrenme, aktarıldığı üçüncü kişileri bilme, eksik/yanlış işlenmişse düzeltilmesini, silinmesini veya yok edilmesini isteme, bu işlemlerin aktarılan kişilere bildirilmesini isteme, otomatik sistemlerle analiz sonucu aleyhinize bir sonuca itiraz etme ve zararın giderilmesini talep etme haklarına sahipsiniz.',
-          `Taleplerinizi ${C.email} adresine veya ${C.kep} KEP adresine, ya da ${C.address} adresine yazılı olarak iletebilirsiniz. Başvurular en geç 30 gün içinde ücretsiz sonuçlandırılır. Uygulama içinden "Profil > Verilerim" bölümünden verilerinizi indirebilir ve silebilirsiniz.`,
+          `Taleplerinizi, Veri Sorumlusuna Başvuru Usul ve Esasları Hakkında Tebliğ uyarınca kimliğinizi doğrulayan bilgilerle birlikte ${C.email} adresine iletebilirsiniz. Başvurular en geç 30 gün içinde ücretsiz sonuçlandırılır. Uygulama içinden "Profil > Verilerim" bölümünden verilerinizi indirebilir ve silebilirsiniz.`,
           'Başvurunuzun reddedilmesi veya yanıtı yetersiz bulmanız halinde Kişisel Verileri Koruma Kurulu\'na şikâyette bulunabilirsiniz.',
         ],
       },
@@ -158,7 +157,7 @@ const tr: Record<LegalDocId, LegalDoc> = {
       },
       {
         h: 'İletişim',
-        p: [`${C.name} · ${C.address} · ${C.email}`],
+        p: [`${C.name} · ${C.email}`],
       },
     ],
   },
@@ -269,7 +268,7 @@ const en: Record<LegalDocId, LegalDoc> = {
         h: '6. Your rights (Art. 11)',
         p: [
           'You may request information about processing, access, correction, deletion, notification of third parties, object to automated decisions and claim damages.',
-          `Contact: ${C.email}, ${C.kep}, ${C.address}. Requests are answered free of charge within 30 days. You can export and delete your data in "Profile > My data". You may also complain to the Turkish Personal Data Protection Authority.`,
+          `Contact: ${C.email}. Requests are answered free of charge within 30 days. You can export and delete your data in "Profile > My data". You may also complain to the Turkish Personal Data Protection Authority.`,
         ],
       },
     ],
@@ -322,7 +321,7 @@ const en: Record<LegalDocId, LegalDoc> = {
       { h: 'Who we share with', p: ['Only providers that run the service (hosting: Supabase; notifications: Expo, Apple, Google; subscriptions: RevenueCat, Apple, Google; AI provider for Luna) and people you choose (your partner, the expert answering you). Community posts show your nickname.'] },
       { h: 'Ads', p: ['Promotional slots in the free version are chosen by screen context only; health data is never used. If a third-party ad network is added, this policy will be updated and any required permission requested.'] },
       { h: 'Age', p: ['The app is for users aged 18 and over.'] },
-      { h: 'Contact', p: [`${C.name} · ${C.address} · ${C.email}`] },
+      { h: 'Contact', p: [`${C.name} · ${C.email}`] },
     ],
   },
   terms: {
