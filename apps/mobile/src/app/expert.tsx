@@ -120,7 +120,7 @@ export default function Expert() {
             <Text style={styles.muted}>{t('expert.left', { n: left })}</Text>
             <View style={styles.row}>
               {TOPICS.map((tp) => (
-                <Pressable key={tp} accessibilityRole="radio" accessibilityState={{ selected: topic === tp }} onPress={() => setTopic(tp)} style={[styles.chip, topic === tp && styles.chipOn]}>
+                <Pressable key={tp} accessibilityRole="radio" accessibilityState={{ selected: topic === tp }} aria-selected={topic === tp} onPress={() => setTopic(tp)} style={[styles.chip, topic === tp && styles.chipOn]}>
                   <Text style={[styles.chipText, topic === tp && styles.chipTextOn]}>{t(`expert.topics.${tp}`)}</Text>
                 </Pressable>
               ))}
@@ -143,7 +143,7 @@ export default function Expert() {
               </View>
             ))}
             {files.length > 0 && (
-              <Pressable accessibilityRole="checkbox" accessibilityState={{ checked: docsOk }} onPress={() => setDocsOk(!docsOk)} style={styles.switchRow}>
+              <Pressable accessibilityRole="checkbox" accessibilityState={{ checked: docsOk }} aria-checked={docsOk} onPress={() => setDocsOk(!docsOk)} style={styles.switchRow}>
                 <Text style={{ fontSize: 18, color: palette.rose500 }}>{docsOk ? '☑︎' : '☐'}</Text>
                 <Text style={[styles.docsHint, { flex: 1 }]}>{t('expert.docs.consent')}</Text>
               </Pressable>

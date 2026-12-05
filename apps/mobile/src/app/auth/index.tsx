@@ -70,7 +70,7 @@ export default function AuthScreen() {
             <Pressable
               key={m}
               accessibilityRole="tab"
-              accessibilityState={{ selected: mode === m }}
+              accessibilityState={{ selected: mode === m }} aria-selected={mode === m}
               onPress={() => {
                 setMode(m);
                 setError(null);

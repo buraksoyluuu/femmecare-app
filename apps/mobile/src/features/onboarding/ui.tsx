@@ -251,7 +251,7 @@ const styles = StyleSheet.create({
   emoji: { fontSize: 18 },
   optionText: { flex: 1, gap: 1 },
   optionTitle: { fontFamily: fonts.bold, fontSize: 12.5, color: palette.ink800 },
-  optionSub: { fontFamily: fonts.medium, fontSize: 10, color: palette.ink500 },
+  optionSub: { fontFamily: fonts.medium, fontSize: 11, color: palette.ink500 },
   radio: { width: 20, height: 20, borderRadius: 10, borderWidth: 1.5, borderColor: palette.line, backgroundColor: palette.white, alignItems: 'center', justifyContent: 'center' },
   radioOn: { backgroundColor: palette.violet600, borderColor: palette.violet600 },
   check: { fontFamily: fonts.bold, fontSize: 11, color: palette.white },

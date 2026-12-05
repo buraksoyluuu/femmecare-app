@@ -93,7 +93,7 @@ export function MorningCheck({ onDone }: { onDone: () => void }) {
       <Text style={styles.label}>{t('tools.peri.morning.quality')}</Text>
       <View style={styles.row}>
         {['😫', '😕', '😐', '🙂', '😴'].map((e, i) => (
-          <Pressable key={e} accessibilityRole="radio" accessibilityLabel={`${i + 1}/5`} accessibilityState={{ selected: quality === i + 1 }} onPress={() => setQuality(i + 1)} style={[styles.face, quality === i + 1 && styles.faceOn]}>
+          <Pressable key={e} accessibilityRole="radio" accessibilityLabel={`${i + 1}/5`} accessibilityState={{ selected: quality === i + 1 }} aria-selected={quality === i + 1} onPress={() => setQuality(i + 1)} style={[styles.face, quality === i + 1 && styles.faceOn]}>
             <Text style={{ fontSize: 22 }}>{e}</Text>
           </Pressable>
         ))}
@@ -105,7 +105,7 @@ export function MorningCheck({ onDone }: { onDone: () => void }) {
 
 function Chip({ on, label, onPress }: { on: boolean; label: string; onPress: () => void }) {
   return (
-    <Pressable accessibilityRole="checkbox" accessibilityState={{ checked: on }} onPress={onPress} style={[styles.chip, on && styles.chipOn]}>
+    <Pressable accessibilityRole="checkbox" accessibilityState={{ checked: on }} aria-checked={on} onPress={onPress} style={[styles.chip, on && styles.chipOn]}>
       <Text style={[styles.chipText, on && styles.chipTextOn]}>{label}</Text>
     </Pressable>
   );
@@ -117,7 +117,7 @@ const styles = StyleSheet.create({
   card: { backgroundColor: palette.white, borderRadius: 18, padding: 14, gap: 8 },
   banner: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: '#FFF1E3', borderRadius: 16, padding: 13 },
   title: { fontFamily: fonts.extrabold, fontSize: 12.5, color: '#B4500E' },
-  sub: { fontFamily: fonts.medium, fontSize: 10.5, color: palette.ink700, marginTop: 2 },
+  sub: { fontFamily: fonts.medium, fontSize: 11, color: palette.ink700, marginTop: 2 },
   label: { fontFamily: fonts.extrabold, fontSize: 11, color: palette.ink800, marginTop: 6 },
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   chip: { paddingHorizontal: 14, height: 30, justifyContent: 'center', borderRadius: 15, backgroundColor: '#EEF0F4' },

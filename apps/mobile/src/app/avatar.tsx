@@ -35,7 +35,7 @@ export default function AvatarScreen() {
         <Text style={styles.h}>{t('avatar.pick')}</Text>
         <View style={styles.grid}>
           {AVATARS.map((a) => (
-            <Pressable key={a} accessibilityRole="radio" accessibilityLabel={`${t('avatar.title', { defaultValue: 'Avatar' })} ${AVATARS.indexOf(a) + 1}`} accessibilityState={{ selected: base === a }} onPress={() => setBase(a)} style={[styles.cell, base === a && styles.cellOn]}>
+            <Pressable key={a} accessibilityRole="radio" accessibilityLabel={`${t('avatar.title', { defaultValue: 'Avatar' })} ${AVATARS.indexOf(a) + 1}`} accessibilityState={{ selected: base === a }} aria-selected={base === a} onPress={() => setBase(a)} style={[styles.cell, base === a && styles.cellOn]}>
               <Text style={styles.cellText}>{a}</Text>
             </Pressable>
           ))}
@@ -48,7 +48,7 @@ export default function AvatarScreen() {
             <Pressable
               key={w.id}
               accessibilityRole="checkbox"
-              accessibilityState={{ checked: on && ok, disabled: !ok }}
+              accessibilityState={{ checked: on && ok, disabled: !ok }} aria-checked={on && ok} aria-disabled={!ok}
               style={[styles.item, on && ok && styles.cellOn]}
               onPress={() => (ok ? setItems((s) => (on ? s.filter((x) => x !== w.id) : [...s, w.id])) : w.requires === 'pro' ? openPaywall('wardrobe') : undefined)}
             >

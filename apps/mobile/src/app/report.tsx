@@ -127,7 +127,7 @@ export default function ReportScreen() {
           <Text style={styles.sheetLabel}>{t('report.share.period')}</Text>
           <View style={styles.sheetRow}>
             {([3, 6, 12] as const).map((n) => (
-              <Pressable key={n} accessibilityRole="radio" accessibilityState={{ selected: range === n }} onPress={() => setRange(n)} style={[styles.sheetChip, range === n && styles.sheetChipOn]}>
+              <Pressable key={n} accessibilityRole="radio" accessibilityState={{ selected: range === n }} aria-selected={range === n} onPress={() => setRange(n)} style={[styles.sheetChip, range === n && styles.sheetChipOn]}>
                 <Text style={[styles.sheetChipText, range === n && styles.sheetChipTextOn]}>{t('report.share.last', { n })}</Text>
               </Pressable>
             ))}
@@ -200,5 +200,5 @@ const styles = StyleSheet.create({
   symRow: { flexDirection: 'row', justifyContent: 'space-between' },
   symName: { fontFamily: fonts.semibold, fontSize: 12.5, color: palette.ink700 },
   symVal: { fontFamily: fonts.bold, fontSize: 12.5, color: palette.ink800 },
-  disclaimer: { fontFamily: fonts.medium, fontSize: 10.5, color: palette.ink500, textAlign: 'center' },
+  disclaimer: { fontFamily: fonts.medium, fontSize: 11, color: palette.ink500, textAlign: 'center' },
 });

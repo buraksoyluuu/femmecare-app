@@ -74,7 +74,7 @@ export function CalendarDay({ day, type = 'normal', hasLog = false, onPress, acc
       testID={`day-${day}`}
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}
-      accessibilityState={{ disabled: type === 'editDisabled' || !onPress, selected: type === 'tapped' || type === 'editOn' }}
+      accessibilityState={{ disabled: type === 'editDisabled' || !onPress, selected: type === 'tapped' || type === 'editOn' }} aria-disabled={type === 'editDisabled' || !onPress} aria-selected={type === 'tapped' || type === 'editOn'}
       disabled={type === 'editDisabled' || !onPress}
       onPress={onPress}
       style={[styles.cell, cell[type]]}

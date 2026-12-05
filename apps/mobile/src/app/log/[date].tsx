@@ -6,7 +6,7 @@ import { ActivityIndicator, Alert, Linking, Modal, Pressable, ScrollView, StyleS
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/fc/Button';
-import { useLog, usePeriods, useProfile, useSaveLog } from '@/features/cycle/api';
+import { useLog, usePeriods, useProfile, useSaveLog, useSavePeriods } from '@/features/cycle/api';
 import { cycleDayInfo, cycleStats, effectiveSettings } from '@/features/cycle/calendar';
 import { ALL_ITEMS, categoriesFor, entryCount, FLOW_ITEMS, MAX_SEVERITY, needsWarning, setSeverity, toggleEntry } from '@/features/log/catalog';
 import { favoriteItemIds } from '@/features/log/favorites';
@@ -86,17 +86,31 @@ function LogForm({ date, initial }: { date: string; initial: DailyLog | null }) 
     if (next && needsWarning(next)) setWarn(next);
   };
 
+  // LW2/M4: seri ilerlemesi ya da yeni aksesuar kutlaması; kapatınca geri döner.
+  const afterSave = () =>
+    badges.mutate(undefined, {
+      onSuccess: (b) => setStreakInfo({ streak: b.streak, badges: b.new }),
+      onError: () => router.back(),
+    });
+  const [askPeriod, setAskPeriod] = useState(false);
+  const savePeriods = useSavePeriods();
+  const answerPeriod = (yes: boolean) => {
+    setAskPeriod(false);
+    if (yes) savePeriods.mutate({ from: date, to: date, periods: [{ start: date, end: date }] }, { onSettled: afterSave });
+    else afterSave();
+  };
+
   const submit = () =>
     save.mutate(
       { date, flow, entries, note: note || null, bbt: num(bbt), weight: num(weight), water: water || null },
       {
         onSuccess: (r) => {
           if (r.queued) return router.back();
-          // LW2/M4: seri ilerlemesi ya da yeni aksesuar kutlaması; kapatınca geri döner.
-          badges.mutate(undefined, {
-            onSuccess: (b) => setStreakInfo({ streak: b.streak, badges: b.new }),
-            onError: () => router.back(),
-          });
+          // Regl dışı bir günde kanama girildiyse regl başlangıcı mı diye sor (takvim/tahmin bununla güncellenir).
+          const bleeding = flow === 'light' || flow === 'medium' || flow === 'heavy' || flow === 'very_heavy';
+          const inPeriod = (periods.data ?? []).some((p) => date >= p.start && date <= p.end);
+          if (bleeding && !inPeriod && mode !== 'pregnancy') return setAskPeriod(true);
+          afterSave();
         },
       },
     );
@@ -248,6 +262,19 @@ function LogForm({ date, initial }: { date: string; initial: DailyLog | null }) 
       </View>
 
       <WarningSheet id={warn} onClose={() => setWarn(null)} />
+      {askPeriod && (
+        <Modal visible transparent animationType="slide" onRequestClose={() => answerPeriod(false)}>
+          <View style={styles.scrim}>
+            <View style={styles.sheet} accessibilityViewIsModal>
+              <View style={styles.grabber} />
+              <Text style={styles.sheetTitle} accessibilityRole="header">🩸 {t('log.askPeriod.title')}</Text>
+              <Text style={styles.sheetIntro}>{t('log.askPeriod.body')}</Text>
+              <Button label={t('log.askPeriod.yes')} onPress={() => answerPeriod(true)} loading={savePeriods.isPending} />
+              <Button label={t('log.askPeriod.no')} kind="ghost" onPress={() => answerPeriod(false)} />
+            </View>
+          </View>
+        </Modal>
+      )}
       <SeveritySheet id={sevFor} value={sevFor ? entries[sevFor] ?? 0 : 0} onPick={pickSeverity} onClose={() => setSevFor(null)} />
       {editFavs && <FavoritesEditor mode={mode} initial={favorites} onClose={() => setEditFavs(false)} />}
       {streakInfo && (
@@ -337,7 +364,7 @@ function SeveritySheet({ id, value, onPick, onClose }: { id: string | null; valu
               <Pressable
                 key={l}
                 accessibilityRole="radio"
-                accessibilityState={{ selected: value === l }}
+                accessibilityState={{ selected: value === l }} aria-selected={value === l}
                 onPress={() => onPick(id, l)}
                 style={[styles.sevOpt, value === l && styles.sevOptOn]}
               >
@@ -405,7 +432,7 @@ function FavoritesEditor({ mode, initial, onClose }: { mode: Mode; initial: stri
 const styles = StyleSheet.create({
   redSection: { backgroundColor: '#FFF3F4', borderWidth: 1, borderColor: '#F8D0D6', borderRadius: 22, padding: 15, gap: 10 },
   redTitle: { fontFamily: fonts.extrabold, fontSize: 13, color: '#B4233F' },
-  redNote: { fontFamily: fonts.medium, fontSize: 10.5, color: '#8A2A3E' },
+  redNote: { fontFamily: fonts.medium, fontSize: 11, color: '#8A2A3E' },
   linkRow: { backgroundColor: '#F3EEFD', borderRadius: 14, paddingHorizontal: 13, paddingVertical: 11 },
   linkText: { fontFamily: fonts.extrabold, fontSize: 12, color: '#6D28D9' },
   screen: { flex: 1, backgroundColor: palette.sand },
@@ -413,12 +440,12 @@ const styles = StyleSheet.create({
   header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingVertical: 10, backgroundColor: palette.white },
   headerText: { flex: 1, alignItems: 'center' },
   title: { fontFamily: fonts.extrabold, fontSize: 16, color: palette.ink800 },
-  sub: { fontFamily: fonts.medium, fontSize: 10, color: palette.ink500 },
+  sub: { fontFamily: fonts.medium, fontSize: 11, color: palette.ink500 },
   body: { padding: 15, gap: 12, paddingBottom: 30 },
   section: { backgroundColor: palette.white, borderRadius: 18, padding: 14, gap: 12 },
   sectionHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   sectionTitle: { fontFamily: fonts.extrabold, fontSize: 12.5, color: palette.ink800 },
-  sectionRight: { fontFamily: fonts.bold, fontSize: 10.5, color: palette.rose500 },
+  sectionRight: { fontFamily: fonts.bold, fontSize: 11, color: palette.rose500 },
   tiles: { flexDirection: 'row', flexWrap: 'wrap', rowGap: 14, justifyContent: 'flex-start' },
   search: { flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: palette.white, borderRadius: 14, paddingHorizontal: 12 },
   searchInput: { flex: 1, height: 42, fontFamily: fonts.medium, fontSize: 12, color: palette.ink800 },
@@ -427,7 +454,7 @@ const styles = StyleSheet.create({
   measure: { flex: 1, height: 40, borderRadius: 20, borderWidth: 1, borderColor: palette.line, paddingHorizontal: 10, justifyContent: 'center', fontFamily: fonts.semibold, fontSize: 11, color: palette.ink800 },
   measureText: { fontFamily: fonts.semibold, fontSize: 11, color: palette.ink800 },
   note: { backgroundColor: palette.white, borderRadius: radius.md, padding: 12, minHeight: 56, fontFamily: fonts.medium, fontSize: 12, color: palette.ink800 },
-  hint: { fontFamily: fonts.medium, fontSize: 10.5, color: palette.ink500, textAlign: 'center' },
+  hint: { fontFamily: fonts.medium, fontSize: 11, color: palette.ink500, textAlign: 'center' },
   tipBanner: { fontFamily: fonts.medium, fontSize: 12, color: palette.ink600, backgroundColor: '#FFF6E5', borderRadius: 12, paddingHorizontal: 12, paddingVertical: 8 },
   error: { fontFamily: fonts.medium, fontSize: 11.5, color: palette.red600, textAlign: 'center' },
   footer: { padding: 15, backgroundColor: palette.white },

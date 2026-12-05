@@ -69,13 +69,13 @@ export function AppHeader() {
       </View>
       {mode === 'perimenopause' ? (
         <View style={styles.segment} accessibilityRole="tablist">
-          <Pressable accessibilityRole="tab" accessibilityState={{ selected: false }} onPress={toCycle} style={styles.seg}>
+          <Pressable accessibilityRole="tab" accessibilityState={{ selected: false }} aria-selected={false} onPress={toCycle} style={styles.seg}>
             <Text style={styles.segText}>{t('today.modeCycleShort')}</Text>
           </Pressable>
-          <Pressable accessibilityRole="tab" accessibilityState={{ selected: false }} onPress={() => router.push('/tools/start-pregnancy')} style={styles.seg}>
+          <Pressable accessibilityRole="tab" accessibilityState={{ selected: false }} aria-selected={false} onPress={() => router.push('/tools/start-pregnancy')} style={styles.seg}>
             <Text style={styles.segText}>{t('today.modePregnancyShort')}</Text>
           </Pressable>
-          <View accessibilityRole="tab" accessibilityState={{ selected: true }} style={[styles.seg, styles.segOn]}>
+          <View accessibilityRole="tab" accessibilityState={{ selected: true }} aria-selected={true} style={[styles.seg, styles.segOn]}>
             <Text style={[styles.segText, styles.segTextOn]}>{t('today.modePeri')}</Text>
           </View>
         </View>
@@ -83,7 +83,7 @@ export function AppHeader() {
       <View style={styles.segment} accessibilityRole="tablist">
         <Pressable
           accessibilityRole="tab"
-          accessibilityState={{ selected: !preg }}
+          accessibilityState={{ selected: !preg }} aria-selected={!preg}
           onPress={() => preg && router.push('/tools/end-pregnancy')}
           style={[styles.seg, !preg && styles.segOn]}
         >
@@ -91,7 +91,7 @@ export function AppHeader() {
         </Pressable>
         <Pressable
           accessibilityRole="tab"
-          accessibilityState={{ selected: preg }}
+          accessibilityState={{ selected: preg }} aria-selected={preg}
           onPress={() => !preg && router.push('/tools/start-pregnancy')}
           style={[styles.seg, preg && styles.segOn]}
         >
@@ -108,18 +108,18 @@ const styles = StyleSheet.create({
   header: { backgroundColor: palette.white, paddingHorizontal: 15, paddingTop: 8, paddingBottom: 9, gap: 12, borderBottomWidth: 1, borderBottomColor: '#F0F0F3' },
   row: { flexDirection: 'row', alignItems: 'center', gap: 7 },
   flex: { flex: 1 },
-  avatar: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
+  avatar: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
   avatarText: { fontFamily: fonts.extrabold, fontSize: 15, color: palette.white },
   title: { fontFamily: fonts.extrabold, fontSize: 14.5, color: palette.ink800 },
   accent: { color: '#F0506B' },
-  sub: { fontFamily: fonts.medium, fontSize: 9.5, color: '#9AA0B2', marginTop: 2 },
-  bell: { width: 34, height: 34, borderRadius: 17, backgroundColor: palette.ink100, alignItems: 'center', justifyContent: 'center' },
+  sub: { fontFamily: fonts.medium, fontSize: 11, color: '#62687C', marginTop: 2 },
+  bell: { width: 40, height: 40, borderRadius: 20, backgroundColor: palette.ink100, alignItems: 'center', justifyContent: 'center' },
   dot: { position: 'absolute', top: 4, right: 3, width: 7, height: 7, borderRadius: 4, backgroundColor: '#F0506B', borderWidth: 1.5, borderColor: palette.ink100 },
-  pro: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: '#FFF1C7', borderRadius: 13, paddingHorizontal: 10, height: 26 },
+  pro: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: '#FFF1C7', borderRadius: 20, paddingHorizontal: 12, height: 40 },
   proText: { fontFamily: fonts.extrabold, fontSize: 11, color: '#7C4A03' },
-  wand: { width: 34, height: 34, borderRadius: 17, backgroundColor: palette.violet50, alignItems: 'center', justifyContent: 'center' },
-  segment: { flexDirection: 'row', backgroundColor: palette.ink150, borderRadius: 15.5, padding: 2.5, height: 31 },
-  seg: { flex: 1, flexDirection: 'row', gap: 4, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
+  wand: { width: 40, height: 40, borderRadius: 20, backgroundColor: palette.violet50, alignItems: 'center', justifyContent: 'center' },
+  segment: { flexDirection: 'row', backgroundColor: palette.ink150, borderRadius: 20, padding: 3, height: 40 },
+  seg: { flex: 1, flexDirection: 'row', gap: 4, borderRadius: 17, alignItems: 'center', justifyContent: 'center' },
   segOn: { backgroundColor: palette.white, ...shadow },
   segText: { fontFamily: fonts.bold, fontSize: 12, color: '#6B7286' },
   segTextOn: { color: palette.ink800 },

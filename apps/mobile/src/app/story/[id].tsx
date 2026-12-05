@@ -131,5 +131,5 @@ const styles = StyleSheet.create({
   text: { fontFamily: fonts.extrabold, fontSize: 22, lineHeight: 30, color: palette.white, textAlign: 'center' },
   more: { marginHorizontal: 20, marginBottom: 10, height: 48, borderRadius: 14, backgroundColor: palette.white, alignItems: 'center', justifyContent: 'center' },
   moreText: { fontFamily: fonts.extrabold, fontSize: 13, color: palette.rose700 },
-  approved: { fontFamily: fonts.medium, fontSize: 10.5, color: 'rgba(255,255,255,0.85)', textAlign: 'center', marginBottom: 12 },
+  approved: { fontFamily: fonts.medium, fontSize: 11, color: 'rgba(255,255,255,0.85)', textAlign: 'center', marginBottom: 12 },
 });

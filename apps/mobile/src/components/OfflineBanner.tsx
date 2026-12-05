@@ -22,5 +22,5 @@ export function OfflineBanner() {
 
 const styles = StyleSheet.create({
   bar: { backgroundColor: palette.violet50, paddingVertical: 6, paddingHorizontal: 14 },
-  text: { fontFamily: fonts.semibold, fontSize: 10.5, color: palette.violet600, textAlign: 'center' },
+  text: { fontFamily: fonts.semibold, fontSize: 11, color: palette.violet600, textAlign: 'center' },
 });

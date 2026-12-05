@@ -136,7 +136,7 @@ function Editor({ initial, onClose }: { initial: Partial<Appointment>; onClose: 
           <Text style={styles.label}>{t('tools.appointments.remind')}</Text>
           <View style={styles.rowBtns}>
             {REMIND.map((m) => (
-              <Pressable key={m} onPress={() => setA({ ...a, remind_min: m })} style={[styles.chip, a.remind_min === m && styles.chipOn]} accessibilityRole="radio" accessibilityState={{ selected: a.remind_min === m }}>
+              <Pressable key={m} onPress={() => setA({ ...a, remind_min: m })} style={[styles.chip, a.remind_min === m && styles.chipOn]} accessibilityRole="radio" accessibilityState={{ selected: a.remind_min === m }} aria-selected={a.remind_min === m}>
                 <Text style={[styles.chipText, a.remind_min === m && { color: palette.white }]}>{t(`tools.appointments.r${m}`)}</Text>
               </Pressable>
             ))}
@@ -164,7 +164,7 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', gap: 12, alignItems: 'center', backgroundColor: palette.white, borderRadius: 16, padding: 12 },
   date: { width: 48, alignItems: 'center', backgroundColor: palette.rose100, borderRadius: 12, paddingVertical: 6 },
   day: { fontFamily: fonts.extrabold, fontSize: 18, color: palette.rose700 },
-  mon: { fontFamily: fonts.bold, fontSize: 10, color: palette.rose700 },
+  mon: { fontFamily: fonts.bold, fontSize: 11, color: palette.rose700 },
   title: { fontFamily: fonts.extrabold, fontSize: 13.5, color: palette.ink800 },
   sub: { fontFamily: fonts.medium, fontSize: 11.5, color: palette.ink500 },
   form: { padding: 20, gap: 12 },

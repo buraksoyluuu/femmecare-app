@@ -89,7 +89,7 @@ export default function PostScreen() {
               <View style={styles.actions}>
                 <Pressable
                   accessibilityRole="button"
-                  accessibilityState={{ selected: p.liked }}
+                  accessibilityState={{ selected: p.liked }} aria-selected={p.liked}
                   onPress={() => (account ? like.mutate() : openAccountGate('community'))}
                   style={styles.action}
                   disabled={p.deleted}
@@ -195,7 +195,7 @@ function ReportSheet({ target, onClose }: { target: { type: 'post' | 'reply'; id
             <>
               <Text style={styles.sheetTitle}>{t('community.reportTitle')}</Text>
               {REPORT_REASONS.map((r) => (
-                <Pressable key={r} accessibilityRole="radio" accessibilityState={{ selected: reason === r }} onPress={() => setReason(r)} style={[styles.reason, reason === r && styles.reasonOn]}>
+                <Pressable key={r} accessibilityRole="radio" accessibilityState={{ selected: reason === r }} aria-selected={reason === r} onPress={() => setReason(r)} style={[styles.reason, reason === r && styles.reasonOn]}>
                   <Text style={styles.reasonText}>{t(`community.reasons.${r}`)}</Text>
                 </Pressable>
               ))}
@@ -228,17 +228,17 @@ const styles = StyleSheet.create({
   action: { flexDirection: 'row', alignItems: 'center', gap: 5 },
   actionText: { fontFamily: fonts.semibold, fontSize: 12, color: palette.ink600 },
   link: { fontFamily: fonts.bold, fontSize: 11.5, color: palette.ink500 },
-  linkSmall: { fontFamily: fonts.semibold, fontSize: 10.5, color: palette.ink500 },
+  linkSmall: { fontFamily: fonts.semibold, fontSize: 11, color: palette.ink500 },
   reply: { backgroundColor: palette.white, borderRadius: 14, padding: 12, gap: 6, marginLeft: 12 },
   replyBody: { fontFamily: fonts.medium, fontSize: 13, lineHeight: 19, color: palette.ink800 },
   info: { fontFamily: fonts.medium, fontSize: 11.5, color: palette.violet600, textAlign: 'center' },
   composer: { backgroundColor: palette.white, padding: 10, gap: 6, borderTopWidth: 1, borderTopColor: palette.line },
-  band: { fontFamily: fonts.semibold, fontSize: 10.5, color: palette.violet600, backgroundColor: palette.violet50, padding: 8, borderRadius: 10 },
+  band: { fontFamily: fonts.semibold, fontSize: 11, color: palette.violet600, backgroundColor: palette.violet50, padding: 8, borderRadius: 10 },
   composerRow: { flexDirection: 'row', alignItems: 'flex-end', gap: 8 },
   input: { flex: 1, maxHeight: 120, minHeight: 40, backgroundColor: palette.sand, borderRadius: 20, paddingHorizontal: 14, paddingVertical: 10, fontFamily: fonts.medium, fontSize: 13, color: palette.ink800 },
   send: { width: 40, height: 40, borderRadius: 20, backgroundColor: palette.rose500, alignItems: 'center', justifyContent: 'center' },
   composerMeta: { flexDirection: 'row', gap: 10, flexWrap: 'wrap' },
-  err: { fontFamily: fonts.semibold, fontSize: 10.5, color: palette.red600 },
+  err: { fontFamily: fonts.semibold, fontSize: 11, color: palette.red600 },
   scrim: { flex: 1, backgroundColor: 'rgba(27,31,50,0.45)', justifyContent: 'flex-end' },
   sheet: { backgroundColor: palette.white, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 20, gap: 8, paddingBottom: 34 },
   sheetTitle: { fontFamily: fonts.extrabold, fontSize: 16, color: palette.ink800 },

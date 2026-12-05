@@ -73,5 +73,5 @@ const styles = StyleSheet.create({
   tileValue: { fontFamily: fonts.extrabold, fontSize: 18, color: palette.white },
   tileLabel: { fontFamily: fonts.medium, fontSize: 11.5, color: 'rgba(255,255,255,0.75)' },
   warn: { fontFamily: fonts.semibold, fontSize: 12.5, color: '#FFD98A' },
-  ref: { fontFamily: fonts.medium, fontSize: 10.5, color: 'rgba(255,255,255,0.6)', textAlign: 'center' },
+  ref: { fontFamily: fonts.medium, fontSize: 11, color: 'rgba(255,255,255,0.6)', textAlign: 'center' },
 });

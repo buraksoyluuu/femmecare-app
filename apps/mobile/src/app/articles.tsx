@@ -34,7 +34,7 @@ export default function Articles() {
       <ScreenHeader title={t('articles.title')} />
       <View style={styles.tabs}>
         {(['discover', 'saved', 'read'] as const).map((k) => (
-          <Pressable key={k} accessibilityRole="tab" accessibilityState={{ selected: tab === k }} onPress={() => setTab(k)} style={[styles.tab, tab === k && styles.tabOn]}>
+          <Pressable key={k} accessibilityRole="tab" accessibilityState={{ selected: tab === k }} aria-selected={tab === k} onPress={() => setTab(k)} style={[styles.tab, tab === k && styles.tabOn]}>
             <Text style={[styles.tabText, tab === k && styles.tabTextOn]}>
               {t(`articles.tabs.${k}`)}
               {k === 'saved' && saved.data?.size ? ` (${saved.data.size})` : ''}
@@ -46,7 +46,7 @@ export default function Articles() {
       <View>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
           {[null, ...CATS].map((c) => (
-            <Pressable key={c ?? 'all'} accessibilityRole="tab" accessibilityState={{ selected: cat === c }} onPress={() => setCat(c)} style={[styles.chip, cat === c && styles.chipOn]}>
+            <Pressable key={c ?? 'all'} accessibilityRole="tab" accessibilityState={{ selected: cat === c }} aria-selected={cat === c} onPress={() => setCat(c)} style={[styles.chip, cat === c && styles.chipOn]}>
               <Text style={[styles.chipText, cat === c && styles.chipTextOn]}>{c ? t(`articles.cat.${c}`) : t('community.all')}</Text>
             </Pressable>
           ))}
@@ -96,5 +96,5 @@ const styles = StyleSheet.create({
   emoji: { fontSize: 28 },
   title: { fontFamily: fonts.extrabold, fontSize: 13.5, color: palette.ink800 },
   sub: { fontFamily: fonts.medium, fontSize: 11.5, color: palette.ink600, marginTop: 2 },
-  meta: { fontFamily: fonts.semibold, fontSize: 10.5, color: palette.ink500, marginTop: 4 },
+  meta: { fontFamily: fonts.semibold, fontSize: 11, color: palette.ink500, marginTop: 4 },
 });

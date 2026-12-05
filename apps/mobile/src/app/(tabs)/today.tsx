@@ -136,7 +136,7 @@ export default function Today() {
                 <Pressable
                   key={g.topic}
                   accessibilityRole="button"
-                  accessibilityState={{ selected: !g.unread }}
+                  accessibilityState={{ selected: !g.unread }} aria-selected={!g.unread}
                   style={styles.story}
                   onPress={() => router.push({ pathname: '/story/[id]', params: { id: g.firstUnread.id } })}
                 >
@@ -223,7 +223,7 @@ export default function Today() {
                 <Pressable
                   key={q.id}
                   accessibilityRole="checkbox"
-                  accessibilityState={{ checked: on }}
+                  accessibilityState={{ checked: on }} aria-checked={on}
                   onPress={() => toggleQuick(q.id)}
                   style={[styles.feelTile, on && styles.feelTileOn]}
                   testID={`quick-${q.id}`}
@@ -410,7 +410,7 @@ const styles = StyleSheet.create({
   doctor: { marginHorizontal: 15, flexDirection: 'row', alignItems: 'center', gap: 11, backgroundColor: '#E8FAF1', borderRadius: 18, padding: 15, borderWidth: 1, borderColor: '#CDEFE0' },
   doctorTile: { width: 41, height: 41, borderRadius: 12, backgroundColor: '#10AE71', alignItems: 'center', justifyContent: 'center' },
   doctorTitle: { fontFamily: fonts.extrabold, fontSize: 12, color: palette.ink800 },
-  doctorSub: { fontFamily: fonts.medium, fontSize: 10, color: '#8B91A6', marginTop: 2 },
+  doctorSub: { fontFamily: fonts.medium, fontSize: 11, color: '#62687C', marginTop: 2 },
   doctorBtn: { fontFamily: fonts.extrabold, fontSize: 11, color: palette.white, backgroundColor: '#0E8F63', paddingHorizontal: 14, paddingVertical: 7, borderRadius: 14, overflow: 'hidden' },
   doneCard: { marginHorizontal: 15, flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: palette.violet50, borderRadius: 16, padding: 12 },
   doneTitle: { fontFamily: fonts.extrabold, fontSize: 13, color: palette.ink800 },
@@ -428,7 +428,7 @@ const styles = StyleSheet.create({
   tools: { marginHorizontal: 15, flexDirection: 'row', gap: 8 },
   tool: { flex: 1, backgroundColor: palette.white, borderRadius: 16, paddingVertical: 12, paddingHorizontal: 6, alignItems: 'center', gap: 4, ...shadow },
   toolEmoji: { fontSize: 20 },
-  toolLabel: { fontFamily: fonts.bold, fontSize: 10, color: palette.ink700, textAlign: 'center' },
+  toolLabel: { fontFamily: fonts.bold, fontSize: 11, color: palette.ink700, textAlign: 'center' },
   screen: { flex: 1, backgroundColor: palette.sand },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: palette.sand },
   flex: { flex: 1 },
@@ -438,7 +438,7 @@ const styles = StyleSheet.create({
   avatarText: { fontFamily: fonts.extrabold, fontSize: 15, color: palette.white },
   appTitle: { fontFamily: fonts.extrabold, fontSize: 14.5, color: palette.ink800 },
   appAccent: { color: palette.rose500 },
-  appSub: { fontFamily: fonts.medium, fontSize: 9.5, color: '#9AA0B2' },
+  appSub: { fontFamily: fonts.medium, fontSize: 11, color: '#9AA0B2' },
   iconBtn: { width: 34, height: 34, borderRadius: 17, backgroundColor: '#F2F3F7', alignItems: 'center', justifyContent: 'center' },
   wand: { backgroundColor: palette.violet50 },
   proPill: { flexDirection: 'row', alignItems: 'center', gap: 5, backgroundColor: '#FFF1C7', borderRadius: 13, paddingHorizontal: 10, height: 26 },
@@ -457,20 +457,20 @@ const styles = StyleSheet.create({
   storyGap: { flex: 1, borderRadius: 29, backgroundColor: palette.white, padding: 3 },
   storyInner: { flex: 1, borderRadius: 26, alignItems: 'center', justifyContent: 'center' },
   storyEmoji: { fontSize: 24 },
-  storyLabel: { fontFamily: fonts.bold, fontSize: 9.5, color: palette.ink800, textAlign: 'center' },
+  storyLabel: { fontFamily: fonts.bold, fontSize: 11, color: palette.ink800, textAlign: 'center' },
   storyLabelRead: { color: palette.ink500, fontFamily: fonts.semibold },
-  hero: { marginHorizontal: 15, borderRadius: 24, padding: 18, gap: 14, backgroundColor: '#E2607A', ...shadow },
+  hero: { marginHorizontal: 15, borderRadius: 24, padding: 18, gap: 14, backgroundColor: '#C8455F', ...shadow },
   heroTop: { flexDirection: 'row', gap: 10 },
   heroChip: { alignSelf: 'flex-start', backgroundColor: 'rgba(255,255,255,0.22)', borderRadius: 12, paddingHorizontal: 12, paddingVertical: 5, marginBottom: 8 },
-  heroChipText: { fontFamily: fonts.bold, fontSize: 10.5, color: palette.white },
+  heroChipText: { fontFamily: fonts.bold, fontSize: 11, color: palette.white },
   heroBig: { fontFamily: fonts.extrabold, fontSize: 28, color: palette.white },
   heroSub: { fontFamily: fonts.medium, fontSize: 12, color: 'rgba(255,255,255,0.9)', marginTop: 2 },
   heroBadge: { width: 52, height: 52, borderRadius: 14, backgroundColor: 'rgba(255,255,255,0.22)', alignItems: 'center', justifyContent: 'center' },
   heroBadgeEmoji: { fontSize: 24 },
   progressWrap: { gap: 6 },
   progressLabels: { flexDirection: 'row', justifyContent: 'space-between' },
-  progressText: { fontFamily: fonts.medium, fontSize: 10, color: 'rgba(255,255,255,0.92)' },
-  fertNote: { fontFamily: fonts.medium, fontSize: 10, color: 'rgba(255,255,255,0.85)', marginTop: 6 },
+  progressText: { fontFamily: fonts.medium, fontSize: 11, color: 'rgba(255,255,255,0.92)' },
+  fertNote: { fontFamily: fonts.medium, fontSize: 11, color: 'rgba(255,255,255,0.85)', marginTop: 6 },
   track: { height: 7, borderRadius: 4, backgroundColor: 'rgba(255,255,255,0.3)' },
   fill: { height: 7, borderRadius: 4, backgroundColor: palette.white },
   heroActions: { flexDirection: 'row', gap: 10 },
@@ -483,16 +483,16 @@ const styles = StyleSheet.create({
   feelHead: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   dot: { width: 10, height: 10, borderRadius: 5, backgroundColor: '#F4A12B' },
   feelTitle: { flex: 1, fontFamily: fonts.extrabold, fontSize: 13, color: palette.ink800 },
-  feelDate: { fontFamily: fonts.medium, fontSize: 10, color: palette.ink500 },
+  feelDate: { fontFamily: fonts.medium, fontSize: 11, color: palette.ink500 },
   feelRow: { flexDirection: 'row', gap: 8 },
   feelTile: { flex: 1, backgroundColor: '#F6F7FA', borderRadius: 14, paddingVertical: 12, alignItems: 'center', gap: 6, borderWidth: 1.5, borderColor: 'transparent' },
   feelTileOn: { backgroundColor: palette.rose100, borderColor: palette.rose500 },
   feelEmoji: { fontSize: 20 },
   feelLabel: { fontFamily: fonts.semibold, fontSize: 11, color: palette.ink800 },
   feelLabelOn: { color: palette.rose700, fontFamily: fonts.extrabold },
-  fullLog: { fontFamily: fonts.bold, fontSize: 11, color: palette.rose500, textAlign: 'right' },
+  fullLog: { fontFamily: fonts.bold, fontSize: 12, color: palette.rose700, textAlign: 'right', paddingVertical: 12 },
   guest: { marginHorizontal: 15, backgroundColor: palette.white, borderRadius: 16, padding: 14, gap: 10 },
   guestText: { fontFamily: fonts.medium, fontSize: 11.5, color: palette.ink600 },
-  disclaimer: { marginHorizontal: 15, fontFamily: fonts.medium, fontSize: 10, color: palette.ink500, textAlign: 'center' },
+  disclaimer: { marginHorizontal: 15, fontFamily: fonts.medium, fontSize: 11, color: palette.ink500, textAlign: 'center' },
 });
 

@@ -51,7 +51,7 @@ export default function Community() {
       <View style={styles.band}>
       <View style={styles.tabs} accessibilityRole="tablist">
         {(['feed', 'mine', 'discover'] as const).map((k) => (
-          <Pressable key={k} accessibilityRole="tab" accessibilityState={{ selected: tab === k }} onPress={() => setTab(k)} style={[styles.tab, tab === k && styles.tabOn]}>
+          <Pressable key={k} accessibilityRole="tab" accessibilityState={{ selected: tab === k }} aria-selected={tab === k} onPress={() => setTab(k)} style={[styles.tab, tab === k && styles.tabOn]}>
             <Text style={[styles.tabText, tab === k && styles.tabTextOn]}>{t(`community.tabs.${k}`)}</Text>
           </Pressable>
         ))}
@@ -127,7 +127,7 @@ export default function Community() {
 
 function Chip({ label, on, onPress }: { label: string; on: boolean; onPress: () => void }) {
   return (
-    <Pressable accessibilityRole="tab" accessibilityState={{ selected: on }} onPress={onPress} style={[styles.chip, on && styles.chipOn]}>
+    <Pressable accessibilityRole="tab" accessibilityState={{ selected: on }} aria-selected={on} onPress={onPress} style={[styles.chip, on && styles.chipOn]}>
       <Text style={[styles.chipText, on && styles.chipTextOn]}>{label}</Text>
     </Pressable>
   );
@@ -144,12 +144,12 @@ const styles = StyleSheet.create({
   chips: { paddingHorizontal: 15, gap: 8 },
   chip: { height: 28, paddingHorizontal: 13, borderRadius: 14, backgroundColor: '#EEF0F4', justifyContent: 'center' },
   chipOn: { backgroundColor: '#E1566E' },
-  chipText: { fontFamily: fonts.bold, fontSize: 10.5, color: palette.ink700 },
+  chipText: { fontFamily: fonts.bold, fontSize: 11, color: palette.ink700 },
   chipTextOn: { color: palette.white },
   myWeek: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: '#F3EEFD', borderRadius: 18, paddingHorizontal: 14, paddingVertical: 11 },
-  myWeekKicker: { fontFamily: fonts.extrabold, fontSize: 8.5, letterSpacing: 0.3, color: '#7C3AED' },
+  myWeekKicker: { fontFamily: fonts.extrabold, fontSize: 10, letterSpacing: 0.3, color: '#7C3AED' },
   myWeekTitle: { fontFamily: fonts.extrabold, fontSize: 11.5, color: palette.ink800, marginTop: 1 },
-  myWeekOpen: { fontFamily: fonts.extrabold, fontSize: 10.5, color: '#7C3AED' },
+  myWeekOpen: { fontFamily: fonts.extrabold, fontSize: 11, color: '#7C3AED' },
   list: { padding: 15, gap: 10, paddingBottom: 100 },
   empty: { fontFamily: fonts.medium, fontSize: 12.5, color: palette.ink500, textAlign: 'center', marginTop: 40 },
   rulesHint: { fontFamily: fonts.medium, fontSize: 11, color: palette.ink500 },

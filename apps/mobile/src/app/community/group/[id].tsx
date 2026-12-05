@@ -72,7 +72,7 @@ export default function GroupDetail() {
               <Pressable accessibilityRole="button" onPress={() => setMenu(true)} style={[styles.action, styles.actionDone]}>
                 <Text style={styles.actionDoneText}>✓ {t('community.groups.joined')} ▾</Text>
               </Pressable>
-              <Pressable accessibilityRole="switch" accessibilityState={{ checked: !!g.notify }} onPress={() => notify.mutate({ group: g.id, on: !g.notify })} style={[styles.action, styles.actionDone]}>
+              <Pressable accessibilityRole="switch" accessibilityState={{ checked: !!g.notify }} aria-checked={!!g.notify} onPress={() => notify.mutate({ group: g.id, on: !g.notify })} style={[styles.action, styles.actionDone]}>
                 <Text style={styles.actionDoneText}>{g.notify ? `🔔 ${t('community.groups.notifyOn')}` : `🔕 ${t('community.groups.notifyOff')}`}</Text>
               </Pressable>
             </>
@@ -89,7 +89,7 @@ export default function GroupDetail() {
       </View>
       <View style={styles.tabs}>
         {(['posts', 'about', 'rules'] as const).map((k) => (
-          <Pressable key={k} accessibilityRole="tab" accessibilityState={{ selected: tab === k }} onPress={() => setTab(k)} style={[styles.tab, tab === k && styles.tabOn]}>
+          <Pressable key={k} accessibilityRole="tab" accessibilityState={{ selected: tab === k }} aria-selected={tab === k} onPress={() => setTab(k)} style={[styles.tab, tab === k && styles.tabOn]}>
             <Text style={[styles.tabText, tab === k && styles.tabTextOn]}>{t(`community.groups.tab.${k}`)}</Text>
           </Pressable>
         ))}
@@ -196,7 +196,7 @@ const styles = StyleSheet.create({
   tabText: { fontFamily: fonts.semibold, fontSize: 12, color: palette.ink600 },
   tabTextOn: { color: palette.ink800 },
   pinned: { backgroundColor: palette.violet50, borderRadius: 14, padding: 12, gap: 4, marginBottom: 10 },
-  pinnedLabel: { fontFamily: fonts.bold, fontSize: 10.5, color: palette.violet600, letterSpacing: 0.5 },
+  pinnedLabel: { fontFamily: fonts.bold, fontSize: 11, color: palette.violet600, letterSpacing: 0.5 },
   pinnedText: { fontFamily: fonts.medium, fontSize: 12.5, color: palette.ink800 },
   writeBox: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: palette.white, borderRadius: 14, padding: 12, borderWidth: 1, borderColor: palette.line, marginBottom: 4 },
   writeText: { fontFamily: fonts.medium, fontSize: 13, color: palette.ink500 },

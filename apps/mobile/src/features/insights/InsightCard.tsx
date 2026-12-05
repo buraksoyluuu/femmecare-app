@@ -61,5 +61,5 @@ const styles = StyleSheet.create({
   title: { fontFamily: fonts.extrabold, fontSize: 13.5, color: palette.violet600 },
   text: { fontFamily: fonts.medium, fontSize: 12.5, lineHeight: 18, color: palette.ink700 },
   locked: { fontFamily: fonts.bold, fontSize: 12, color: palette.violet600 },
-  ask: { fontFamily: fonts.bold, fontSize: 12, color: palette.violet600, textAlign: 'right' },
+  ask: { fontFamily: fonts.bold, fontSize: 12, color: palette.violet600, textAlign: 'right', paddingVertical: 12 },
 });

@@ -55,5 +55,5 @@ const styles = StyleSheet.create({
   locked: { opacity: 0.5 },
   emoji: { fontSize: 30 },
   name: { fontFamily: fonts.extrabold, fontSize: 11.5, color: palette.ink800, textAlign: 'center' },
-  how: { fontFamily: fonts.medium, fontSize: 9.5, color: palette.ink500, textAlign: 'center' },
+  how: { fontFamily: fonts.medium, fontSize: 11, color: palette.ink500, textAlign: 'center' },
 });

@@ -470,6 +470,12 @@
     "saveEmpty": "Save",
     "longPressHint": "Tap: select · Press and hold: raise severity 1–3.",
     "longPressA11y": "Double-tap and hold to raise severity.",
+    "askPeriod": {
+      "title": "Did your period start today?",
+      "body": "If we mark it on the calendar, your predictions update from this date. If it's bleeding between periods it stays as a log; if it keeps happening, talk to your doctor. ⚕️",
+      "yes": "Yes, my period started",
+      "no": "No, spotting/bleeding between periods"
+    },
     "saved": "Saved",
     "error": "Couldn’t save. Please try again.",
     "flowLevel": {

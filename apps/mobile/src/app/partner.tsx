@@ -183,7 +183,7 @@ const styles = StyleSheet.create({
   backdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.35)' },
   sheet: { backgroundColor: palette.white, padding: 20, gap: 12, borderTopLeftRadius: 22, borderTopRightRadius: 22, paddingBottom: 34 },
   phone: { backgroundColor: palette.ink50, borderRadius: 24, padding: 18, gap: 8, borderWidth: 6, borderColor: palette.ink800 },
-  phoneKicker: { fontFamily: fonts.bold, fontSize: 10.5, letterSpacing: 0.8, color: palette.violet600, textTransform: 'uppercase' },
+  phoneKicker: { fontFamily: fonts.bold, fontSize: 11, letterSpacing: 0.8, color: palette.violet600, textTransform: 'uppercase' },
   phoneTitle: { fontFamily: fonts.extrabold, fontSize: 15, color: palette.ink800 },
   screen: { flex: 1, backgroundColor: palette.sand },
   header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 14, paddingVertical: 10, backgroundColor: palette.white },
@@ -225,7 +225,7 @@ function PartnerWeekCard({ week }: { week: number }) {
 const weekStyles = StyleSheet.create({
   card: { flexDirection: 'row', alignItems: 'center', gap: 14, borderRadius: 24, padding: 16, marginVertical: 4 },
   circle: { width: 64, height: 64, borderRadius: 32, backgroundColor: 'rgba(255,255,255,0.16)', alignItems: 'center', justifyContent: 'center' },
-  kicker: { fontFamily: fonts.semibold, fontSize: 10.5, color: 'rgba(255,255,255,0.85)' },
+  kicker: { fontFamily: fonts.semibold, fontSize: 11, color: 'rgba(255,255,255,0.85)' },
   title: { fontFamily: fonts.extrabold, fontSize: 14, color: '#FFFFFF', marginTop: 2 },
-  sub: { fontFamily: fonts.medium, fontSize: 10, color: 'rgba(255,255,255,0.85)', marginTop: 2 },
+  sub: { fontFamily: fonts.medium, fontSize: 11, color: 'rgba(255,255,255,0.85)', marginTop: 2 },
 });

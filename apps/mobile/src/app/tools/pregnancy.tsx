@@ -79,7 +79,7 @@ export default function PregnancyTools() {
             <Text style={styles.toolTitle}>✨ {t('tools.poster.title')}</Text>
             <View style={styles.themes}>
               {(Object.keys(POSTER_THEMES) as PosterTheme[]).map((k) => (
-                <Pressable key={k} accessibilityRole="radio" accessibilityLabel={k} accessibilityState={{ selected: theme === k }} onPress={() => setTheme(k)}
+                <Pressable key={k} accessibilityRole="radio" accessibilityLabel={k} accessibilityState={{ selected: theme === k }} aria-selected={theme === k} onPress={() => setTheme(k)}
                   style={[styles.swatch, { backgroundColor: POSTER_THEMES[k].accent }, theme === k && styles.swatchOn]} />
               ))}
             </View>
@@ -140,8 +140,8 @@ const styles = StyleSheet.create({
   stats: { flexDirection: 'row', gap: 8, marginTop: 6 },
   stat: { flex: 1, backgroundColor: palette.rose100, borderRadius: 14, padding: 10, alignItems: 'center' },
   statValue: { fontFamily: fonts.extrabold, fontSize: 14, color: palette.rose700 },
-  statLabel: { fontFamily: fonts.medium, fontSize: 10, color: palette.ink600 },
-  disclaimer: { fontFamily: fonts.medium, fontSize: 10.5, color: palette.ink500, textAlign: 'center' },
+  statLabel: { fontFamily: fonts.medium, fontSize: 11, color: palette.ink600 },
+  disclaimer: { fontFamily: fonts.medium, fontSize: 11, color: palette.ink500, textAlign: 'center' },
   link: { fontFamily: fonts.bold, fontSize: 12.5, color: palette.rose500 },
   quick: { flexDirection: 'row', gap: 10 },
   quickItem: { flex: 1, backgroundColor: palette.white, borderRadius: 16, padding: 12, alignItems: 'center', gap: 4 },

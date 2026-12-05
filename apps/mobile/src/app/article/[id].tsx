@@ -32,7 +32,7 @@ export default function ArticleScreen() {
         {a.data && !gated ? (
           <Pressable
             accessibilityRole="button"
-            accessibilityState={{ selected: isSaved }}
+            accessibilityState={{ selected: isSaved }} aria-selected={isSaved}
             accessibilityLabel={t(isSaved ? 'articles.unsave' : 'articles.save')}
             hitSlop={12}
             onPress={() => toggle.mutate({ id: a.data!.id, saved: isSaved })}

@@ -121,7 +121,7 @@ export default function Paywall() {
           err ? <Text style={styles.err}>{err}</Text> : <ActivityIndicator color={palette.violet600} />
         ) : (
           offering.availablePackages.map((p) => (
-            <Pressable key={p.identifier} accessibilityRole="radio" accessibilityState={{ selected: sel?.identifier === p.identifier }} onPress={() => setSel(p)} style={[styles.pkg, sel?.identifier === p.identifier && styles.pkgOn]}>
+            <Pressable key={p.identifier} accessibilityRole="radio" accessibilityState={{ selected: sel?.identifier === p.identifier }} aria-selected={sel?.identifier === p.identifier} onPress={() => setSel(p)} style={[styles.pkg, sel?.identifier === p.identifier && styles.pkgOn]}>
               <View style={{ flex: 1 }}>
                 <Text style={styles.pkgTitle}>{t(`pro.pkg.${p.packageType}`, { defaultValue: p.product.title })}</Text>
                 {p.packageType === 'ANNUAL' && p.product.pricePerMonthString && (
@@ -176,7 +176,7 @@ const styles = StyleSheet.create({
   price: { fontFamily: fonts.extrabold, fontSize: 15, color: palette.ink800 },
   unavailable: { fontFamily: fonts.medium, fontSize: 12, color: palette.ink500, textAlign: 'center' },
   err: { fontFamily: fonts.semibold, fontSize: 12, color: palette.red600, textAlign: 'center' },
-  legal: { fontFamily: fonts.medium, fontSize: 10, lineHeight: 14, color: palette.ink500, textAlign: 'center' },
+  legal: { fontFamily: fonts.medium, fontSize: 11, lineHeight: 14, color: palette.ink500, textAlign: 'center' },
   links: { flexDirection: 'row', gap: 16 },
   link: { fontFamily: fonts.bold, fontSize: 11, color: palette.ink600 },
   footer: { padding: 15, gap: 6 },

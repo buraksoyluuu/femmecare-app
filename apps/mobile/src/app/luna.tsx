@@ -121,7 +121,7 @@ export default function LunaScreen() {
           }
           renderItem={({ item }) => (
             <View style={[styles.bubble, item.role === 'user' ? styles.mine : styles.theirs, item.safety && item.role === 'assistant' && styles.safety]}>
-              <Text style={[styles.bubbleText, item.role === 'user' && styles.mineText]}>{item.content}</Text>
+              <Text style={[styles.bubbleText, item.role === 'user' && styles.mineText]}>{item.role === 'user' ? item.content : plain(item.content)}</Text>
             </View>
           )}
           ListFooterComponent={pending ? <Text style={styles.typing}>{t('luna.typing')}</Text> : undefined}
@@ -218,14 +218,14 @@ const styles = StyleSheet.create({
   threadOn: { borderColor: palette.violet600 },
   threadTitle: { fontFamily: fonts.bold, fontSize: 13.5, color: palette.ink800 },
   threadPreview: { fontFamily: fonts.medium, fontSize: 12, color: palette.ink600 },
-  threadTime: { fontFamily: fonts.medium, fontSize: 10.5, color: palette.ink400 },
+  threadTime: { fontFamily: fonts.medium, fontSize: 11, color: palette.ink400 },
   newChat: { margin: 16, height: 48, borderRadius: 14, backgroundColor: palette.violet600, alignItems: 'center', justifyContent: 'center' },
   newChatText: { fontFamily: fonts.extrabold, fontSize: 14, color: palette.white },
   screen: { flex: 1, backgroundColor: palette.sand },
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 16, paddingVertical: 10, backgroundColor: palette.white },
   headerMid: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   title: { fontFamily: fonts.extrabold, fontSize: 16, color: palette.ink800 },
-  disclaimer: { fontFamily: fonts.medium, fontSize: 10.5, color: palette.ink500, textAlign: 'center', paddingVertical: 6, paddingHorizontal: 20, backgroundColor: palette.violet50 },
+  disclaimer: { fontFamily: fonts.medium, fontSize: 11, color: palette.ink500, textAlign: 'center', paddingVertical: 6, paddingHorizontal: 20, backgroundColor: palette.violet50 },
   list: { padding: 15, gap: 8, flexGrow: 1 },
   hello: { alignItems: 'center', gap: 10, marginTop: 40, paddingHorizontal: 20 },
   helloTitle: { fontFamily: fonts.extrabold, fontSize: 17, color: palette.ink800, textAlign: 'center' },
@@ -242,9 +242,14 @@ const styles = StyleSheet.create({
   promptText: { fontFamily: fonts.semibold, fontSize: 12, color: palette.violet600 },
   composer: { backgroundColor: palette.white, padding: 10, gap: 6, borderTopWidth: 1, borderTopColor: palette.line },
   quotaRow: { flexDirection: 'row', justifyContent: 'space-between' },
-  quota: { fontFamily: fonts.semibold, fontSize: 10.5, color: palette.ink500 },
+  quota: { fontFamily: fonts.semibold, fontSize: 11, color: palette.ink500 },
   err: { fontFamily: fonts.semibold, fontSize: 11, color: palette.red600 },
   row: { flexDirection: 'row', alignItems: 'flex-end', gap: 8 },
   input: { flex: 1, minHeight: 42, maxHeight: 120, backgroundColor: palette.sand, borderRadius: 21, paddingHorizontal: 14, paddingVertical: 11, fontFamily: fonts.medium, fontSize: 13.5, color: palette.ink800 },
   send: { width: 42, height: 42, borderRadius: 21, backgroundColor: palette.violet600, alignItems: 'center', justifyContent: 'center' },
 });
+
+/** Model markdown döndürürse ham yıldız/diyez görünmesin. */
+function plain(s: string) {
+  return s.replace(/\*\*(.+?)\*\*/g, '$1').replace(/^#{1,6}\s*/gm, '').replace(/^\s*[-*]\s+/gm, '• ');
+}

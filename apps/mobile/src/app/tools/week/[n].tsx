@@ -98,7 +98,7 @@ export default function WeekDetail() {
             <Pressable
               key={th.id}
               accessibilityRole="button"
-              accessibilityState={{ selected: theme === th.id }}
+              accessibilityState={{ selected: theme === th.id }} aria-selected={theme === th.id}
               onPress={() => setTheme(th.id)}
               style={[styles.pill, theme === th.id && styles.pillOn]}
             >
@@ -109,7 +109,7 @@ export default function WeekDetail() {
 
         <View style={styles.chips}>
           {chips.map((w) => (
-            <Pressable key={w} accessibilityRole="button" accessibilityState={{ selected: w === week }} onPress={() => go(w)} style={[styles.chip, w === week && styles.chipOn]}>
+            <Pressable key={w} accessibilityRole="button" accessibilityState={{ selected: w === week }} aria-selected={w === week} onPress={() => go(w)} style={[styles.chip, w === week && styles.chipOn]}>
               <Text style={[styles.chipText, w === week && styles.chipTextOn]}>{t('tools.week.chip', { w })}</Text>
             </Pressable>
           ))}
@@ -124,7 +124,7 @@ export default function WeekDetail() {
             const key = `${week}:${i}`;
             const on = !!done[key];
             return (
-              <Pressable key={key} accessibilityRole="checkbox" accessibilityState={{ checked: on }} onPress={() => toggle(key)} style={styles.todo}>
+              <Pressable key={key} accessibilityRole="checkbox" accessibilityState={{ checked: on }} aria-checked={on} onPress={() => toggle(key)} style={styles.todo}>
                 <View style={[styles.box, on && styles.boxOn]}>{on && <Feather name="check" size={12} color={palette.white} />}</View>
                 <Text style={styles.todoText}>{t(`tools.week.todo.${stage.id}.${i}`)}</Text>
               </Pressable>
@@ -226,13 +226,13 @@ const styles = StyleSheet.create({
   head: { flexDirection: 'row', alignItems: 'center', gap: 14 },
   circle: { width: 76, height: 76, borderRadius: 38, backgroundColor: '#FDE8EC', alignItems: 'center', justifyContent: 'center' },
   emoji: { fontSize: 38 },
-  kicker: { fontFamily: fonts.extrabold, fontSize: 9.5, letterSpacing: 0.4, color: '#6D28D9' },
+  kicker: { fontFamily: fonts.extrabold, fontSize: 11, letterSpacing: 0.4, color: '#6D28D9' },
   title: { fontFamily: fonts.extrabold, fontSize: 17, lineHeight: 22, color: palette.ink800, marginTop: 2 },
-  sub: { fontFamily: fonts.medium, fontSize: 10.5, color: '#8B91A6', marginTop: 2 },
-  badge: { alignSelf: 'flex-start', marginTop: 6, fontFamily: fonts.bold, fontSize: 10.5, color: '#6D28D9', backgroundColor: '#F1EAFE', paddingHorizontal: 8, paddingVertical: 3, borderRadius: 8, overflow: 'hidden' },
-  chlNote: { fontFamily: fonts.semibold, fontSize: 10, lineHeight: 15, color: '#6D28D9', backgroundColor: '#F3EEFD', borderRadius: 12, padding: 10, overflow: 'hidden' },
+  sub: { fontFamily: fonts.medium, fontSize: 11, color: '#62687C', marginTop: 2 },
+  badge: { alignSelf: 'flex-start', marginTop: 6, fontFamily: fonts.bold, fontSize: 11, color: '#6D28D9', backgroundColor: '#F1EAFE', paddingHorizontal: 8, paddingVertical: 3, borderRadius: 8, overflow: 'hidden' },
+  chlNote: { fontFamily: fonts.semibold, fontSize: 11, lineHeight: 15, color: '#6D28D9', backgroundColor: '#F3EEFD', borderRadius: 12, padding: 10, overflow: 'hidden' },
   compare: { flexDirection: 'row', alignItems: 'center', gap: 8, flexWrap: 'wrap' },
-  compareLabel: { fontFamily: fonts.semibold, fontSize: 10.5, color: '#8B91A6' },
+  compareLabel: { fontFamily: fonts.semibold, fontSize: 11, color: '#62687C' },
   pill: { height: 28, paddingHorizontal: 12, borderRadius: 14, backgroundColor: '#EEF0F4', justifyContent: 'center' },
   pillOn: { backgroundColor: '#E1566E' },
   pillText: { fontFamily: fonts.bold, fontSize: 11, color: palette.ink700 },
@@ -244,14 +244,14 @@ const styles = StyleSheet.create({
   chipTextOn: { color: palette.white },
   card: { backgroundColor: '#F5F2FD', borderRadius: 14, padding: 13, gap: 6 },
   cardTitle: { fontFamily: fonts.extrabold, fontSize: 12, color: palette.ink800 },
-  cardLine: { fontFamily: fonts.medium, fontSize: 10.5, lineHeight: 16, color: palette.ink700 },
+  cardLine: { fontFamily: fonts.medium, fontSize: 11, lineHeight: 16, color: palette.ink700 },
   todoCard: { backgroundColor: palette.white, borderRadius: 18, padding: 15, gap: 10, borderWidth: 1, borderColor: '#EEF0F4' },
   todo: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 28 },
-  box: { width: 16, height: 16, borderRadius: 4, borderWidth: 1.5, borderColor: '#8B91A6', alignItems: 'center', justifyContent: 'center' },
+  box: { width: 16, height: 16, borderRadius: 4, borderWidth: 1.5, borderColor: '#62687C', alignItems: 'center', justifyContent: 'center' },
   boxOn: { backgroundColor: '#1E7BF2', borderColor: '#1E7BF2' },
   todoText: { flex: 1, fontFamily: fonts.semibold, fontSize: 11, color: palette.ink800 },
   tip: { backgroundColor: '#FFF6DC', borderRadius: 14, padding: 13 },
-  tipText: { fontFamily: fonts.semibold, fontSize: 10.5, lineHeight: 16, color: '#7A5200' },
+  tipText: { fontFamily: fonts.semibold, fontSize: 11, lineHeight: 16, color: '#7A5200' },
   row: { flexDirection: 'row', gap: 8 },
   shareBtn: { flex: 1, height: 45, borderRadius: 22, borderWidth: 1.5, borderColor: '#DDE0E8', alignItems: 'center', justifyContent: 'center' },
   shareBtnText: { fontFamily: fonts.extrabold, fontSize: 11.5, color: palette.ink800 },
@@ -259,7 +259,7 @@ const styles = StyleSheet.create({
   monthsBtnText: { fontFamily: fonts.extrabold, fontSize: 11.5, color: palette.white },
   journey: { alignSelf: 'center', paddingVertical: 6 },
   journeyText: { fontFamily: fonts.extrabold, fontSize: 11, color: '#6D28D9' },
-  disclaimer: { fontFamily: fonts.medium, fontSize: 10, color: '#8B91A6', textAlign: 'center' },
+  disclaimer: { fontFamily: fonts.medium, fontSize: 11, color: '#62687C', textAlign: 'center' },
   shareScreen: { flex: 1, backgroundColor: '#1B2033' },
   close: { alignSelf: 'flex-end', padding: 16 },
   storyWrap: { flex: 1, alignItems: 'center', justifyContent: 'center' },
@@ -268,15 +268,15 @@ const styles = StyleSheet.create({
   storyCircle: { width: 150, height: 150, borderRadius: 75, backgroundColor: 'rgba(255,255,255,0.16)', alignItems: 'center', justifyContent: 'center' },
   storyEmoji: { fontSize: 76 },
   storyTitle: { fontFamily: fonts.extrabold, fontSize: 21, color: palette.white, textAlign: 'center' },
-  storySub: { fontFamily: fonts.medium, fontSize: 10.5, color: 'rgba(255,255,255,0.85)' },
+  storySub: { fontFamily: fonts.medium, fontSize: 11, color: 'rgba(255,255,255,0.85)' },
   brand: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 6 },
-  brandText: { fontFamily: fonts.extrabold, fontSize: 10.5, color: palette.white },
+  brandText: { fontFamily: fonts.extrabold, fontSize: 11, color: palette.white },
   sheet: { backgroundColor: palette.white, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 19, paddingBottom: 36, gap: 14 },
   sheetTitle: { fontFamily: fonts.extrabold, fontSize: 14, color: palette.ink800 },
   targets: { flexDirection: 'row', gap: 14 },
   target: { alignItems: 'center', gap: 6 },
   targetIcon: { width: 52, height: 52, borderRadius: 26, backgroundColor: '#F4F5F8', alignItems: 'center', justifyContent: 'center' },
-  targetText: { fontFamily: fonts.semibold, fontSize: 9.5, color: palette.ink600 },
+  targetText: { fontFamily: fonts.semibold, fontSize: 11, color: palette.ink600 },
   toggle: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   toggleText: { fontFamily: fonts.semibold, fontSize: 11, color: palette.ink800 },
 });

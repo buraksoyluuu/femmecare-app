@@ -46,7 +46,7 @@ export default function StartPregnancy() {
 
         <View style={styles.segment} accessibilityRole="tablist">
           {(['lmp', 'due'] as By[]).map((k) => (
-            <Pressable key={k} accessibilityRole="tab" accessibilityState={{ selected: by === k }} onPress={() => { setBy(k); setDate(null); }} style={[styles.seg, by === k && styles.segOn]}>
+            <Pressable key={k} accessibilityRole="tab" accessibilityState={{ selected: by === k }} aria-selected={by === k} onPress={() => { setBy(k); setDate(null); }} style={[styles.seg, by === k && styles.segOn]}>
               <Text style={[styles.segText, by === k && styles.segTextOn]}>{t(`startPreg.by.${k}`)}</Text>
             </Pressable>
           ))}
@@ -76,7 +76,7 @@ export default function StartPregnancy() {
         {info && !valid && <Text style={styles.err}>{t('startPreg.invalid')}</Text>}
 
         {/* Gebelik modunda regl tahmini zaten gösterilmez; bu satır bilgilendirir (değiştirilemez). */}
-        <View accessible accessibilityRole="checkbox" accessibilityState={{ checked: true, disabled: true }} style={styles.check}>
+        <View accessible accessibilityRole="checkbox" accessibilityState={{ checked: true, disabled: true }} aria-checked={true} aria-disabled={true} style={styles.check}>
           <View style={[styles.box, styles.boxOn]}><Feather name="check" size={11} color={palette.white} /></View>
           <View style={{ flex: 1 }}>
             <Text style={styles.checkTitle}>{t('startPreg.pause')}</Text>
@@ -103,27 +103,27 @@ const styles = StyleSheet.create({
   barTitle: { fontFamily: fonts.extrabold, fontSize: 15, color: palette.ink800 },
   body: { padding: 15, paddingTop: 20, gap: 14 },
   h1: { fontFamily: fonts.extrabold, fontSize: 22, color: palette.ink800, paddingHorizontal: 9 },
-  sub: { fontFamily: fonts.medium, fontSize: 11, color: '#8B91A6', paddingHorizontal: 9, marginTop: -8 },
+  sub: { fontFamily: fonts.medium, fontSize: 11, color: '#62687C', paddingHorizontal: 9, marginTop: -8 },
   segment: { flexDirection: 'row', backgroundColor: palette.ink150, borderRadius: 20, padding: 4, height: 40, marginHorizontal: 9 },
   seg: { flex: 1, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
   segOn: { backgroundColor: palette.white },
   segText: { fontFamily: fonts.bold, fontSize: 12, color: '#6B7286' },
   segTextOn: { fontFamily: fonts.extrabold, color: palette.ink800 },
   card: { backgroundColor: palette.white, borderRadius: 20, padding: 16, gap: 8 },
-  label: { fontFamily: fonts.extrabold, fontSize: 10.5, color: palette.ink800 },
+  label: { fontFamily: fonts.extrabold, fontSize: 11, color: palette.ink800 },
   result: { backgroundColor: '#F5EEFC', borderWidth: 1, borderColor: '#E8D9F8', borderRadius: 20, padding: 16, gap: 6 },
   resultTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  resultLabel: { fontFamily: fonts.extrabold, fontSize: 10, color: '#6D28D9' },
-  badge: { fontFamily: fonts.extrabold, fontSize: 9.5, color: '#6D28D9', backgroundColor: '#E5D3F8', borderRadius: 12, paddingHorizontal: 12, paddingVertical: 6, overflow: 'hidden' },
+  resultLabel: { fontFamily: fonts.extrabold, fontSize: 11, color: '#6D28D9' },
+  badge: { fontFamily: fonts.extrabold, fontSize: 11, color: '#6D28D9', backgroundColor: '#E5D3F8', borderRadius: 12, paddingHorizontal: 12, paddingVertical: 6, overflow: 'hidden' },
   resultDate: { fontFamily: fonts.extrabold, fontSize: 22, color: '#3B1A5C' },
-  resultSub: { fontFamily: fonts.semibold, fontSize: 10, color: '#6D28D9' },
+  resultSub: { fontFamily: fonts.semibold, fontSize: 11, color: '#6D28D9' },
   err: { fontFamily: fonts.semibold, fontSize: 11, color: palette.rose700, paddingHorizontal: 9 },
   check: { flexDirection: 'row', gap: 11, paddingHorizontal: 16, paddingTop: 6 },
   box: { width: 16, height: 16, borderRadius: 4, borderWidth: 1.5, borderColor: palette.ink300, alignItems: 'center', justifyContent: 'center', marginTop: 2 },
   boxOn: { backgroundColor: '#1A7AF7', borderColor: '#1A7AF7' },
-  checkTitle: { fontFamily: fonts.extrabold, fontSize: 10.5, color: palette.ink800 },
-  checkSub: { fontFamily: fonts.medium, fontSize: 9.5, color: '#8B91A6', marginTop: 2 },
-  note: { fontFamily: fonts.medium, fontSize: 9.5, lineHeight: 15, color: '#8B91A6', paddingHorizontal: 9 },
+  checkTitle: { fontFamily: fonts.extrabold, fontSize: 11, color: palette.ink800 },
+  checkSub: { fontFamily: fonts.medium, fontSize: 11, color: '#62687C', marginTop: 2 },
+  note: { fontFamily: fonts.medium, fontSize: 11, lineHeight: 15, color: '#62687C', paddingHorizontal: 9 },
   cta: { height: 48, borderRadius: 14, backgroundColor: palette.rose500, alignItems: 'center', justifyContent: 'center', marginHorizontal: 9, marginTop: 10 },
   ctaText: { fontFamily: fonts.extrabold, fontSize: 12, color: palette.white },
   ghost: { height: 36, alignItems: 'center', justifyContent: 'center' },

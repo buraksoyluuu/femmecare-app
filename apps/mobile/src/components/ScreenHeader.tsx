@@ -13,7 +13,7 @@ export function ScreenHeader({ title, right, noBack }: { title: string; right?: 
       {noBack ? (
         <View style={{ width: 22 }} />
       ) : (
-        <Pressable accessibilityRole="button" accessibilityLabel={t('common.back')} hitSlop={12} onPress={() => router.back()}>
+        <Pressable accessibilityRole="button" accessibilityLabel={t('common.back')} hitSlop={12} onPress={() => router.back()} style={styles.back}>
           <Feather name="chevron-left" size={22} color={palette.ink700} />
         </Pressable>
       )}
@@ -26,6 +26,7 @@ export function ScreenHeader({ title, right, noBack }: { title: string; right?: 
 }
 
 const styles = StyleSheet.create({
+  back: { minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center', marginLeft: -11 },
   header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 14, paddingVertical: 10, backgroundColor: palette.white },
   title: { flex: 1, textAlign: 'center', fontFamily: fonts.extrabold, fontSize: 15, color: palette.ink800 },
   right: { minWidth: 22, alignItems: 'flex-end' },

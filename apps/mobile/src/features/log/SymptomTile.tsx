@@ -27,7 +27,7 @@ export function SymptomTile({
   return (
     <Pressable
       accessibilityRole="checkbox"
-      accessibilityState={{ checked: selected }}
+      accessibilityState={{ checked: selected }} aria-checked={selected}
       accessibilityLabel={severity > 1 ? `${label}, ${severity}/3` : label}
       accessibilityHint={onLongPress ? a11yHint : undefined}
       accessibilityActions={onLongPress ? [{ name: 'longpress' }, { name: 'increment' }] : undefined}
@@ -73,7 +73,7 @@ const styles = StyleSheet.create({
     borderColor: palette.white,
   },
   badgeWarn: { backgroundColor: palette.red600 },
-  badgeText: { fontFamily: fonts.extrabold, fontSize: 9, color: palette.white },
-  label: { fontFamily: fonts.semibold, fontSize: 10, color: palette.ink600, textAlign: 'center' },
+  badgeText: { fontFamily: fonts.extrabold, fontSize: 11, color: palette.white },
+  label: { fontFamily: fonts.semibold, fontSize: 11, color: palette.ink600, textAlign: 'center' },
   labelOn: { color: palette.rose700, fontFamily: fonts.extrabold },
 });

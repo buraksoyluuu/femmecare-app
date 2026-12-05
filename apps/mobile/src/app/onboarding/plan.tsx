@@ -44,5 +44,5 @@ export default function OB11() {
 const styles = StyleSheet.create({
   card: { backgroundColor: palette.white, borderRadius: radius.md, padding: 16, borderLeftWidth: 4, borderLeftColor: palette.violet600 },
   cardText: { fontFamily: fonts.bold, fontSize: 14, lineHeight: 20, color: palette.ink800 },
-  disclaimer: { fontFamily: fonts.medium, fontSize: 10.5, color: palette.ink500 },
+  disclaimer: { fontFamily: fonts.medium, fontSize: 11, color: palette.ink500 },
 });

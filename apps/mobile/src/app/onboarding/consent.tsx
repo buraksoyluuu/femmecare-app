@@ -50,5 +50,5 @@ export default function OB2() {
 }
 
 const styles = StyleSheet.create({
-  note: { fontFamily: fonts.medium, fontSize: 10.5, color: palette.ink500 },
+  note: { fontFamily: fonts.medium, fontSize: 11, color: palette.ink500 },
 });

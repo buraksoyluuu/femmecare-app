@@ -103,7 +103,7 @@ function Play() {
     <>
       <View style={styles.tabs}>
         {(Object.keys(DECKS) as Deck[]).map((d) => (
-          <Pressable key={d} accessibilityRole="tab" accessibilityState={{ selected: deck === d }} onPress={() => switchDeck(d)} style={[styles.tab, deck === d && styles.tabOn]}>
+          <Pressable key={d} accessibilityRole="tab" accessibilityState={{ selected: deck === d }} aria-selected={deck === d} onPress={() => switchDeck(d)} style={[styles.tab, deck === d && styles.tabOn]}>
             <Text style={[styles.tabText, deck === d && styles.tabTextOn]}>{t(`games.deck.${d}`)}</Text>
           </Pressable>
         ))}
@@ -160,7 +160,7 @@ function Play() {
                 <Text style={styles.muted}>{new Date(c.sent_at).toLocaleDateString(locale, { day: 'numeric', month: 'short' })}</Text>
                 <View style={{ flex: 1 }} />
                 {REACTIONS.map((r) => (
-                  <Pressable key={r.id} accessibilityRole="button" accessibilityLabel={r.id} accessibilityState={{ selected: c.reaction === r.id }} onPress={() => react.mutate({ p_id: c.id, p_reaction: r.id })} style={[styles.react, c.reaction === r.id && styles.reactOn]}>
+                  <Pressable key={r.id} accessibilityRole="button" accessibilityLabel={r.id} accessibilityState={{ selected: c.reaction === r.id }} aria-selected={c.reaction === r.id} onPress={() => react.mutate({ p_id: c.id, p_reaction: r.id })} style={[styles.react, c.reaction === r.id && styles.reactOn]}>
                     <Text>{r.emoji}</Text>
                   </Pressable>
                 ))}
@@ -184,7 +184,7 @@ function Moods({ value, onPick }: { value: Mood | null; onPick: (m: Mood) => voi
   return (
     <View style={styles.moods}>
       {MOODS.map((m) => (
-        <Pressable key={m.id} accessibilityRole="radio" accessibilityState={{ selected: value === m.id }} onPress={() => onPick(m.id)} style={[styles.mood, value === m.id && styles.moodOn]}>
+        <Pressable key={m.id} accessibilityRole="radio" accessibilityState={{ selected: value === m.id }} aria-selected={value === m.id} onPress={() => onPick(m.id)} style={[styles.mood, value === m.id && styles.moodOn]}>
           <Text style={{ fontSize: 20 }}>{m.emoji}</Text>
           <Text style={styles.moodText}>{t(`games.mood.${m.id}`)}</Text>
         </Pressable>
@@ -205,7 +205,7 @@ function LeaveLink() {
 
 function Check({ on, onPress, label }: { on: boolean; onPress: () => void; label: string }) {
   return (
-    <Pressable accessibilityRole="checkbox" accessibilityState={{ checked: on }} onPress={onPress} style={styles.check}>
+    <Pressable accessibilityRole="checkbox" accessibilityState={{ checked: on }} aria-checked={on} onPress={onPress} style={styles.check}>
       <Text style={styles.checkBox}>{on ? '☑︎' : '☐'}</Text>
       <Text style={[styles.text, { flex: 1 }]}>{label}</Text>
     </Pressable>
@@ -229,7 +229,7 @@ const styles = StyleSheet.create({
   tabText: { fontFamily: fonts.semibold, fontSize: 11.5, color: palette.ink600 },
   tabTextOn: { color: palette.ink800 },
   playCard: { backgroundColor: '#FDE9EC', borderRadius: 22, padding: 22, minHeight: 180, justifyContent: 'center', gap: 12 },
-  deckLabel: { fontFamily: fonts.bold, fontSize: 10.5, letterSpacing: 1.2, color: palette.rose700 },
+  deckLabel: { fontFamily: fonts.bold, fontSize: 11, letterSpacing: 1.2, color: palette.rose700 },
   cardText: { fontFamily: fonts.extrabold, fontSize: 17, lineHeight: 25, color: palette.ink800 },
   sentText: { fontFamily: fonts.bold, fontSize: 12, color: palette.violet600 },
   moods: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },

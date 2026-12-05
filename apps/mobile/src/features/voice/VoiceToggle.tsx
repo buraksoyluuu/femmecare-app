@@ -13,7 +13,7 @@ export function VoiceToggle({ dark, light }: { dark?: boolean; light?: boolean }
   return (
     <Pressable
       accessibilityRole="switch"
-      accessibilityState={{ checked: enabled }}
+      accessibilityState={{ checked: enabled }} aria-checked={enabled}
       accessibilityLabel={t('voice.toggle')}
       onPress={toggle}
       hitSlop={8}

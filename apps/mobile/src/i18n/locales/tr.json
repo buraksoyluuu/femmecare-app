@@ -470,6 +470,12 @@
     "saveEmpty": "Kaydet",
     "longPressHint": "Dokun: seç · Basılı tut: şiddeti 1–3 arasında artır.",
     "longPressA11y": "Şiddeti artırmak için iki kez dokunup basılı tut.",
+    "askPeriod": {
+      "title": "Reglin bugün mü başladı?",
+      "body": "Takvime işaretlersek tahminlerin bu tarihe göre güncellenir. Regl dışı kanama ise yalnızca kayıt olarak kalır; sık tekrarlarsa hekimine danış. ⚕️",
+      "yes": "Evet, reglim başladı",
+      "no": "Hayır, ara kanama/lekelenme"
+    },
     "saved": "Kaydedildi",
     "error": "Kaydedilemedi. Tekrar dene.",
     "flowLevel": {

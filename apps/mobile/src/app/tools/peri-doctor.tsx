@@ -45,7 +45,7 @@ export default function PeriDoctor() {
             <Pressable
               key={k}
               accessibilityRole="checkbox"
-              accessibilityState={{ checked: done.has(k) }}
+              accessibilityState={{ checked: done.has(k) }} aria-checked={done.has(k)}
               accessibilityLabel={t(`tools.periDoctor.prep.${k}`)}
               onPress={() => toggle(k)}
               style={styles.check}

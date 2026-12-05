@@ -201,7 +201,7 @@ export default function CalendarScreen() {
               <StatTile value={t('cal.summary.days', { n: settings.cycleLength })} label={t('cal.summary.avgCycle')} />
               <StatTile value={t('cal.summary.days', { n: settings.periodLength })} label={t('cal.summary.avgPeriod')} />
               <StatTile
-                value={prediction.kind === 'none' ? t('cal.summary.none') : fmtDay(toISODate(prediction.nextPeriod), { day: 'numeric', month: 'long' })}
+                value={prediction.kind === 'none' ? t('cal.summary.none') : prediction.kind === 'range' ? `${fmtDay(toISODate(prediction.nextPeriodFrom), { day: 'numeric' })}–${fmtDay(toISODate(prediction.nextPeriodTo), { day: 'numeric', month: 'short' })}` : fmtDay(toISODate(prediction.nextPeriod), { day: 'numeric', month: 'long' })}
                 label={t('cal.summary.nextPeriod')}
               />
             </View>
@@ -297,7 +297,7 @@ const styles = StyleSheet.create({
   banner: { flexDirection: 'row', gap: 10, backgroundColor: palette.rose100, borderRadius: 16, padding: 14 },
   bannerEmoji: { fontSize: 16 },
   bannerTitle: { fontFamily: fonts.extrabold, fontSize: 12.5, color: palette.rose700 },
-  bannerBody: { fontFamily: fonts.medium, fontSize: 10.5, color: palette.ink600 },
+  bannerBody: { fontFamily: fonts.medium, fontSize: 11, color: palette.ink600 },
   stats: { flexDirection: 'row', gap: spacing.sm },
   cardTitle: { fontFamily: fonts.extrabold, fontSize: 11.5, color: palette.ink800 },
   muted: { fontFamily: fonts.medium, fontSize: 11.5, color: palette.ink500 },

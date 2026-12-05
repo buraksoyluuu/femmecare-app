@@ -96,7 +96,7 @@ export default function Compose() {
           <Text style={styles.label}>{t('community.group')}</Text>
           <View style={styles.groups}>
             {groups.data?.map((x) => (
-              <Pressable key={x.id} accessibilityRole="radio" accessibilityState={{ selected: group === x.id }} onPress={() => setGroup(x.id)} style={[styles.chip, group === x.id && styles.chipOn]}>
+              <Pressable key={x.id} accessibilityRole="radio" accessibilityState={{ selected: group === x.id }} aria-selected={group === x.id} onPress={() => setGroup(x.id)} style={[styles.chip, group === x.id && styles.chipOn]}>
                 <Text style={[styles.chipText, group === x.id && styles.chipTextOn]}>
                   {x.emoji} {tr ? x.title_tr : x.title_en}
                 </Text>
@@ -152,7 +152,7 @@ const styles = StyleSheet.create({
   chipText: { fontFamily: fonts.semibold, fontSize: 11.5, color: palette.ink700 },
   chipTextOn: { color: palette.white },
   input: { backgroundColor: palette.white, borderRadius: 16, padding: 14, minHeight: 180, textAlignVertical: 'top', fontFamily: fonts.medium, fontSize: 14, color: palette.ink800 },
-  counter: { fontFamily: fonts.medium, fontSize: 10.5, color: palette.ink500, textAlign: 'right' },
+  counter: { fontFamily: fonts.medium, fontSize: 11, color: palette.ink500, textAlign: 'right' },
   row: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   hint: { fontFamily: fonts.medium, fontSize: 11, lineHeight: 16, color: palette.ink500 },
   warn: { fontFamily: fonts.semibold, fontSize: 11.5, color: palette.red600 },

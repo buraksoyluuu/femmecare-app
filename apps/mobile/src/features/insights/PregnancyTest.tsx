@@ -52,7 +52,7 @@ export function PregnancyTestSheet({ visible, onClose, date, lastPeriodStart }: 
         <Text style={styles.title}>{t('insight.test.title')}</Text>
         <Text style={styles.sub}>{t('insight.test.sub')}</Text>
         {(['positive', 'negative', 'unsure'] as const).map((r) => (
-          <Pressable key={r} accessibilityRole="radio" accessibilityState={{ selected: pick === r }} onPress={() => setPick(r)} style={[styles.opt, pick === r && styles.optOn]}>
+          <Pressable key={r} accessibilityRole="radio" accessibilityState={{ selected: pick === r }} aria-selected={pick === r} onPress={() => setPick(r)} style={[styles.opt, pick === r && styles.optOn]}>
             <Text style={styles.optEmoji}>{r === 'positive' ? '➕' : r === 'negative' ? '➖' : '❔'}</Text>
             <View style={{ flex: 1 }}>
               <Text style={styles.optTitle}>{t(`insight.test.${r}`)}</Text>
@@ -77,5 +77,5 @@ const styles = StyleSheet.create({
   optEmoji: { fontSize: 20 },
   optTitle: { fontFamily: fonts.bold, fontSize: 13.5, color: palette.ink800 },
   optSub: { fontFamily: fonts.medium, fontSize: 11.5, color: palette.ink600 },
-  note: { fontFamily: fonts.medium, fontSize: 10.5, color: palette.ink500, textAlign: 'center' },
+  note: { fontFamily: fonts.medium, fontSize: 11, color: palette.ink500, textAlign: 'center' },
 });

@@ -432,7 +432,7 @@ const styles = StyleSheet.create({
   error: { fontFamily: fonts.medium, fontSize: 11.5, color: palette.red600 },
   ok: { fontFamily: fonts.bold, fontSize: 12, color: palette.violet600 },
   preview: { backgroundColor: palette.white, borderRadius: radius.md, padding: 14, gap: 4 },
-  previewHead: { fontFamily: fonts.semibold, fontSize: 10, color: palette.ink500 },
+  previewHead: { fontFamily: fonts.semibold, fontSize: 11, color: palette.ink500 },
   previewText: { fontFamily: fonts.bold, fontSize: 12.5, color: palette.ink800 },
-  hintSmall: { fontFamily: fonts.medium, fontSize: 10.5, color: palette.ink500 },
+  hintSmall: { fontFamily: fonts.medium, fontSize: 11, color: palette.ink500 },
 });

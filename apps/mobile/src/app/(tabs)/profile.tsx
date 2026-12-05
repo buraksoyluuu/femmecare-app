@@ -402,5 +402,5 @@ const styles = StyleSheet.create({
     fontSize: 15,
     color: palette.ink800,
   },
-  version: { fontFamily: fonts.medium, fontSize: 10.5, color: palette.ink400, textAlign: 'center' },
+  version: { fontFamily: fonts.medium, fontSize: 11, color: palette.ink400, textAlign: 'center' },
 });

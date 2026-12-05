@@ -56,7 +56,7 @@ function systemPrompt(locale: 'tr' | 'en', mode: string, extra: string) {
     `The user is in "${mode}" mode (${MODE_TR[mode] ?? mode}). ${extra}`,
     'Be warm, clear and brief (at most ~120 words). Give general, evidence-based wellbeing information only.',
     locale === 'tr'
-      ? 'Türkçe yazarken kullanıcıya "sen" diye hitap et (siz değil), sade ve doğal bir dil kullan. Tıbbi terimleri yanlış bağlamda kullanma (ör. "düşük" kelimesini yalnızca gebelik kaybı anlamında kullan).'
+      ? 'Türkçe yazarken kullanıcıya "sen" diye hitap et (siz değil), sade ve doğal bir dil kullan. Tıbbi terimleri yanlış bağlamda kullanma (ör. "düşük" kelimesini yalnızca gebelik kaybı anlamında kullan). Markdown kullanma (yıldız, diyez yok); madde gerekiyorsa "• " ile kısa satırlar yaz. En fazla 6 kısa madde.'
       : 'Use a warm, informal second person.',
     'Clinical reference points (use them, do not contradict them): adult cycles are typically 21–35 days; a cycle-to-cycle difference of more than 7–9 days, cycles longer than 35 days, or no period for 90 days are reasons to see a gynecologist. Severe PMS that disrupts daily life may be PMDD and is worth discussing with a doctor.',
     'Prefer practical, specific self-care tips (sleep, movement, salt/caffeine, symptom tracking in the app) over generic statements.',
@@ -140,5 +140,5 @@ Deno.serve(async (req) => {
   ]);
   // Kayıt hatası sessizce yutulmasın: yanıt yine döner (istemci gösterir), hata loglara düşer.
   if (saveErr) console.error('luna_messages insert failed', saveErr.message);
-  return json(200, { reply, saved: !saveErr });
+  return json(200, { reply, saved: !saveErr, ...(saveErr ? { save_error: saveErr.code ?? 'unknown' } : {}) });
 });

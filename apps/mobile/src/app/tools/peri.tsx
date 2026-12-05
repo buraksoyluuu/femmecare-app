@@ -46,7 +46,7 @@ export default function PeriAnalysis() {
             <Pressable
               key={r}
               accessibilityRole="tab"
-              accessibilityState={{ selected: days === r }}
+              accessibilityState={{ selected: days === r }} aria-selected={days === r}
               onPress={() => setDays(r)}
               style={[styles.range, days === r && styles.rangeOn]}
             >
@@ -283,7 +283,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: palette.ink800,
   },
-  statLabel: { fontFamily: fonts.medium, fontSize: 9, color: "#8B91A6" },
+  statLabel: { fontFamily: fonts.medium, fontSize: 11, color: "#62687C" },
   card: {
     backgroundColor: palette.white,
     borderRadius: 22,
@@ -300,17 +300,17 @@ const styles = StyleSheet.create({
     fontSize: 12.5,
     color: palette.ink800,
   },
-  muted: { fontFamily: fonts.medium, fontSize: 9.5, color: "#8B91A6" },
+  muted: { fontFamily: fonts.medium, fontSize: 11, color: "#62687C" },
   chart: { flexDirection: "row", alignItems: "flex-end", height: 100, gap: 6 },
   barCol: { flex: 1, justifyContent: "flex-end" },
   bar: { borderRadius: 5, backgroundColor: "#F2B97E" },
   barRecent: { backgroundColor: "#D9730D" },
-  axis: { fontFamily: fonts.medium, fontSize: 9, color: "#8B91A6" },
+  axis: { fontFamily: fonts.medium, fontSize: 11, color: "#62687C" },
   barRow: { flexDirection: "row", alignItems: "center", gap: 8 },
   barLabel: {
     width: 110,
     fontFamily: fonts.semibold,
-    fontSize: 10.5,
+    fontSize: 11,
     color: palette.ink800,
   },
   track: {
@@ -325,7 +325,7 @@ const styles = StyleSheet.create({
     width: 36,
     textAlign: "right",
     fontFamily: fonts.bold,
-    fontSize: 10.5,
+    fontSize: 11,
     color: palette.ink800,
   },
   tip: {
@@ -356,18 +356,18 @@ const styles = StyleSheet.create({
     color: palette.ink800,
   },
   histRow: { flexDirection: "row", justifyContent: "space-between", gap: 8 },
-  histText: { fontFamily: fonts.medium, fontSize: 10.5, color: palette.ink700 },
+  histText: { fontFamily: fonts.medium, fontSize: 11, color: palette.ink700 },
   histVal: {
     fontFamily: fonts.semibold,
-    fontSize: 10.5,
+    fontSize: 11,
     color: palette.ink800,
     flexShrink: 1,
     textAlign: "right",
   },
   note: {
     fontFamily: fonts.medium,
-    fontSize: 10,
+    fontSize: 11,
     lineHeight: 15,
-    color: "#8B91A6",
+    color: "#62687C",
   },
 });

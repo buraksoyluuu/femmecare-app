@@ -121,7 +121,7 @@ export default function MyData() {
           <Text style={styles.h1}>{t('myData.n3.title')}</Text>
           <Text style={styles.sub}>{t('myData.n3.body')}</Text>
           <Text style={styles.cardSub}>{t('myData.n3.points')}</Text>
-          <Pressable accessibilityRole="checkbox" accessibilityState={{ checked: understood }} onPress={() => setUnderstood((u) => !u)} style={styles.check}>
+          <Pressable accessibilityRole="checkbox" accessibilityState={{ checked: understood }} aria-checked={understood} onPress={() => setUnderstood((u) => !u)} style={styles.check}>
             <Text style={styles.checkBox}>{understood ? '☑︎' : '☐'}</Text>
             <Text style={[styles.cardSub, { flex: 1 }]}>{t('myData.n3.understood')}</Text>
           </Pressable>
