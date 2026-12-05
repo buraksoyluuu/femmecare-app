@@ -30,6 +30,8 @@ export default function LunaScreen() {
   const [text, setText] = useState('');
   const [pending, setPending] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
+  // Sunucu yanıtı kaydedemezse (saved=false) soru-cevap bu oturumda yine görünsün.
+  const [unsaved, setUnsaved] = useState<{ id: number; role: 'user' | 'assistant'; content: string; safety: boolean }[]>([]);
   const list = useRef<FlatList>(null);
 
   const q = quota.data;
@@ -51,6 +53,10 @@ export default function LunaScreen() {
       { message: m, locale, thread_id: thread },
       {
         onSettled: () => setPending(null),
+        onSuccess: (r) => {
+          if (r.saved === false)
+            setUnsaved((u) => [...u, { id: -100 - u.length * 2, role: 'user', content: m, safety: false }, { id: -101 - u.length * 2, role: 'assistant', content: r.reply, safety: !!r.safety }]);
+        },
         onError: (e) => {
           const code = e.message;
           if (code === 'limit') openPaywall('luna_limit');
@@ -63,7 +69,7 @@ export default function LunaScreen() {
     );
   };
 
-  const data = [...(messages.data ?? []), ...(pending ? [{ id: -1, role: 'user' as const, content: pending, safety: false }] : [])];
+  const data = [...(messages.data ?? []), ...unsaved, ...(pending ? [{ id: -1, role: 'user' as const, content: pending, safety: false }] : [])];
 
   return (
     <SafeAreaView style={styles.screen}>

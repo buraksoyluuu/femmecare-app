@@ -73,7 +73,7 @@ export function useLunaPrompts(locale: 'tr' | 'en', mode: TrackingMode) {
 }
 
 export type LunaError = 'limit' | 'too_long' | 'unavailable' | 'auth' | 'network' | 'model_error';
-export type LunaReply = { reply: string; safety?: boolean };
+export type LunaReply = { reply: string; safety?: boolean; saved?: boolean };
 
 export function useAskLuna() {
   const qc = useQueryClient();

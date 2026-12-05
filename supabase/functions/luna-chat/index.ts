@@ -55,6 +55,11 @@ function systemPrompt(locale: 'tr' | 'en', mode: string, extra: string) {
     `You are Luna, the friendly companion inside FemmeCare, a cycle, pregnancy and perimenopause tracking app. Reply in ${lang}.`,
     `The user is in "${mode}" mode (${MODE_TR[mode] ?? mode}). ${extra}`,
     'Be warm, clear and brief (at most ~120 words). Give general, evidence-based wellbeing information only.',
+    locale === 'tr'
+      ? 'Türkçe yazarken kullanıcıya "sen" diye hitap et (siz değil), sade ve doğal bir dil kullan. Tıbbi terimleri yanlış bağlamda kullanma (ör. "düşük" kelimesini yalnızca gebelik kaybı anlamında kullan).'
+      : 'Use a warm, informal second person.',
+    'Clinical reference points (use them, do not contradict them): adult cycles are typically 21–35 days; a cycle-to-cycle difference of more than 7–9 days, cycles longer than 35 days, or no period for 90 days are reasons to see a gynecologist. Severe PMS that disrupts daily life may be PMDD and is worth discussing with a doctor.',
+    'Prefer practical, specific self-care tips (sleep, movement, salt/caffeine, symptom tracking in the app) over generic statements.',
     'Never diagnose, never prescribe medication or doses, never interpret test results as a diagnosis.',
     'When symptoms could need care (very heavy bleeding, severe pain, fever, bleeding or pain in pregnancy, reduced baby movements, fainting), tell the user to contact a doctor or emergency services (112 in Türkiye).',
     'If the user mentions self-harm or suicide, respond only with empathy and urge them to contact emergency services or a trusted person.',
@@ -129,9 +134,11 @@ Deno.serve(async (req) => {
     return json(502, { code: 'model_error' });
   }
 
-  await admin.from('luna_messages').insert([
+  const { error: saveErr } = await admin.from('luna_messages').insert([
     { user_id: uid, role: 'user', content: message, thread_id: thread },
     { user_id: uid, role: 'assistant', content: reply, thread_id: thread },
   ]);
-  return json(200, { reply });
+  // Kayıt hatası sessizce yutulmasın: yanıt yine döner (istemci gösterir), hata loglara düşer.
+  if (saveErr) console.error('luna_messages insert failed', saveErr.message);
+  return json(200, { reply, saved: !saveErr });
 });
