@@ -4,7 +4,7 @@
  * Bileşenler renk/ölçü/fontu yalnızca buradan almalı.
  */
 export const palette = {
-  rose500: '#E0566F', // primary, outline, chip selected, today border
+  rose500: '#C8455F', // primary (AA: beyaz yazı 4.7:1; eski #E0566F 3.6:1), outline, chip selected, today border
   rose700: '#C0304F', // soft text, predicted text, period-light text
   rose100: '#FDE9EC', // soft bg
   red500: '#EE3B5B', // period day

@@ -15,7 +15,7 @@ import { type ErrorBoundaryProps, Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { Platform, Pressable, Text, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { NotificationSync } from '@/features/notifications/scheduler';
@@ -38,6 +38,16 @@ const persistOptions = { persister, maxAge: 1000 * 60 * 60 * 24 * 7, buster: '3'
 /** Ekran çizimindeki hatalar uygulamayı kapatmaz; kaydedilir ve tekrar dene sunulur. */
 export function ErrorBoundary({ error, retry }: ErrorBoundaryProps) {
   useEffect(() => {
+    // Web: yeni sürüm yayınlanınca eski sayfanın istediği parça dosyası artık yok; bir kez yenile.
+    if (Platform.OS === 'web' && /Loading (module|chunk)|dynamically imported module/i.test(error.message)) {
+      const k = 'fc.chunkReload';
+      const last = Number(sessionStorage.getItem(k) ?? 0);
+      if (Date.now() - last > 60_000) {
+        sessionStorage.setItem(k, String(Date.now()));
+        window.location.reload();
+        return;
+      }
+    }
     void reportError(error);
     SplashScreen.hideAsync().catch(() => {});
   }, [error]);
@@ -46,7 +56,7 @@ export function ErrorBoundary({ error, retry }: ErrorBoundaryProps) {
       <Text style={{ fontSize: 40 }}>🌙</Text>
       <Text style={{ fontSize: 17, fontWeight: '800', color: '#1B1F32', textAlign: 'center' }}>Bir şeyler ters gitti / Something went wrong</Text>
       <Text selectable style={{ fontSize: 12, color: '#6B6F82', textAlign: 'center' }}>{error.message}</Text>
-      <Pressable accessibilityRole="button" onPress={retry} style={{ backgroundColor: '#E2607A', paddingHorizontal: 22, paddingVertical: 12, borderRadius: 14 }}>
+      <Pressable accessibilityRole="button" onPress={retry} style={{ backgroundColor: '#C8455F', paddingHorizontal: 22, paddingVertical: 12, borderRadius: 14 }}>
         <Text style={{ color: '#fff', fontWeight: '800' }}>Tekrar dene / Try again</Text>
       </Pressable>
     </View>

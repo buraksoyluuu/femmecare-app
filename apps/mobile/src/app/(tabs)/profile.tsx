@@ -125,7 +125,7 @@ export default function ProfileScreen() {
           <Row label={`💞 ${t('partner.title')}`} onPress={() => router.push('/partner')} />
           <Row label={`🏅 ${t('rewards.title')}`} onPress={() => router.push('/rewards')} />
           {birth.data && <Row label={`🖼️ ${t('tools.journeyPoster.title')}`} onPress={() => router.push('/tools/poster')} />}
-          <Row label={`📊 ${t('report.title')}`} onPress={() => router.push('/report')} />
+          <Row label={`📊 ${t(p.mode === 'perimenopause' ? 'report.titlePeri' : 'report.title')}`} onPress={() => router.push('/report')} />
           <Row label={`👩‍⚕️ ${t('expert.title')}`} onPress={() => router.push('/expert')} />
           <Row label={`🛡️ ${t('community.status')}`} onPress={() => router.push('/community/status')} />
           <Row label={`💗 ${t('donate.title')}`} onPress={() => router.push('/donate')} />
@@ -402,5 +402,5 @@ const styles = StyleSheet.create({
     fontSize: 15,
     color: palette.ink800,
   },
-  version: { fontFamily: fonts.medium, fontSize: 11, color: palette.ink400, textAlign: 'center' },
+  version: { fontFamily: fonts.medium, fontSize: 11, color: palette.ink500, textAlign: 'center' },
 });

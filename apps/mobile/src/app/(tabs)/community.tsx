@@ -42,7 +42,12 @@ export default function Community() {
     const g = groups.data?.find((x) => x.id === id);
     return g ? `${g.emoji} ${tr ? g.title_tr : g.title_en}` : undefined;
   };
-  const posts = feed.data?.pages.flat() ?? [];
+  // "Tümü" akışı kullanıcının moduna ait (ve genel) gruplarla sınırlı: perimenopozdaki kadına 3. trimester sorusu düşmez.
+  const posts = (feed.data?.pages.flat() ?? []).filter((p) => {
+    if (group) return true;
+    const g = groups.data?.find((x) => x.id === p.group_id);
+    return !g || g.modes.includes(mode);
+  });
 
   return (
     <SafeAreaView style={styles.screen} edges={['top']}>
