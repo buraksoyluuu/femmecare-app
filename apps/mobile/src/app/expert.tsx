@@ -143,9 +143,9 @@ export default function Expert() {
               </View>
             ))}
             {files.length > 0 && (
-              <Pressable accessibilityRole="checkbox" accessibilityState={{ checked: docsOk }} aria-checked={docsOk} onPress={() => setDocsOk(!docsOk)} style={styles.switchRow}>
-                <Text style={{ fontSize: 18, color: palette.rose500 }}>{docsOk ? '☑︎' : '☐'}</Text>
-                <Text style={[styles.docsHint, { flex: 1 }]}>{t('expert.docs.consent')}</Text>
+              <Pressable accessibilityRole="checkbox" accessibilityState={{ checked: docsOk }} aria-checked={docsOk} onPress={() => setDocsOk(!docsOk)} hitSlop={8} style={[styles.consentRow, docsOk && styles.consentRowOn]}>
+                <View style={[styles.consentBox, docsOk && styles.consentBoxOn]}>{docsOk && <Text style={styles.consentTick}>✓</Text>}</View>
+                <Text style={styles.consentText}>{t('expert.docs.consent')}</Text>
               </Pressable>
             )}
             {err && <Text style={styles.err}>{err}</Text>}
@@ -194,6 +194,12 @@ const styles = StyleSheet.create({
   chipText: { fontFamily: fonts.semibold, fontSize: 11.5, color: palette.ink700 },
   chipTextOn: { color: palette.white },
   input: { backgroundColor: palette.sand, borderRadius: 14, padding: 12, minHeight: 120, textAlignVertical: 'top', fontFamily: fonts.medium, fontSize: 13.5, color: palette.ink800 },
+  consentRow: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 52, paddingVertical: 10, paddingHorizontal: 12, borderRadius: 12, borderWidth: 1.5, borderColor: '#E3E5EC', backgroundColor: palette.white },
+  consentRowOn: { borderColor: palette.rose500, backgroundColor: '#FDF1F3' },
+  consentBox: { width: 26, height: 26, borderRadius: 7, borderWidth: 2, borderColor: palette.rose500, alignItems: 'center', justifyContent: 'center', backgroundColor: palette.white },
+  consentBoxOn: { backgroundColor: palette.rose500 },
+  consentTick: { color: palette.white, fontSize: 16, fontFamily: fonts.bold, lineHeight: 18 },
+  consentText: { flex: 1, fontFamily: fonts.medium, fontSize: 13, lineHeight: 18, color: palette.ink800 },
   switchRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 10 },
   err: { fontFamily: fonts.semibold, fontSize: 12, color: palette.red600 },
   answer: { backgroundColor: palette.violet50, borderRadius: 14, padding: 12, gap: 6 },
