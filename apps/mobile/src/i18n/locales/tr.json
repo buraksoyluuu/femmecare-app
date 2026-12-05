@@ -993,6 +993,8 @@
       "meta": "{{members}} üye · {{active}} aktif",
       "metaSensitive": "{{members}} üye · moderatör onayıyla",
       "metaLong": "{{members}} üye · bu hafta {{active}} kişi paylaştı",
+      "metaNew": "Yeni grup · ilk katılanlardan ol",
+      "metaNewSensitive": "Yeni grup · moderatör onayıyla",
       "join": "Katıl",
       "joined": "Katıldın",
       "requested": "İstek gönderildi",

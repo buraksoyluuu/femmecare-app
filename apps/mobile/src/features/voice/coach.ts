@@ -1,6 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { type AudioPlayer, createAudioPlayer, setAudioModeAsync } from 'expo-audio';
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect, useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
@@ -100,7 +100,9 @@ export function useVoiceCoach() {
     }
   }, []);
 
-  return { say, stop, enabled };
+  // Kararlı nesne: ekranlar `useEffect(() => () => coach.stop(), [coach])` kullanıyor; her render'da yeni nesne dönerse
+  // her yeniden çizimde stop() çağrılıp çalan klip kesiliyordu (nefes/serinleme ekranlarında ses bozuluyordu).
+  return useMemo(() => ({ say, stop, enabled }), [say, stop, enabled]);
 }
 
 /**

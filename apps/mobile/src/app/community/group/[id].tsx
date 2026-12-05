@@ -63,7 +63,7 @@ export default function GroupDetail() {
         <Text style={{ fontSize: 40 }}>{g.emoji}</Text>
         <Text style={styles.title}>{tr ? g.title_tr : g.title_en}</Text>
         <Text style={styles.meta}>
-          {t('community.groups.metaLong', { members: compactCount(g.member_count, i18n.language), active: g.active_count })}
+          {g.member_count < 5 ? t('community.groups.metaNew') : t('community.groups.metaLong', { members: compactCount(g.member_count, i18n.language), active: g.active_count })}
         </Text>
         {!!(tr ? g.description_tr : g.description_en) && <Text style={styles.desc}>{tr ? g.description_tr : g.description_en}</Text>}
         <View style={styles.actions}>

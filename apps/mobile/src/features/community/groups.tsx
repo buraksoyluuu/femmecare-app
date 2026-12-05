@@ -25,9 +25,11 @@ export function GroupCard({ g, right }: { g: GroupListItem; right?: React.ReactN
       <View style={{ flex: 1 }}>
         <Text style={styles.cardTitle} numberOfLines={1}>{tr ? g.title_tr : g.title_en}</Text>
         <Text style={styles.cardMeta}>
-          {g.sensitive
-            ? t('community.groups.metaSensitive', { members: compactCount(g.member_count, i18n.language) })
-            : t('community.groups.meta', { members: compactCount(g.member_count, i18n.language), active: g.active_count })}
+          {g.member_count < 5
+            ? t(g.sensitive ? 'community.groups.metaNewSensitive' : 'community.groups.metaNew')
+            : g.sensitive
+              ? t('community.groups.metaSensitive', { members: compactCount(g.member_count, i18n.language) })
+              : t('community.groups.meta', { members: compactCount(g.member_count, i18n.language), active: g.active_count })}
         </Text>
       </View>
       {right}

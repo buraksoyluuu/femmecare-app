@@ -993,6 +993,8 @@
       "meta": "{{members}} members · {{active}} active",
       "metaSensitive": "{{members}} members · moderator approval",
       "metaLong": "{{members}} members · {{active}} posted this week",
+      "metaNew": "New group · be among the first",
+      "metaNewSensitive": "New group · moderator approval",
       "join": "Join",
       "joined": "Joined",
       "requested": "Request sent",
