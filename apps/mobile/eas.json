@@ -22,11 +22,18 @@
       }
     },
     "production": {
+      "distribution": "store",
       "autoIncrement": true,
       "channel": "production",
+      "environment": "production",
       "env": {
-        "APP_VARIANT": "production",
-        "EXPO_PUBLIC_REVENUECAT_IOS_KEY": "appl_uYscJKSHgKrdQmiwMfpFzsPhbve"
+        "APP_VARIANT": "production"
+      },
+      "ios": {
+        "resourceClass": "m-medium"
+      },
+      "android": {
+        "buildType": "app-bundle"
       }
     },
     "testflight": {
@@ -69,7 +76,19 @@
     }
   },
   "submit": {
-    "production": {},
+    "production": {
+      "android": {
+        "track": "alpha",
+        "releaseStatus": "completed"
+      },
+      "ios": {
+        "ascAppId": "PROD_ASC_APP_ID_PLACEHOLDER",
+        "ascApiKeyPath": "../../asc.p8",
+        "ascApiKeyIssuerId": "ASC_ISSUER_ID_PLACEHOLDER",
+        "ascApiKeyId": "ASC_KEY_ID_PLACEHOLDER",
+        "appleTeamId": "APPLE_TEAM_ID_PLACEHOLDER"
+      }
+    },
     "testflight": {
       "ios": {
         "ascAppId": "ASC_APP_ID_PLACEHOLDER",

@@ -1,0 +1,65 @@
+name: PROD build (app.femmecare.pair)
+
+on:
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: "Platform"
+        type: choice
+        options: [android, ios]
+        default: android
+      submit:
+        description: "Mağazaya otomatik gönder (Android: kapalı test, iOS: TestFlight). İlk Android AAB elle yüklenir → false."
+        type: boolean
+        default: false
+      prod_asc_app_id:
+        description: "iOS prod App Store Connect uygulama kimliği (submit için)"
+        type: string
+        default: ""
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/mobile
+    env:
+      EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+      EXPO_ASC_API_KEY_PATH: ${{ github.workspace }}/asc.p8
+      EXPO_ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      EXPO_ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      EXPO_APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      EXPO_APPLE_TEAM_TYPE: COMPANY_OR_ORGANIZATION
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/mobile/package-lock.json
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+      - run: npm ci
+      - name: Kontroller
+        run: npx tsc --noEmit && npx jest --ci
+      - name: ASC anahtarı ve kimlikler
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          PROD_ASC_APP_ID: ${{ inputs.prod_asc_app_id }}
+        run: |
+          printf '%s' "$ASC_KEY_P8" > "$EXPO_ASC_API_KEY_PATH"
+          sed -i "s/PROD_ASC_APP_ID_PLACEHOLDER/$PROD_ASC_APP_ID/; s/ASC_ISSUER_ID_PLACEHOLDER/$EXPO_ASC_ISSUER_ID/g; s/ASC_KEY_ID_PLACEHOLDER/$EXPO_ASC_KEY_ID/g; s/APPLE_TEAM_ID_PLACEHOLDER/$EXPO_APPLE_TEAM_ID/g" eas.json
+      # Şimdilik prod uygulama da aynı (dev) Supabase projesine bağlanır; ayrı prod projesi açılınca bu iki gizli değişken değişir.
+      - name: EAS production ortam değişkenleri
+        env:
+          SB_URL: ${{ secrets.EXPO_PUBLIC_SUPABASE_URL }}
+          SB_KEY: ${{ secrets.EXPO_PUBLIC_SUPABASE_ANON_KEY }}
+        run: |
+          eas env:create production --name EXPO_PUBLIC_SUPABASE_URL --value "$SB_URL" --visibility plaintext --force --non-interactive
+          eas env:create production --name EXPO_PUBLIC_SUPABASE_ANON_KEY --value "$SB_KEY" --visibility plaintext --force --non-interactive
+      - name: Build
+        run: eas build --platform ${{ inputs.platform }} --profile production --non-interactive --no-wait ${{ inputs.submit && '--auto-submit' || '' }}
+      - if: always()
+        run: rm -f "$EXPO_ASC_API_KEY_PATH"
