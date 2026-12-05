@@ -1,4 +1,6 @@
-import { render } from '@testing-library/react-native';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { render as rtlRender } from '@testing-library/react-native';
+import type { ReactElement } from 'react';
 
 import '@/i18n';
 
@@ -12,6 +14,9 @@ jest.mock('expo-router', () => ({
 
 import { STEP_IDS } from '@/features/onboarding/flow';
 import { useOnboarding } from '@/features/onboarding/store';
+
+const qc = new QueryClient();
+const render = (ui: ReactElement) => rtlRender(<QueryClientProvider client={qc}>{ui}</QueryClientProvider>);
 
 const Screens = {
   step: require('@/app/onboarding/[step]').default,

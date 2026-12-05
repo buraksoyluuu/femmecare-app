@@ -13,6 +13,7 @@ export function SymptomTile({
   warning,
   onPress,
   onLongPress,
+  a11yHint,
 }: {
   emoji: string;
   label: string;
@@ -20,6 +21,7 @@ export function SymptomTile({
   warning?: boolean;
   onPress: () => void;
   onLongPress?: () => void;
+  a11yHint?: string;
 }) {
   const selected = severity > 0;
   return (
@@ -27,7 +29,9 @@ export function SymptomTile({
       accessibilityRole="checkbox"
       accessibilityState={{ checked: selected }}
       accessibilityLabel={severity > 1 ? `${label}, ${severity}/3` : label}
-      accessibilityHint={onLongPress ? undefined : undefined}
+      accessibilityHint={onLongPress ? a11yHint : undefined}
+      accessibilityActions={onLongPress ? [{ name: 'longpress' }, { name: 'increment' }] : undefined}
+      onAccessibilityAction={() => onLongPress?.()}
       onPress={onPress}
       onLongPress={onLongPress}
       delayLongPress={350}

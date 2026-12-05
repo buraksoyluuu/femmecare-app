@@ -52,6 +52,7 @@
     "expectedRange": "Expected range: {{from}} – {{to}}",
     "progress": "Cycle progress ({{n}}%)",
     "fertility": "Chance of pregnancy: {{level}}",
+    "fertilityNote": "This is an estimate, not a method of contraception.",
     "fertilityLevel": {
       "low": "Low",
       "medium": "Medium",
@@ -280,7 +281,10 @@
       "nightSweats": "Night sweats",
       "brainFog": "Brain fog",
       "jointPain": "Joint pain",
-      "irregularPeriod": "Irregular periods"
+      "irregularPeriod": "Irregular periods",
+      "vaginalDryness": "Vaginal dryness",
+      "palpitations": "Palpitations",
+      "heavyBleeding": "Very heavy bleeding"
     },
     "react": {
       "ob3": "Nice to meet you, {{name}} 💜",
@@ -303,6 +307,7 @@
       },
       "ob7": "As you log more, I’ll fine-tune these numbers myself.",
       "ob8": {
+        "heavyBleeding": "Very heavy or frequent bleeding should be checked by a doctor, in perimenopause too. ⚕️ You can add your logs to the doctor report.",
         "cramp": "I prepared a 4-minute exercise for cramps; noted the others too.",
         "nausea": "Nausea is very common in early weeks; I gathered tips that help.",
         "hotFlash": "You’ll be able to count hot flashes with one “+1” tap.",
@@ -325,7 +330,8 @@
       "single": "Your period may start around {{date}}",
       "range": "Your period may start between {{from}} and {{to}}",
       "noDate": "Mark your first period and your prediction will be ready",
-      "pregnancy": "You’re in week {{week}}",
+      "pregnancy": "You are in week {{week}} (trimester {{trimester}}) · Due date: {{date}}",
+      "pregTools": "Your weekly updates, check-up schedule and kick counter are ready",
       "perimenopause": "About {{months}} months since your last period",
       "notify": "I’ll let you know in the {{slot}}",
       "notifyWeekly": "Every Monday at 09:00 I’ll tell you about your new week",
@@ -462,7 +468,8 @@
     "note": "Add a note (optional)",
     "save": "Save · {{count}} logs",
     "saveEmpty": "Save",
-    "longPressHint": "Long-press to choose severity.",
+    "longPressHint": "Tap: select · Press and hold: raise severity 1–3.",
+    "longPressA11y": "Double-tap and hold to raise severity.",
     "saved": "Saved",
     "error": "Couldn’t save. Please try again.",
     "flowLevel": {
@@ -1090,6 +1097,8 @@
     "title": "Insight from Luna",
     "askLuna": "Ask Luna",
     "logNudge": "You haven't logged today yet. A few taps make your predictions stronger.",
+    "logNudgePeri": "How are you today? As you log hot flashes and sleep, we'll spot your patterns together.",
+    "logNudgePreg": "How are you today? Logging symptoms makes them easier to show your doctor at check-ups.",
     "streak": "You've logged {{n}} days in a row, great job! 🔥",
     "pattern": "In your last {{n}} cycles you had {{symptom}} around these days. Be extra gentle with yourself today.",
     "patternLocked": "See your cycle patterns with PRO",
@@ -1239,8 +1248,10 @@
   },
   "report": {
     "title": "My Cycle Report",
+    "titlePeri": "My doctor report",
     "summary": "Summary",
     "empty": "Log at least one period to see your report. Mark your period in the calendar.",
+    "summaryEmpty": "Your cycle summary will be ready here once your first cycle is complete (when your next period starts).",
     "avgCycle": "Average cycle",
     "avgPeriod": "Average period",
     "range": "Cycle range (days)",
@@ -1319,6 +1330,43 @@
     }
   },
   "tools": {
+    "periDoctor": {
+      "title": "Doctor visit prep",
+      "intro": "There are many options for perimenopause symptoms. You and your doctor decide what suits you; this page helps you prepare for that conversation.",
+      "optionsTitle": "Treatment options (general info)",
+      "opt": {
+        "lifestyle": {
+          "title": "Lifestyle",
+          "body": "Regular movement, a sleep routine, avoiding triggers (alcohol, hot drinks, spicy food) and dressing in layers ease symptoms for many women."
+        },
+        "hormone": {
+          "title": "Hormone therapy (HRT)",
+          "body": "One of the most effective options for hot flashes and night sweats. Whether it suits you depends on your age, health history and risks, assessed by your doctor."
+        },
+        "nonHormone": {
+          "title": "Non-hormonal options",
+          "body": "For those who can't or don't want to use hormones there are other prescription medicines and approaches such as cognitive behavioural therapy."
+        },
+        "vaginal": {
+          "title": "Vaginal dryness",
+          "body": "Moisturisers, lubricants and, if your doctor advises, local treatments can help. It's nothing to be embarrassed about; ask at your visit."
+        }
+      },
+      "prepTitle": "Before your appointment",
+      "prep": {
+        "symptoms": "I logged my symptoms for the last 2–4 weeks",
+        "periods": "I know my last period date and bleeding pattern",
+        "meds": "I listed my medicines and supplements",
+        "family": "I checked family history of breast cancer, heart disease and osteoporosis",
+        "goals": "I know which symptom affects my life most",
+        "questions": "I wrote down my questions"
+      },
+      "toReport": "Open doctor report",
+      "redTitle": "See a doctor without waiting",
+      "redBody": "Very heavy or frequent bleeding, bleeding after sex, any bleeding after 12 months without a period, chest pain or palpitations with shortness of breath: seek care without waiting for your appointment.",
+      "disclaimer": "This is general information; ask your doctor for diagnosis and treatment.",
+      "card": "Doctor visit prep and treatment options"
+    },
     "history": "History",
     "longPressDelete": "Long-press to delete",
     "pregnancy": {
@@ -1391,7 +1439,8 @@
       "count": "{{n}} movements",
       "info": "Get to know your baby’s usual pattern of movements. The counter helps you note them; what matters is your baby’s normal pattern, not a fixed number. ⚕️",
       "goal": "You reached 10 movements in {{time}}.",
-      "lowWarn": "If movements are fewer or different from usual, call your maternity unit now — don’t wait until tomorrow."
+      "lowWarn": "If movements are fewer or different from usual, call your maternity unit now — don’t wait until tomorrow.",
+      "early": "You're in week {{week}}. Regular kick counting is usually recommended from week 28; for now you can use it to get to know the movements. ⚕️"
     },
     "contractions": {
       "title": "Contraction timer",
@@ -1443,6 +1492,7 @@
       "title": "My appointments",
       "sub": "Check-ups and reminders",
       "empty": "No appointments yet. Add one from the top right.",
+      "suggestTitle": "Your suggested check-up schedule",
       "add": "Add appointment",
       "edit": "Edit appointment",
       "titlePh": "Title (e.g. 20-week scan)",
@@ -1477,7 +1527,7 @@
       },
       "analysis": "Perimenopause analysis",
       "analysisEmpty": "Log a few events to see your analysis.",
-      "analysisLocked": "Unlock analysis with PRO",
+      "analysisLocked": "See when and what triggers them with PRO",
       "avgIntensity": "Average intensity: {{n}}/3",
       "avgDuration": "Average duration: ~{{n}} min",
       "nightShare": "Night-time (22:00–06:00) share: {{n}}%",
@@ -1636,7 +1686,7 @@
           "baby2": "Baby may react to sounds — talk to bond.",
           "body1": "Back pain may increase.",
           "body2": "Rest often and drink plenty of water.",
-          "tip": "Plan your glucose screening with your doctor."
+          "tip": "The anatomy scan happens around now; check your appointment if it isn't done yet. ⚕️"
         },
         "s7": {
           "baby1": "Baby can open and close their eyes; sleep cycles form.",
@@ -1705,9 +1755,9 @@
           "2": "Try resting on your left side"
         },
         "s6": {
-          "0": "Plan the glucose screening test",
-          "1": "Keep up with iron and folic acid",
-          "2": "Kegel exercises: 10 reps a day"
+          "0": "If your anatomy scan (weeks 18–23) isn't done yet, book it with your provider",
+          "1": "Plan the glucose tolerance test (weeks 24–28) with your provider",
+          "2": "Kegels: 3 sets × 10 reps a day"
         },
         "s7": {
           "0": "Get to know your baby’s movement pattern",
@@ -2190,6 +2240,7 @@
     "breathSub": "To calm down and pace your breathing through contractions",
     "whenTitle": "When to go to hospital?",
     "whenBody": "Get care without waiting for regular contractions (every 5 minutes, lasting 1 minute, for 1 hour), waters breaking, bleeding or fewer baby movements.",
+    "disclaimer": "This is general guidance; your doctor's or midwife's advice comes first.",
     "kegelTitle": "Pelvic Floor (Kegel) Exercise",
     "kegelSub": "Live guidance and a rhythmic squeeze timer",
     "kegelReady": "Start whenever you’re ready",

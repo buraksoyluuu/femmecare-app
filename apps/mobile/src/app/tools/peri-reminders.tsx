@@ -6,6 +6,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { type PeriReminders, usePeriReminders } from '@/features/tools/periReminders';
 import { fonts, palette } from '@/theme/tokens';
+import { useToolList } from '@/features/tools/api';
+import { periToday } from '@/features/tools/peri';
 import { widgetAvailable } from '@/widgets/sync';
 
 const ROWS: { k: keyof PeriReminders; emoji: string }[] = [
@@ -20,6 +22,8 @@ export default function PeriReminderSettings() {
   const { t, i18n } = useTranslation();
   const r = usePeriReminders();
   const hasWidget = widgetAvailable();
+  const events = useToolList('peri_events', { limit: 500 });
+  const todayCount = periToday(events.data ?? [], new Date()).todayCount;
   return (
     <SafeAreaView style={styles.screen}>
       <ScreenHeader title={t('tools.peri.rem.title')} />
@@ -58,7 +62,7 @@ export default function PeriReminderSettings() {
                 {!r.widgetIconOnly && <Text style={styles.lockSmall}>{t('periHome.widgetHot')}</Text>}
               </View>
               <View style={styles.lockPill}>
-                <Text style={styles.lockBig}>3</Text>
+                <Text style={styles.lockBig}>{todayCount}</Text>
                 <Text style={styles.lockSmall}>{t('periHome.widgetToday')}</Text>
               </View>
             </View>

@@ -11,6 +11,8 @@ export const contentKeys = {
   article: (id: string) => ['article', id] as const,
 };
 
+const HIDDEN_TOPICS: Partial<Record<Mode, string[]>> = { pregnancy: ['pms', 'period101'] };
+
 export function useStories(locale: 'tr' | 'en', mode: Mode) {
   return useQuery({
     queryKey: contentKeys.stories(locale, mode),
@@ -24,7 +26,9 @@ export function useStories(locale: 'tr' | 'en', mode: Mode) {
         .order('sort')
         .order('published_at', { ascending: false });
       if (error) throw error;
-      return data ?? [];
+      // Yanlış etiketlenmiş içerik gebeye PMS/regl hikâyesi göstermesin.
+      const hidden = HIDDEN_TOPICS[mode] ?? [];
+      return (data ?? []).filter((s) => !hidden.includes(s.topic));
     },
     staleTime: 10 * 60_000,
   });

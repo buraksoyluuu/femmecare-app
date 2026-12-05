@@ -6,7 +6,11 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/fc/Button';
 import { ScreenHeader } from '@/components/ScreenHeader';
+import { useProfile } from '@/features/cycle/api';
+import { useIsPro } from '@/features/platform/api';
+import { openPaywall } from '@/features/pro/paywall';
 import { useToolList, useToolMutations } from '@/features/tools/api';
+import { packDates } from '@/features/tools/poster';
 import { fonts, palette } from '@/theme/tokens';
 import type { Appointment } from '@/types/database';
 
@@ -17,7 +21,14 @@ export default function Appointments() {
   const { t, i18n } = useTranslation();
   const locale = i18n.language === 'tr' ? 'tr-TR' : 'en-GB';
   const list = useToolList('appointments', { ascending: true });
-  const { remove } = useToolMutations('appointments');
+  const { remove, insert } = useToolMutations('appointments');
+  const lmp = useProfile().data?.pregnancy_lmp ?? null;
+  const pro = useIsPro();
+  const suggested = lmp ? packDates(lmp, new Date()) : [];
+  const addSuggested = async () => {
+    if (!pro) return openPaywall('pregnancy');
+    for (const a of suggested) await insert.mutateAsync({ starts_at: a.at.toISOString(), title: t(`tools.pack.${a.key}`), remind_min: 1440, note: t('tools.pack.note') });
+  };
   const [edit, setEdit] = useState<Partial<Appointment> | null>(null);
   const now = new Date().toISOString();
   const upcoming = (list.data ?? []).filter((a) => a.starts_at >= now);
@@ -30,7 +41,24 @@ export default function Appointments() {
         data={[...upcoming, ...past]}
         keyExtractor={(a) => a.id}
         contentContainerStyle={styles.list}
-        ListEmptyComponent={<Text style={styles.empty}>{t('tools.appointments.empty')}</Text>}
+        ListEmptyComponent={
+          suggested.length ? (
+            <View style={styles.suggest}>
+              <Text style={styles.suggestTitle}>{t('tools.appointments.suggestTitle')}</Text>
+              {suggested.map((a) => (
+                <View key={a.key} style={styles.suggestRow}>
+                  <Text style={styles.suggestName}>{t(`tools.pack.${a.key}`)}</Text>
+                  <Text style={styles.suggestDate}>~{a.at.toLocaleDateString(locale, { day: 'numeric', month: 'short' })}</Text>
+                </View>
+              ))}
+              <Text style={styles.suggestNote}>⚕️ {t('tools.pack.note')}</Text>
+              <Button label={pro ? t('tools.pack.add') : `✨ ${t('tools.pack.add')}`} onPress={addSuggested} loading={insert.isPending} />
+              <Text style={styles.suggestNote}>{t('tools.appointments.empty')}</Text>
+            </View>
+          ) : (
+            <Text style={styles.empty}>{t('tools.appointments.empty')}</Text>
+          )
+        }
         renderItem={({ item }) => (
           <Pressable
             style={[styles.row, item.starts_at < now && { opacity: 0.55 }]}
@@ -127,6 +155,12 @@ const styles = StyleSheet.create({
   add: { fontFamily: fonts.extrabold, fontSize: 22, color: palette.rose500 },
   list: { padding: 15, gap: 8 },
   empty: { fontFamily: fonts.medium, fontSize: 13, color: palette.ink500, textAlign: 'center', marginTop: 40 },
+  suggest: { backgroundColor: '#fff', borderRadius: 18, padding: 16, gap: 10, marginTop: 8 },
+  suggestTitle: { fontFamily: fonts.bold, fontSize: 15, color: palette.ink800 },
+  suggestRow: { flexDirection: 'row', justifyContent: 'space-between', borderBottomWidth: StyleSheet.hairlineWidth, borderColor: '#EEE', paddingBottom: 8 },
+  suggestName: { fontFamily: fonts.semibold, fontSize: 13.5, color: palette.ink800, flex: 1 },
+  suggestDate: { fontFamily: fonts.medium, fontSize: 13, color: palette.ink500 },
+  suggestNote: { fontFamily: fonts.medium, fontSize: 11.5, color: palette.ink500, textAlign: 'center' },
   row: { flexDirection: 'row', gap: 12, alignItems: 'center', backgroundColor: palette.white, borderRadius: 16, padding: 12 },
   date: { width: 48, alignItems: 'center', backgroundColor: palette.rose100, borderRadius: 12, paddingVertical: 6 },
   day: { fontFamily: fonts.extrabold, fontSize: 18, color: palette.rose700 },

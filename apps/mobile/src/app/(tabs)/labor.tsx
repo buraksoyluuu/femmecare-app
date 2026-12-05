@@ -79,7 +79,7 @@ export default function LaborTab() {
           <Text style={styles.infoTitle}>{t('labor.whenTitle')}</Text>
           <Text style={styles.infoText}>{t('labor.whenBody')}</Text>
         </View>
-        <Text style={styles.disclaimer}>⚕️ {t('tools.pregnancy.disclaimer')}</Text>
+        <Text style={styles.disclaimer}>⚕️ {t('labor.disclaimer')}</Text>
       </ScrollView>
     </SafeAreaView>
   );

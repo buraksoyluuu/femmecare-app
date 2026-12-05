@@ -90,7 +90,7 @@ describe('istatistik ve tahmin', () => {
   });
   it('tahmin son regl + ortalama döngü', () => {
     const p = predictionFor(periods, { cycleLength: 28, periodLength: 5, regularity: 'regular' }, today);
-    expect(p.kind).toBe('single');
+    expect(p.kind).toBe('range') // 28–35 gün oynaması: düzenli seçilse de aralık açılır;
     if (p.kind !== 'none') expect(p.nextPeriod).toEqual(new Date(2026, 10, 13));
   });
 });

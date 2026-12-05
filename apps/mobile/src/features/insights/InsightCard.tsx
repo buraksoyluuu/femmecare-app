@@ -47,7 +47,7 @@ function textFor(i: Insight, t: TFunction): string {
     case 'streak':
       return t('insight.streak', { n: i.days });
     case 'logNudge':
-      return t('insight.logNudge');
+      return t(i.mode === 'perimenopause' ? 'insight.logNudgePeri' : i.mode === 'pregnancy' ? 'insight.logNudgePreg' : 'insight.logNudge');
     case 'pregnancyWeek':
       return t('insight.pregnancyWeek', { n: i.week });
     case 'periTrend':

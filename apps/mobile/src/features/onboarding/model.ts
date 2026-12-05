@@ -107,7 +107,7 @@ export function changeMode(a: Answers, mode: Mode): Answers {
   if (cycleFamily(a.mode) && cycleFamily(mode)) return { ...a, mode };
   return {
     displayName: a.displayName,
-    favoriteSymptoms: [],
+    favoriteSymptoms: undefined,
     notification: a.notification,
     mode,
   };
@@ -180,11 +180,11 @@ export const SYMPTOMS: Record<Mode, string[]> = {
   cycle: ['cramp', 'headache', 'bloating', 'acne', 'breastTenderness', 'fatigue', 'mood', 'sleep', 'backPain', 'cravings'],
   ttc: ['cramp', 'headache', 'bloating', 'acne', 'breastTenderness', 'fatigue', 'mood', 'sleep', 'backPain', 'cravings'],
   pregnancy: ['nausea', 'fatigue', 'heartburn', 'backPain', 'sleep', 'mood', 'swelling', 'headache'],
-  perimenopause: ['hotFlash', 'nightSweats', 'sleep', 'mood', 'brainFog', 'jointPain', 'irregularPeriod', 'headache'],
+  perimenopause: ['hotFlash', 'nightSweats', 'sleep', 'mood', 'brainFog', 'jointPain', 'irregularPeriod', 'vaginalDryness', 'palpitations', 'heavyBleeding', 'headache'],
 };
 
 /** OB8 tepki önceliği: Kramp > Bulantı > Sıcak basması > Uyku sorunu > Ruh hali/kaygı > diğer. */
-const SYMPTOM_PRIORITY = ['cramp', 'nausea', 'hotFlash', 'sleep', 'mood'] as const;
+const SYMPTOM_PRIORITY = ['heavyBleeding', 'cramp', 'nausea', 'hotFlash', 'sleep', 'mood'] as const;
 
 export type Reaction = { key: string; params?: Record<string, string | number> };
 

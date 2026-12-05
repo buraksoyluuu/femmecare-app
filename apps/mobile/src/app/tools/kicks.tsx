@@ -5,6 +5,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/fc/Button';
 import { ScreenHeader } from '@/components/ScreenHeader';
+import { useProfile } from '@/features/cycle/api';
+import { pregnancyInfo } from '@/features/tools/pregnancy';
 import { useToolList, useToolMutations } from '@/features/tools/api';
 import { fonts, palette } from '@/theme/tokens';
 
@@ -14,6 +16,8 @@ export default function Kicks() {
   const list = useToolList('kick_sessions');
   const { insert, update } = useToolMutations('kick_sessions');
   const active = list.data?.find((s) => !s.ended_at) ?? null;
+  const lmp = useProfile().data?.pregnancy_lmp;
+  const week = lmp ? pregnancyInfo(lmp, new Date()).week : null;
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
     if (!active) return;
@@ -62,6 +66,7 @@ export default function Kicks() {
         ) : (
           <>
             <Text style={styles.info}>{t('tools.kicks.info')}</Text>
+            {week != null && week < 28 && <Text style={styles.early}>ℹ️ {t('tools.kicks.early', { week })}</Text>}
             <Button label={t('tools.kicks.start')} onPress={() => insert.mutate({ started_at: new Date().toISOString(), kicks: 0 })} loading={insert.isPending} />
           </>
         )}
@@ -85,6 +90,7 @@ export default function Kicks() {
 }
 
 const styles = StyleSheet.create({
+  early: { fontFamily: fonts.medium, fontSize: 12.5, color: palette.ink600, backgroundColor: '#EEF4FF', borderRadius: 12, padding: 10, textAlign: 'center' },
   screen: { flex: 1, backgroundColor: palette.sand },
   body: { padding: 20, gap: 14, alignItems: 'stretch' },
   timer: { fontFamily: fonts.extrabold, fontSize: 28, color: palette.ink800, textAlign: 'center' },

@@ -49,7 +49,7 @@ export function heroFor(args: {
   const progress = Math.min(100, Math.round((info.cycleDay / s.cycleLength) * 100));
 
   if (todayIso >= last.start && todayIso <= last.end) {
-    const p = predictNext({ lastPeriodStart: last.start, cycleLength: s.cycleLength, periodLength: s.periodLength, regularity: s.regularity }, today);
+    const p = predictNext({ lastPeriodStart: last.start, cycleLength: s.cycleLength, periodLength: s.periodLength, regularity: s.regularity, rangeHalf: s.rangeHalf }, today);
     return {
       kind: 'period',
       periodDay: daysBetween(parseISODate(last.start), today) + 1,
@@ -66,7 +66,7 @@ export function heroFor(args: {
   const late = daysBetween(expected, today);
   if (late >= TODAY_RULES.lateAfterDays) return { kind: 'late', daysLate: late, cycleDay: info.cycleDay };
 
-  const p = predictNext({ lastPeriodStart: last.start, cycleLength: s.cycleLength, periodLength: s.periodLength, regularity: s.regularity }, today);
+  const p = predictNext({ lastPeriodStart: last.start, cycleLength: s.cycleLength, periodLength: s.periodLength, regularity: s.regularity, rangeHalf: s.rangeHalf }, today);
   if (p.kind === 'none') return { kind: 'noData' };
   const fertility: Fertility =
     Math.abs(daysBetween(p.ovulation, today)) <= 1 ? 'high' : today >= p.fertileFrom && today <= p.fertileTo ? 'medium' : 'low';

@@ -124,6 +124,7 @@ export function OptionCard({
     <Pressable
       testID={testID}
       accessibilityRole="radio"
+      accessibilityLabel={subtitle ? `${title}, ${subtitle}` : title}
       accessibilityState={{ selected, checked: selected }}
       onPress={onPress}
       style={[styles.option, selected && styles.optionOn]}

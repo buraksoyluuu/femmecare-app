@@ -131,7 +131,7 @@ function modePlan(i: PlanInput): PlannedNotification[] {
   if (i.mode === 'cycle' || i.mode === 'ttc') {
     const stats = cycleStats(i.periods);
     const s = effectiveSettings(stats, i.settings);
-    const p = predictNext({ lastPeriodStart: stats.lastStart, cycleLength: s.cycleLength, periodLength: s.periodLength, regularity: s.regularity }, i.now);
+    const p = predictNext({ lastPeriodStart: stats.lastStart, cycleLength: s.cycleLength, periodLength: s.periodLength, regularity: s.regularity, rangeHalf: s.rangeHalf }, i.now);
     if (p.kind === 'none') {
       // Kayıt yoksa haftalık hafif hatırlatma: "Son reglini işaretle".
       for (let w = 1; w <= 2; w++) push({ id: `mark-${w}`, at: at(addDays(i.now, w * 7), hour), key: 'markPeriod', deeplink: '/(tabs)/calendar' });

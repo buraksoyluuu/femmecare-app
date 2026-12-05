@@ -15,8 +15,11 @@ export function planInsights(raw: Answers, today: Date): [Reaction, Reaction] {
   let first: Reaction;
 
   if (a.mode === 'pregnancy') {
-    const weeks = a.lmpDate ? Math.floor(daysBetween(parseISODate(a.lmpDate), today) / 7) : (a.gestationWeeks ?? 0);
-    first = { key: 'ob.plan.pregnancy', params: { week: weeks } };
+    const days = a.lmpDate ? daysBetween(parseISODate(a.lmpDate), today) : (a.gestationWeeks ?? 0) * 7;
+    const weeks = Math.floor(days / 7);
+    const due = new Date(today.getFullYear(), today.getMonth(), today.getDate() + (280 - days));
+    const trimester = weeks < 14 ? 1 : weeks < 28 ? 2 : 3;
+    first = { key: 'ob.plan.pregnancy', params: { week: weeks, date: iso(due), trimester } };
   } else if (a.mode === 'perimenopause') {
     first = { key: 'ob.plan.perimenopause', params: { months: PERI_MONTHS[a.lastPeriodRange ?? '3to12m'] } };
   } else {
@@ -37,6 +40,8 @@ export function planInsights(raw: Answers, today: Date): [Reaction, Reaction] {
   let second: Reaction;
   if (a.notification.enabled) {
     second = a.mode === 'pregnancy' ? { key: 'ob.plan.notifyWeekly' } : { key: 'ob.plan.notify', params: { slot: a.notification.slot } };
+  } else if (a.mode === 'pregnancy') {
+    second = { key: 'ob.plan.pregTools' };
   } else {
     const top = PRIORITY.find((s) => a.favoriteSymptoms.includes(s));
     second = top ? { key: `ob.plan.symptom.${top}` } : { key: 'ob.plan.default' };

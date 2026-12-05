@@ -5,7 +5,7 @@
 import type { DayType } from '@/components/fc/CalendarDay';
 import { addDays, daysBetween, parseISODate, toISODate, type Regularity } from '@/features/onboarding/model';
 
-import { predictNext, type Prediction } from './predict';
+import { learnedRangeHalf, predictNext, type Prediction } from './predict';
 
 export const CALENDAR_RULES = {
   approved: false,
@@ -115,7 +115,7 @@ export function cycleStats(periods: Period[]): Stats {
   };
 }
 
-export type CycleSettings = { cycleLength: number; periodLength: number; regularity: Regularity };
+export type CycleSettings = { cycleLength: number; periodLength: number; regularity: Regularity; rangeHalf?: number };
 
 /** Kayıtlar arttıkça profil değerlerinin yerine gerçek ortalamalar geçer (OB-METİN OB7). */
 export function effectiveSettings(stats: Stats, profile: CycleSettings): CycleSettings {
@@ -123,13 +123,14 @@ export function effectiveSettings(stats: Stats, profile: CycleSettings): CycleSe
     cycleLength: stats.cycleLengths.length >= 2 && stats.avgCycle ? stats.avgCycle : profile.cycleLength,
     periodLength: stats.avgPeriod ?? profile.periodLength,
     regularity: profile.regularity,
+    rangeHalf: learnedRangeHalf(stats.cycleLengths.map((c) => c.days), profile.regularity) ?? undefined,
   };
 }
 
 export function predictionFor(periods: Period[], profile: CycleSettings, today: Date): Prediction {
   const stats = cycleStats(periods);
   const s = effectiveSettings(stats, profile);
-  return predictNext({ lastPeriodStart: stats.lastStart, cycleLength: s.cycleLength, periodLength: s.periodLength, regularity: s.regularity }, today);
+  return predictNext({ lastPeriodStart: stats.lastStart, cycleLength: s.cycleLength, periodLength: s.periodLength, regularity: s.regularity, rangeHalf: s.rangeHalf }, today);
 }
 
 // ------------------------------------------------------------------ ay ızgarası

@@ -10,7 +10,7 @@ export type Insight =
   | { kind: 'phase'; phase: Phase }
   | { kind: 'pattern'; symptom: string; cycleDay: number; cycles: number }
   | { kind: 'streak'; days: number }
-  | { kind: 'logNudge' }
+  | { kind: 'logNudge'; mode?: string }
   | { kind: 'pregnancyWeek'; week: number }
   | { kind: 'periTrend'; symptom: string; count: number };
 
@@ -76,6 +76,6 @@ export function insightsFor(o: {
   }
   const s = streak(o.logs, o.today);
   if (s >= 3) out.push({ kind: 'streak', days: s });
-  else if (!o.logs.some((l) => l.log_date === iso)) out.push({ kind: 'logNudge' });
+  else if (!o.logs.some((l) => l.log_date === iso)) out.push({ kind: 'logNudge', mode: o.mode });
   return out;
 }

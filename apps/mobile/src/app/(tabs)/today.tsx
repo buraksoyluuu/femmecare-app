@@ -276,7 +276,7 @@ export default function Today() {
         <View style={styles.tools}>
           {mode === 'pregnancy' && <ToolLink emoji="🤰" label={t('pregHome.allTools')} to="/tools/pregnancy" />}
           {mode === 'perimenopause' && <ToolLink emoji="🔥" label={t('tools.peri.title')} to="/tools/peri" />}
-          {mode !== 'pregnancy' && <ToolLink emoji="📊" label={t('report.title')} to="/report" />}
+          {mode !== 'pregnancy' && <ToolLink emoji="📊" label={t(mode === 'perimenopause' ? 'report.titlePeri' : 'report.title')} to="/report" />}
           <ToolLink emoji="📚" label={t('articles.title')} to="/articles" />
           <ToolLink emoji="🌙" label={t('today.luna')} to="/luna" />
         </View>
@@ -378,6 +378,7 @@ function HeroCard({ hero, fmt, onMarkPeriod, marking, onTest }: { hero: Hero; fm
           <View style={styles.track}>
             <View style={[styles.fill, { width: `${progress}%` }]} />
           </View>
+          {right && <Text style={styles.fertNote}>⚕️ {t('today.fertilityNote')}</Text>}
         </View>
       )}
       {hero.kind === 'late' && (
@@ -469,6 +470,7 @@ const styles = StyleSheet.create({
   progressWrap: { gap: 6 },
   progressLabels: { flexDirection: 'row', justifyContent: 'space-between' },
   progressText: { fontFamily: fonts.medium, fontSize: 10, color: 'rgba(255,255,255,0.92)' },
+  fertNote: { fontFamily: fonts.medium, fontSize: 10, color: 'rgba(255,255,255,0.85)', marginTop: 6 },
   track: { height: 7, borderRadius: 4, backgroundColor: 'rgba(255,255,255,0.3)' },
   fill: { height: 7, borderRadius: 4, backgroundColor: palette.white },
   heroActions: { flexDirection: 'row', gap: 10 },

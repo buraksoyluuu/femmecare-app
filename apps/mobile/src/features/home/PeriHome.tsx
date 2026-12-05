@@ -198,6 +198,9 @@ export function PeriHome({ lastPeriodStart, periRange }: { lastPeriodStart: stri
         <Text style={styles.sleepSub}>{avgQ != null ? t('periHome.sleepAvg', { q: avgQ, n: sweaty }) : t('periHome.sleepSub', { n: sweaty })}</Text>
       </Pressable>
 
+      <Pressable accessibilityRole="link" onPress={() => router.push('/tools/peri-doctor')} style={styles.remLink}>
+        <Text style={styles.link}>🩺 {t('tools.periDoctor.card')} ›</Text>
+      </Pressable>
       <Pressable accessibilityRole="link" onPress={() => router.push('/tools/peri-reminders')} style={styles.remLink}>
         <Text style={styles.link}>⏰ {t('tools.peri.rem.link')} ›</Text>
       </Pressable>

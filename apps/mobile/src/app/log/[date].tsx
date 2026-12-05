@@ -116,6 +116,7 @@ function LogForm({ date, initial }: { date: string; initial: DailyLog | null }) 
         warning={ALL_ITEMS[id]?.warning}
         onPress={() => tap(id)}
         onLongPress={() => longPress(id)}
+        a11yHint={t('log.longPressA11y')}
       />
     ));
 
@@ -154,6 +155,8 @@ function LogForm({ date, initial }: { date: string; initial: DailyLog | null }) 
             accessibilityLabel={t('log.search')}
           />
         </View>
+
+        {!q && <Text style={styles.tipBanner}>💡 {t('log.longPressHint')}</Text>}
 
         {showFlow && !q && (
           <Section title={`🩸 ${t('log.flow')}`} right={flow ? t('log.selected', { n: 1 }) : undefined}>
@@ -237,7 +240,6 @@ function LogForm({ date, initial }: { date: string; initial: DailyLog | null }) 
             accessibilityLabel={t('log.note')}
           />
         )}
-        <Text style={styles.hint}>{t('log.longPressHint')}</Text>
         {save.isError && <Text style={styles.error}>{t('log.error')}</Text>}
       </ScrollView>
 
@@ -426,6 +428,7 @@ const styles = StyleSheet.create({
   measureText: { fontFamily: fonts.semibold, fontSize: 11, color: palette.ink800 },
   note: { backgroundColor: palette.white, borderRadius: radius.md, padding: 12, minHeight: 56, fontFamily: fonts.medium, fontSize: 12, color: palette.ink800 },
   hint: { fontFamily: fonts.medium, fontSize: 10.5, color: palette.ink500, textAlign: 'center' },
+  tipBanner: { fontFamily: fonts.medium, fontSize: 12, color: palette.ink600, backgroundColor: '#FFF6E5', borderRadius: 12, paddingHorizontal: 12, paddingVertical: 8 },
   error: { fontFamily: fonts.medium, fontSize: 11.5, color: palette.red600, textAlign: 'center' },
   footer: { padding: 15, backgroundColor: palette.white },
   scrim: { flex: 1, backgroundColor: 'rgba(27,31,50,0.45)', justifyContent: 'flex-end' },

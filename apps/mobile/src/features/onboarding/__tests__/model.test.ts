@@ -53,7 +53,7 @@ describe('amaç değişimi', () => {
   });
   it('siklus → gebelik moda özel cevapları temizler, ismi korur', () => {
     const a = changeMode({ displayName: 'Ayşe', mode: 'cycle', lastPeriodStart: '2026-11-01', favoriteSymptoms: ['cramp'] }, 'pregnancy');
-    expect(a).toEqual({ displayName: 'Ayşe', mode: 'pregnancy', favoriteSymptoms: [], notification: undefined });
+    expect(a).toEqual({ displayName: 'Ayşe', mode: 'pregnancy', favoriteSymptoms: undefined, notification: undefined });
   });
 });
 
@@ -144,7 +144,7 @@ describe('tahmin ve plan (OB11)', () => {
       { mode: 'pregnancy', lmpDate: '2026-09-01', notification: { enabled: true, slot: 'morning', leadDays: 2 } },
       today,
     );
-    expect(first).toEqual({ key: 'ob.plan.pregnancy', params: { week: 12 } });
+    expect(first).toEqual({ key: 'ob.plan.pregnancy', params: { week: 12, trimester: 1, date: '2027-06-08' } });
     expect(second.key).toBe('ob.plan.notifyWeekly');
   });
 });

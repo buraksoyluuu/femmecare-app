@@ -29,7 +29,7 @@ export default function CycleSummary() {
       </Pressable>
       {!c ? (
         <View style={styles.center}>
-          <Text style={styles.title}>{t('report.empty')}</Text>
+          <Text style={styles.title}>{t('report.summaryEmpty')}</Text>
         </View>
       ) : (
         <View style={styles.body}>
