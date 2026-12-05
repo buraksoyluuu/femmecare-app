@@ -36,7 +36,7 @@ export default function Contractions() {
 
   const sinceEnd = last && !active ? (now - new Date(last.ended_at!).getTime()) / 1000 : null;
   const phase: 'idle' | 'running' | 'ended' = active ? 'running' : sinceEnd != null && sinceEnd < REST_SHOW_SEC ? 'ended' : 'idle';
-  const clock = active ? (now - new Date(active.started_at).getTime()) / 1000 : phase === 'ended' ? sinceEnd! : 0;
+  const clock = Math.max(0, active ? (now - new Date(active.started_at).getTime()) / 1000 : phase === 'ended' ? sinceEnd! : 0);
   const busy = insert.isPending || update.isPending;
 
   const press = () => {

@@ -277,7 +277,7 @@ const styles = StyleSheet.create({
   sleepBarEmpty: { backgroundColor: '#EEF0F4' },
   nightDay: { fontFamily: fonts.semibold, fontSize: 11, color: '#62687C' },
   sleepSub: { fontFamily: fonts.medium, fontSize: 11, color: palette.ink700 },
-  remLink: { alignSelf: 'center', paddingVertical: 4 },
+  remLink: { alignSelf: 'center', paddingVertical: 12, paddingHorizontal: 8 },
   redFlag: { fontFamily: fonts.bold, fontSize: 11, lineHeight: 15, color: '#B4233F' },
   progress: { height: 8, borderRadius: 4, backgroundColor: '#EEF0F4', overflow: 'hidden' },
   progressFill: { height: 8, borderRadius: 4, backgroundColor: '#F2A24E' },

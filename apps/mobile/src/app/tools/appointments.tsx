@@ -51,7 +51,7 @@ export default function Appointments() {
                   <Text style={styles.suggestDate}>~{a.at.toLocaleDateString(locale, { day: 'numeric', month: 'short' })}</Text>
                 </View>
               ))}
-              <Text style={styles.suggestNote}>⚕️ {t('tools.pack.note')}</Text>
+              <Text style={styles.suggestNote}>{t('tools.pack.note')}</Text>
               <Button label={pro ? t('tools.pack.add') : `✨ ${t('tools.pack.add')}`} onPress={addSuggested} loading={insert.isPending} />
               <Text style={styles.suggestNote}>{t('tools.appointments.empty')}</Text>
             </View>

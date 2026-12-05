@@ -1247,7 +1247,7 @@
       "phase": "Eşinizin bugünü: {{phase}}",
       "noCycle": "Döngü bilgisi paylaşılmıyor",
       "gestures": "Önerilen küçük jestler",
-      "gestureList": "• 15 dakikalık omuz masajı teklif edin.\n• Akşam yemeği planını üzerinize alın.\n• Sevdiği bir içeceği hazırlayın."
+      "gestureList": "• 15 dakikalık omuz masajı teklif et.\n• Akşam yemeği planını üstlen.\n• Sevdiği bir içeceği hazırla."
     },
     "weekKicker": "Bebeğiniz bu hafta",
     "weekSize": "bir {{fruit}} boyunda",
@@ -1464,7 +1464,7 @@
       "state": {
         "idle": "Dinlenme evresi • Derin nefes al, yavaşça ver",
         "running": "Kasılma Devam Ediyor",
-        "ended": "Kasılma Tamamlandı • Dinlenin"
+        "ended": "Kasılma bitti • Dinlen"
       },
       "startBig": "SANCI BAŞLADI",
       "stopBig": "SANCI BİTTİ",

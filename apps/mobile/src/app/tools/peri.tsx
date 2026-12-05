@@ -33,7 +33,7 @@ export default function PeriAnalysis() {
     s.triggers.some((x) => x.tag === "coffee" || x.tag === "hotDrink")
       ? "coffee"
       : null,
-    s.peak && s.peak.pct >= 35 ? "peak" : null,
+    s.peak && s.total >= 5 && s.peak.pct >= 35 ? "peak" : null,
     "stress",
   ].filter(Boolean) as string[];
 
@@ -261,9 +261,9 @@ const styles = StyleSheet.create({
   body: { padding: 15, gap: 12, paddingBottom: 40 },
   ranges: { flexDirection: "row", gap: 8 },
   range: {
-    height: 28,
+    height: 36,
     paddingHorizontal: 13,
-    borderRadius: 14,
+    borderRadius: 18,
     backgroundColor: "#EEF0F4",
     justifyContent: "center",
   },

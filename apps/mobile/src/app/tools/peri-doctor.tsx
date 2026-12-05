@@ -1,5 +1,6 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { router } from 'expo-router';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -9,6 +10,7 @@ import { fonts, palette } from '@/theme/tokens';
 
 const OPTIONS = ['lifestyle', 'hormone', 'nonHormone', 'vaginal'] as const;
 const PREP = ['symptoms', 'periods', 'meds', 'family', 'goals', 'questions'] as const;
+const KEY = 'fc.periDoctor.prep';
 
 /**
  * Perimenopoz: tedavi seçenekleri (genel bilgi) ve hekim randevusuna hazırlık listesi.
@@ -17,11 +19,15 @@ const PREP = ['symptoms', 'periods', 'meds', 'family', 'goals', 'questions'] as 
 export default function PeriDoctor() {
   const { t } = useTranslation();
   const [done, setDone] = useState<Set<string>>(new Set());
+  useEffect(() => {
+    void AsyncStorage.getItem(KEY).then((v) => v && setDone(new Set(JSON.parse(v) as string[])));
+  }, []);
   const toggle = (k: string) =>
     setDone((s) => {
       const n = new Set(s);
       if (n.has(k)) n.delete(k);
       else n.add(k);
+      void AsyncStorage.setItem(KEY, JSON.stringify([...n]));
       return n;
     });
 
@@ -77,11 +83,11 @@ const styles = StyleSheet.create({
   card: { backgroundColor: palette.white, borderRadius: 18, padding: 16, gap: 8 },
   cardTitle: { fontFamily: fonts.bold, fontSize: 14, color: palette.ink800 },
   cardText: { fontFamily: fonts.medium, fontSize: 13, color: palette.ink600, lineHeight: 19 },
-  check: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 4 },
+  check: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 44 },
   box: { width: 22, height: 22, borderRadius: 6, borderWidth: 2, borderColor: '#D5D9E2', textAlign: 'center', fontFamily: fonts.bold, fontSize: 13, color: palette.white, lineHeight: 18 },
-  boxOn: { backgroundColor: '#E1566E', borderColor: '#E1566E' },
+  boxOn: { backgroundColor: palette.rose700, borderColor: palette.rose700 },
   checkText: { flex: 1, fontFamily: fonts.medium, fontSize: 13, color: palette.ink700 },
-  link: { fontFamily: fonts.bold, fontSize: 13, color: '#E1566E', marginTop: 6 },
+  link: { fontFamily: fonts.bold, fontSize: 13, color: palette.rose700, paddingVertical: 12 },
   red: { backgroundColor: '#FDECEC', borderRadius: 18, padding: 16, gap: 6 },
   redTitle: { fontFamily: fonts.bold, fontSize: 14, color: palette.red600 },
   redText: { fontFamily: fonts.medium, fontSize: 13, color: palette.ink700, lineHeight: 19 },
