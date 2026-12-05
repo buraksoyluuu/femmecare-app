@@ -139,7 +139,7 @@ function LogForm({ date, initial }: { date: string; initial: DailyLog | null }) 
   return (
     <SafeAreaView style={styles.screen}>
       <View style={styles.header}>
-        <Pressable accessibilityRole="button" accessibilityLabel={t('day.close')} hitSlop={12} onPress={() => router.back()}>
+        <Pressable accessibilityRole="button" accessibilityLabel={t('day.close')} hitSlop={12} onPress={() => router.back()} style={styles.closeBtn}>
           <Feather name="x" size={20} color={palette.ink600} />
         </Pressable>
         <View style={styles.headerText}>
@@ -396,7 +396,7 @@ function FavoritesEditor({ mode, initial, onClose }: { mode: Mode; initial: stri
     <Modal visible animationType="slide" presentationStyle="pageSheet" onRequestClose={onClose}>
       <SafeAreaView style={styles.screen}>
         <View style={styles.header}>
-          <Pressable accessibilityRole="button" accessibilityLabel={t('day.close')} hitSlop={12} onPress={onClose}>
+          <Pressable accessibilityRole="button" accessibilityLabel={t('day.close')} hitSlop={12} onPress={onClose} style={styles.closeBtn}>
             <Feather name="x" size={20} color={palette.ink600} />
           </Pressable>
           <View style={styles.headerText}>
@@ -445,7 +445,8 @@ const styles = StyleSheet.create({
   section: { backgroundColor: palette.white, borderRadius: 18, padding: 14, gap: 12 },
   sectionHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   sectionTitle: { fontFamily: fonts.extrabold, fontSize: 12.5, color: palette.ink800 },
-  sectionRight: { fontFamily: fonts.bold, fontSize: 11, color: palette.rose500 },
+  sectionRight: { fontFamily: fonts.bold, fontSize: 12, color: palette.rose500, paddingVertical: 12, paddingLeft: 12 },
+  closeBtn: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center', marginLeft: -12 },
   tiles: { flexDirection: 'row', flexWrap: 'wrap', rowGap: 14, justifyContent: 'flex-start' },
   search: { flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: palette.white, borderRadius: 14, paddingHorizontal: 12 },
   searchInput: { flex: 1, height: 42, fontFamily: fonts.medium, fontSize: 12, color: palette.ink800 },

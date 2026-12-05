@@ -2222,6 +2222,7 @@
     "sleepTitle": "Uyku · son 7 gece",
     "sleepSub": "{{n}} gece terlemeli gece (💦). Sabah kontrolüyle uyku kaliteni de kaydedebilirsin.",
     "lastPeriod": "Son regl",
+    "daysAgo_zero": "Bugün",
     "daysAgo_one": "{{count}} gün önce",
     "daysAgo_other": "{{count}} gün önce",
     "menopauseNote": "12 ay boyunca hiç regl olmazsa menopoza girmiş sayılırsın. Çok yoğun, sık ya da ilişki sonrası kanamalar perimenopozda da hekime gösterilmeli.",

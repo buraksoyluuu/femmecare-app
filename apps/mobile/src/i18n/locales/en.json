@@ -2222,6 +2222,7 @@
     "sleepTitle": "Sleep · last 7 nights",
     "sleepSub": "{{n}} nights with night sweats (💦). Use the morning check to log sleep quality too.",
     "lastPeriod": "Last period",
+    "daysAgo_zero": "Today",
     "daysAgo_one": "{{count}} day ago",
     "daysAgo_other": "{{count}} days ago",
     "menopauseNote": "After 12 months without a period you’re considered to be in menopause. Very heavy, frequent or post-sex bleeding should be checked by a doctor even in perimenopause.",
