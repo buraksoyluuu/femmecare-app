@@ -194,7 +194,7 @@ export default function Today() {
         {mode === 'pregnancy' ? (
           <PregnancyHome lmp={profile.data?.pregnancy_lmp ?? null} />
         ) : mode === 'perimenopause' ? (
-          <PeriHome lastPeriodStart={[...(periods.data ?? [])].map((p) => p.start).sort().pop() ?? null} />
+          <PeriHome lastPeriodStart={[...(periods.data ?? [])].map((p) => p.start).sort().pop() ?? null} periRange={profile.data?.peri_last_period ?? null} />
         ) : (
           <HeroCard hero={hero} fmt={fmt} onMarkPeriod={markPeriodToday} marking={savePeriods.isPending} onTest={() => setTestOpen(true)} />
         )}

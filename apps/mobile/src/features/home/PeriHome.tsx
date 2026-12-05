@@ -21,7 +21,7 @@ const WEEKDAYS = { tr: ['Pz', 'Pt', 'Sa', 'Ça', 'Pe', 'Cu', 'Ct'], en: ['Su', '
  * PM1/P1 perimenopoz Bugün: günün sıcak basması sayısı, tek dokunuşla kayıt, bugünkü kayıtlar, serinleme,
  * Luna örüntü kartı, tetikleyiciler, son 7 gece uyku ve son regl sayacı. ⚕️ Bilgilendirme amaçlıdır.
  */
-export function PeriHome({ lastPeriodStart }: { lastPeriodStart: string | null }) {
+export function PeriHome({ lastPeriodStart, periRange }: { lastPeriodStart: string | null; periRange?: string | null }) {
   const { t, i18n } = useTranslation();
   const events = useToolList('peri_events', { limit: 500 });
   const { insert } = useToolMutations('peri_events');
@@ -206,7 +206,7 @@ export function PeriHome({ lastPeriodStart }: { lastPeriodStart: string | null }
       <Pressable accessibilityRole="button" onPress={() => router.push('/(tabs)/calendar')} style={styles.card}>
         <View style={styles.rowBetween}>
           <Text style={styles.cardTitle}>{t('periHome.lastPeriod')}</Text>
-          <Text style={styles.muted}>{sinceLast != null ? t('periHome.daysAgo', { count: sinceLast }) : '—'}</Text>
+          <Text style={styles.muted}>{sinceLast != null ? t('periHome.daysAgo', { count: sinceLast }) : periRange ? t(`ob.ob5p.${periRange}`) : '—'}</Text>
         </View>
         <View style={styles.progress}>
           <View style={[styles.progressFill, { width: `${Math.min(100, Math.max(3, ((sinceLast ?? 0) / 365) * 100))}%` }]} />
