@@ -9,21 +9,24 @@
       "distribution": "internal",
       "channel": "development",
       "env": {
-        "APP_VARIANT": "development"
+        "APP_VARIANT": "development",
+        "EXPO_PUBLIC_REVENUECAT_IOS_KEY": "appl_uYscJKSHgKrdQmiwMfpFzsPhbve"
       }
     },
     "preview": {
       "distribution": "internal",
       "channel": "preview",
       "env": {
-        "APP_VARIANT": "development"
+        "APP_VARIANT": "development",
+        "EXPO_PUBLIC_REVENUECAT_IOS_KEY": "appl_uYscJKSHgKrdQmiwMfpFzsPhbve"
       }
     },
     "production": {
       "autoIncrement": true,
       "channel": "production",
       "env": {
-        "APP_VARIANT": "production"
+        "APP_VARIANT": "production",
+        "EXPO_PUBLIC_REVENUECAT_IOS_KEY": "appl_uYscJKSHgKrdQmiwMfpFzsPhbve"
       }
     },
     "testflight": {
@@ -32,7 +35,8 @@
       "channel": "testflight",
       "environment": "preview",
       "env": {
-        "APP_VARIANT": "development"
+        "APP_VARIANT": "development",
+        "EXPO_PUBLIC_REVENUECAT_IOS_KEY": "appl_uYscJKSHgKrdQmiwMfpFzsPhbve"
       },
       "ios": {
         "resourceClass": "m-medium"
@@ -43,7 +47,8 @@
       "channel": "preview",
       "environment": "preview",
       "env": {
-        "APP_VARIANT": "development"
+        "APP_VARIANT": "development",
+        "EXPO_PUBLIC_REVENUECAT_IOS_KEY": "appl_uYscJKSHgKrdQmiwMfpFzsPhbve"
       },
       "android": {
         "buildType": "apk"
@@ -55,7 +60,8 @@
       "channel": "preview",
       "environment": "preview",
       "env": {
-        "APP_VARIANT": "development"
+        "APP_VARIANT": "development",
+        "EXPO_PUBLIC_REVENUECAT_IOS_KEY": "appl_uYscJKSHgKrdQmiwMfpFzsPhbve"
       },
       "android": {
         "buildType": "app-bundle"
