@@ -27,6 +27,7 @@ export function useVoiceCoach() {
   const enabled = useVoicePref((s) => s.enabled);
   const players = useRef<Partial<Record<ClipKey, AudioPlayer>>>({});
   const current = useRef<AudioPlayer | null>(null);
+  const seq = useRef(0);
 
   useEffect(() => {
     if (!modeSet) {
@@ -36,13 +37,26 @@ export function useVoiceCoach() {
     const map: Partial<Record<ClipKey, AudioPlayer>> = {};
     for (const k of Object.keys(CLIPS[lang]) as ClipKey[]) {
       try {
-        map[k] = createAudioPlayer(CLIPS[lang][k]);
+        const p = createAudioPlayer(CLIPS[lang][k]);
+        // Klip bitince başa sar: iOS'ta sonuna gelmiş oynatıcıda play() sessiz kalıyordu (2. turdan sonra sayılar atlanıyordu).
+        p.addListener('playbackStatusUpdate', (st) => {
+          if (st.didJustFinish) {
+            try {
+              p.pause();
+              void p.seekTo(0).catch(() => undefined);
+            } catch {
+              // yok say
+            }
+          }
+        });
+        map[k] = p;
       } catch {
         // ses yüklenemezse sessizce devam
       }
     }
     players.current = map;
     return () => {
+      seq.current += 1;
       for (const p of Object.values(map)) p?.remove();
       players.current = {};
       current.current = null;
@@ -54,11 +68,22 @@ export function useVoiceCoach() {
       if (!enabled) return;
       const p = players.current[key];
       if (!p) return;
+      const id = ++seq.current;
       try {
         if (current.current && current.current !== p) current.current.pause();
-        void p.seekTo(0);
-        p.play();
         current.current = p;
+        // Önce başa sar, sarma bitince çal; araya yeni klip girdiyse eskisini çalma.
+        void p
+          .seekTo(0)
+          .catch(() => undefined)
+          .then(() => {
+            if (seq.current !== id) return;
+            try {
+              p.play();
+            } catch {
+              // oynatma hatası egzersizi durdurmasın
+            }
+          });
       } catch {
         // oynatma hatası egzersizi durdurmasın
       }
@@ -67,6 +92,7 @@ export function useVoiceCoach() {
   );
 
   const stop = useCallback(() => {
+    seq.current += 1;
     try {
       current.current?.pause();
     } catch {

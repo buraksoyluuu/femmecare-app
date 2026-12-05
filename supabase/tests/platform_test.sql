@@ -59,7 +59,7 @@ select pg_temp.as_user('a0000000-0000-0000-0000-000000000004');
 select pg_temp.ok((public.create_post((select id from public.community_groups where slug = 'cycle'), 'Merhaba herkese nasılsınız')->>'code') = 'rules', 'önce kural onayı');
 select pg_temp.ok((public.accept_community_rules('ye')->>'code') = 'alias_invalid', 'takma ad doğrulanır');
 select pg_temp.ok((public.accept_community_rules('yeni_uye')->>'ok')::boolean, 'kural onayı');
-select pg_temp.ok((public.create_post((select id from public.community_groups where slug = 'cycle'), 'Merhaba herkese nasılsınız')->>'code') = 'level', 'L1 konu açamaz');
+select pg_temp.ok((public.create_post((select id from public.community_groups where slug = 'cycle'), 'Merhaba herkese nasılsınız')->>'status') = 'pending', 'L1 konusu ön-moderasyona düşer');
 
 -- Üye L2 (eski hesap, 3 onaylı yazı)
 select pg_temp.as_user('a0000000-0000-0000-0000-000000000003');
