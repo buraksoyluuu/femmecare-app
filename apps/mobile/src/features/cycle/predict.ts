@@ -1,12 +1,16 @@
 import { addDays, parseISODate, type Regularity } from '@/features/onboarding/model';
 
 /**
- * Döngü tahmini — İLK SÜRÜM.
- * ⚕️ Aralık genişlikleri ve doğurganlık penceresi jinekolog onayı bekliyor (Figma PC1–PC3).
- * Değerler tek yerde tutulur, onaydan sonra yalnızca burası değişir.
+ * Döngü tahmini.
+ * ⚕️ Klinik dayanak (2026-12 içerik incelemesi):
+ *  - Erişkin döngü 21–35 gün kabul edilir (ACOG); luteal faz ortalama ~14 gün (12–16).
+ *  - Doğurgan pencere: yumurtlamadan 5 gün önce → 1 gün sonra (Wilcox ve ark., NEJM 1995).
+ *  - Düzensiz döngüde tek tarih yerine aralık; ≥3 kayıtlı döngüde aralık gerçek değişkenlikten öğrenilir.
+ *  - Tahmin doğum kontrolü için kullanılamaz (arayüzde uyarı gösterilir).
+ * Uygulamada yayın öncesi bir kadın doğum uzmanının son onayı önerilir; değerler yalnızca burada değişir.
  */
 export const PREDICTION_RULES = {
-  approved: false,
+  approved: false, // kadın doğum uzmanı imzası gelince true
   /** Düzensiz/PCOS'ta sonraki regl tahmini ± gün. */
   rangeHalfWidth: { regular: 0, unsure: 0, irregular: 3, pcos: 7 } satisfies Record<Regularity, number>,
   /** Yumurtlama: sonraki regl başlangıcından 14 gün önce (luteal faz varsayımı). */

@@ -102,6 +102,10 @@ Deno.serve(async (req) => {
     return json(200, { reply: SAFETY_REPLY[locale], safety: true });
   }
 
+  // ⚖️ Luna için ayrı açık rıza yoksa sağlayıcıya hiçbir şey gönderilmez.
+  const { data: consent } = await admin.from('profiles').select('luna_consent_at').eq('id', uid).maybeSingle();
+  if (!consent?.luna_consent_at) return json(403, { code: 'consent' });
+
   const { data: quota } = await userClient.rpc('luna_quota');
   const maxChars = (quota as { max_chars?: number } | null)?.max_chars ?? 300;
   if (message.length > maxChars) return json(422, { code: 'too_long', max: maxChars });

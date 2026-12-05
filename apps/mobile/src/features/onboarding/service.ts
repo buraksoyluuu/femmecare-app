@@ -4,7 +4,8 @@ import { supabase } from '@/lib/supabase';
 import { finalize, type Answers } from './model';
 
 /** ⚖️ Rıza metni sürümü — hukuk onaylı metin yayınlanınca artırılır. */
-export const CONSENT_VERSION = 'draft-2026-11';
+import { LEGAL_VERSION } from '@/features/legal/docs';
+export const CONSENT_VERSION = LEGAL_VERSION;
 
 export async function completeOnboarding(answers: Answers) {
   const a = finalize(answers);

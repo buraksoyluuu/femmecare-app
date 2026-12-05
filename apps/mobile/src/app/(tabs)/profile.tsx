@@ -226,6 +226,8 @@ export default function ProfileScreen() {
         <Section title={t('profile.legal')}>
           <Row label={t('profile.kvkk')} onPress={() => router.push({ pathname: '/legal/[doc]', params: { doc: 'kvkk' } })} />
           <Row label={t('profile.health')} onPress={() => router.push({ pathname: '/legal/[doc]', params: { doc: 'health' } })} />
+          <Row label={t('legal.privacy')} onPress={() => router.push({ pathname: '/legal/[doc]', params: { doc: 'privacy' } })} />
+          <Row label={t('legal.terms')} onPress={() => router.push({ pathname: '/legal/[doc]', params: { doc: 'terms' } })} />
           <Text style={styles.sub}>{t('profile.medicalBody')}</Text>
         </Section>
 

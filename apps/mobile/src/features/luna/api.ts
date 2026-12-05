@@ -72,7 +72,7 @@ export function useLunaPrompts(locale: 'tr' | 'en', mode: TrackingMode) {
   });
 }
 
-export type LunaError = 'limit' | 'too_long' | 'unavailable' | 'auth' | 'network' | 'model_error';
+export type LunaError = 'limit' | 'too_long' | 'unavailable' | 'auth' | 'network' | 'model_error' | 'consent';
 export type LunaReply = { reply: string; safety?: boolean; saved?: boolean };
 
 export function useAskLuna() {

@@ -164,6 +164,7 @@ export default function Expert() {
                 <Text style={styles.answerBy}>👩‍⚕️ {x.answered_by}</Text>
                 <Text style={styles.text}>{x.answer}</Text>
                 <Text style={styles.muted}>⚕️ {t('expert.disclaimer')}</Text>
+                <Text style={styles.muted}>{t('expert.privacy')}</Text>
               </View>
             ) : (
               <Text style={styles.pending}>⏳ {t('expert.waiting')}</Text>

@@ -30,6 +30,8 @@ export type Profile = Timestamps & {
   notif_lead_days: number;
   notif_private: boolean;
   notif_muted: string[];
+  luna_consent_at?: string | null;
+  luna_consent_version?: string | null;
   consent_version: string | null;
   consent_accepted_at: string | null;
   age_confirmed: boolean;
@@ -193,6 +195,7 @@ export type Database = {
       claim_merge_token: { Args: { p_token: string }; Returns: MergeResult };
       complete_onboarding: { Args: { payload: Record<string, unknown> }; Returns: undefined };
       delete_my_account: { Args: Record<string, never>; Returns: undefined };
+      set_luna_consent: { Args: { p_version: string; p_accept: boolean }; Returns: undefined };
       save_periods: { Args: { p_from: string; p_to: string; p_periods: { start: string; end: string }[] }; Returns: undefined };
       get_feed: { Args: { p_group?: string | null; p_before?: string | null; p_limit?: number }; Returns: FeedPost[] };
       get_post: { Args: { p_id: string }; Returns: PostDetail | null };

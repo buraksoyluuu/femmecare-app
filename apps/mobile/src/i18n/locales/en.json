@@ -105,6 +105,7 @@
     "kvkkTitle": "Privacy Notice (KVKK)",
     "healthTitle": "Explicit consent for health data",
     "pending": "This text will be published here after legal review. (Draft version)",
+    "updated": "Last updated: {{date}} · Version {{v}}",
     "terms": "Terms of use",
     "privacy": "Privacy policy",
     "title": {
@@ -153,7 +154,7 @@
     },
     "ob2": {
       "title": "Trust first 💜",
-      "body": "Your health data is private. It’s only used to support you better; never for ads and never shared with anyone.",
+      "body": "Your health data is processed only to give you tracking and predictions. It is never sold or used for ad targeting, and is shared only with the providers that run the service and people you choose (your partner, the expert you ask).",
       "kvkk": "I have read the Privacy Notice (KVKK)",
       "health": "I explicitly consent to the processing of my health data (required)",
       "age": "I am 18 or older (required)",
@@ -610,7 +611,7 @@
       "intro": "If any of the following apply, we recommend seeing a doctor:",
       "items": {
         "very_heavy": [
-          "You change a pad or tampon every 1–2 hours",
+          "You need to change a pad or tampon every hour for several hours in a row",
           "You pass clots the size of a coin or larger",
           "Bleeding lasts longer than 8 days",
           "You feel weak, dizzy or short of breath"
@@ -626,7 +627,8 @@
         ],
         "preg.severePain": [
           "Pain doesn’t ease or gets worse",
-          "Bleeding, fever or dizziness come with it"
+          "Bleeding, fever or dizziness come with it",
+          "In early pregnancy, severe one-sided belly pain, shoulder pain or feeling faint: call emergency services now"
         ],
         "preg.fluid": [
           "Your waters may have broken; note the colour and amount",
@@ -1134,6 +1136,10 @@
     }
   },
   "luna": {
+    "consent": {
+      "accept": "I agree, continue",
+      "decline": "Not now"
+    },
     "placeholder": "Ask Luna…",
     "typing": "Luna is typing…",
     "hello": "Hi{{name}} 🌙",
@@ -1348,7 +1354,7 @@
         },
         "hormone": {
           "title": "Hormone therapy (HRT)",
-          "body": "One of the most effective options for hot flashes and night sweats. Whether it suits you depends on your age, health history and risks, assessed by your doctor."
+          "body": "One of the most effective options for hot flashes and night sweats. It may not suit some people, for example with a history of breast cancer, blood clots, stroke or serious liver disease; you decide with your doctor based on your age, time since menopause and risks."
         },
         "nonHormone": {
           "title": "Non-hormonal options",
@@ -1629,7 +1635,7 @@
     },
     "pack": {
       "add": "Add check-up appointments",
-      "note": "Suggested timing; confirm dates with your doctor. ⚕️",
+      "note": "Suggested timing based on the Turkish Ministry of Health antenatal care guideline; confirm dates with your doctor. ⚕️",
       "added": "{{n}} appointments added. Remember to confirm dates with your doctor.",
       "firstVisit": "First pregnancy check-up",
       "combinedTest": "Combined screening / NT scan",
@@ -1637,7 +1643,8 @@
       "anatomyScan": "Anatomy scan",
       "ogtt": "Glucose tolerance test",
       "thirdVisit": "3rd check-up",
-      "fourthVisit": "4th check-up"
+      "fourthVisit": "4th check-up",
+      "tdap": "Whooping cough vaccine (Tdap)"
     },
     "week": {
       "title": "Week {{w}}",
@@ -1738,7 +1745,7 @@
       "todo": {
         "s1": {
           "0": "Book your first prenatal visit",
-          "1": "Start or keep taking folic acid",
+          "1": "Take folic acid at the dose your doctor recommends for the first 12 weeks",
           "2": "Avoid alcohol and smoking"
         },
         "s2": {
@@ -1754,12 +1761,12 @@
         "s4": {
           "0": "Book a dental check-up",
           "1": "Look into prenatal yoga or pilates",
-          "2": "Get a comfortable bra and clothes"
+          "2": "Ask your doctor about iron (from week 16) and vitamin D (from week 12)"
         },
         "s5": {
           "0": "Check your anatomy scan appointment",
           "1": "Note your baby's movements",
-          "2": "Try resting on your left side"
+          "2": "Get used to sleeping on your side; left or right is fine"
         },
         "s6": {
           "0": "If your anatomy scan (weeks 18–23) isn't done yet, book it with your provider",
@@ -1769,16 +1776,16 @@
         "s7": {
           "0": "Get to know your baby’s movement pattern",
           "1": "Ask your doctor about whooping cough (Tdap) and flu vaccines",
-          "2": "Have your blood pressure checked regularly"
+          "2": "If you are Rh-negative, ask about the week-28 anti-D injection"
         },
         "s8": {
           "0": "Start packing your hospital bag",
           "1": "Talk through your birth plan with your doctor",
-          "2": "Plan the group B strep (GBS) test with your doctor"
+          "2": "Have your blood pressure and urine protein checked at visits"
         },
         "s9": {
           "0": "Finish your hospital bag",
-          "1": "Try out the contraction timer",
+          "1": "Ask about the Group B strep (GBS) test (weeks 35–37)",
           "2": "Plan your route to the hospital"
         },
         "s10": {
@@ -1941,6 +1948,7 @@
     "send": "Send",
     "waiting": "Waiting for an expert answer",
     "disclaimer": "This answer is general information and doesn't replace an examination.",
+    "privacy": "🔒 Your question and documents are shared only with the answering doctor/midwife; no need to include your name or contact details.",
     "topics": {
       "cycle": "Cycle",
       "symptom": "Symptom",

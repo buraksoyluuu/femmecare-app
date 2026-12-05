@@ -7,7 +7,10 @@ import { ActivityIndicator, Alert, FlatList, KeyboardAvoidingView, Modal, Platfo
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Luna } from '@/components/fc/Luna';
-import { useProfile } from '@/features/cycle/api';
+import { qk, useProfile } from '@/features/cycle/api';
+import { LEGAL_VERSION, legalDoc } from '@/features/legal/docs';
+import { supabase } from '@/lib/supabase';
+import { useQueryClient } from '@tanstack/react-query';
 import { remaining, useAskLuna, useClearLuna, useLunaMessages, useLunaPrompts, useLunaQuota, useLunaThreads } from '@/features/luna/api';
 import { openPaywall } from '@/features/pro/paywall';
 import { fonts, palette } from '@/theme/tokens';
@@ -33,6 +36,18 @@ export default function LunaScreen() {
   // Sunucu yanıtı kaydedemezse (saved=false) soru-cevap bu oturumda yine görünsün.
   const [unsaved, setUnsaved] = useState<{ id: number; role: 'user' | 'assistant'; content: string; safety: boolean }[]>([]);
   const list = useRef<FlatList>(null);
+  // ⚖️ Luna ayrı açık rızayla çalışır (mesaj + döngü özeti yurt dışındaki yapay zekâ sağlayıcısına gider).
+  const qc = useQueryClient();
+  const needsConsent = profile.isSuccess && !profile.data?.luna_consent_at;
+  const [consentBusy, setConsentBusy] = useState(false);
+  const acceptConsent = async () => {
+    setConsentBusy(true);
+    const { error } = await supabase.rpc('set_luna_consent', { p_version: LEGAL_VERSION, p_accept: true });
+    setConsentBusy(false);
+    if (!error) await qc.invalidateQueries({ queryKey: qk.profile });
+    else Alert.alert(t('common.error'));
+  };
+  const lunaDoc = legalDoc('luna', locale);
 
   const q = quota.data;
   const left = remaining(q);
@@ -45,6 +60,7 @@ export default function LunaScreen() {
   const send = (msg: string) => {
     const m = msg.trim();
     if (!m) return;
+    if (needsConsent) return;
     if (left === 0) return openPaywall('luna_limit');
     setErr(null);
     setPending(m);
@@ -209,11 +225,41 @@ export default function LunaScreen() {
           </Pressable>
         </SafeAreaView>
       </Modal>
+      {needsConsent && lunaDoc && (
+        <Modal visible transparent animationType="slide" onRequestClose={() => router.back()}>
+          <View style={styles.consentScrim}>
+            <View style={styles.consentSheet} accessibilityViewIsModal>
+              <Text style={styles.consentTitle} accessibilityRole="header">
+                🌙 {lunaDoc.title}
+              </Text>
+              {lunaDoc.sections[0].p.map((x) => (
+                <Text key={x} style={styles.consentText}>
+                  {x}
+                </Text>
+              ))}
+              <Pressable accessibilityRole="button" onPress={acceptConsent} disabled={consentBusy} style={styles.consentYes}>
+                <Text style={styles.consentYesText}>{consentBusy ? '…' : t('luna.consent.accept')}</Text>
+              </Pressable>
+              <Pressable accessibilityRole="button" onPress={() => router.back()} style={styles.consentNo}>
+                <Text style={styles.consentNoText}>{t('luna.consent.decline')}</Text>
+              </Pressable>
+            </View>
+          </View>
+        </Modal>
+      )}
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
+  consentScrim: { flex: 1, backgroundColor: 'rgba(15,18,30,0.45)', justifyContent: 'flex-end' },
+  consentSheet: { backgroundColor: palette.white, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 22, gap: 10 },
+  consentTitle: { fontFamily: fonts.extrabold, fontSize: 18, color: palette.ink800 },
+  consentText: { fontFamily: fonts.medium, fontSize: 13, lineHeight: 19, color: palette.ink600 },
+  consentYes: { height: 48, borderRadius: 24, backgroundColor: palette.rose500, alignItems: 'center', justifyContent: 'center', marginTop: 6 },
+  consentYesText: { fontFamily: fonts.bold, fontSize: 15, color: palette.white },
+  consentNo: { height: 44, alignItems: 'center', justifyContent: 'center' },
+  consentNoText: { fontFamily: fonts.bold, fontSize: 14, color: palette.ink600 },
   threadRow: { backgroundColor: palette.white, borderRadius: 14, padding: 12, gap: 2, borderWidth: 1, borderColor: palette.line },
   threadOn: { borderColor: palette.violet600 },
   threadTitle: { fontFamily: fonts.bold, fontSize: 13.5, color: palette.ink800 },

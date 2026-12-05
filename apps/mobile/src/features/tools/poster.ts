@@ -42,14 +42,16 @@ export function posterHtml(o: { lmp: string; currentWeek: number; theme: PosterT
  * PRO randevu paketi: doğum öncesi bakım ve tarama zamanlaması önerisi.
  * ⚕️ Haftalar Sağlık Bakanlığı doğum öncesi bakım rehberi esas alınarak jinekolog tarafından onaylanmalı.
  */
+/** ⚕️ T.C. Sağlık Bakanlığı Doğum Öncesi Bakım Yönetim Rehberi: en az 4 izlem (≤14, 18–24, 28–32, 36–38. hafta) + tarama testleri. */
 export const APPOINTMENT_PACK = [
   { key: 'firstVisit', week: 8 },
   { key: 'combinedTest', week: 12 },
-  { key: 'secondVisit', week: 16 },
+  { key: 'secondVisit', week: 18 },
   { key: 'anatomyScan', week: 20 },
   { key: 'ogtt', week: 25 },
+  { key: 'tdap', week: 28 },
   { key: 'thirdVisit', week: 30 },
-  { key: 'fourthVisit', week: 36 },
+  { key: 'fourthVisit', week: 37 },
 ] as const;
 
 export function packDates(lmp: string, now: Date) {
