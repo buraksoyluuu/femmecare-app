@@ -161,16 +161,16 @@ export type DayContext = {
   showFertility: boolean; // perimenopoz/gebelikte gösterilmez
 };
 
-export function predictedDays(p: Prediction, periodLen: number): { period: Set<string>; fertile: Set<string>; ovulation: string | null } {
-  if (p.kind === 'none') return { period: new Set(), fertile: new Set(), ovulation: null };
+export function predictedDays(p: Prediction, periodLen: number): { period: Set<string>; range: Set<string>; fertile: Set<string>; ovulation: string | null } {
+  if (p.kind === 'none') return { period: new Set(), range: new Set(), fertile: new Set(), ovulation: null };
+  // En olası regl günleri kesikli; aralık tahmininde olası başlangıç günleri (aralığın geri kalanı) soluk zeminle.
   const period = new Set<string>();
-  // Aralık tahmininde aralığın tamamı kesikli gösterilir.
-  const from = p.kind === 'range' ? p.nextPeriodFrom : p.nextPeriod;
-  const to = p.kind === 'range' ? addDays(p.nextPeriodTo, periodLen - 1) : addDays(p.nextPeriod, periodLen - 1);
-  for (let d = from; d <= to; d = addDays(d, 1)) period.add(toISODate(d));
+  for (let d = p.nextPeriod; d <= addDays(p.nextPeriod, periodLen - 1); d = addDays(d, 1)) period.add(toISODate(d));
+  const range = new Set<string>();
+  if (p.kind === 'range') for (let d = p.nextPeriodFrom; d <= p.nextPeriodTo; d = addDays(d, 1)) if (!period.has(toISODate(d))) range.add(toISODate(d));
   const fertile = new Set<string>();
   for (let d = p.fertileFrom; d <= p.fertileTo; d = addDays(d, 1)) fertile.add(toISODate(d));
-  return { period, fertile, ovulation: toISODate(p.ovulation) };
+  return { period, range, fertile, ovulation: toISODate(p.ovulation) };
 }
 
 export function dayType(date: string, inMonth: boolean, ctx: DayContext, predicted = predictedDays(ctx.prediction, ctx.predictedPeriodLength)): DayType {
@@ -179,6 +179,7 @@ export function dayType(date: string, inMonth: boolean, ctx: DayContext, predict
   if (ctx.periodDays.has(date)) return isToday ? 'periodToday' : 'period';
   if (isToday) return 'today';
   if (date > ctx.today && predicted.period.has(date)) return 'predicted';
+  if (date > ctx.today && predicted.range.has(date)) return 'predictedRange';
   if (ctx.showFertility && date > ctx.today) {
     if (predicted.ovulation === date) return 'ovulation';
     if (predicted.fertile.has(date)) return 'fertile';

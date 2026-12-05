@@ -350,15 +350,15 @@
   },
   "tabs": {
     "today": "Today",
-    "calendar": "Calendar & Insights",
+    "calendar": "Calendar",
     "community": "Community",
-    "relief": "Pain & Calm",
+    "relief": "Relief",
     "profile": "Profile",
     "soon": "This section is coming soon.",
     "baby": "My baby",
-    "months": "Month by month",
-    "momsClub": "Moms' club",
-    "labor": "Labor & exercise"
+    "months": "Months",
+    "momsClub": "Club",
+    "labor": "Labor"
   },
   "cal": {
     "title": "Cycle Calendar",
@@ -379,6 +379,7 @@
     "legend": {
       "period": "Period",
       "predicted": "Predicted period",
+      "predictedRange": "Possible start",
       "fertile": "Fertile",
       "ovulation": "Ovulation",
       "today": "Today",
@@ -1166,6 +1167,9 @@
     }
   },
   "pro": {
+    "save": "save {{n}}%",
+    "trial": "Try free for {{n}} {{unit}}, then {{price}}/year",
+    "unit": {"DAY": "days", "WEEK": "weeks", "MONTH": "months", "YEAR": "years"},
     "title": "FemmeCare PRO",
     "sub": "Understand your cycle more deeply and talk to Luna without limits.",
     "lunaLimitTitle": "You've used today's Luna questions",

@@ -100,6 +100,7 @@ export function Legend({ edit }: { edit: boolean }) {
     <View style={styles.legend}>
       <LegendItem swatch={{ backgroundColor: palette.red500 }} label={t('cal.legend.period')} />
       <LegendItem swatch={{ borderWidth: 1.5, borderStyle: 'dashed', borderColor: palette.rose500 }} label={t('cal.legend.predicted')} />
+      <LegendItem swatch={{ backgroundColor: '#FBEFF2' }} label={t('cal.legend.predictedRange')} />
       <LegendItem swatch={{ backgroundColor: palette.violet100 }} label={t('cal.legend.fertile')} />
       <LegendItem swatch={{ backgroundColor: palette.violet500 }} label={t('cal.legend.ovulation')} />
       <LegendItem swatch={{ backgroundColor: palette.white, borderWidth: 1.5, borderColor: palette.rose500 }} label={t('cal.legend.today')} />

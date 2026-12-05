@@ -16,6 +16,7 @@ export type DayType =
   | 'periodLight'
   | 'periodToday'
   | 'predicted'
+  | 'predictedRange'
   | 'fertile'
   | 'ovulation'
   | 'today'
@@ -39,6 +40,7 @@ const cell: Record<DayType, ViewStyle> = {
   periodLight: { backgroundColor: palette.red100 },
   periodToday: { backgroundColor: palette.red500, borderWidth: 2, borderColor: palette.ink800 },
   predicted: { borderWidth: 1.5, borderColor: palette.rose500, borderStyle: 'dashed' },
+  predictedRange: { backgroundColor: '#FBEFF2' },
   fertile: { backgroundColor: palette.violet100 },
   ovulation: { backgroundColor: palette.violet500 },
   today: { backgroundColor: palette.white, borderWidth: 2, borderColor: palette.rose500 },
@@ -55,6 +57,7 @@ const label: Record<DayType, TextStyle> = {
   periodLight: { color: palette.rose700, fontFamily: fonts.bold },
   periodToday: { color: palette.white, fontFamily: fonts.extrabold },
   predicted: { color: palette.rose700, fontFamily: fonts.bold },
+  predictedRange: { color: palette.rose700, fontFamily: fonts.medium },
   fertile: { color: palette.violet600, fontFamily: fonts.bold },
   ovulation: { color: palette.white, fontFamily: fonts.extrabold },
   today: { color: palette.ink800, fontFamily: fonts.extrabold },

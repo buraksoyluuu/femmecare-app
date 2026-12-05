@@ -125,7 +125,15 @@ export default function Paywall() {
               <View style={{ flex: 1 }}>
                 <Text style={styles.pkgTitle}>{t(`pro.pkg.${p.packageType}`, { defaultValue: p.product.title })}</Text>
                 {p.packageType === 'ANNUAL' && p.product.pricePerMonthString && (
-                  <Text style={styles.pkgSub}>{t('pro.perMonth', { price: p.product.pricePerMonthString })}</Text>
+                  <Text style={styles.pkgSub}>
+                    {t('pro.perMonth', { price: p.product.pricePerMonthString })}
+                    {savingVsMonthly(offering.availablePackages, p) ? ` · ${t('pro.save', { n: savingVsMonthly(offering.availablePackages, p) })}` : ''}
+                  </Text>
+                )}
+                {p.product.introPrice?.price === 0 && (
+                  <Text style={styles.trial}>
+                    {t('pro.trial', { n: p.product.introPrice.periodNumberOfUnits, unit: t(`pro.unit.${p.product.introPrice.periodUnit}`), price: p.product.priceString })}
+                  </Text>
                 )}
               </View>
               <Text style={styles.price}>{p.product.priceString}</Text>
@@ -157,6 +165,7 @@ export default function Paywall() {
 }
 
 const styles = StyleSheet.create({
+  trial: { fontFamily: fonts.bold, fontSize: 12, color: palette.violet600, marginTop: 2 },
   screen: { flex: 1, backgroundColor: palette.white },
   center: { alignItems: 'center', justifyContent: 'center', padding: 28, gap: 14 },
   header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 18, paddingVertical: 10 },
@@ -181,3 +190,11 @@ const styles = StyleSheet.create({
   link: { fontFamily: fonts.bold, fontSize: 11, color: palette.ink600 },
   footer: { padding: 15, gap: 6 },
 });
+
+/** Yıllık paketin aylığa göre yüzde tasarrufu (mağaza fiyatlarından). */
+function savingVsMonthly(pkgs: { packageType: string; product: { price: number } }[], annual: { product: { price: number } }) {
+  const m = pkgs.find((x) => x.packageType === 'MONTHLY');
+  if (!m || m.product.price <= 0) return 0;
+  const pct = Math.round((1 - annual.product.price / (m.product.price * 12)) * 100);
+  return pct >= 5 ? pct : 0;
+}

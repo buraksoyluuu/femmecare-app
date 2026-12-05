@@ -10,15 +10,17 @@ import { VoiceToggle } from '@/features/voice/VoiceToggle';
 import { cueFor, useVoiceCoach } from '@/features/voice/coach';
 import { fonts } from '@/theme/tokens';
 
+/** Kutu nefes: 4 saniye al · 4 tut · 4 ver · 4 tut (relief kartındaki tarif ile aynı). */
 const PHASES = [
-  { id: 'inhale', sec: 4 },
-  { id: 'hold', sec: 4 },
-  { id: 'exhale', sec: 6 },
+  { key: 'in', id: 'inhale', sec: 4 },
+  { key: 'hold1', id: 'hold', sec: 4 },
+  { key: 'out', id: 'exhale', sec: 4 },
+  { key: 'hold2', id: 'hold', sec: 4 },
 ] as const;
 const CYCLES = 6;
 const CYCLE_SEC = PHASES.reduce((a, p) => a + p.sec, 0);
 
-/** X1 Nefes egzersizi (4 al · 4 tut · 6 ver × 6 döngü) — sesli rehberlik ve geri sayım. */
+/** X1 Kutu nefes (4-4-4-4 × 6 tur) — sesli rehberlik ve geri sayım. */
 export default function Breathe() {
   const { t } = useTranslation();
   const coach = useVoiceCoach();
@@ -86,7 +88,7 @@ export default function Breathe() {
 
       <View style={styles.chips}>
         {PHASES.map((p, i) => (
-          <View key={p.id} style={[styles.chip, i === idx && !done && styles.chipOn]}>
+          <View key={p.key} style={[styles.chip, i === idx && !done && styles.chipOn]}>
             <Text style={[styles.chipText, i === idx && !done && styles.chipTextOn]}>{t(`relief.${p.id}Short`)} · {p.sec} {t('tools.kegel.sec')}</Text>
           </View>
         ))}
@@ -115,19 +117,19 @@ const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: '#101525' },
   head: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 20, paddingTop: 12, gap: 8 },
   title: { fontFamily: fonts.extrabold, fontSize: 15, color: '#FFFFFF' },
-  sub: { fontFamily: fonts.medium, fontSize: 11, color: '#62687C', marginTop: 4 },
+  sub: { fontFamily: fonts.medium, fontSize: 13, color: '#A9AEC0', marginTop: 4 },
   close: { width: 36, height: 36, borderRadius: 18, backgroundColor: '#252B3D', alignItems: 'center', justifyContent: 'center' },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   inner: { width: 184, height: 184, borderRadius: 92, backgroundColor: '#2C1828', alignItems: 'center', justifyContent: 'center' },
   phase: { fontFamily: fonts.extrabold, fontSize: 19, color: '#F8C9D3' },
   count: { fontFamily: fonts.extrabold, fontSize: 48, color: '#FFFFFF', lineHeight: 56 },
-  unit: { fontFamily: fonts.medium, fontSize: 11, color: '#62687C' },
+  unit: { fontFamily: fonts.medium, fontSize: 12, color: '#A9AEC0' },
   chips: { flexDirection: 'row', gap: 8, paddingHorizontal: 24, flexWrap: 'wrap' },
   chip: { height: 36, paddingHorizontal: 14, borderRadius: 18, backgroundColor: '#252B3D', justifyContent: 'center' },
   chipOn: { backgroundColor: '#EB5A73' },
-  chipText: { fontFamily: fonts.bold, fontSize: 11, color: '#D5D9E4' },
+  chipText: { fontFamily: fonts.bold, fontSize: 12, color: '#D5D9E4' },
   chipTextOn: { color: '#FFFFFF' },
-  hint: { fontFamily: fonts.medium, fontSize: 11, color: '#62687C', textAlign: 'center', marginTop: 24, paddingHorizontal: 24 },
+  hint: { fontFamily: fonts.medium, fontSize: 13, color: '#A9AEC0', textAlign: 'center', marginTop: 24, paddingHorizontal: 24 },
   row: { flexDirection: 'row', gap: 16, padding: 24, paddingBottom: 30 },
   ghost: { flex: 1, height: 46, borderRadius: 18, borderWidth: 1, borderColor: '#5A6075', backgroundColor: '#2E3445', alignItems: 'center', justifyContent: 'center' },
   ghostText: { fontFamily: fonts.extrabold, fontSize: 12, color: '#FFFFFF' },

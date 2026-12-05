@@ -350,15 +350,15 @@
   },
   "tabs": {
     "today": "Bugün",
-    "calendar": "Takvim & Analiz",
+    "calendar": "Takvim",
     "community": "Topluluk",
-    "relief": "Ağrı & Sakinleşme",
+    "relief": "Rahatla",
     "profile": "Profil",
     "soon": "Bu bölüm yakında geliyor.",
     "baby": "Bebeğim",
-    "months": "Ay Ay Gelişim",
-    "momsClub": "Anne Kulübü",
-    "labor": "Sancı & Egzersiz"
+    "months": "Aylar",
+    "momsClub": "Kulüp",
+    "labor": "Doğum"
   },
   "cal": {
     "title": "Döngü Takvimi",
@@ -379,6 +379,7 @@
     "legend": {
       "period": "Regl",
       "predicted": "Tahmini regl",
+      "predictedRange": "Olası başlangıç",
       "fertile": "Doğurgan",
       "ovulation": "Yumurtlama",
       "today": "Bugün",
@@ -828,7 +829,7 @@
     "waterSub": "Gün boyu düzenli",
     "articles": "Okumalar",
     "doctor": "Ağrın günlük hayatını engelliyorsa, ağrı kesiciye rağmen geçmiyorsa ya da her ay artıyorsa bir hekime başvur.",
-    "cycle": "Döngü {{n}} / {{total}}",
+    "cycle": "Tur {{n}} / {{total}}",
     "inhaleShort": "Nefes al",
     "holdShort": "Tut",
     "exhaleShort": "Ver",
@@ -1166,6 +1167,9 @@
     }
   },
   "pro": {
+    "save": "%{{n}} tasarruf",
+    "trial": "{{n}} {{unit}} ücretsiz dene, sonra {{price}}/yıl",
+    "unit": {"DAY": "gün", "WEEK": "hafta", "MONTH": "ay", "YEAR": "yıl"},
     "title": "FemmeCare PRO",
     "sub": "Döngünü daha derinden anla, Luna ile sınırsız konuş.",
     "lunaLimitTitle": "Bugünlük Luna hakkın doldu",
