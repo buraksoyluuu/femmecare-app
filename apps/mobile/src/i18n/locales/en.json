@@ -107,6 +107,7 @@
     "pending": "This text will be published here after legal review. (Draft version)",
     "updated": "Last updated: {{date}} · Version {{v}}",
     "terms": "Terms of use",
+    "adPrivacy": "Ad privacy settings",
     "privacy": "Privacy policy",
     "title": {
       "kvkk": "Privacy notice (KVKK)",

@@ -64,6 +64,15 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     'expo-apple-authentication',
     'expo-notifications',
     '@react-native-community/datetimepicker',
+    // Reklam (AdMob): yalnızca kişiselleştirilmemiş, bağlamsal reklam. Kimlik verilmezse Google test kimlikleri kullanılır.
+    [
+      'react-native-google-mobile-ads',
+      {
+        androidAppId: process.env.ADMOB_ANDROID_APP_ID ?? 'ca-app-pub-3940256099942544~3347511713',
+        iosAppId: process.env.ADMOB_IOS_APP_ID ?? 'ca-app-pub-3940256099942544~1458002511',
+        delayAppMeasurementInit: true,
+      },
+    ],
     // PM6 kilit ekranı widget'ı (App Group: group.<bundle id>, Apple Developer'da tanımlı). FC_WIDGETS=0 ile kapatılır.
     ...(process.env.FC_WIDGETS !== '0' ? [WIDGETS_PLUGIN] : []),
     [

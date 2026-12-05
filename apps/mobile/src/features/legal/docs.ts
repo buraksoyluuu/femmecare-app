@@ -8,7 +8,7 @@
  * Yayın öncesi: CONTROLLER alanları doldurulur, metin Türkiye'de KVKK alanında yetkili bir avukata son kez okutulur
  * ve VERBİS kaydı (gerekliyse) yapılır.
  */
-export const LEGAL_VERSION = '2026-12-v1';
+export const LEGAL_VERSION = '2026-12-v2';
 export const LEGAL_UPDATED = { tr: '5 Aralık 2026', en: '5 December 2026' };
 
 /** Veri sorumlusu gerçek kişidir (şahıs geliştirici hesabı). Şirket kurulursa burası ve metinler güncellenir. */
@@ -62,6 +62,7 @@ const tr: Record<LegalDocId, LegalDoc> = {
           '• Barındırma ve veritabanı: Supabase Inc. (sunucular yurt dışında olabilir).',
           '• Bildirimler: Expo (650 Industries Inc.), Apple Push Notification Service ve Google Firebase Cloud Messaging. Bildirim metni, ayarlarınıza göre kilit ekranında gizlenir.',
           '• Abonelik: RevenueCat Inc., Apple ve Google mağazaları.',
+          '• Reklam (yalnızca ücretsiz sürüm): Google LLC (AdMob). Yalnızca kişiselleştirilmemiş reklam istenir; sağlık verisi, kullanıcı kimliği veya kayıtlarınız Google\'a gönderilmez. Google reklamı sunmak, sahtekârlığı önlemek ve ölçmek için cihaz ve IP bilgisini kendi politikası kapsamında işler.',
           '• Luna: yalnızca Luna\'yı kullanmayı kabul ederseniz, yazdığınız mesaj ve döngü özetiniz (mod, ortalama döngü süresi gibi) yanıt üretmek için yapay zekâ sağlayıcısına (Anthropic PBC veya OpenAI LLC) iletilir. Sağlayıcılar bu verileri kendi modellerini eğitmek için kullanmaz.',
           '• Uzmana sor: sorunuz ve eklediğiniz belgeler yalnızca sizin talebinizle, yanıt veren hekim/ebe ile paylaşılır.',
           '• Partner: yalnızca siz eşleştirme yaptığınızda, partnerinize döngü evresi, regle kalan gün veya gebelik haftası gibi özet bilgiler gösterilir; ayrıntılı kayıtlarınız gösterilmez.',
@@ -133,7 +134,7 @@ const tr: Record<LegalDocId, LegalDoc> = {
       {
         h: 'Kısaca',
         p: [
-          '• Sağlık verilerini satmayız, reklam hedeflemesinde kullanmayız, veri simsarlarıyla paylaşmayız.',
+          '• Sağlık verilerini satmayız, reklam ağlarına göndermeyiz, reklam hedeflemesinde kullanmayız.',
           '• Hesap açmadan kullanabilirsiniz; bu durumda verileriniz cihazınıza bağlı anonim bir profilde tutulur.',
           '• Verileriniz şifreli bağlantıyla (TLS) iletilir, sağlayıcı tarafında şifreli olarak saklanır ve satır düzeyi erişim kurallarıyla yalnızca size açıktır.',
           '• İstediğiniz an verilerinizi indirebilir ve tamamen silebilirsiniz.',
@@ -142,13 +143,13 @@ const tr: Record<LegalDocId, LegalDoc> = {
       {
         h: 'Kimlerle paylaşılır',
         p: [
-          'Yalnızca hizmeti sunmak için çalıştığımız sağlayıcılarla (barındırma: Supabase; bildirim: Expo, Apple, Google; abonelik: RevenueCat, Apple, Google; Luna için yapay zekâ sağlayıcısı) ve sizin seçtiğiniz kişilerle (partneriniz, sorunuzu yanıtlayan uzman). Topluluk gönderileriniz takma adınızla görünür.',
+          'Yalnızca hizmeti sunmak için çalıştığımız sağlayıcılarla (barındırma: Supabase; bildirim: Expo, Apple, Google; abonelik: RevenueCat, Apple, Google; Luna için yapay zekâ sağlayıcısı; ücretsiz sürümde reklam: Google AdMob, sağlık verisi olmadan) ve sizin seçtiğiniz kişilerle (partneriniz, sorunuzu yanıtlayan uzman). Topluluk gönderileriniz takma adınızla görünür.',
         ],
       },
       {
         h: 'Reklamlar',
         p: [
-          'Ücretsiz sürümde gösterilen tanıtım alanları yalnızca ekran bağlamına göre seçilir; sağlık verileriniz kullanılmaz. Üçüncü taraf reklam ağı eklenirse bu politika güncellenir ve gerekli izinler ayrıca istenir.',
+          'Ücretsiz sürümde Google AdMob üzerinden yalnızca kişiselleştirilmemiş, bağlamsal reklamlar gösterilir. Sağlık verileriniz ve kayıtlarınız reklam ağına gönderilmez, sizi hedeflemek için kullanılmaz. Google reklamı sunmak için cihaz ve IP bilgisini kendi gizlilik politikası kapsamında işler. AB/İngiltere\'de gerekli onay ayrıca sorulur; Profil > Reklam gizlilik ayarları\'ndan değiştirebilirsiniz. PRO ile reklam görmezsiniz.',
         ],
       },
       {
@@ -252,6 +253,7 @@ const en: Record<LegalDocId, LegalDoc> = {
           '• Hosting/database: Supabase Inc. (servers may be outside Turkey).',
           '• Notifications: Expo (650 Industries Inc.), Apple Push Notification Service, Google Firebase Cloud Messaging.',
           '• Subscriptions: RevenueCat Inc., Apple, Google.',
+          '• Ads (free version only): Google LLC (AdMob). Only non-personalised ads are requested; no health data, user ID or logs are sent to Google. Google processes device and IP data to serve ads, prevent fraud and measure, under its own policy.',
           '• Luna: only if you agree to use Luna, your message and a cycle summary are sent to an AI provider (Anthropic PBC or OpenAI LLC) to generate a reply. Providers do not use this data to train their models.',
           '• Ask an expert: your question and documents are shared only with the answering doctor/midwife, at your request.',
           '• Partner: only if you link, your partner sees a summary (cycle phase, days to period or pregnancy week), not your detailed logs.',
@@ -319,7 +321,7 @@ const en: Record<LegalDocId, LegalDoc> = {
         ],
       },
       { h: 'Who we share with', p: ['Only providers that run the service (hosting: Supabase; notifications: Expo, Apple, Google; subscriptions: RevenueCat, Apple, Google; AI provider for Luna) and people you choose (your partner, the expert answering you). Community posts show your nickname.'] },
-      { h: 'Ads', p: ['Promotional slots in the free version are chosen by screen context only; health data is never used. If a third-party ad network is added, this policy will be updated and any required permission requested.'] },
+      { h: 'Ads', p: ['The free version shows only non-personalised, contextual ads via Google AdMob. Your health data and logs are never sent to the ad network or used to target you. Google processes device and IP data to serve ads under its own privacy policy. Where required (EU/UK) consent is asked separately; change it in Profile > Ad privacy settings. PRO is ad-free.'] },
       { h: 'Age', p: ['The app is for users aged 18 and over.'] },
       { h: 'Contact', p: [`${C.name} · ${C.email}`] },
     ],

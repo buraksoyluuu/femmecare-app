@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
@@ -9,10 +9,12 @@ import { useProStore } from '@/features/pro/store';
 import { toISODate } from '@/features/onboarding/model';
 import { fonts, palette } from '@/theme/tokens';
 
+import { Banner } from './Banner';
+
 /**
  * AD1–AD4 reklam alanı (yalnızca ücretsiz, ilk 7 gün yok, günde ≤3, yalnızca bağlamsal).
  * Sağlık verisi reklam hedeflemesinde kullanılmaz: alan yalnızca yerleşim yeri ("today", "article"…) bilir.
- * Reklam SDK'sı bağlanana kadar kendi tanıtım kartımızı (PRO / partner) gösterir.
+ * AdMob banner (kişiselleştirilmemiş); yüklenemezse ya da kimlik yoksa kendi tanıtım kartımız (PRO) gösterilir.
  */
 export function AdSlot({ placement }: { placement: 'today' | 'article' | 'community' }) {
   const { t } = useTranslation();
@@ -30,7 +32,16 @@ export function AdSlot({ placement }: { placement: 'today' | 'article' | 'commun
       store.set({ ads: { day: today, count: shown + 1 } });
     }
   }, [visible, store, today, shown]);
+  const [house, setHouse] = useState(false);
+  const fallback = useCallback(() => setHouse(true), []);
   if (!visible || pro) return null;
+  if (!house)
+    return (
+      <View style={styles.adWrap} accessibilityLabel={t('ads.label')}>
+        <Text style={styles.tag}>{t('ads.label')}</Text>
+        <Banner onFail={fallback} />
+      </View>
+    );
   return (
     <Pressable
       accessibilityRole="button"
@@ -47,6 +58,7 @@ export function AdSlot({ placement }: { placement: 'today' | 'article' | 'commun
 }
 
 const styles = StyleSheet.create({
+  adWrap: { alignItems: 'center', gap: 4 },
   card: { backgroundColor: palette.violet50, borderRadius: 16, padding: 14, gap: 6 },
   tag: { fontFamily: fonts.bold, fontSize: 11, color: palette.ink500, letterSpacing: 0.5 },
   title: { fontFamily: fonts.extrabold, fontSize: 13, color: palette.violet600 },

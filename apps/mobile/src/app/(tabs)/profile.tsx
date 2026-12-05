@@ -3,6 +3,7 @@ import * as Notifications from 'expo-notifications';
 import { router } from 'expo-router';
 import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
+import { showAdPrivacyOptions } from '@/features/ads/sdk';
 import { ActivityIndicator, Linking, Platform, Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -228,6 +229,7 @@ export default function ProfileScreen() {
           <Row label={t('profile.health')} onPress={() => router.push({ pathname: '/legal/[doc]', params: { doc: 'health' } })} />
           <Row label={t('legal.privacy')} onPress={() => router.push({ pathname: '/legal/[doc]', params: { doc: 'privacy' } })} />
           <Row label={t('legal.terms')} onPress={() => router.push({ pathname: '/legal/[doc]', params: { doc: 'terms' } })} />
+          {Platform.OS !== 'web' && <Row label={t('legal.adPrivacy')} onPress={() => void showAdPrivacyOptions()} />}
           <Text style={styles.sub}>{t('profile.medicalBody')}</Text>
         </Section>
 
