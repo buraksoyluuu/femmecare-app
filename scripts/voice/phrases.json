@@ -6,11 +6,11 @@
   "phrases": {
     "tr": {
       "inhale": "Nefes al.",
-      "exhale": "Nefesini ver.",
+      "exhale": "Nefes ver.",
       "hold": "Tut.",
-      "squeeze": "Kaslarını sık.",
-      "release": "Bırak.",
-      "rest": "Dinlen.",
+      "squeeze": "Sık.",
+      "release": "Ve bırak.",
+      "rest": "Biraz dinlen.",
       "start": "Başlıyoruz. Rahat bir pozisyon al.",
       "nextSet": "Sıradaki set.",
       "done": "Harika, tamamladın.",
@@ -47,5 +47,5 @@
       "n10": "Ten."
     }
   },
-  "engine": "Chatterbox Multilingual (Resemble AI, MIT) + Whisper doğrulama; scripts/voice/chatterbox/"
+  "engine": "EN: Kokoro-82M af_heart (Apache 2.0, kokoro-onnx). TR: Chatterbox Multilingual (Resemble AI, MIT), referans ses Kokoro af_heart — iki dilde aynı tını. Whisper doğrulama; scripts/voice/chatterbox/"
 }
