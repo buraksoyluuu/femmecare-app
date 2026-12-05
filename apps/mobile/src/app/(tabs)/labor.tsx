@@ -12,7 +12,7 @@ import { contractionStats, pregnancyInfo } from '@/features/tools/pregnancy';
 import { fonts, palette } from '@/theme/tokens';
 import { useProfile } from '@/features/cycle/api';
 
-type To = '/tools/kicks' | '/(tabs)/relief' | '/tools/appointments';
+type To = '/tools/kicks' | '/tools/breathe' | '/tools/appointments';
 
 /** 08 Gebelik · Sancı & Egzersiz sekmesi: Kegel kartı + acil sancı sayacı; altta tekme sayacı, nefes, randevular. ⚕️ */
 export default function LaborTab() {
@@ -72,7 +72,7 @@ export default function LaborTab() {
         )}
 
         <Card emoji="👣" title={t('tools.kicks.title')} sub={lastKick ? t('labor.lastKicks', { n: lastKick.kicks }) : t('tools.kicks.sub')} to="/tools/kicks" />
-        <Card emoji="🌬️" title={t('labor.breathTitle')} sub={t('labor.breathSub')} to="/(tabs)/relief" />
+        <Card emoji="🧘‍♀️" title={t('labor.breathTitle')} sub={t('labor.breathSub')} to="/tools/breathe" />
         <Card emoji="🗓️" title={t('tools.appointments.title')} sub={t('tools.appointments.sub')} to="/tools/appointments" />
 
         <View style={styles.info}>
