@@ -17,7 +17,7 @@ export const CONTROLLER = {
   email: 'buraksoyluu@gmail.com',
 };
 
-export type LegalDocId = 'kvkk' | 'health' | 'privacy' | 'terms' | 'luna';
+export type LegalDocId = 'kvkk' | 'health' | 'privacy' | 'terms' | 'luna' | 'delete';
 type Section = { h?: string; p: string[] };
 export type LegalDoc = { title: string; sections: Section[] };
 
@@ -159,6 +159,42 @@ const tr: Record<LegalDocId, LegalDoc> = {
       {
         h: 'İletişim',
         p: [`${C.name} · ${C.email}`],
+      },
+    ],
+  },
+  delete: {
+    title: 'Hesap ve veri silme',
+    sections: [
+      {
+        h: 'Uygulama içinden silme',
+        p: [
+          'FemmeCare & Pair hesabını ve hesabına bağlı tüm verileri uygulamanın içinden, kimseye başvurmadan silebilirsin: Profil → Verilerim → "Hesabımı ve verilerimi sil".',
+          'Silme işlemi onayından hemen sonra başlar ve geri alınamaz.',
+        ],
+      },
+      {
+        h: 'Uygulamaya erişemiyorsan',
+        p: [
+          `${C.email} adresine, hesabında kayıtlı e-posta adresinden "Hesabımı sil" konulu bir e-posta gönder. Kimliğini doğruladıktan sonra talebini en geç 30 gün içinde yerine getiririz.`,
+        ],
+      },
+      {
+        h: 'Neler silinir',
+        p: [
+          'Hesap bilgilerin (e-posta, profil), döngü, belirti, gebelik ve perimenopoz kayıtların, Luna sohbetlerin, uzman soruların ve yüklediğin belgeler, bildirim ayarların ve partner bağlantın kalıcı olarak silinir.',
+          'Kulüp gönderilerin ve yanıtların silinir. Başkalarının yanıt verdiği gönderilerin metni silinir ve adın kaldırılır; yerinde yalnızca "Bu gönderi silindi" ifadesi kalır.',
+        ],
+      },
+      {
+        h: 'Neler silinmez',
+        p: [
+          'App Store ya da Google Play üzerinden yaptığın abonelik ve ödeme kayıtları ilgili mağazada tutulur; hesabını silmek aboneliğini iptal etmez. Aboneliğini mağaza hesabından iptal etmelisin.',
+          'Yasal olarak saklamak zorunda olduğumuz kayıtlar, yalnızca yasanın öngördüğü süre boyunca saklanır.',
+        ],
+      },
+      {
+        h: 'Hesabı silmeden yalnızca verileri silmek',
+        p: ['Belirli kayıtlarını uygulama içinden tek tek silebilir ya da Verilerim ekranından verilerinin bir kopyasını indirebilirsin. Hesabını açık tutup tüm sağlık kayıtlarının silinmesini istersen yukarıdaki e-posta adresine yazman yeterli.'],
       },
     ],
   },
@@ -324,6 +360,16 @@ const en: Record<LegalDocId, LegalDoc> = {
       { h: 'Ads', p: ['The free version shows only non-personalised, contextual ads via Google AdMob. Your health data and logs are never sent to the ad network or used to target you. Google processes device and IP data to serve ads under its own privacy policy. Where required (EU/UK) consent is asked separately; change it in Profile > Ad privacy settings. PRO is ad-free.'] },
       { h: 'Age', p: ['The app is for users aged 18 and over.'] },
       { h: 'Contact', p: [`${C.name} · ${C.email}`] },
+    ],
+  },
+  delete: {
+    title: 'Account and data deletion',
+    sections: [
+      { h: 'Delete in the app', p: ['You can delete your FemmeCare & Pair account and all data linked to it yourself, inside the app: Profile → My data → "Delete my account and data".', 'Deletion starts as soon as you confirm and cannot be undone.'] },
+      { h: 'If you cannot access the app', p: [`Email ${C.email} from the address registered on your account with the subject "Delete my account". After verifying your identity we complete the request within 30 days.`] },
+      { h: 'What is deleted', p: ['Your account details (email, profile), cycle, symptom, pregnancy and perimenopause logs, Luna chats, expert questions and uploaded documents, notification settings and partner link are permanently deleted.', 'Your community posts and replies are deleted. For posts others have replied to, the text and your name are removed and only "This post was deleted" remains.'] },
+      { h: 'What is not deleted', p: ['Subscription and payment records made through the App Store or Google Play are kept by the store; deleting your account does not cancel your subscription. Cancel it from your store account.', 'Records we are legally required to keep are retained only for the period the law requires.'] },
+      { h: 'Deleting data without deleting the account', p: ['You can delete individual entries in the app or download a copy of your data from the My data screen. To have all health records removed while keeping the account, write to the email address above.'] },
     ],
   },
   terms: {
