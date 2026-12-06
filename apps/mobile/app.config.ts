@@ -47,6 +47,16 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   },
   android: {
     package: IS_PROD ? BUNDLE_ID_BASE : `${BUNDLE_ID_BASE}.dev`,
+    // Play fotoğraf/video izin politikası: galeri okuma izni istenmez; görsel kaydı Android'de paylaşım sayfasıyla, belge seçimi sistem seçicisiyle yapılır.
+    blockedPermissions: [
+      'android.permission.READ_MEDIA_IMAGES',
+      'android.permission.READ_MEDIA_VIDEO',
+      'android.permission.READ_MEDIA_AUDIO',
+      'android.permission.READ_MEDIA_VISUAL_USER_SELECTED',
+      'android.permission.READ_EXTERNAL_STORAGE',
+      'android.permission.WRITE_EXTERNAL_STORAGE',
+      'android.permission.ACCESS_MEDIA_LOCATION',
+    ],
     // FCM (sunucu push): EAS "file" ortam değişkeni GOOGLE_SERVICES_JSON yüklenince Android push token alınır.
     // Prod paketi (app.femmecare.pair) için Firebase'de ayrı Android uygulaması gerekir: GOOGLE_SERVICES_JSON_PROD yüklenene kadar prod build FCM'siz derlenir
     // (dev dosyasında prod paket adı olmadığı için Gradle 'processReleaseGoogleServices' adımında düşüyordu).

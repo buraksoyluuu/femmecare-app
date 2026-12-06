@@ -5,7 +5,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import * as Sharing from 'expo-sharing';
 import { type ComponentRef, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, Modal, Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
+import { Alert, Modal, Pressable, ScrollView, StyleSheet, Switch, Text, View, Platform } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { captureRef } from 'react-native-view-shot';
 
@@ -64,6 +64,12 @@ export default function WeekDetail() {
     if (uri) await Sharing.shareAsync(uri, { mimeType: 'image/png', dialogTitle: t('tools.week.share') });
   };
   const save = async () => {
+    // Android: galeri izni istemeden paylaşım sayfası açılır (Play fotoğraf/video izin politikası); kullanıcı oradan kaydeder.
+    if (Platform.OS === 'android') {
+      const u = await capture();
+      if (u) await Sharing.shareAsync(u, { mimeType: 'image/png', dialogTitle: t('tools.week.share') });
+      return;
+    }
     const perm = await MediaLibrary.requestPermissionsAsync(true, ['photo']);
     if (!perm.granted) return Alert.alert(t('tools.week.saveDenied'));
     const uri = await capture();
