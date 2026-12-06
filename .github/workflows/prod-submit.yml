@@ -1,0 +1,50 @@
+name: PROD submit (mevcut build'i mağazaya gönder)
+
+on:
+  workflow_dispatch:
+    inputs:
+      platform:
+        type: choice
+        options: [android, ios]
+        default: android
+      build_id:
+        description: "EAS build kimliği"
+        type: string
+        required: true
+      prod_asc_app_id:
+        type: string
+        default: ""
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/mobile
+    env:
+      EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+      EXPO_ASC_API_KEY_PATH: ${{ github.workspace }}/asc.p8
+      EXPO_ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      EXPO_ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      EXPO_APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+      - run: npm ci
+      - name: Kimlikler
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          PROD_ASC_APP_ID: ${{ inputs.prod_asc_app_id }}
+        run: |
+          printf '%s' "$ASC_KEY_P8" > "$EXPO_ASC_API_KEY_PATH"
+          sed -i "s/PROD_ASC_APP_ID_PLACEHOLDER/${PROD_ASC_APP_ID:-0000000000}/; s/ASC_ISSUER_ID_PLACEHOLDER/$EXPO_ASC_ISSUER_ID/g; s/ASC_KEY_ID_PLACEHOLDER/$EXPO_ASC_KEY_ID/g; s/APPLE_TEAM_ID_PLACEHOLDER/$EXPO_APPLE_TEAM_ID/g" eas.json
+      - name: Gönder
+        run: eas submit --platform ${{ inputs.platform }} --profile production --id ${{ inputs.build_id }} --non-interactive --wait
+      - if: always()
+        run: rm -f "$EXPO_ASC_API_KEY_PATH"
