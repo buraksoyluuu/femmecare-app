@@ -43,8 +43,15 @@ export default function AuthScreen() {
         if (err) throw err;
         router.replace('/');
       }
-    } catch {
-      setError(mode === 'signup' ? t('auth.signupError') : t('auth.signinError'));
+    } catch (e) {
+      // Supabase hata kodları ayrı ayrı anlatılır: "e-postayı kontrol et" her durumda doğru değildi (ör. e-posta gönderim sınırı).
+      const code = (e as { code?: string; status?: number } | null)?.code ?? '';
+      const status = (e as { status?: number } | null)?.status;
+      const msg = e instanceof Error ? e.message : '';
+      if (code === 'over_email_send_rate_limit' || status === 429) setError(t('auth.rateLimited'));
+      else if (code === 'email_exists' || code === 'user_already_exists') setError(t('auth.emailExists'));
+      else if (msg.startsWith('Zaten kalıcı')) setError(t('auth.alreadySignedIn'));
+      else setError(mode === 'signup' ? t('auth.signupError') : t('auth.signinError'));
     } finally {
       setBusy(false);
     }
