@@ -1,3 +1,4 @@
+import { features } from '@/config/features';
 import { Feather, MaterialCommunityIcons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
@@ -257,16 +258,18 @@ export default function Today() {
         </View>
 
         {/* Doktora / Ebeye danış (E5) */}
+        {features.expert && (
         <Pressable accessibilityRole="button" onPress={() => router.push('/expert')} style={styles.doctor}>
           <View style={styles.doctorTile}>
             <Feather name="user" size={20} color={palette.white} />
           </View>
           <View style={styles.flex}>
             <Text style={styles.doctorTitle}>{t('today.doctorTitle')}</Text>
-            <Text style={styles.doctorSub}>{t('today.doctorSub')}</Text>
+            {features.expertDocs && <Text style={styles.doctorSub}>{t('today.doctorSub')}</Text>}
           </View>
           <Text style={styles.doctorBtn}>{t('today.doctorCta')}</Text>
         </Pressable>
+        )}
 
         {pSum && partner.data && (
           <Pressable accessibilityRole="button" style={styles.partner} onPress={() => router.push('/partner')}>

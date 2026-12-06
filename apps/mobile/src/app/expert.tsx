@@ -1,6 +1,7 @@
+import { features } from '@/config/features';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import * as DocumentPicker from 'expo-document-picker';
-import { useLocalSearchParams } from 'expo-router';
+import { Redirect, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, Switch, Text, TextInput, View, Pressable } from 'react-native';
@@ -99,6 +100,7 @@ export default function Expert() {
   const left = q ? Math.max(0, q.limit - q.used) : 0;
   const locale = i18n.language === 'tr' ? 'tr-TR' : 'en-GB';
 
+  if (!features.expert) return <Redirect href="/(tabs)/today" />;
   return (
     <SafeAreaView style={styles.screen}>
       <ScreenHeader title={t('expert.title')} />
@@ -130,10 +132,12 @@ export default function Expert() {
               <Text style={styles.text}>{t('expert.attach')}</Text>
               <Switch value={ctx} onValueChange={setCtx} />
             </View>
+            {features.expertDocs && (
             <Pressable accessibilityRole="button" onPress={pickFiles} style={styles.docs} disabled={files.length >= 3}>
               <Text style={styles.text}>📎 {t('expert.docs.add')}</Text>
               <Text style={styles.docsHint}>{t('expert.docs.hint')}</Text>
             </Pressable>
+            )}
             {files.map((f, i) => (
               <View key={f.uri} style={styles.switchRow}>
                 <Text style={[styles.text, { flex: 1 }]} numberOfLines={1}>📄 {f.name}</Text>

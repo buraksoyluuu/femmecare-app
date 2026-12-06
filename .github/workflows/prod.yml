@@ -50,7 +50,8 @@ jobs:
           PROD_ASC_APP_ID: ${{ inputs.prod_asc_app_id }}
         run: |
           printf '%s' "$ASC_KEY_P8" > "$EXPO_ASC_API_KEY_PATH"
-          sed -i "s/PROD_ASC_APP_ID_PLACEHOLDER/$PROD_ASC_APP_ID/; s/ASC_ISSUER_ID_PLACEHOLDER/$EXPO_ASC_ISSUER_ID/g; s/ASC_KEY_ID_PLACEHOLDER/$EXPO_ASC_KEY_ID/g; s/APPLE_TEAM_ID_PLACEHOLDER/$EXPO_APPLE_TEAM_ID/g" eas.json
+          # Kimlik henüz yoksa (ilk Android build) eas.json geçerli kalsın diye yer tutucu sayı kullanılır; submit kapalıyken okunmaz.
+          sed -i "s/PROD_ASC_APP_ID_PLACEHOLDER/${PROD_ASC_APP_ID:-0000000000}/; s/ASC_ISSUER_ID_PLACEHOLDER/$EXPO_ASC_ISSUER_ID/g; s/ASC_KEY_ID_PLACEHOLDER/$EXPO_ASC_KEY_ID/g; s/APPLE_TEAM_ID_PLACEHOLDER/$EXPO_APPLE_TEAM_ID/g" eas.json
       # Şimdilik prod uygulama da aynı (dev) Supabase projesine bağlanır; ayrı prod projesi açılınca bu iki gizli değişken değişir.
       - name: EAS production ortam değişkenleri
         env:

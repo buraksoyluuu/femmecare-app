@@ -1,3 +1,4 @@
+import { features } from '@/config/features';
 import Constants from 'expo-constants';
 import * as Notifications from 'expo-notifications';
 import { router } from 'expo-router';
@@ -141,7 +142,7 @@ export default function ProfileScreen() {
           <Row label={`🏅 ${t('rewards.title')}`} onPress={() => router.push('/rewards')} />
           {birth.data && <Row label={`🖼️ ${t('tools.journeyPoster.title')}`} onPress={() => router.push('/tools/poster')} />}
           <Row label={`📊 ${t(p.mode === 'perimenopause' ? 'report.titlePeri' : 'report.title')}`} onPress={() => router.push('/report')} />
-          <Row label={`👩‍⚕️ ${t('expert.title')}`} onPress={() => router.push('/expert')} />
+          {features.expert && <Row label={`👩‍⚕️ ${t('expert.title')}`} onPress={() => router.push('/expert')} />}
           <Row label={`🛡️ ${t('community.status')}`} onPress={() => router.push('/community/status')} />
           <Row label={`💗 ${t('donate.title')}`} onPress={() => router.push('/donate')} />
         </Section>

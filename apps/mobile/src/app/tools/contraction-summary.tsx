@@ -1,3 +1,4 @@
+import { features } from '@/config/features';
 import { Feather } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useState } from 'react';
@@ -101,6 +102,7 @@ export default function ContractionSummary() {
           {rows.length === 0 && <Text style={styles.td}>{t('tools.contractions.empty')}</Text>}
         </View>
 
+        {features.expert && (
         <Pressable
           accessibilityRole="button"
           onPress={() => router.push({ pathname: '/expert', params: { topic: 'pregnancy', prefill: report } })}
@@ -108,6 +110,7 @@ export default function ContractionSummary() {
         >
           <Text style={styles.primaryText}>{t('tools.contractions.toDoctor')}</Text>
         </Pressable>
+        )}
         <View style={styles.row}>
           <Pressable accessibilityRole="button" onPress={() => Share.share({ message: report })} style={styles.secondary}>
             <Text style={styles.secondaryText}>{t('tools.contractions.toPartner')}</Text>

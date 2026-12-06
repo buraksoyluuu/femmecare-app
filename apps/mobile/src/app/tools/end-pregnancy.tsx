@@ -1,3 +1,4 @@
+import { features } from '@/config/features';
 import { Feather } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useState } from 'react';
@@ -71,6 +72,7 @@ export default function EndPregnancy() {
             <View style={{ flex: 1, gap: 4 }}>
               <Text style={styles.supportTitle}>{t('tools.end.supportTitle')}</Text>
               <Text style={styles.supportBody}>{t('tools.end.supportBody')}</Text>
+              {(loss || features.expert) && (
               <Pressable
                 accessibilityRole="link"
                 onPress={() => (loss ? router.push({ pathname: '/community/group/[id]', params: { id: loss.id } }) : router.push('/expert'))}
@@ -78,6 +80,7 @@ export default function EndPregnancy() {
               >
                 <Text style={styles.link}>{t('tools.end.supportLink')} ›</Text>
               </Pressable>
+              )}
             </View>
           </View>
         )}

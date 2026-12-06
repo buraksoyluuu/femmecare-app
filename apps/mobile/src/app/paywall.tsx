@@ -1,3 +1,4 @@
+import { features } from '@/config/features';
 import { Feather } from '@expo/vector-icons';
 import { useQueryClient } from '@tanstack/react-query';
 import { router, useLocalSearchParams } from 'expo-router';
@@ -106,7 +107,7 @@ export default function Paywall() {
         <Text style={styles.title}>{trigger === 'luna_limit' ? t('pro.lunaLimitTitle') : t('pro.title')}</Text>
         <Text style={styles.sub}>{trigger === 'luna_limit' ? t('pro.lunaLimitBody') : t('pro.sub')}</Text>
         <View style={styles.features}>
-          {PRO_FEATURES.map((f) => (
+          {PRO_FEATURES.filter((f) => f !== 'expert' || features.expert).map((f) => (
             <View key={f} style={styles.feature}>
               <Text style={styles.check}>✓</Text>
               <Text style={styles.featureText}>{t(`pro.features.${f}`)}</Text>
