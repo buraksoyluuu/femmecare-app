@@ -14,7 +14,7 @@ export const LEGAL_UPDATED = { tr: '5 Aralık 2026', en: '5 December 2026' };
 /** Veri sorumlusu gerçek kişidir (şahıs geliştirici hesabı). Şirket kurulursa burası ve metinler güncellenir. */
 export const CONTROLLER = {
   name: 'Burak Soylu',
-  email: '[iletişim e-postası]',
+  email: 'buraksoyluu@gmail.com',
 };
 
 export type LegalDocId = 'kvkk' | 'health' | 'privacy' | 'terms' | 'luna';
