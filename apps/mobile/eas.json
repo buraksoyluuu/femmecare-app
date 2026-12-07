@@ -27,7 +27,9 @@
       "channel": "production",
       "environment": "production",
       "env": {
-        "APP_VARIANT": "production"
+        "APP_VARIANT": "production",
+        "EXPO_PUBLIC_FEATURE_EXPERT": "0",
+        "EXPO_PUBLIC_FEATURE_EXPERT_DOCS": "0"
       },
       "ios": {
         "resourceClass": "m-medium"
