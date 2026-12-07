@@ -79,7 +79,7 @@
     "production": {
       "android": {
         "track": "alpha",
-        "releaseStatus": "completed"
+        "releaseStatus": "draft"
       },
       "ios": {
         "ascAppId": "PROD_ASC_APP_ID_PLACEHOLDER",
