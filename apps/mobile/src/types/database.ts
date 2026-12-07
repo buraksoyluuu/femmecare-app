@@ -204,6 +204,9 @@ export type Database = {
       toggle_like: { Args: { p_post: string }; Returns: { ok: boolean; liked?: boolean; code?: string } };
       delete_my_content: { Args: { p_type: 'post' | 'reply'; p_id: string }; Returns: undefined };
       report_content: { Args: { p_type: 'post' | 'reply'; p_id: string; p_reason: string; p_note?: string | null }; Returns: { ok: boolean } };
+      block_author: { Args: { p_type: 'post' | 'reply'; p_id: string }; Returns: { ok: boolean; code?: string } };
+      my_block_count: { Args: Record<string, never>; Returns: number };
+      unblock_all: { Args: Record<string, never>; Returns: undefined };
       accept_community_rules: { Args: { p_alias: string }; Returns: { ok: boolean; code?: 'account_required' | 'alias_invalid' | 'alias_taken' } };
       my_community_status: { Args: Record<string, never>; Returns: CommunityStatus };
       submit_appeal: { Args: { p_sanction: string; p_text: string }; Returns: { ok: boolean } };

@@ -170,3 +170,19 @@ select pg_temp.ok((public.admin_grant_pro('new@x.co', 30)->>'ok')::boolean, 'PRO
 select pg_temp.as_user('a0000000-0000-0000-0000-000000000004');
 select pg_temp.ok((public.my_entitlements()->>'pro')::boolean, 'hediye PRO aktif');
 do $$ begin perform public.admin_stats(); raise exception 'FAIL'; exception when insufficient_privilege then raise notice 'OK: üye panel özetini göremez'; end $$;
+
+-- Engelleme: engellenen yazarın gönderisi akışta ve detayda görünmez
+reset role;
+insert into public.posts (id, group_id, author_id, body, status)
+values ('b0000000-0000-0000-0000-0000000000b1', (select id from public.community_groups where not sensitive limit 1), 'a0000000-0000-0000-0000-000000000002', 'engel testi', 'published');
+set role authenticated;
+select pg_temp.as_user('a0000000-0000-0000-0000-000000000004');
+select pg_temp.ok(public.get_post('b0000000-0000-0000-0000-0000000000b1') is not null, 'engellemeden önce görünür');
+select pg_temp.ok((public.block_author('post', 'b0000000-0000-0000-0000-0000000000b1')->>'ok')::boolean, 'yazar engellenir');
+select pg_temp.ok(public.get_post('b0000000-0000-0000-0000-0000000000b1') is null, 'engellenen gönderi açılmaz');
+select pg_temp.ok(not public.get_feed() @> '[{"id":"b0000000-0000-0000-0000-0000000000b1"}]', 'engellenen gönderi akışta yok');
+select pg_temp.ok(public.my_block_count() = 1, 'engel sayısı');
+select public.unblock_all();
+select pg_temp.ok(public.get_post('b0000000-0000-0000-0000-0000000000b1') is not null, 'engel kaldırılınca geri gelir');
+select pg_temp.as_user('a0000000-0000-0000-0000-000000000002');
+select pg_temp.ok((public.block_author('post', 'b0000000-0000-0000-0000-0000000000b1')->>'code') = 'self', 'kendini engelleyemez');

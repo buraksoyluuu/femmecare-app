@@ -6,7 +6,7 @@ import { ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/fc/Button';
-import { useAppeal, useCommunityStatus } from '@/features/community/api';
+import { useAppeal, useBlockCount, useCommunityStatus, useUnblockAll } from '@/features/community/api';
 import { useIsAccount } from '@/features/platform/api';
 import { openAccountGate } from '@/lib/gate';
 import { supabase } from '@/lib/supabase';
@@ -18,6 +18,8 @@ export default function CommunityStatusScreen() {
   const account = useIsAccount();
   const status = useCommunityStatus(account);
   const appeal = useAppeal();
+  const blocks = useBlockCount(account);
+  const unblock = useUnblockAll();
   const [draft, setDraft] = useState<Record<string, string>>({});
   const s = status.data;
 
@@ -58,6 +60,13 @@ export default function CommunityStatusScreen() {
                 <Text style={styles.text}>{t('community.sanction.readOnly')}</Text>
               </View>
             )}
+            <View style={styles.card}>
+              <Text style={styles.cardTitle}>🚫 {t('community.blocksTitle')}</Text>
+              <Text style={styles.text}>{t('community.blocksBody', { n: blocks.data ?? 0 })}</Text>
+              {(blocks.data ?? 0) > 0 && (
+                <Button label={t('community.unblockAll')} kind="light" loading={unblock.isPending} onPress={() => unblock.mutate()} />
+              )}
+            </View>
             {s.sanctions.map((x) => (
               <View key={x.id} style={styles.card}>
                 <Text style={styles.cardTitle}>{t(`community.sanction.l${x.level}`)} · {fmt(x.created_at)}</Text>

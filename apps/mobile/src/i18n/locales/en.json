@@ -1046,7 +1046,15 @@
     "myWeekTitle": "Week {{w}} · {{group}}",
     "newPosts_one": "{{count}} new post",
     "newPosts_other": "{{count}} new posts",
-    "open": "Open"
+    "open": "Open",
+    "block": "Block",
+    "blockTitle": "Block this person?",
+    "blockBody": "You won't see this person's posts and replies anymore. You can undo this from Profile › My community status.",
+    "blockedTitle": "Blocked",
+    "blockedBody": "You won't see this person's content anymore. If it's abusive, please report it too.",
+    "blocksTitle": "Blocked people",
+    "blocksBody": "You have blocked {{n}} people.",
+    "unblockAll": "Unblock everyone"
   },
   "ads": {
     "label": "SPONSORED",
@@ -1175,7 +1183,12 @@
   "pro": {
     "save": "save {{n}}%",
     "trial": "Try free for {{n}} {{unit}}, then {{price}}/year",
-    "unit": {"DAY": "days", "WEEK": "weeks", "MONTH": "months", "YEAR": "years"},
+    "unit": {
+      "DAY": "days",
+      "WEEK": "weeks",
+      "MONTH": "months",
+      "YEAR": "years"
+    },
     "title": "FemmeCare PRO",
     "sub": "Understand your cycle more deeply and talk to Luna without limits.",
     "lunaLimitTitle": "You've used today's Luna questions",
@@ -2299,7 +2312,12 @@
     "toggle": "Voice guidance"
   },
   "inbox": {
-    "ago": {"now": "Just now", "min": "{{n}} min ago", "hour": "{{n}} h ago", "day": "{{n}} d ago"},
+    "ago": {
+      "now": "Just now",
+      "min": "{{n}} min ago",
+      "hour": "{{n}} h ago",
+      "day": "{{n}} d ago"
+    },
     "title": "Notification Center",
     "readAll": "Mark all as read",
     "tab": {

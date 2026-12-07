@@ -10,6 +10,7 @@ export const ck = {
   status: ['community', 'status'] as const,
   groupList: ['community', 'groupList'] as const,
   activity: ['community', 'activity'] as const,
+  all: ['community'] as const,
 };
 
 const PAGE = 20;
@@ -124,6 +125,42 @@ export function useReport() {
       const { error } = await supabase.rpc('report_content', { p_type: v.type, p_id: v.id, p_reason: v.reason, p_note: v.note ?? null });
       if (error) throw error;
     },
+  });
+}
+
+/** App Store 1.2: içeriğin yazarını engelle; akış ve gönderi yeniden yüklenir. */
+export function useBlockAuthor() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (v: { type: 'post' | 'reply'; id: string }) => {
+      const { data, error } = await supabase.rpc('block_author', { p_type: v.type, p_id: v.id });
+      if (error) throw error;
+      return data as { ok: boolean; code?: string };
+    },
+    onSuccess: () => void qc.invalidateQueries({ queryKey: ck.all }),
+  });
+}
+
+export function useBlockCount(enabled: boolean) {
+  return useQuery({
+    queryKey: [...ck.all, 'blocks'],
+    enabled,
+    queryFn: async () => {
+      const { data, error } = await supabase.rpc('my_block_count');
+      if (error) throw error;
+      return (data as number) ?? 0;
+    },
+  });
+}
+
+export function useUnblockAll() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async () => {
+      const { error } = await supabase.rpc('unblock_all');
+      if (error) throw error;
+    },
+    onSuccess: () => void qc.invalidateQueries({ queryKey: ck.all }),
   });
 }
 

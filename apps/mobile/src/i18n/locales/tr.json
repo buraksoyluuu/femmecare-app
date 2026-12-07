@@ -1046,7 +1046,15 @@
     "myWeekTitle": "{{w}}. Hafta · {{group}}",
     "newPosts_one": "{{count}} yeni gönderi",
     "newPosts_other": "{{count}} yeni gönderi",
-    "open": "Aç"
+    "open": "Aç",
+    "block": "Engelle",
+    "blockTitle": "Bu kişiyi engelle?",
+    "blockBody": "Bu kişinin gönderilerini ve yanıtlarını artık görmeyeceksin. Engeli Profil › Topluluk durumum ekranından kaldırabilirsin.",
+    "blockedTitle": "Engellendi",
+    "blockedBody": "Bu kişinin içerikleri artık sana gösterilmeyecek. Kötüye kullanım varsa şikâyet etmeyi de unutma.",
+    "blocksTitle": "Engellediklerim",
+    "blocksBody": "{{n}} kişiyi engelledin.",
+    "unblockAll": "Tüm engelleri kaldır"
   },
   "ads": {
     "label": "SPONSORLU",
@@ -1175,7 +1183,12 @@
   "pro": {
     "save": "%{{n}} tasarruf",
     "trial": "{{n}} {{unit}} ücretsiz dene, sonra {{price}}/yıl",
-    "unit": {"DAY": "gün", "WEEK": "hafta", "MONTH": "ay", "YEAR": "yıl"},
+    "unit": {
+      "DAY": "gün",
+      "WEEK": "hafta",
+      "MONTH": "ay",
+      "YEAR": "yıl"
+    },
     "title": "FemmeCare PRO",
     "sub": "Döngünü daha derinden anla, Luna ile sınırsız konuş.",
     "lunaLimitTitle": "Bugünlük Luna hakkın doldu",
@@ -2299,7 +2312,12 @@
     "toggle": "Sesli rehberlik"
   },
   "inbox": {
-    "ago": {"now": "Şimdi", "min": "{{n}} dk önce", "hour": "{{n}} sa önce", "day": "{{n}} gün önce"},
+    "ago": {
+      "now": "Şimdi",
+      "min": "{{n}} dk önce",
+      "hour": "{{n}} sa önce",
+      "day": "{{n}} gün önce"
+    },
     "title": "Bildirim Merkezi",
     "readAll": "Tümünü okundu yap",
     "tab": {

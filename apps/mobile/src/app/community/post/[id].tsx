@@ -6,7 +6,7 @@ import { ActivityIndicator, Alert, KeyboardAvoidingView, Modal, Platform, Pressa
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/fc/Button';
-import { looksLikePII, REPORT_REASONS, useCommunityStatus, useCreateReply, useDeleteContent, usePost, useReport, useToggleLike } from '@/features/community/api';
+import { looksLikePII, REPORT_REASONS, useBlockAuthor, useCommunityStatus, useCreateReply, useDeleteContent, usePost, useReport, useToggleLike } from '@/features/community/api';
 import { AuthorLine, EmergencySheet, handleWriteError, SafetySheet } from '@/features/community/ui';
 import { useIsAccount } from '@/features/platform/api';
 import { openAccountGate } from '@/lib/gate';
@@ -22,6 +22,7 @@ export default function PostScreen() {
   const reply = useCreateReply(id);
   const like = useToggleLike(id);
   const del = useDeleteContent(id);
+  const block = useBlockAuthor();
   const [text, setText] = useState('');
   const [anon, setAnon] = useState(false);
   const [err, setErr] = useState<string | null>(null);
@@ -59,6 +60,28 @@ export default function PostScreen() {
         onPress: () => del.mutate({ type, id: targetId }, { onSuccess: () => type === 'post' && router.back() }),
       },
     ]);
+
+  const confirmBlock = (type: 'post' | 'reply', targetId: string) => {
+    if (!account) return openAccountGate('community');
+    Alert.alert(t('community.blockTitle'), t('community.blockBody'), [
+      { text: t('common.cancel'), style: 'cancel' },
+      {
+        text: t('community.block'),
+        style: 'destructive',
+        onPress: () =>
+          block.mutate(
+            { type, id: targetId },
+            {
+              onSuccess: () => {
+                Alert.alert(t('community.blockedTitle'), t('community.blockedBody'));
+                if (type === 'post') router.back();
+              },
+              onError: () => Alert.alert(t('community.error')),
+            },
+          ),
+      },
+    ]);
+  };
 
   return (
     <SafeAreaView style={styles.screen}>
@@ -105,7 +128,10 @@ export default function PostScreen() {
                 {!p.deleted && (p.mine ? (
                   <Text style={styles.link} onPress={() => confirmDelete('post', p.id)}>{t('community.delete')}</Text>
                 ) : (
-                  <Text style={styles.link} onPress={() => setReport({ type: 'post', id: p.id })}>{t('community.report')}</Text>
+                  <>
+                    <Text style={styles.link} onPress={() => setReport({ type: 'post', id: p.id })}>{t('community.report')}</Text>
+                    <Text style={styles.link} onPress={() => confirmBlock('post', p.id)}>{t('community.block')}</Text>
+                  </>
                 ))}
               </View>
             </View>
@@ -115,9 +141,16 @@ export default function PostScreen() {
                 <AuthorLine author={r.author} createdAt={r.created_at} />
                 {r.status !== 'published' && <Text style={styles.pending}>⏳ {t('community.inReview')}</Text>}
                 <Text style={styles.replyBody}>{r.body}</Text>
-                <Text style={styles.linkSmall} onPress={() => (r.mine ? confirmDelete('reply', r.id) : setReport({ type: 'reply', id: r.id }))}>
-                  {r.mine ? t('community.delete') : t('community.report')}
-                </Text>
+                <View style={styles.replyActions}>
+                  <Text style={styles.linkSmall} onPress={() => (r.mine ? confirmDelete('reply', r.id) : setReport({ type: 'reply', id: r.id }))}>
+                    {r.mine ? t('community.delete') : t('community.report')}
+                  </Text>
+                  {!r.mine && (
+                    <Text style={styles.linkSmall} onPress={() => confirmBlock('reply', r.id)}>
+                      {t('community.block')}
+                    </Text>
+                  )}
+                </View>
               </View>
             ))}
             {info && <Text style={styles.info}>⏳ {info}</Text>}
@@ -230,6 +263,7 @@ const styles = StyleSheet.create({
   link: { fontFamily: fonts.bold, fontSize: 11.5, color: palette.ink500 },
   linkSmall: { fontFamily: fonts.semibold, fontSize: 11, color: palette.ink500 },
   reply: { backgroundColor: palette.white, borderRadius: 14, padding: 12, gap: 6, marginLeft: 12 },
+  replyActions: { flexDirection: 'row', gap: 14 },
   replyBody: { fontFamily: fonts.medium, fontSize: 13, lineHeight: 19, color: palette.ink800 },
   info: { fontFamily: fonts.medium, fontSize: 11.5, color: palette.violet600, textAlign: 'center' },
   composer: { backgroundColor: palette.white, padding: 10, gap: 6, borderTopWidth: 1, borderTopColor: palette.line },
