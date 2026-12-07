@@ -1,7 +1,7 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { KeyboardAvoidingView, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { SocialButtons } from '@/components/auth/SocialButtons';
@@ -91,6 +91,12 @@ export default function AuthScreen() {
           ))}
         </View>
 
+        <ScrollView
+          style={styles.flex}
+          contentContainerStyle={styles.scroll}
+          keyboardShouldPersistTaps="handled"
+          showsVerticalScrollIndicator={false}
+        >
         <View style={styles.form}>
           <SocialButtons mode={mode} onDone={() => router.replace('/')} />
           {params.reason ? <Text style={styles.body}>🔒 {t(`gate.${params.reason}`, { defaultValue: t('gate.default') })}</Text> : null}
@@ -126,6 +132,7 @@ export default function AuthScreen() {
           />
           <Button label={t('auth.continueAsGuest')} kind="ghost" onPress={() => router.replace('/')} />
         </View>
+        </ScrollView>
       </KeyboardAvoidingView>
     </SafeAreaView>
   );
@@ -140,7 +147,8 @@ const styles = StyleSheet.create({
   tabActive: { backgroundColor: colors.background },
   tabLabel: { ...typography.body, color: colors.textMuted },
   tabLabelActive: { color: colors.text, fontWeight: '600' },
-  form: { flex: 1, gap: spacing.lg, paddingTop: spacing.xl },
+  scroll: { flexGrow: 1, gap: spacing.xl, paddingBottom: spacing.xl },
+  form: { gap: spacing.lg, paddingTop: spacing.xl },
   title: { ...typography.title, color: colors.text },
   body: { ...typography.body, color: colors.textMuted },
   error: { ...typography.caption, color: colors.danger },
