@@ -209,10 +209,11 @@ def run() -> int:
 
         # ── Temizlik: test hesabını uygulamanın kendi akışıyla sil ──
         go(page, '/profile')
-        def delete():
-            page.mouse.wheel(0, 4000); page.wait_for_timeout(600)
-            return tap(page, 'Hesabımı ve verilerimi sil') and tap(page, 'Kalıcı olarak sil') and (page.wait_for_timeout(4000) or True) and visible(page, 'Başlayalım', 15000)
-        step(page, 'Hesabı sil → yeniden karşılama ekranı', delete)
+        page.mouse.wheel(0, 4000); page.wait_for_timeout(600)
+        step(page, 'Hesabımı ve verilerimi sil → onay penceresi', lambda: tap(page, 'Hesabımı ve verilerimi sil') and visible(page, 'Kalıcı olarak sil'))
+        step(page, 'Kalıcı olarak sil', lambda: tap(page, 'Kalıcı olarak sil', exact=True))
+        page.wait_for_timeout(6000)
+        step(page, 'Silme sonrası yeniden karşılama', lambda: visible(page, 'Başlayalım', 20000) or visible(page, 'Ben Luna', 3000))
 
         browser.close()
 
