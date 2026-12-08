@@ -1,16 +1,16 @@
-name: Web export (uçtan uca test için)
+name: Web uçtan uca test (son kullanıcı akışları)
 
 on:
   workflow_dispatch:
 
 jobs:
-  export:
+  e2e:
     runs-on: ubuntu-latest
     defaults: { run: { working-directory: apps/mobile } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: 22 }
+        with: { node-version: 22, cache: npm, cache-dependency-path: apps/mobile/package-lock.json }
       - run: npm ci
       - name: Expo web export
         env:
@@ -19,5 +19,12 @@ jobs:
           EXPO_PUBLIC_FEATURE_EXPERT: "0"
           EXPO_PUBLIC_FEATURE_EXPERT_DOCS: "0"
         run: npx expo export --platform web --output-dir dist
-      - uses: actions/upload-artifact@v4
-        with: { name: web-dist, path: apps/mobile/dist, retention-days: 3 }
+      - name: Playwright
+        run: |
+          pip install -q playwright
+          python3 -m playwright install --with-deps chromium >/dev/null
+      - name: Serve + test
+        run: |
+          npx -y serve -s dist -l 8081 >/tmp/serve.log 2>&1 &
+          sleep 5
+          python3 -I ../../scripts/e2e/web_e2e.py http://localhost:8081
