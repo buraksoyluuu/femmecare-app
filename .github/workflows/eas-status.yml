@@ -38,9 +38,9 @@ jobs:
                 n=$((n+1)); curl -sL "$u" -o /tmp/log$n
                 if gzip -t /tmp/log$n 2>/dev/null; then gunzip -c /tmp/log$n > /tmp/log$n.txt; else cp /tmp/log$n /tmp/log$n.txt; fi
               done
-              cat /tmp/log*.txt 2>/dev/null | grep -aoE '"msg":"[^"]*"' | sed 's/^"msg":"//; s/"$//' > /tmp/msgs.txt || true
-              echo "satır: $(wc -l < /tmp/msgs.txt)"
-              grep -aniE "error|\[!\]|fail|could not|unable|incompatible|conflict" /tmp/msgs.txt | tail -50 || true
+              file /tmp/log1 || true
+              head -c 300 /tmp/log1.txt; echo
+              grep -aiE "error|\[!\]|fail|could not|unable|incompatible|conflict" /tmp/log*.txt | cut -c1-400 | tail -60 || true
             fi
           done
           for sid in ${SUBS//,/ }; do
