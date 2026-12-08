@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useInterstitial } from '@/features/ads/useInterstitial';
 
 import { Button } from '@/components/fc/Button';
 import { useMarkStoryViewed, useStories } from '@/features/content/api';
@@ -32,6 +33,7 @@ export default function StoryScreen() {
   const story = stories.data?.find((s) => s.id === id);
   const [index, setIndex] = useState(0);
   const [ended, setEnded] = useState(false);
+  const interstitial = useInterstitial();
   const slides = story?.slides ?? [];
   const last = index >= slides.length - 1;
   const list = stories.data ?? [];
@@ -66,7 +68,15 @@ export default function StoryScreen() {
         <Text style={styles.text}>{t('content.storiesEnd.title')}</Text>
         <Text style={styles.endBody}>{t('content.storiesEnd.body')}</Text>
         <Button label={t('content.storiesEnd.all')} onPress={() => router.replace('/articles')} style={{ alignSelf: 'stretch' }} />
-        <Button kind="ghost" label={t('content.close')} onPress={() => router.back()} style={{ alignSelf: 'stretch' }} />
+        <Button
+          kind="ghost"
+          label={t('content.close')}
+          onPress={() => {
+            router.back();
+            interstitial('story_done');
+          }}
+          style={{ alignSelf: 'stretch' }}
+        />
       </SafeAreaView>
     );
   }

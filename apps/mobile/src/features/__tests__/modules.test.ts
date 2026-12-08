@@ -174,3 +174,23 @@ describe('randevu bildirimi', () => {
     expect(appts[0].at.toISOString()).toBe('2026-11-27T09:00:00.000Z');
   });
 });
+
+describe('tam ekran reklam kuralı', () => {
+  const { canShowInterstitial } = require('../pro/rules') as typeof import('../pro/rules');
+  const base = { now: 1_000_000_000, today: '2026-12-08', pro: false, firstSession: false, placement: 'log_saved' };
+  const st = { day: '', count: 0, lastAt: 0 };
+  it('ücretsiz, ilk oturum değil, sınır altı → gösterilir', () => expect(canShowInterstitial(st, null, base)).toBe(true));
+  it('PRO ve ilk oturumda gösterilmez', () => {
+    expect(canShowInterstitial(st, null, { ...base, pro: true })).toBe(false);
+    expect(canShowInterstitial(st, null, { ...base, firstSession: true })).toBe(false);
+  });
+  it('3 dakikadan sık ve günde 4ten fazla gösterilmez', () => {
+    expect(canShowInterstitial({ day: base.today, count: 1, lastAt: base.now - 60_000 }, null, base)).toBe(false);
+    expect(canShowInterstitial({ day: base.today, count: 4, lastAt: 0 }, null, base)).toBe(false);
+    expect(canShowInterstitial({ day: '2026-12-07', count: 4, lastAt: 0 }, null, base)).toBe(true);
+  });
+  it('sunucudan kapatılabilir ve yer listesi uygulanır', () => {
+    expect(canShowInterstitial(st, { enabled: false }, base)).toBe(false);
+    expect(canShowInterstitial(st, { placements: ['story_done'] }, base)).toBe(false);
+  });
+});

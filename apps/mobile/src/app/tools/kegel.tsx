@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useLocalSearchParams } from 'expo-router';
 import { AccessibilityInfo, Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useInterstitial } from '@/features/ads/useInterstitial';
 
 import { Button } from '@/components/fc/Button';
 import { Ring } from '@/components/fc/Ring';
@@ -29,10 +30,12 @@ export default function Kegel() {
   }, [s, paused]);
 
   const coach = useVoiceCoach();
+  const interstitial = useInterstitial();
   useEffect(() => {
     if (!s || paused) return;
     if (s.phase === 'done') {
       coach.say('done');
+      interstitial('exercise_done');
       return;
     }
     const total = s.phase === 'squeeze' ? KEGEL.squeeze : s.phase === 'rest' ? KEGEL.restBetweenSets : KEGEL.release;

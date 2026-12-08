@@ -1,9 +1,10 @@
 import { Feather } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useInterstitial } from '@/features/ads/useInterstitial';
 
 import { Button } from '@/components/fc/Button';
 import { markArticleRead, SENSITIVE_CATEGORIES, useArticle, useSavedArticles, useToggleSave } from '@/features/content/api';
@@ -22,6 +23,13 @@ export default function ArticleScreen() {
   const prefs = useContentPrefs();
   const isSaved = !!id && !!saved.data?.has(id);
   const gated = !!a.data && SENSITIVE_CATEGORIES.includes(a.data.category) && !prefs.allowed.includes(a.data.id);
+  const interstitial = useInterstitial();
+  const [openedAt] = useState(() => Date.now());
+  const close = () => {
+    router.back();
+    // Okunmuş (≥20 sn) ve hassas kategoride olmayan makaleden çıkarken.
+    if (a.data && !SENSITIVE_CATEGORIES.includes(a.data.category) && Date.now() - openedAt > 20_000) interstitial('article_done');
+  };
 
   useEffect(() => {
     if (a.data && !gated) void markArticleRead(a.data.id);
@@ -41,7 +49,7 @@ export default function ArticleScreen() {
             <Feather name="bookmark" size={20} color={isSaved ? palette.rose500 : palette.ink600} />
           </Pressable>
         ) : <View />}
-        <Pressable accessibilityRole="button" accessibilityLabel={t('content.close')} hitSlop={12} onPress={() => router.back()}>
+        <Pressable accessibilityRole="button" accessibilityLabel={t('content.close')} hitSlop={12} onPress={close}>
           <Feather name="x" size={20} color={palette.ink600} />
         </Pressable>
       </View>

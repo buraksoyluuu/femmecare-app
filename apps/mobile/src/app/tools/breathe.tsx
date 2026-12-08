@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AccessibilityInfo, Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useInterstitial } from '@/features/ads/useInterstitial';
 
 import { Ring } from '@/components/fc/Ring';
 import { VoiceToggle } from '@/features/voice/VoiceToggle';
@@ -24,6 +25,7 @@ const CYCLE_SEC = PHASES.reduce((a, p) => a + p.sec, 0);
 export default function Breathe() {
   const { t } = useTranslation();
   const coach = useVoiceCoach();
+  const interstitial = useInterstitial();
   const [elapsed, setElapsed] = useState(0);
   const [paused, setPaused] = useState(false);
   const total = CYCLES * CYCLE_SEC;
@@ -53,6 +55,7 @@ export default function Breathe() {
     if (paused) return;
     if (done) {
       coach.say('done');
+      interstitial('exercise_done');
       return;
     }
     const cue = cueFor(phase.id, left, phase.sec);

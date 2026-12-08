@@ -38,3 +38,21 @@ export function canShowAd(shownToday: number, caps: AdCaps | null, installedAt: 
   if ((caps.first_days_free ?? 0) > 0 && now - installedAt < caps.first_days_free! * DAY) return false;
   return shownToday < caps.max_per_day;
 }
+
+/** Tam ekran reklam (yalnızca ücretsiz): doğal geçiş anlarında, sıklık sınırlı, ilk oturumda yok. */
+export type InterstitialCaps = { enabled: boolean; min_gap_sec: number; max_per_day: number; skip_first_session: boolean; placements?: string[] };
+export const DEFAULT_INTERSTITIAL: InterstitialCaps = { enabled: true, min_gap_sec: 180, max_per_day: 4, skip_first_session: true };
+export type InterstitialState = { day: string; count: number; lastAt: number };
+export function canShowInterstitial(
+  st: InterstitialState,
+  caps: Partial<InterstitialCaps> | null | undefined,
+  o: { now: number; today: string; pro: boolean; firstSession: boolean; placement: string },
+): boolean {
+  const c = { ...DEFAULT_INTERSTITIAL, ...(caps ?? {}) };
+  if (!c.enabled || o.pro) return false;
+  if (c.placements && !c.placements.includes(o.placement)) return false;
+  if (c.skip_first_session && o.firstSession) return false;
+  const count = st.day === o.today ? st.count : 0;
+  if (count >= c.max_per_day) return false;
+  return o.now - st.lastAt >= c.min_gap_sec * 1000;
+}

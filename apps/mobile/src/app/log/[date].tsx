@@ -15,6 +15,7 @@ import { SymptomTile } from '@/features/log/SymptomTile';
 import { MAX_FAVORITES, useUpdateProfile } from '@/features/profile/api';
 import { useCheckBadges } from '@/features/rewards/api';
 import { StreakSheet } from '@/features/rewards/StreakSheet';
+import { useInterstitial } from '@/features/ads/useInterstitial';
 import { toISODate, type Mode } from '@/features/onboarding/model';
 import { pregnancyInfo } from '@/features/tools/pregnancy';
 import { fonts, palette, radius, spacing } from '@/theme/tokens';
@@ -57,6 +58,9 @@ function LogForm({ date, initial }: { date: string; initial: DailyLog | null }) 
   const [query, setQuery] = useState('');
   const [showHidden, setShowHidden] = useState(false);
   const [warn, setWarn] = useState<string | null>(null);
+  const interstitial = useInterstitial();
+  // Kanama uyarısı görüldüyse bu kayıttan sonra reklam yok.
+  const [sawWarning, setSawWarning] = useState(false);
   const [sevFor, setSevFor] = useState<string | null>(null);
   const [editFavs, setEditFavs] = useState(false);
 
@@ -262,7 +266,7 @@ function LogForm({ date, initial }: { date: string; initial: DailyLog | null }) 
         <Button label={count ? t('log.save', { count }) : t('log.saveEmpty')} onPress={submit} loading={save.isPending} disabled={!!warn} />
       </View>
 
-      <WarningSheet id={warn} onClose={() => setWarn(null)} />
+      <WarningSheet id={warn} onClose={() => { setSawWarning(true); setWarn(null); }} />
       {askPeriod && (
         <Modal visible transparent animationType="slide" onRequestClose={() => answerPeriod(false)}>
           <View style={styles.scrim}>
@@ -285,6 +289,7 @@ function LogForm({ date, initial }: { date: string; initial: DailyLog | null }) 
           onClose={() => {
             setStreakInfo(null);
             router.back();
+            if (!sawWarning) interstitial('log_saved');
           }}
         />
       )}

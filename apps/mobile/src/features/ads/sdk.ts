@@ -18,6 +18,9 @@ const units = {
   banner: isProd ? live.banner : TestIds.ADAPTIVE_BANNER,
   rewarded: isProd ? live.rewarded : TestIds.REWARDED,
 };
+/** Tam ekran birimi sunucu ayarından gelir (app_settings.ads.interstitial.unit_ios/unit_android); test derlemesinde Google test birimi. */
+export const interstitialUnit = (server: { unit_ios?: string; unit_android?: string } | undefined) =>
+  isProd ? (Platform.OS === 'ios' ? server?.unit_ios : server?.unit_android) || null : TestIds.INTERSTITIAL;
 
 export const adUnit = (k: keyof typeof units) => units[k] || null;
 export const AD_REQUEST = { requestNonPersonalizedAdsOnly: true } as const;
