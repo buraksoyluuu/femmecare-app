@@ -56,6 +56,7 @@ describe('paywall sıklığı (PR)', () => {
   it('reklam: PRO yok, ilk 7 gün yok, günde ≤3', () => {
     const ads = { enabled: true, first_days_free: 7, max_per_day: 3 };
     expect(canShowAd(0, ads, 0, 3 * DAY, false)).toBe(false);
+    expect(canShowAd(0, { ...ads, first_days_free: 0 }, 0, 0, false)).toBe(true);
     expect(canShowAd(0, ads, 0, 8 * DAY, false)).toBe(true);
     expect(canShowAd(3, ads, 0, 8 * DAY, false)).toBe(false);
     expect(canShowAd(0, ads, 0, 8 * DAY, true)).toBe(false);

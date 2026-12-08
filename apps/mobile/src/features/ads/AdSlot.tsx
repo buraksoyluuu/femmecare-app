@@ -12,7 +12,7 @@ import { fonts, palette } from '@/theme/tokens';
 import { Banner } from './Banner';
 
 /**
- * AD1–AD4 reklam alanı (yalnızca ücretsiz, ilk 7 gün yok, günde ≤3, yalnızca bağlamsal).
+ * AD1–AD4 reklam alanı (yalnızca ücretsiz, ilk günden itibaren, günde ≤3, yalnızca bağlamsal).
  * Sağlık verisi reklam hedeflemesinde kullanılmaz: alan yalnızca yerleşim yeri ("today", "article"…) bilir.
  * AdMob banner (kişiselleştirilmemiş); yüklenemezse ya da kimlik yoksa kendi tanıtım kartımız (PRO) gösterilir.
  */

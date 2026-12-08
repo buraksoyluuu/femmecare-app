@@ -29,12 +29,12 @@ export function recordDismiss(h: PaywallHistory, now: number, caps: PaywallCaps)
   return { ...h, dismissStreak: (expired ? 0 : h.dismissStreak) + 1, lastDismissAt: now };
 }
 
-export const PRO_FEATURES = ['luna', 'patterns', 'report', 'insights', 'expert', 'pregnancy', 'peri', 'partner', 'wardrobe', 'adFree'] as const;
+export const PRO_FEATURES = ['luna', 'patterns', 'report', 'expert', 'pregnancy', 'peri', 'partner', 'wardrobe', 'adFree'] as const;
 
-/** Reklam (yalnızca ücretsiz): ilk 7 gün yok, günde ≤3. */
-export type AdCaps = { enabled: boolean; first_days_free: number; max_per_day: number };
+/** Reklam (yalnızca ücretsiz): ilk günden itibaren, günde ≤max_per_day. first_days_free yalnızca sunucu >0 verirse uygulanır. */
+export type AdCaps = { enabled: boolean; first_days_free?: number; max_per_day: number };
 export function canShowAd(shownToday: number, caps: AdCaps | null, installedAt: number, now: number, pro: boolean): boolean {
   if (!caps?.enabled || pro) return false;
-  if (now - installedAt < caps.first_days_free * DAY) return false;
+  if ((caps.first_days_free ?? 0) > 0 && now - installedAt < caps.first_days_free! * DAY) return false;
   return shownToday < caps.max_per_day;
 }
