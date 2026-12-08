@@ -7,6 +7,10 @@ on:
         description: "Virgülle ayrılmış build ID'leri"
         type: string
         required: true
+      logs:
+        description: "Hatalı build'in log dosyalarından hata satırlarını göster"
+        type: boolean
+        default: false
       subs:
         description: "Virgülle ayrılmış submission ID'leri"
         type: string
@@ -20,10 +24,17 @@ jobs:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
           IDS: ${{ inputs.ids }}
           SUBS: ${{ inputs.subs }}
+          LOGS: ${{ inputs.logs }}
         run: |
           for id in ${IDS//,/ }; do
             curl -s https://api.expo.dev/graphql -H "Authorization: Bearer $EXPO_TOKEN" -H 'content-type: application/json' \
               -d "{\"query\":\"{ builds { byId(buildId: \\\"$id\\\") { id platform status appVersion appBuildVersion error { message errorCode } } } }\"}" | jq -c '.data.builds.byId // .errors'
+            if [ "$LOGS" = "true" ]; then
+              curl -s https://api.expo.dev/graphql -H "Authorization: Bearer $EXPO_TOKEN" -H 'content-type: application/json' \
+                -d "{\"query\":\"{ builds { byId(buildId: \\\"$id\\\") { logFiles } } }\"}" | jq -r '.data.builds.byId.logFiles[]?' > /tmp/logs.txt
+              while read -r u; do curl -sL --compressed "$u" | (gunzip -c 2>/dev/null || cat); done < /tmp/logs.txt | jq -r 'select(.msg != null) | .msg' 2>/dev/null \
+                | grep -iE "error|\\[!\\]|fail|could not|unable|undefined|incompatible|conflict" | grep -v "^\\s*$" | tail -60 || true
+            fi
           done
           for sid in ${SUBS//,/ }; do
             curl -s https://api.expo.dev/graphql -H "Authorization: Bearer $EXPO_TOKEN" -H 'content-type: application/json' \
