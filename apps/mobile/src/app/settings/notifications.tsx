@@ -9,10 +9,10 @@ import { useUpdateProfile } from '@/features/profile/api';
 import { fonts, palette } from '@/theme/tokens';
 
 const GROUPS: { id: string; types: NotifType[] }[] = [
-  { id: 'cycle', types: ['periodSoon', 'periodToday', 'late', 'pms', 'fertile'] },
+  { id: 'cycle', types: ['periodSoon', 'periodToday', 'late', 'pms', 'fertile', 'cycleReport'] },
   { id: 'pregnancy', types: ['pregnancyWeek'] },
   { id: 'peri', types: ['periCheckin'] },
-  { id: 'streak', types: ['streak'] },
+  { id: 'streak', types: ['streak', 'exercise', 'tips'] },
 ];
 /** Sunucu push türleri (NT8): kapatılınca push gitmez, Bildirim Merkezi'nde yine görünür. */
 const REMOTE = ['expert', 'community', 'moderation', 'partner', 'announcement'] as const;

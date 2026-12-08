@@ -16,6 +16,8 @@ import { usePushRegistration } from './push';
 import { usePeriReminders } from '@/features/tools/periReminders';
 
 const CATEGORY = 'femmecare-discreet';
+/** Aynı dokunuşun iki kez yönlendirmesini önler (listener + cold start). */
+const HANDLED = new Set<string>();
 const PERIOD_CATEGORY = 'femmecare-period-start';
 
 Notifications.setNotificationHandler({
@@ -42,8 +44,13 @@ function Sync() {
   const savePeriods = useSavePeriods();
 
   // Bildirime dokununca ilgili ekran (NT10 deeplink); NT4 "Başladı" eylemi regli bugünden işaretler.
+  // Uygulama kapalıyken dokunulan bildirim de (cold start) oturum açılınca aynı ekrana yönlenir.
   useEffect(() => {
-    const sub = Notifications.addNotificationResponseReceivedListener((r) => {
+    const handle = (r: Notifications.NotificationResponse | null) => {
+      if (!r) return;
+      const nid = r.notification.request.identifier + ':' + r.notification.date;
+      if (HANDLED.has(nid)) return;
+      HANDLED.add(nid);
       const action = r.actionIdentifier;
       if (action === 'period-started') {
         const d = toISODate(new Date());
@@ -52,8 +59,15 @@ function Sync() {
       }
       if (action === 'period-not-yet') return;
       const link = r.notification.request.content.data?.deeplink;
-      if (typeof link === 'string') router.push(link as never);
-    });
+      if (typeof link === 'string' && link.startsWith('/')) setTimeout(() => router.push(link as never), 0);
+    };
+    Notifications.getLastNotificationResponseAsync()
+      .then((r) => {
+        handle(r);
+        return Notifications.clearLastNotificationResponseAsync?.();
+      })
+      .catch(() => undefined);
+    const sub = Notifications.addNotificationResponseReceivedListener(handle);
     return () => sub.remove();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -91,7 +105,8 @@ function Sync() {
       ]).catch(() => {});
       await Notifications.cancelAllScheduledNotificationsAsync();
       if (cancelled) return;
-      for (const n of plan) {
+      // iOS en fazla 64 bekleyen yerel bildirim tutar; en yakın 60 tanesi planlanır (uygulama her açılışta yeniler).
+      for (const n of plan.slice(0, 60)) {
         await Notifications.scheduleNotificationAsync({
           identifier: n.id,
           content: {

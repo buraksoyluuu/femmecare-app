@@ -24,14 +24,16 @@ export type PlannedNotification = {
 };
 
 /** NT5: kullanıcının ayrı ayrı kapatabildiği türler (profiles.notif_muted). */
-export const NOTIF_TYPES = ['periodSoon', 'periodToday', 'late', 'pms', 'fertile', 'streak', 'pregnancyWeek', 'periCheckin'] as const;
+export const NOTIF_TYPES = ['periodSoon', 'periodToday', 'late', 'pms', 'fertile', 'streak', 'pregnancyWeek', 'periCheckin', 'cycleReport', 'exercise', 'tips'] as const;
 export type NotifType = (typeof NOTIF_TYPES)[number];
 const TYPE_OF: Record<string, NotifType> = {
   periodSoon: 'periodSoon', periodToday: 'periodToday', markPeriod: 'periodToday', late: 'late', pms: 'pms',
   fertileTomorrow: 'fertile', ovulationToday: 'fertile', streak: 'streak', pregnancyWeek: 'pregnancyWeek', periCheckin: 'periCheckin',
+  cycleReport: 'cycleReport', exerciseKegel: 'exercise', exerciseBreathe: 'exercise',
+  comeback: 'tips', comeback7: 'tips', lunaAsk: 'tips', newStories: 'tips', readTonight: 'tips', kicks: 'tips',
 };
-/** Günde en fazla 3 bildirim (randevular hariç). */
-export const DAILY_CAP = 3;
+/** Günde en fazla 4 bildirim (randevular hariç); temel hatırlatmalar önce, etkileşim bildirimleri kalan yere. */
+export const DAILY_CAP = 4;
 export const STREAK_HOUR = 20;
 export const STREAK_MIN = 30;
 
@@ -73,17 +75,20 @@ export function planNotifications(i: PlanInput): PlannedNotification[] {
     .filter((n) => n.at > i.now && n.at <= addDays(i.now, HORIZON_DAYS));
   const muted = new Set(i.muted ?? []);
   const perDay = new Map<string, number>();
-  const mode = [...modePlan(i), ...streakPlan(i)]
-    .filter((n) => !muted.has(TYPE_OF[n.key] ?? n.key))
-    .sort((a, b) => a.at.getTime() - b.at.getTime())
-    .filter((n) => {
-      const d = toISODate(n.at);
-      const c = perDay.get(d) ?? 0;
-      if (c >= DAILY_CAP) return false;
-      perDay.set(d, c + 1);
-      return true;
-    })
-    .map((n) => ({ ...n, private: n.private || !!i.private }));
+  const cap = (list: PlannedNotification[]) =>
+    list
+      .filter((n) => !muted.has(TYPE_OF[n.key] ?? n.key))
+      .sort((a, b) => a.at.getTime() - b.at.getTime())
+      .filter((n) => {
+        const d = toISODate(n.at);
+        const c = perDay.get(d) ?? 0;
+        if (c >= DAILY_CAP) return false;
+        perDay.set(d, c + 1);
+        return true;
+      });
+  const core = cap([...modePlan(i), ...streakPlan(i)]);
+  const extra = cap([...exercisePlan(i), ...engagementPlan(i)]);
+  const mode = [...core, ...extra].map((n) => ({ ...n, private: n.private || !!i.private }));
   const tools = periToolPlan(i).map((n) => ({ ...n, private: n.private || !!i.private }));
   return [...mode, ...appts, ...tools].sort((a, b) => a.at.getTime() - b.at.getTime());
 }
@@ -109,13 +114,43 @@ export function periToolPlan(i: PlanInput): PlannedNotification[] {
   return out;
 }
 
+export const EXERCISE_HOUR = 18;
+/** Etkileşim bildirimleri; her uygulama açılışında yeniden planlanır, yani "geri dön" bildirimleri yalnızca kullanıcı uygulamayı açmazsa düşer. */
+export function engagementPlan(i: PlanInput): PlannedNotification[] {
+  const out: PlannedNotification[] = [];
+  const add = (n: PlannedNotification) => n.at > i.now && out.push(n);
+  add({ id: 'comeback-3', at: at(addDays(i.now, 3), 12), key: 'comeback', deeplink: '/(tabs)/today' });
+  add({ id: 'comeback-7', at: at(addDays(i.now, 7), 12), key: 'comeback7', deeplink: '/luna' });
+  for (const k of [2, 6, 10]) add({ id: `luna-${k}`, at: at(addDays(i.now, k), 13), key: 'lunaAsk', deeplink: '/luna' });
+  for (const k of [1, 5, 9, 12]) add({ id: `stories-${k}`, at: at(addDays(i.now, k), 11), key: 'newStories', deeplink: '/(tabs)/today' });
+  for (const k of [3, 8, 13]) add({ id: `article-${k}`, at: at(addDays(i.now, k), 21), key: 'readTonight', deeplink: '/articles' });
+  if (i.mode === 'pregnancy' && i.pregnancyLmp) {
+    const week = Math.floor(daysBetween(parseISODate(i.pregnancyLmp), i.now) / 7);
+    // ⚕️ Hareket sayımı 28. haftadan itibaren önerilir; bildirim yalnızca araca davet eder, tıbbi yorum içermez.
+    if (week >= 28) for (let k = 1; k <= 13; k += 2) add({ id: `kicks-${k}`, at: at(addDays(i.now, k), 19), key: 'kicks', deeplink: '/tools/kicks' });
+  }
+  return out;
+}
+/** Egzersiz daveti: 3 günde bir 18:00. Gebelikte kegel, perimenopozda nefes, döngüde dönüşümlü. Dokununca ilgili egzersiz ekranı. */
+export function exercisePlan(i: PlanInput): PlannedNotification[] {
+  const out: PlannedNotification[] = [];
+  for (let k = 1, n = 0; k <= 13; k += 3, n++) {
+    const d = addDays(i.now, k);
+    const kind = i.mode === 'pregnancy' ? 'kegel' : i.mode === 'perimenopause' ? 'breathe' : n % 2 === 0 ? 'breathe' : 'kegel';
+    const when = at(d, EXERCISE_HOUR);
+    if (when > i.now)
+      out.push({ id: `exercise-${toISODate(d)}`, at: when, key: kind === 'kegel' ? 'exerciseKegel' : 'exerciseBreathe', deeplink: kind === 'kegel' ? '/tools/kegel' : '/tools/breathe' });
+  }
+  return out;
+}
+
 /** LW5: seri hatırlatması 20:30 — yalnızca o gün kayıt yoksa (bugün kayıt varsa yarından başlar). */
 function streakPlan(i: PlanInput): PlannedNotification[] {
   const out: PlannedNotification[] = [];
   for (let k = i.loggedToday ? 1 : 0; k <= 6; k++) {
     const d = addDays(i.now, k);
     const when = new Date(d.getFullYear(), d.getMonth(), d.getDate(), STREAK_HOUR, STREAK_MIN, 0);
-    if (when > i.now) out.push({ id: `streak-${toISODate(d)}`, at: when, key: 'streak', deeplink: '/(tabs)/today' });
+    if (when > i.now) out.push({ id: `streak-${toISODate(d)}`, at: when, key: 'streak', deeplink: '/rewards' });
   }
   return out;
 }
@@ -145,6 +180,8 @@ function modePlan(i: PlanInput): PlannedNotification[] {
       push({ id: `periodDay-${startIso}`, at: at(start, 9), key: 'periodToday', deeplink: `/log/${startIso}`, category: 'periodStart' });
       push({ id: `pms-${startIso}`, at: at(addDays(start, -5), hour), key: 'pms', deeplink: '/(tabs)/relief' });
       push({ id: `late-${startIso}`, at: at(addDays(start, 3), hour), key: 'late', deeplink: '/(tabs)/today' });
+      // Yeni regl başlayınca biten döngünün özeti hazır: ertesi gün döngü özeti ekranına.
+      push({ id: `report-${startIso}`, at: at(addDays(start, 1), EXERCISE_HOUR), key: 'cycleReport', deeplink: '/cycle-summary' });
       if (i.mode === 'ttc') {
         const fertileFrom = addDays(p.fertileFrom, c * s.cycleLength);
         push({ id: `fertile-${toISODate(fertileFrom)}`, at: at(addDays(fertileFrom, -1), hour), key: 'fertileTomorrow', deeplink: '/(tabs)/calendar', private: true });

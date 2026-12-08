@@ -1,7 +1,7 @@
 import en from '@/i18n/locales/en.json';
 import tr from '@/i18n/locales/tr.json';
 
-import { HORIZON_DAYS, planNotifications, type PlanInput } from '../plan';
+import { DAILY_CAP, HORIZON_DAYS, NOTIF_TYPES, planNotifications, type PlanInput } from '../plan';
 
 const now = new Date(2026, 9, 17, 10, 0); // 17 Ekim 2026 10:00
 const base: PlanInput = {
@@ -13,7 +13,7 @@ const base: PlanInput = {
   settings: { cycleLength: 28, periodLength: 5, regularity: 'regular' },
   pregnancyLmp: null,
   now,
-  muted: ['streak'],
+  muted: ['streak', 'exercise', 'tips'],
 };
 
 describe('bildirim planı', () => {
@@ -150,5 +150,63 @@ describe('PM6 perimenopoz araç hatırlatıcıları', () => {
     const all = plan(input({ morning: true, evening: true, water: true }));
     expect(all.some((n) => n.key === 'periCheckin')).toBe(false);
     expect(all.filter((n) => n.key === 'water').length).toBe(12);
+  });
+
+  describe('etkileşim bildirimleri ve deeplink', () => {
+    const all = { ...base, muted: [] as string[] };
+    const ROUTES = /^\/(\(tabs\)\/(today|calendar|relief)(\?.*)?|log\/\d{4}-\d{2}-\d{2}|tools\/(week\/\d+|kegel|breathe|kicks|appointments|peri)|cycle-summary|rewards|luna|articles)$/;
+
+    it('her bildirimin bilinen bir ekrana deeplink\'i var', () => {
+      for (const mode of ['cycle', 'ttc', 'perimenopause'] as const)
+        for (const n of planNotifications({ ...all, mode })) expect(n.deeplink).toMatch(ROUTES);
+      for (const n of planNotifications({ ...all, mode: 'pregnancy', pregnancyLmp: '2026-04-01' })) expect(n.deeplink).toMatch(ROUTES);
+    });
+
+    it('egzersiz daveti egzersiz ekranına, rapor döngü özetine, seri ödüllere gider', () => {
+      const plan = planNotifications(all);
+      expect(plan.find((n) => n.key === 'exerciseBreathe')?.deeplink).toBe('/tools/breathe');
+      expect(plan.find((n) => n.key === 'exerciseKegel')?.deeplink).toBe('/tools/kegel');
+      expect(plan.find((n) => n.key === 'cycleReport')?.deeplink).toBe('/cycle-summary');
+      expect(plan.find((n) => n.key === 'streak')?.deeplink).toBe('/rewards');
+    });
+
+    it('gebelikte egzersiz kegel; 28. haftadan sonra hareket sayımı', () => {
+      const plan = planNotifications({ ...all, mode: 'pregnancy', pregnancyLmp: '2026-04-01' });
+      expect(plan.some((n) => n.key === 'exerciseBreathe')).toBe(false);
+      expect(plan.find((n) => n.key === 'kicks')?.deeplink).toBe('/tools/kicks');
+      const early = planNotifications({ ...all, mode: 'pregnancy', pregnancyLmp: '2026-09-01' });
+      expect(early.some((n) => n.key === 'kicks')).toBe(false);
+    });
+
+    it('günlük sınır aşılmaz ve temel hatırlatmalar etkileşime yer açmak için düşmez', () => {
+      const plan = planNotifications(all);
+      const perDay = new Map<string, number>();
+      for (const n of plan.filter((x) => !x.id.startsWith('appt-'))) {
+        const d = n.at.toDateString();
+        perDay.set(d, (perDay.get(d) ?? 0) + 1);
+      }
+      for (const c of perDay.values()) expect(c).toBeLessThanOrEqual(DAILY_CAP);
+      const core = planNotifications(base).filter((n) => ['periodSoon', 'periodToday', 'pms', 'late'].includes(n.key)).map((n) => n.id);
+      expect(plan.map((n) => n.id)).toEqual(expect.arrayContaining(core));
+    });
+
+    it('türler tek tek kapatılabilir; her türün ayar metni var', () => {
+      const keys = planNotifications({ ...all, muted: ['exercise', 'tips'] }).map((n) => n.key);
+      expect(keys.some((k) => /^exercise|comeback|lunaAsk|newStories|readTonight/.test(k))).toBe(false);
+      for (const t of NOTIF_TYPES) {
+        expect((tr.notifSettings.type as Record<string, unknown>)[t]).toBeTruthy();
+        expect((en.notifSettings.type as Record<string, unknown>)[t]).toBeTruthy();
+      }
+    });
+
+    it('her bildirim anahtarının tr/en başlık ve metni var', () => {
+      for (const mode of ['cycle', 'ttc', 'perimenopause'] as const)
+        for (const n of planNotifications({ ...all, mode })) {
+          for (const L of [tr, en]) {
+            const e = (L.notif as Record<string, { title?: string; body?: string }>)[n.key];
+            expect(e?.title && e?.body).toBeTruthy();
+          }
+        }
+    });
   });
 });

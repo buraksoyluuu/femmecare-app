@@ -792,6 +792,42 @@
     "periWeekly": {
       "title": "Your weekly summary is ready 📊",
       "body": "See how your hot flashes and triggers changed this week."
+    },
+    "cycleReport": {
+      "title": "Your cycle report is ready 📊",
+      "body": "I summarised your last cycle: length, symptoms and mood. Take a look?"
+    },
+    "exerciseKegel": {
+      "title": "A 5-minute kegel break 💪",
+      "body": "Your pelvic floor exercise is waiting. Shall we do it together?"
+    },
+    "exerciseBreathe": {
+      "title": "Take a breath 🌬️",
+      "body": "Slow the day down with a 2-minute breathing exercise."
+    },
+    "comeback": {
+      "title": "We missed you 💜",
+      "body": "It's been a few days. Log how you feel with one tap — Luna is waiting."
+    },
+    "comeback7": {
+      "title": "Luna has a question 🌙",
+      "body": "We haven't talked in a week. Ask what's on your mind."
+    },
+    "lunaAsk": {
+      "title": "Ask Luna today's question ✨",
+      "body": "Your cycle, symptoms or anything you're curious about — Luna is ready."
+    },
+    "newStories": {
+      "title": "New stories are waiting 📖",
+      "body": "Catch today's short stories and earn points as you watch."
+    },
+    "readTonight": {
+      "title": "A 3-minute read before bed 🌙",
+      "body": "We picked a short article for you."
+    },
+    "kicks": {
+      "title": "A moment with your baby 👶",
+      "body": "A good time for a kick count. Let's count together in the app."
     }
   },
   "content": {
@@ -2041,6 +2077,18 @@
       "streak": {
         "title": "Streak reminder",
         "sub": "20:30, only if you haven't logged that day"
+      },
+      "cycleReport": {
+        "title": "Cycle report",
+        "sub": "When a new period starts, a summary of the last cycle"
+      },
+      "exercise": {
+        "title": "Exercise invites",
+        "sub": "Every 3 days at 18:00, kegel or breathing"
+      },
+      "tips": {
+        "title": "Tips & suggestions",
+        "sub": "Luna, stories, reads and reminders"
       }
     },
     "private": {

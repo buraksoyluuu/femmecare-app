@@ -792,6 +792,42 @@
     "periWeekly": {
       "title": "Haftalık özetin hazır 📊",
       "body": "Sıcak basmaların ve tetikleyicilerin bu hafta nasıl değişti, birlikte bakalım."
+    },
+    "cycleReport": {
+      "title": "Döngü raporun hazır 📊",
+      "body": "Geçen döngünü senin için özetledim: süre, belirtiler ve ruh halin. Bir bakalım mı?"
+    },
+    "exerciseKegel": {
+      "title": "5 dakikalık kegel molası 💪",
+      "body": "Pelvik taban egzersizi seni bekliyor. Birlikte yapalım mı?"
+    },
+    "exerciseBreathe": {
+      "title": "Bir nefeslik mola 🌬️",
+      "body": "2 dakikalık nefes egzersiziyle günü biraz yavaşlatalım."
+    },
+    "comeback": {
+      "title": "Seni özledik 💜",
+      "body": "Birkaç gündür yoksun. Bugün nasıl hissettiğini tek dokunuşla kaydet, Luna seni bekliyor."
+    },
+    "comeback7": {
+      "title": "Luna bir şey sormak istiyor 🌙",
+      "body": "Bir haftadır konuşmadık. Aklındaki soruyu sor, birlikte bakalım."
+    },
+    "lunaAsk": {
+      "title": "Luna'ya bugünün sorusunu sor ✨",
+      "body": "Döngün, belirtilerin ya da merak ettiğin her şey; Luna yanıtlamaya hazır."
+    },
+    "newStories": {
+      "title": "Yeni hikâyeler seni bekliyor 📖",
+      "body": "Bugünün kısa hikâyelerine bir göz at, izledikçe puan kazan."
+    },
+    "readTonight": {
+      "title": "Yatmadan önce 3 dakikalık okuma 🌙",
+      "body": "Senin için seçtiğimiz kısa bir yazı hazır."
+    },
+    "kicks": {
+      "title": "Bebeğinle bir mola 👶",
+      "body": "Hareket sayımı için güzel bir an. Uygulamada birlikte sayalım."
     }
   },
   "content": {
@@ -2041,6 +2077,18 @@
       "streak": {
         "title": "Seri hatırlatması",
         "sub": "20:30, yalnızca o gün kayıt yoksa"
+      },
+      "cycleReport": {
+        "title": "Döngü raporu",
+        "sub": "Yeni regl başlayınca, geçen döngünün özeti"
+      },
+      "exercise": {
+        "title": "Egzersiz davetleri",
+        "sub": "3 günde bir 18:00, kegel ya da nefes"
+      },
+      "tips": {
+        "title": "İpuçları ve öneriler",
+        "sub": "Luna, hikâyeler, okumalar ve hatırlatmalar"
       }
     },
     "private": {
