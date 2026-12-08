@@ -35,7 +35,9 @@ jobs:
       - run: npm ci
       # GitHub macOS makinesi yavaş: expo-modules-autolinking'in sabit 5 sn modül tarama süresi aşılıyor → 60 sn.
       - name: Modül tarama süresini uzat
-        run: sed -i '' 's/timeout: 5000/timeout: 60000/' node_modules/expo-modules-autolinking/build/platforms/apple/moduleScanner.js && grep -n "timeout: 60000" node_modules/expo-modules-autolinking/build/platforms/apple/moduleScanner.js
+        run: |
+          sed -i '' 's/timeout: 5000/timeout: 60000/' node_modules/expo-modules-autolinking/build/platforms/apple/moduleScanner.js
+          grep -n "timeout: 60000" node_modules/expo-modules-autolinking/build/platforms/apple/moduleScanner.js
       - name: Kontroller
         run: npx jest --ci  # tsc Linux CI'da; macOS büyük-küçük harf duyarsız dosya adlarında yanlış alarm verir
       - name: ASC anahtarı
