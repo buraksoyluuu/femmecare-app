@@ -21,7 +21,7 @@ jobs:
           ASC_KEY_PATH: ${{ github.workspace }}/asc.p8
         run: |
           printf '%s' "$ASC_KEY_P8" > "$ASC_KEY_PATH"
-          python scripts/asc/build_status.py 6819404717 ${{ inputs.attach && '--attach' || '' }}
+          python scripts/asc/build_status.py 6819404717 ${{ inputs.attach && '--attach' || '' }} --beta
           rm -f "$ASC_KEY_PATH"
       - name: EAS build durumu
         env:

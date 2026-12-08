@@ -32,3 +32,10 @@ if '--attach' in sys.argv:
         print('ATTACH_SKIPPED valid=', bool(valid), 'version=', bool(ver)); sys.exit(0)
     req('PATCH', f"/appStoreVersions/{ver['id']}/relationships/build", json={'data': {'type': 'builds', 'id': valid['id']}})
     print('ATTACHED', valid['attributes']['version'], '->', ver['attributes']['versionString'])
+if '--beta' in sys.argv:
+    valid = next((b for b in builds if b['attributes']['processingState'] == 'VALID'), None)
+    for g in req('GET', '/betaGroups', params={'filter[app]': app_id})['data']:
+        if g['attributes'].get('isInternalGroup') and valid:
+            req('POST', f"/betaGroups/{g['id']}/relationships/builds", json={'data': [{'type': 'builds', 'id': valid['id']}]})
+            n = len(req('GET', f"/betaGroups/{g['id']}/betaTesters")['data'])
+            print('BETA', g['attributes']['name'], 'build', valid['attributes']['version'], 'testers', n)
