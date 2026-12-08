@@ -3,10 +3,10 @@
     "continue": "Continue",
     "skip": "Skip",
     "back": "Back",
-    "loadError": "We couldn't load your data. Check your connection and try again.",
+    "loadError": "We couldn't load your info 😕 Check your connection and try again?",
     "retry": "Try again",
     "loading": "Loading…",
-    "error": "Something went wrong.",
+    "error": "Oops, something went wrong. Try again?",
     "save": "Save",
     "cancel": "Cancel",
     "close": "Close",
@@ -76,7 +76,7 @@
     "toCalendar": "Calendar & Insights",
     "toRelief": "Pain & Calm",
     "feel": "How do you feel today?",
-    "feelSaved": "Saved",
+    "feelSaved": "Saved 💜",
     "fullLog": "Full log",
     "guest": "You’re using FemmeCare without an account. Create one to keep your data safe.",
     "createAccount": "Create account",
@@ -404,7 +404,7 @@
     },
     "chart": {
       "title": "Last {{n}} Cycles",
-      "empty": "At least 2 logged periods are needed for insights.",
+      "empty": "Two logged periods unlock your chart — mark the next one and it will be waiting here 📈",
       "days": "{{n}} days"
     },
     "editBanner": {
@@ -439,9 +439,9 @@
       "discard": "Discard changes",
       "keep": "Keep editing"
     },
-    "saved": "Saved · predictions updated",
+    "saved": "Saved 💜 Predictions updated",
     "savedOffline": "Saved · will sync when you’re online",
-    "saveError": "Couldn’t save. Please try again."
+    "saveError": "Couldn't save — try again?"
   },
   "day": {
     "phase": {
@@ -490,8 +490,8 @@
       "yes": "Yes, my period started",
       "no": "No, spotting/bleeding between periods"
     },
-    "saved": "Saved",
-    "error": "Couldn’t save. Please try again.",
+    "saved": "Saved 💜 Every entry sharpens your predictions",
+    "error": "Couldn't save — try again?",
     "flowLevel": {
       "none": "None",
       "spotting": "Spotting",
@@ -727,7 +727,7 @@
     "deleteGuestBody": "Your guest profile and all logs on this device will be permanently deleted. This cannot be undone.",
     "deleteOk": "Delete permanently",
     "deleted": "Your account was deleted.",
-    "error": "Couldn’t save. Please try again.",
+    "error": "Couldn't save — try again?",
     "version": "Version {{v}}",
     "me": "My space",
     "getPro": "Get PRO",
@@ -825,7 +825,7 @@
     },
     "newStories": {
       "title": "New stories are waiting 📖",
-      "body": "Catch today's short stories — it takes a minute."
+      "body": "Catch today's short stories — at 5 stories Luna earns reading glasses 👓"
     },
     "readTonight": {
       "title": "A 3-minute read before bed 🌙",
@@ -834,6 +834,10 @@
     "kicks": {
       "title": "A moment with your baby 👶",
       "body": "A good time for a kick count. Let's count together in the app."
+    },
+    "streakGoal": {
+      "title": "{{count}} log(s) to your reward 🎁",
+      "body": "Log today to keep your streak — Luna's $t(avatar.items.{{item}}) is almost yours!"
     }
   },
   "content": {
@@ -843,7 +847,7 @@
     "disclaimer": "This content is for information only and does not replace medical diagnosis or treatment. Talk to your doctor about your symptoms.",
     "notFound": "Content not found.",
     "close": "Close",
-    "empty": "No published content here yet.",
+    "empty": "We're preparing new content for this section — coming soon ✨",
     "sensitive": {
       "title": "Sensitive content",
       "body": "This content is about pregnancy loss. You may not want to read it right now; you can find it any time in Articles.",
@@ -905,8 +909,8 @@
     "sensitiveHint": "This is a sensitive group: posts are shared anonymously.",
     "rulesShort": "Don't share personal info (phone, email, address), doctor/hospital names or ads. Share experience rather than medical advice.",
     "shieldHint": "This space is protected: personal info is blocked and reports are reviewed around the clock.",
-    "empty": "No posts yet. Be the first!",
-    "loadError": "Couldn't load posts.",
+    "empty": "It's quiet here. Be the first to post and start the conversation 💬",
+    "loadError": "Couldn't load posts. Pull down to refresh?",
     "error": "Something went wrong. Try again.",
     "notFound": "Post not found.",
     "inReview": "In review — only you can see this",
@@ -1143,13 +1147,15 @@
       "scarf": "Couple scarf",
       "cape": "Star cape",
       "hoodie": "Hoodie",
-      "crown": "Flower crown"
+      "crown": "Flower crown",
+      "glasses": "Reading glasses"
     },
     "unlock": {
       "partner": "Unlocks when you connect with your partner",
       "pro": "Unlocks with PRO",
       "streak_3": "Unlocks with a 3-day logging streak",
-      "streak_7": "Unlocks with a 7-day logging streak"
+      "streak_7": "Unlocks with a 7-day logging streak",
+      "stories_5": "Unlocks after watching 5 stories"
     }
   },
   "donate": {
@@ -1191,7 +1197,13 @@
       "positiveTitle": "Congratulations! 💜",
       "positiveBody": "Switch to pregnancy mode? We'll calculate your week from your last period start — remember to book your first appointment.",
       "switch": "Switch to pregnancy mode"
-    }
+    },
+    "moreLocked_one": "{{count}} more insight with PRO",
+    "moreLocked_other": "{{count}} more insights with PRO",
+    "cycleRange": "Your last {{n}} cycles lasted {{min}}–{{max}} days; average {{avg}}.",
+    "topSymptom": "Your most logged symptom in the last 30 days: {{symptom}} ({{n}} days). Handy to mention to your doctor.",
+    "moodGood": "In the last 2 weeks you felt good on {{good}} days and low on {{low}}. Nice going 💜",
+    "moodLow": "You felt low on {{low}} days in the last 2 weeks. Be kind to yourself; if it lasts, talking to a professional can help."
   },
   "luna": {
     "consent": {
@@ -1216,7 +1228,7 @@
     },
     "history": {
       "title": "Chats",
-      "empty": "No chats yet.",
+      "empty": "No chats yet. Ask your first question — I’m here 🌙",
       "untitled": "Chat",
       "note": "Your chats are stored only for you. Long-press a chat to delete it.",
       "new": "New chat"
@@ -1262,7 +1274,7 @@
     "video": "Watch a video, get +1 question",
     "legal": "Subscriptions renew automatically unless cancelled at least 24 hours before the end of the period. Payment is charged to your store account; manage or cancel in store settings.",
     "unavailable": "Purchases aren't available right now.",
-    "loadError": "Couldn't load plans.",
+    "loadError": "Couldn't load plans. Try again in a moment?",
     "purchaseError": "Purchase couldn't be completed. If you weren't charged, you can try again.",
     "successTitle": "Welcome to PRO! ✨",
     "successBody": "All PRO features are unlocked. If you have a partner, they get PRO too.",
@@ -1329,7 +1341,7 @@
     "title": "My Cycle Report",
     "titlePeri": "My doctor report",
     "summary": "Summary",
-    "empty": "Log at least one period to see your report. Mark your period in the calendar.",
+    "empty": "One logged period is all your report needs. Mark it in the calendar and we’ll do the rest 📊",
     "summaryEmpty": "Your cycle summary will be ready here once your first cycle is complete (when your next period starts).",
     "avgCycle": "Average cycle",
     "avgPeriod": "Average period",
@@ -1386,7 +1398,9 @@
       "streak_7": "7 days in a row",
       "logs_30": "30 logs",
       "cycles_3": "3 cycles",
-      "partner": "Together"
+      "partner": "Together",
+      "stories_5": "Story lover",
+      "stories_20": "Bookworm"
     },
     "how": {
       "first_log": "Make your first log",
@@ -1394,10 +1408,12 @@
       "streak_7": "Log 7 days in a row",
       "logs_30": "Log on 30 days",
       "cycles_3": "Mark 3 periods",
-      "partner": "Connect with your partner"
+      "partner": "Connect with your partner",
+      "stories_5": "Watch 5 stories",
+      "stories_20": "Watch 20 stories"
     },
     "streakSheet": {
-      "saved": "Logged for today",
+      "saved": "Logged again today 🔥",
       "next_one": "Log tomorrow too and Luna's {{item}} {{emoji}} unlocks",
       "next_other": "Log {{count}} more days and Luna's {{item}} {{emoji}} unlocks",
       "unlockedTitle": "{{n}}-day streak! 🔥",
@@ -1543,7 +1559,7 @@
       "newBig": "NEW CONTRACTION STARTED",
       "history": "Past contractions:",
       "summaryLink": "Summary ›",
-      "empty": "No records yet.",
+      "empty": "No entries yet. Tap Start and I’ll time them for you.",
       "rowDur": "Contraction {{n}}: {{s}} seconds",
       "rowGap": "Interval: {{m}}",
       "min": "min",
@@ -1571,7 +1587,7 @@
     "appointments": {
       "title": "My appointments",
       "sub": "Check-ups and reminders",
-      "empty": "No appointments yet. Add one from the top right.",
+      "empty": "No appointments yet. Add one top right and I’ll remind you 🗓️",
       "suggestTitle": "Your suggested check-up schedule",
       "add": "Add appointment",
       "edit": "Edit appointment",
@@ -1606,7 +1622,7 @@
         "unknown": "Not sure"
       },
       "analysis": "Perimenopause analysis",
-      "analysisEmpty": "Log a few events to see your analysis.",
+      "analysisEmpty": "Log a few entries and we’ll spot your patterns together 🌿",
       "analysisLocked": "See when and what triggers them with PRO",
       "avgIntensity": "Average intensity: {{n}}/3",
       "avgDuration": "Average duration: ~{{n}} min",
@@ -1918,7 +1934,7 @@
       "pause": "Pause",
       "resume": "Resume",
       "finish": "Finish",
-      "done": "Great! You finished in {{time}}.",
+      "done": "Great job! Done in {{time}} 💪",
       "again": "Start again",
       "disclaimer": "If you have pain, bleeding or a risk of preterm birth, ask your doctor first.",
       "sec": "s"
@@ -2389,7 +2405,7 @@
       "announcement": "ANNOUNCEMENT"
     },
     "new": "NEW",
-    "empty": "No notifications yet. Expert answers, community and partner news will show up here.",
+    "empty": "Your inbox is empty. Expert replies, community and partner news will land here 💌",
     "prefs": "Notification preferences"
   },
   "tour": {

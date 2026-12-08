@@ -6,9 +6,12 @@ import { useToolList } from '@/features/tools/api';
 import { useTranslation } from 'react-i18next';
 import { Platform } from 'react-native';
 
-import { useLog, usePeriods, useProfile, useSavePeriods } from '@/features/cycle/api';
+import { useLog, useLogs, usePeriods, useProfile, useSavePeriods } from '@/features/cycle/api';
+import { streak as streakOf } from '@/features/insights/model';
+import { addDays } from '@/features/onboarding/model';
 import { toISODate } from '@/features/onboarding/model';
 import type { Mode } from '@/features/onboarding/model';
+import { supabase } from '@/lib/supabase';
 import { useAuth } from '@/providers/AuthProvider';
 
 import { planNotifications } from './plan';
@@ -46,12 +49,19 @@ function Sync() {
   // Bildirime dokununca ilgili ekran (NT10 deeplink); NT4 "Başladı" eylemi regli bugünden işaretler.
   // Uygulama kapalıyken dokunulan bildirim de (cold start) oturum açılınca aynı ekrana yönlenir.
   useEffect(() => {
-    const handle = (r: Notifications.NotificationResponse | null) => {
+    const handle = (r: Notifications.NotificationResponse | null, coldStart = false) => {
       if (!r) return;
       const nid = r.notification.request.identifier + ':' + r.notification.date;
       if (HANDLED.has(nid)) return;
       HANDLED.add(nid);
       const action = r.actionIdentifier;
+      const data = r.notification.request.content.data as { deeplink?: unknown; kind?: unknown; type?: unknown } | undefined;
+      // B-16 açılma analitiği: yalnızca bildirim türü ve rota (sağlık içeriği yok); hata akışı etkilemez.
+      const kind = typeof data?.kind === 'string' ? data.kind : typeof data?.type === 'string' ? data.type : 'unknown';
+      void supabase
+        .from('notification_opens' as never)
+        .insert({ kind: action === 'period-started' || action === 'period-not-yet' ? `${kind}:${action}` : kind, deeplink: typeof data?.deeplink === 'string' ? data.deeplink.slice(0, 200) : null, source: typeof data?.kind === 'string' ? 'local' : 'remote', cold_start: coldStart } as never)
+        .then(() => undefined, () => undefined);
       if (action === 'period-started') {
         const d = toISODate(new Date());
         savePeriods.mutate({ from: d, to: d, periods: [{ start: d, end: d }] });
@@ -63,18 +73,20 @@ function Sync() {
     };
     Notifications.getLastNotificationResponseAsync()
       .then((r) => {
-        handle(r);
+        handle(r, true);
         return Notifications.clearLastNotificationResponseAsync?.();
       })
       .catch(() => undefined);
-    const sub = Notifications.addNotificationResponseReceivedListener(handle);
+    const sub = Notifications.addNotificationResponseReceivedListener((r) => handle(r));
     return () => sub.remove();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const loggedToday = !!todayLog.data;
+  const recent = useLogs(toISODate(addDays(new Date(), -14)), todayIso);
+  const streakDays = streakOf(recent.data ?? [], new Date()) || streakOf(recent.data ?? [], addDays(new Date(), -1));
   const periRem = usePeriReminders();
-  const signature = JSON.stringify([todayIso, periRem.morning, periRem.evening, periRem.water, periRem.weekly, loggedToday, p?.notif_private, p?.notif_muted, p?.notif_enabled, p?.notif_slot, p?.notif_lead_days, p?.mode, p?.pregnancy_lmp, p?.avg_cycle_length, p?.regularity, periods.data, appts.data?.map((a) => [a.id, a.starts_at, a.title, a.remind_min]), t('notif.lockPlaceholder')]);
+  const signature = JSON.stringify([todayIso, streakDays, periRem.morning, periRem.evening, periRem.water, periRem.weekly, loggedToday, p?.notif_private, p?.notif_muted, p?.notif_enabled, p?.notif_slot, p?.notif_lead_days, p?.mode, p?.pregnancy_lmp, p?.avg_cycle_length, p?.regularity, periods.data, appts.data?.map((a) => [a.id, a.starts_at, a.title, a.remind_min]), t('notif.lockPlaceholder')]);
 
   useEffect(() => {
     if (!p || !periods.data) return;
@@ -93,6 +105,7 @@ function Sync() {
         muted: p.notif_muted ?? [],
         private: p.notif_private ?? false,
         loggedToday,
+        streakDays,
         periReminders: p.mode === 'perimenopause' ? { morning: periRem.morning, evening: periRem.evening, water: periRem.water, weekly: periRem.weekly } : undefined,
       });
       if (Platform.OS === 'ios') {
@@ -113,7 +126,7 @@ function Sync() {
             // NT3 gizli mod: kilit ekranında sağlık bilgisi görünmez.
             title: n.private ? 'FemmeCare' : t(`notif.${n.key}.title`, n.params ?? {}),
             body: n.private ? t('notif.lockPlaceholder') : t(`notif.${n.key}.body`, n.params ?? {}),
-            data: { deeplink: n.deeplink },
+            data: { deeplink: n.deeplink, kind: n.key },
             categoryIdentifier: n.category === 'periodStart' ? PERIOD_CATEGORY : CATEGORY,
           },
           trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: n.at },

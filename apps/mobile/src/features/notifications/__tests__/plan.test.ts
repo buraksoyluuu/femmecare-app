@@ -209,4 +209,10 @@ describe('PM6 perimenopoz araç hatırlatıcıları', () => {
         }
     });
   });
+
+  it('seriye ödül yakınsa bildirim ödülü söyler (B-10)', () => {
+    const n = planNotifications({ ...base, muted: [], streakDays: 2, loggedToday: false, now: new Date(2026, 9, 17, 10, 0) }).find((x) => x.id === 'streak-2026-10-17');
+    expect(n).toMatchObject({ key: 'streakGoal', params: { count: 1, item: 'hoodie' }, deeplink: '/rewards' });
+    expect(tr.notif.streakGoal.body).toContain('$t(avatar.items.{{item}})');
+  });
 });

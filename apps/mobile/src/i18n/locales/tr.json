@@ -3,10 +3,10 @@
     "continue": "Devam",
     "skip": "Atla",
     "back": "Geri",
-    "loadError": "Bilgilerin yüklenemedi. Bağlantını kontrol edip tekrar dene.",
+    "loadError": "Bilgilerini getiremedik 😕 Bağlantını kontrol edip tekrar dener misin?",
     "retry": "Tekrar dene",
     "loading": "Yükleniyor…",
-    "error": "Bir şeyler ters gitti.",
+    "error": "Ups, bir şeyler ters gitti. Bir daha deneyelim mi?",
     "save": "Kaydet",
     "cancel": "Vazgeç",
     "close": "Kapat",
@@ -76,7 +76,7 @@
     "toCalendar": "Takvim & Analiz",
     "toRelief": "Ağrı & Sakinleşme",
     "feel": "Bugün Nasıl Hissediyorsun?",
-    "feelSaved": "Kaydedildi",
+    "feelSaved": "Kaydedildi 💜",
     "fullLog": "Tüm kayıt",
     "guest": "Hesapsız kullanıyorsun. Verilerini korumak için hesap oluştur.",
     "createAccount": "Hesap oluştur",
@@ -404,7 +404,7 @@
     },
     "chart": {
       "title": "Son {{n}} Döngü Analizi",
-      "empty": "Analiz için en az 2 regl kaydı gerekiyor.",
+      "empty": "Grafiğin için 2 regl kaydı yeterli; ikincisini işaretleyince burada seni bekliyor olacak 📈",
       "days": "{{n}} gün"
     },
     "editBanner": {
@@ -439,9 +439,9 @@
       "discard": "Değişiklikleri at",
       "keep": "Düzenlemeye devam et"
     },
-    "saved": "Kaydedildi · tahminler güncellendi",
+    "saved": "Kaydedildi 💜 Tahminlerin güncellendi",
     "savedOffline": "Kaydedildi · bağlantı gelince eşitlenecek",
-    "saveError": "Kaydedilemedi. Tekrar dene."
+    "saveError": "Kaydedemedik, bir daha deneyelim mi?"
   },
   "day": {
     "phase": {
@@ -490,8 +490,8 @@
       "yes": "Evet, reglim başladı",
       "no": "Hayır, ara kanama/lekelenme"
     },
-    "saved": "Kaydedildi",
-    "error": "Kaydedilemedi. Tekrar dene.",
+    "saved": "Kaydedildi 💜 Her kayıt tahminlerini güçlendiriyor",
+    "error": "Kaydedemedik, bir daha deneyelim mi?",
     "flowLevel": {
       "none": "Yok",
       "spotting": "Lekelenme",
@@ -727,7 +727,7 @@
     "deleteGuestBody": "Bu cihazdaki misafir profilin ve tüm kayıtların kalıcı olarak silinir. Bu işlem geri alınamaz.",
     "deleteOk": "Kalıcı olarak sil",
     "deleted": "Hesabın silindi.",
-    "error": "Kaydedilemedi. Tekrar dene.",
+    "error": "Kaydedemedik, bir daha deneyelim mi?",
     "version": "Sürüm {{v}}",
     "me": "Benim alanım",
     "getPro": "PRO'ya geç",
@@ -825,7 +825,7 @@
     },
     "newStories": {
       "title": "Yeni hikâyeler seni bekliyor 📖",
-      "body": "Bugünün kısa hikâyelerine bir göz at, 1 dakikanı alır."
+      "body": "Bugünün kısa hikâyelerine bir göz at; 5 hikâyede Luna okuma gözlüğü kazanıyor 👓"
     },
     "readTonight": {
       "title": "Yatmadan önce 3 dakikalık okuma 🌙",
@@ -834,6 +834,10 @@
     "kicks": {
       "title": "Bebeğinle bir mola 👶",
       "body": "Hareket sayımı için güzel bir an. Uygulamada birlikte sayalım."
+    },
+    "streakGoal": {
+      "title": "Ödülüne {{count}} kayıt kaldı 🎁",
+      "body": "Bugün kaydedersen serin sürer; Luna'nın $t(avatar.items.{{item}}) ödülüne çok az kaldı!"
     }
   },
   "content": {
@@ -843,7 +847,7 @@
     "disclaimer": "Bu içerik bilgilendirme amaçlıdır; tıbbi tanı veya tedavi yerine geçmez. Şikâyetlerin için doktoruna danış.",
     "notFound": "İçerik bulunamadı.",
     "close": "Kapat",
-    "empty": "Bu bölümde henüz yayınlanmış içerik yok.",
+    "empty": "Bu bölüme yeni içerikler hazırlıyoruz, çok yakında burada ✨",
     "sensitive": {
       "title": "Hassas içerik",
       "body": "Bu içerik gebelik kaybı hakkında. Şu an okumak istemeyebilirsin; istediğin zaman Makaleler'den ulaşabilirsin.",
@@ -905,8 +909,8 @@
     "sensitiveHint": "Bu hassas bir grup: gönderiler anonim paylaşılır.",
     "rulesShort": "Kişisel bilgi (telefon, e-posta, adres), doktor/hastane adı ve reklam paylaşma. Tıbbi tavsiye yerine deneyim paylaş.",
     "shieldHint": "Bu alan güvenlik kalkanıyla korunur: kişisel bilgiler engellenir, şikâyetler 7/24 incelenir.",
-    "empty": "Henüz gönderi yok. İlk sen yaz!",
-    "loadError": "Gönderiler yüklenemedi.",
+    "empty": "Burası henüz sessiz. İlk paylaşımı sen yap, sohbeti başlat 💬",
+    "loadError": "Gönderileri getiremedik. Aşağı çekip yenilemeyi dener misin?",
     "error": "Bir şeyler ters gitti. Tekrar dene.",
     "notFound": "Gönderi bulunamadı.",
     "inReview": "İncelemede — yalnızca sen görüyorsun",
@@ -1143,13 +1147,15 @@
       "scarf": "Çift atkı",
       "cape": "Yıldız pelerini",
       "hoodie": "Kapüşonlu mont",
-      "crown": "Çiçek tacı"
+      "crown": "Çiçek tacı",
+      "glasses": "Okuma gözlüğü"
     },
     "unlock": {
       "partner": "Partnerinle bağlanınca açılır",
       "pro": "PRO ile açılır",
       "streak_3": "3 günlük kayıt serisiyle açılır",
-      "streak_7": "7 günlük kayıt serisiyle açılır"
+      "streak_7": "7 günlük kayıt serisiyle açılır",
+      "stories_5": "5 hikâye izleyince açılır"
     }
   },
   "donate": {
@@ -1191,7 +1197,13 @@
       "positiveTitle": "Tebrikler! 💜",
       "positiveBody": "Gebelik moduna geçelim mi? Son regl başlangıcına göre haftanı hesaplarız; ilk muayeneni planlamayı unutma.",
       "switch": "Gebelik moduna geç"
-    }
+    },
+    "moreLocked_one": "PRO ile {{count}} içgörü daha seni bekliyor",
+    "moreLocked_other": "PRO ile {{count}} içgörü daha seni bekliyor",
+    "cycleRange": "Son {{n}} döngün {{min}}–{{max}} gün sürdü; ortalaman {{avg}} gün.",
+    "topSymptom": "Son 30 günde en sık {{symptom}} kaydettin ({{n}} gün). Hekiminle konuşurken bu bilgi işine yarayabilir.",
+    "moodGood": "Son 2 haftada {{good}} gün iyi, {{low}} gün zor hissettin. Güzel gidiyorsun 💜",
+    "moodLow": "Son 2 haftada {{low}} gün zor hissettin. Kendine zaman ayırmayı unutma; uzun sürerse bir uzmanla konuşmak iyi gelebilir."
   },
   "luna": {
     "consent": {
@@ -1216,7 +1228,7 @@
     },
     "history": {
       "title": "Sohbetler",
-      "empty": "Henüz sohbet yok.",
+      "empty": "Henüz sohbetimiz yok. Aklındaki ilk soruyu sor, buradayım 🌙",
       "untitled": "Sohbet",
       "note": "Sohbetlerin yalnızca sende saklanır. Silmek için sohbete basılı tut.",
       "new": "Yeni sohbet"
@@ -1262,7 +1274,7 @@
     "video": "Video izle, +1 soru kazan",
     "legal": "Abonelik, dönem bitiminden en az 24 saat önce iptal edilmezse otomatik yenilenir. Ödeme mağaza hesabından alınır; yönetim ve iptal mağaza ayarlarından yapılır.",
     "unavailable": "Satın alma şu an kullanılamıyor.",
-    "loadError": "Paketler yüklenemedi.",
+    "loadError": "Paketleri getiremedik. Birazdan tekrar dener misin?",
     "purchaseError": "Satın alma tamamlanamadı. Ödeme alınmadıysa tekrar deneyebilirsin.",
     "successTitle": "PRO'ya hoş geldin! ✨",
     "successBody": "Tüm PRO özellikler açıldı. Partnerin varsa o da PRO'dan yararlanır.",
@@ -1329,7 +1341,7 @@
     "title": "Döngü Karnem",
     "titlePeri": "Doktor raporum",
     "summary": "Özet",
-    "empty": "Rapor için en az bir regl dönemi kaydetmelisin. Takvimden reglini işaretle.",
+    "empty": "Raporun için bir regl kaydı yeterli. Takvimden reglini işaretle, gerisini biz hazırlayalım 📊",
     "summaryEmpty": "İlk döngün tamamlanınca (bir sonraki reglin başladığında) döngü özetin burada hazır olacak.",
     "avgCycle": "Ortalama döngü",
     "avgPeriod": "Ortalama regl",
@@ -1386,7 +1398,9 @@
       "streak_7": "7 gün üst üste",
       "logs_30": "30 kayıt",
       "cycles_3": "3 döngü",
-      "partner": "Birlikte"
+      "partner": "Birlikte",
+      "stories_5": "Hikâye sever",
+      "stories_20": "Bilgi kurdu"
     },
     "how": {
       "first_log": "İlk kaydını gir",
@@ -1394,10 +1408,12 @@
       "streak_7": "7 gün arka arkaya kayıt",
       "logs_30": "30 gün kayıt gir",
       "cycles_3": "3 regl dönemi işaretle",
-      "partner": "Partnerinle bağlan"
+      "partner": "Partnerinle bağlan",
+      "stories_5": "5 hikâye izle",
+      "stories_20": "20 hikâye izle"
     },
     "streakSheet": {
-      "saved": "Bugün kaydedildi",
+      "saved": "Bugün de kaydettin 🔥",
       "next_one": "Yarın da kaydedersen Luna'nın {{item}} {{emoji}} açılıyor",
       "next_other": "{{count}} gün daha kaydedersen Luna'nın {{item}} {{emoji}} açılıyor",
       "unlockedTitle": "{{n}} günlük seri! 🔥",
@@ -1543,7 +1559,7 @@
       "newBig": "YENİ SANCI BAŞLADI",
       "history": "Geçmiş Sancı Kayıtları:",
       "summaryLink": "Özet ›",
-      "empty": "Henüz kayıt yok.",
+      "empty": "Henüz kayıt yok. Başlat’a dokunduğunda süreleri senin için tutarım.",
       "rowDur": "{{n}}. Sancı: {{s}} saniye",
       "rowGap": "Aralık: {{m}}",
       "min": "dk",
@@ -1571,7 +1587,7 @@
     "appointments": {
       "title": "Randevularım",
       "sub": "Kontroller ve hatırlatmalar",
-      "empty": "Henüz randevu yok. Sağ üstten ekle.",
+      "empty": "Henüz randevu yok. Sağ üstten ekle, zamanı gelince hatırlatayım 🗓️",
       "suggestTitle": "Önerilen kontrol takvimin",
       "add": "Randevu ekle",
       "edit": "Randevuyu düzenle",
@@ -1606,7 +1622,7 @@
         "unknown": "Bilmiyorum"
       },
       "analysis": "Perimenopoz analizi",
-      "analysisEmpty": "Analiz için birkaç kayıt gir.",
+      "analysisEmpty": "Birkaç kayıt gir, örüntülerini birlikte görelim 🌿",
       "analysisLocked": "Hangi saatlerde ve neyle tetiklendiğini PRO ile gör",
       "avgIntensity": "Ortalama şiddet: {{n}}/3",
       "avgDuration": "Ortalama süre: ~{{n}} dk",
@@ -1918,7 +1934,7 @@
       "pause": "Duraklat",
       "resume": "Devam",
       "finish": "Bitir",
-      "done": "Harika! {{time}} sürede tamamladın.",
+      "done": "Harika iş çıkardın! {{time}} sürede tamamladın 💪",
       "again": "Tekrar başla",
       "disclaimer": "Ağrı, kanama ya da erken doğum riskin varsa önce hekimine danış.",
       "sec": "sn"
@@ -2389,7 +2405,7 @@
       "announcement": "DUYURU"
     },
     "new": "YENİ",
-    "empty": "Henüz bildirimin yok. Uzman yanıtları, topluluk ve partner haberleri burada görünecek.",
+    "empty": "Bildirim kutun boş. Uzman yanıtları, topluluk ve partner haberleri geldikçe burada 💌",
     "prefs": "Bildirim tercihleri"
   },
   "tour": {

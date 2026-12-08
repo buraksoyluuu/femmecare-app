@@ -7,14 +7,14 @@ import { Luna } from '@/components/fc/Luna';
 import { openPaywall } from '@/features/pro/paywall';
 import { fonts, palette } from '@/theme/tokens';
 
-import type { Insight } from './model';
+import { PRO_KINDS, type Insight } from './model';
 
-/** FC/Insight Card. Ücretsiz: ilk içgörü; PRO: tümü (örüntüler dahil). */
+/** FC/Insight Card. Ücretsiz: ilk genel içgörü; PRO: tümü (örüntü, döngü aralığı, en sık belirti, ruh hali dengesi). */
 export function InsightCard({ insights, pro }: { insights: Insight[]; pro: boolean }) {
   const { t } = useTranslation();
   if (!insights.length) return null;
-  const visible = pro ? insights : insights.filter((i) => i.kind !== 'pattern').slice(0, 1);
-  const lockedPattern = !pro && insights.some((i) => i.kind === 'pattern');
+  const visible = pro ? insights : insights.filter((i) => !PRO_KINDS.includes(i.kind)).slice(0, 1);
+  const lockedCount = pro ? 0 : insights.length - visible.length;
   return (
     <View style={styles.card}>
       <View style={styles.head}>
@@ -26,9 +26,9 @@ export function InsightCard({ insights, pro }: { insights: Insight[]; pro: boole
           {textFor(i, t)}
         </Text>
       ))}
-      {lockedPattern && (
-        <Pressable accessibilityRole="button" onPress={() => openPaywall('patterns')}>
-          <Text style={styles.locked}>✨ {t('insight.patternLocked')}</Text>
+      {lockedCount > 0 && (
+        <Pressable accessibilityRole="button" onPress={() => openPaywall('insights')}>
+          <Text style={styles.locked}>✨ {t('insight.moreLocked', { count: lockedCount })}</Text>
         </Pressable>
       )}
       <Pressable accessibilityRole="button" onPress={() => router.push('/luna')}>
@@ -52,6 +52,12 @@ function textFor(i: Insight, t: TFunction): string {
       return t('insight.pregnancyWeek', { n: i.week });
     case 'periTrend':
       return t('insight.periTrend', { n: i.count });
+    case 'cycleRange':
+      return t('insight.cycleRange', { min: i.min, max: i.max, avg: i.avg, n: i.cycles });
+    case 'topSymptom':
+      return t('insight.topSymptom', { symptom: t(`log.item.${i.symptom}`, { defaultValue: i.symptom }).toLocaleLowerCase(), n: i.days });
+    case 'moodBalance':
+      return t(i.good >= i.low ? 'insight.moodGood' : 'insight.moodLow', { good: i.good, low: i.low });
   }
 }
 

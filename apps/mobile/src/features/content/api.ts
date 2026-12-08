@@ -54,8 +54,14 @@ export function useMarkStoryViewed() {
       const { data: auth } = await supabase.auth.getUser();
       if (!auth.user) return;
       await supabase.from('story_views').upsert({ user_id: auth.user.id, story_id: storyId }, { onConflict: 'user_id,story_id', ignoreDuplicates: true });
+      // B-12: izlenen hikâye sayısı rozet açar (stories_5 → Luna'ya okuma gözlüğü).
+      const { data } = await supabase.rpc('check_badges');
+      return ((data as { new?: string[] } | null)?.new ?? []) as string[];
     },
-    onSuccess: () => qc.invalidateQueries({ queryKey: contentKeys.views }),
+    onSuccess: (fresh) => {
+      qc.invalidateQueries({ queryKey: contentKeys.views });
+      if (fresh?.length) qc.invalidateQueries({ queryKey: ['badges'] });
+    },
   });
 }
 

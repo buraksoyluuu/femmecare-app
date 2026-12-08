@@ -11,6 +11,8 @@ export const BADGES = [
   { id: 'logs_30', emoji: '📚' },
   { id: 'cycles_3', emoji: '🌙' },
   { id: 'partner', emoji: '💞' },
+  { id: 'stories_5', emoji: '📖' },
+  { id: 'stories_20', emoji: '🎓' },
 ] as const;
 
 export const AVATARS = ['🌸', '🌙', '🌷', '🦋', '🌻', '🍓', '🐱', '🐰', '🦊', '🐼', '🌈', '☁️'];
@@ -19,19 +21,17 @@ export const AVATARS = ['🌸', '🌙', '🌷', '🦋', '🌻', '🍓', '🐱', 
  * Dolap (PO Kararı 5 + LW0): çift atkı partner eşleşince, yıldız pelerini PRO'da açılır (PRO bitince kilitlenir);
  * kapüşonlu mont 3, çiçek tacı 7 günlük kayıt serisiyle (rozet) kalıcı açılır.
  */
-export type Unlock = 'partner' | 'pro' | 'streak_3' | 'streak_7';
+export type Unlock = 'partner' | 'pro' | 'streak_3' | 'streak_7' | 'stories_5';
 export const WARDROBE: { id: string; emoji: string; requires: Unlock }[] = [
   { id: 'hoodie', emoji: '🧥', requires: 'streak_3' },
   { id: 'crown', emoji: '🌼', requires: 'streak_7' },
   { id: 'scarf', emoji: '🧣', requires: 'partner' },
   { id: 'cape', emoji: '✨', requires: 'pro' },
+  { id: 'glasses', emoji: '👓', requires: 'stories_5' },
 ];
 
-/** Seri ödül yolu (LW1/LW2): sıradaki hedef ve açılacak öğe. */
-export const STREAK_GOALS = [
-  { days: 3, item: 'hoodie' },
-  { days: 7, item: 'crown' },
-] as const;
+export { STREAK_GOALS } from './goals';
+import { STREAK_GOALS } from './goals';
 
 export function nextStreakGoal(streak: number) {
   return STREAK_GOALS.find((g) => streak < g.days) ?? null;
@@ -39,7 +39,7 @@ export function nextStreakGoal(streak: number) {
 
 /** Rozetlerden + yetkilerden açık dolap öğeleri. */
 export function wardrobeAllowed(badges: string[], ent: { partner?: boolean; pro?: boolean } | undefined): Record<Unlock, boolean> {
-  return { partner: !!ent?.partner, pro: !!ent?.pro, streak_3: badges.includes('streak_3'), streak_7: badges.includes('streak_7') };
+  return { partner: !!ent?.partner, pro: !!ent?.pro, streak_3: badges.includes('streak_3'), streak_7: badges.includes('streak_7'), stories_5: badges.includes('stories_5') };
 }
 
 export function parseAvatar(a: string | null | undefined): { base: string; items: string[] } {

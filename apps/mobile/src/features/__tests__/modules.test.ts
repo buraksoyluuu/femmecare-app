@@ -91,6 +91,18 @@ describe('içgörüler (I)', () => {
     expect(streak(logs, today)).toBe(3);
     expect(insightsFor({ mode: 'cycle', periods: [], logs: [], cycleLength: 28, today }).map((i) => i.kind)).toEqual(['logNudge']);
   });
+
+  it('PRO içgörüleri: döngü aralığı, en sık belirti, ruh hali dengesi (B-15)', () => {
+    const periods = ['2026-06-01', '2026-06-29', '2026-07-28', '2026-08-25'].map((s) => ({ start: s, end: s }));
+    const logs = Array.from({ length: 6 }, (_, k) => ({
+      log_date: toISODate(addDays(today, -k)),
+      entries: { cramp: 1, ...(k < 4 ? { 'mood.happy': 1 } : { 'mood.sad': 1 }), 'sex.protected': 1 },
+    })) as never[];
+    const r = insightsFor({ mode: 'cycle', periods, logs, cycleLength: 28, today });
+    expect(r.find((i) => i.kind === 'cycleRange')).toMatchObject({ min: 28, max: 29, cycles: 3 });
+    expect(r.find((i) => i.kind === 'topSymptom')).toMatchObject({ symptom: 'cramp', days: 6 });
+    expect(r.find((i) => i.kind === 'moodBalance')).toMatchObject({ good: 4, low: 2 });
+  });
   it('örüntü: son döngülerin aynı gününde tekrar eden belirti', () => {
     const starts = ['2026-08-01', '2026-08-29', '2026-09-26', '2026-10-24'];
     const periods = starts.map((s) => ({ start: s, end: iso(addDays(new Date(s + 'T12:00:00'), 4)) }));
@@ -139,9 +151,9 @@ describe('partner ve dolap', () => {
     expect(s).toMatchObject({ kind: 'cycle', inPeriod: false, daysToPeriod: 13 });
   });
   it('PRO bitince pelerin düşer', () => {
-    const a = composeAvatar('🌙', ['cape', 'scarf'], { pro: true, partner: true, streak_3: false, streak_7: false });
+    const a = composeAvatar('🌙', ['cape', 'scarf'], { pro: true, partner: true, streak_3: false, streak_7: false, stories_5: false });
     expect(parseAvatar(a)).toEqual({ base: '🌙', items: ['scarf', 'cape'] });
-    expect(composeAvatar('🌙', parseAvatar(a).items, { pro: false, partner: true, streak_3: false, streak_7: false })).toBe('🌙🧣');
+    expect(composeAvatar('🌙', parseAvatar(a).items, { pro: false, partner: true, streak_3: false, streak_7: false, stories_5: false })).toBe('🌙🧣');
   });
 });
 

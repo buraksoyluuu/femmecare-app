@@ -7,6 +7,7 @@ import { predictNext } from '@/features/cycle/predict';
 import { addDays, daysBetween, parseISODate, toISODate, type Mode } from '@/features/onboarding/model';
 import { PERI_TIMES, type PeriReminders } from '@/features/tools/periReminders';
 import { WEEKS } from '@/features/tools/pregnancy';
+import { STREAK_GOALS } from '@/features/rewards/goals';
 import type { NotifSlot } from '@/types/database';
 
 export const SLOT_HOUR: Record<NotifSlot, number> = { morning: 9, noon: 13, evening: 20 };
@@ -28,7 +29,7 @@ export const NOTIF_TYPES = ['periodSoon', 'periodToday', 'late', 'pms', 'fertile
 export type NotifType = (typeof NOTIF_TYPES)[number];
 const TYPE_OF: Record<string, NotifType> = {
   periodSoon: 'periodSoon', periodToday: 'periodToday', markPeriod: 'periodToday', late: 'late', pms: 'pms',
-  fertileTomorrow: 'fertile', ovulationToday: 'fertile', streak: 'streak', pregnancyWeek: 'pregnancyWeek', periCheckin: 'periCheckin',
+  fertileTomorrow: 'fertile', ovulationToday: 'fertile', streak: 'streak', streakGoal: 'streak', pregnancyWeek: 'pregnancyWeek', periCheckin: 'periCheckin',
   cycleReport: 'cycleReport', exerciseKegel: 'exercise', exerciseBreathe: 'exercise',
   comeback: 'tips', comeback7: 'tips', lunaAsk: 'tips', newStories: 'tips', readTonight: 'tips', kicks: 'tips',
 };
@@ -52,6 +53,8 @@ export type PlanInput = {
   private?: boolean;
   /** Bugün kayıt var mı (seri hatırlatması bugün gönderilmez). */
   loggedToday?: boolean;
+  /** Güncel kayıt serisi (seri bildiriminde sıradaki ödülü söylemek için). */
+  streakDays?: number;
   /** PM6 perimenopoz araç hatırlatıcıları (kullanıcının açtığı araçlar; günlük sınıra dahil değil). */
   periReminders?: PeriReminders;
 };
@@ -150,7 +153,16 @@ function streakPlan(i: PlanInput): PlannedNotification[] {
   for (let k = i.loggedToday ? 1 : 0; k <= 6; k++) {
     const d = addDays(i.now, k);
     const when = new Date(d.getFullYear(), d.getMonth(), d.getDate(), STREAK_HOUR, STREAK_MIN, 0);
-    if (when > i.now) out.push({ id: `streak-${toISODate(d)}`, at: when, key: 'streak', deeplink: '/rewards' });
+    // B-10: bugün kayıt yoksa ve sıradaki ödüle ≤2 kayıt kaldıysa bildirim ödülü söyler.
+    const s = i.streakDays ?? 0;
+    const goal = STREAK_GOALS.find((g) => s < g.days);
+    const left = goal ? goal.days - s : 0;
+    if (when > i.now)
+      out.push(
+        k === 0 && !i.loggedToday && s > 0 && goal && left <= 2
+          ? { id: `streak-${toISODate(d)}`, at: when, key: 'streakGoal', params: { count: left, item: goal.item }, deeplink: '/rewards' }
+          : { id: `streak-${toISODate(d)}`, at: when, key: 'streak', deeplink: '/rewards' },
+      );
   }
   return out;
 }

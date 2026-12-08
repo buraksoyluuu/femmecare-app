@@ -152,6 +152,15 @@ select pg_temp.ok(not (public.my_entitlements()->>'pro')::boolean, 'ayrılınca 
 -- Rozetler
 select pg_temp.as_user('a0000000-0000-0000-0000-000000000003');
 select pg_temp.ok(public.check_badges()->'new' ? 'first_log', 'ilk kayıt rozeti');
+reset role;
+insert into public.stories (id, topic, locale, title, slides)
+select gen_random_uuid(), 'forYou', 'tr', 'h' || g, '[{"text":"x"}]'::jsonb from generate_series(1, 5) g;
+insert into public.story_views (user_id, story_id) select 'a0000000-0000-0000-0000-000000000003', id from public.stories;
+select pg_temp.as_user('a0000000-0000-0000-0000-000000000003');
+select pg_temp.ok((select (r->'new' ? 'stories_5') and not (r->'new' ? 'stories_20') and (r->>'stories')::int >= 5 from (select public.check_badges() r) x), '5 hikâye rozeti');
+insert into public.notification_opens (kind, deeplink, source, cold_start) values ('exerciseKegel', '/tools/kegel', 'local', true);
+select pg_temp.ok((select count(*) = 1 from public.notification_opens), 'bildirim açılışı kaydedilir, sahibi okur');
+select pg_temp.ok((select count(*) = 0 from public.notification_open_stats()), 'özet yalnızca admin');
 
 -- Hesap silme: yanıtlanmış gönderi "silindi" olarak kalır
 select pg_temp.as_user('a0000000-0000-0000-0000-000000000003');

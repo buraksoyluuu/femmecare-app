@@ -12,7 +12,16 @@ export type Insight =
   | { kind: 'streak'; days: number }
   | { kind: 'logNudge'; mode?: string }
   | { kind: 'pregnancyWeek'; week: number }
-  | { kind: 'periTrend'; symptom: string; count: number };
+  | { kind: 'periTrend'; symptom: string; count: number }
+  // PRO içgörüleri (B-15): yalnızca PRO'da gösterilir.
+  | { kind: 'cycleRange'; min: number; max: number; avg: number; cycles: number }
+  | { kind: 'topSymptom'; symptom: string; days: number }
+  | { kind: 'moodBalance'; good: number; low: number };
+
+export const PRO_KINDS: Insight['kind'][] = ['pattern', 'cycleRange', 'topSymptom', 'moodBalance'];
+const GOOD_MOODS = ['mood.happy', 'mood.calm', 'mood.energetic'];
+const LOW_MOODS = ['mood.sad', 'mood.anxious', 'mood.irritable', 'mood.stressed', 'mood.unmotivated'];
+const NOT_SYMPTOM = (k: string) => /^(mood|sex|discharge|test|med)\./.test(k) || k.startsWith('flow') || k === 'sleptWell';
 
 export const PATTERN_MIN_CYCLES = 2;
 
@@ -74,6 +83,27 @@ export function insightsFor(o: {
     const hot = week.filter((l) => l.entries?.hotFlash).length;
     if (hot >= 3) out.push({ kind: 'periTrend', symptom: 'hotFlash', count: hot });
   }
+  // PRO: son tamamlanmış döngülerin uzunluk aralığı (en az 3 döngü).
+  if (o.mode === 'cycle' || o.mode === 'ttc') {
+    const starts = [...o.periods].map((p) => p.start).sort().slice(-7);
+    const lens = starts.slice(1).map((st, k) => daysBetween(parseISODate(starts[k]), parseISODate(st))).filter((n) => n >= 15 && n <= 60);
+    if (lens.length >= 3) {
+      out.push({ kind: 'cycleRange', min: Math.min(...lens), max: Math.max(...lens), avg: Math.round(lens.reduce((a, b) => a + b, 0) / lens.length), cycles: lens.length });
+    }
+  }
+  // PRO: son 30 günün en sık belirtisi ve ruh hali dengesi.
+  const since30 = toISODate(addDays(o.today, -30));
+  const recent = o.logs.filter((l) => l.log_date > since30);
+  const counts = new Map<string, number>();
+  for (const l of recent) for (const k of Object.keys(l.entries ?? {})) if (!NOT_SYMPTOM(k)) counts.set(k, (counts.get(k) ?? 0) + 1);
+  const top = [...counts.entries()].sort((a, b) => b[1] - a[1])[0];
+  if (top && top[1] >= 3) out.push({ kind: 'topSymptom', symptom: top[0], days: top[1] });
+  const since14 = toISODate(addDays(o.today, -14));
+  const moodLogs = o.logs.filter((l) => l.log_date > since14);
+  const good = moodLogs.filter((l) => Object.keys(l.entries ?? {}).some((k) => GOOD_MOODS.includes(k))).length;
+  const low = moodLogs.filter((l) => Object.keys(l.entries ?? {}).some((k) => LOW_MOODS.includes(k))).length;
+  if (good + low >= 4) out.push({ kind: 'moodBalance', good, low });
+
   const s = streak(o.logs, o.today);
   if (s >= 3) out.push({ kind: 'streak', days: s });
   else if (!o.logs.some((l) => l.log_date === iso)) out.push({ kind: 'logNudge', mode: o.mode });
