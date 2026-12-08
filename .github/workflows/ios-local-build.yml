@@ -23,6 +23,14 @@ jobs:
       EXPO_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.EXPO_PUBLIC_SUPABASE_ANON_KEY }}
     steps:
       - uses: actions/checkout@v4
+      # Firebase iOS SDK 13 (SPM) Xcode 26 araç sürümü ister; macos-15'te varsayılan 16.4.
+      - name: Xcode 26 seç
+        working-directory: .
+        run: |
+          ls -d /Applications/Xcode_26* || true
+          X=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1)
+          sudo xcode-select -s "$X/Contents/Developer"
+          xcodebuild -version
       - uses: actions/setup-node@v4
         with:
           node-version: 22
