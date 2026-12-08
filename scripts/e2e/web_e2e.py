@@ -205,7 +205,7 @@ def run() -> int:
         go(page, '/calendar')
         step(page, 'Takvim: grafik/boş durum metni', lambda: visible(page, 'grafiğin', 4000) or visible(page, 'Döngü', 4000))
         go(page, '/luna')
-        step(page, 'Luna: kişisel öneriler + kategori sekmeleri', lambda: visible(page, 'Senin için', 8000) and visible(page, 'Tahmini yumurtlama dönemindesin', 3000) and tap(page, 'Beslenme', exact=True) and visible(page, 'Magnezyum', 3000))
+        step(page, 'Luna: kişisel öneriler + kategori sekmeleri', lambda: visible(page, 'Senin için', 8000) and visible(page, 'Tahmini yumurtlama dönemindesin', 3000) and (tap(page, 'Kabul ediyorum, devam et', timeout=3000) or True) and tap(page, 'Beslenme', exact=True) and visible(page, 'Magnezyum', 3000))
         go(page, '/settings/notifications')
         step(page, 'Bildirim ayarları', lambda: visible(page, 'Bildirim', 6000))
 
