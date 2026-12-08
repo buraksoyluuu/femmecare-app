@@ -7,6 +7,10 @@ on:
         description: "Virgülle ayrılmış build ID'leri"
         type: string
         required: true
+      subs:
+        description: "Virgülle ayrılmış submission ID'leri"
+        type: string
+        default: ""
 
 jobs:
   status:
@@ -15,8 +19,13 @@ jobs:
       - env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
           IDS: ${{ inputs.ids }}
+          SUBS: ${{ inputs.subs }}
         run: |
           for id in ${IDS//,/ }; do
             curl -s https://api.expo.dev/graphql -H "Authorization: Bearer $EXPO_TOKEN" -H 'content-type: application/json' \
               -d "{\"query\":\"{ builds { byId(buildId: \\\"$id\\\") { id platform status appVersion appBuildVersion error { message errorCode } } } }\"}" | jq -c '.data.builds.byId // .errors'
+          done
+          for sid in ${SUBS//,/ }; do
+            curl -s https://api.expo.dev/graphql -H "Authorization: Bearer $EXPO_TOKEN" -H 'content-type: application/json' \
+              -d "{\"query\":\"{ submissions { byId(submissionId: \\\"$sid\\\") { id status error { message errorCode } logsUrl } } }\"}" | jq -c '.data.submissions.byId // .errors'
           done
