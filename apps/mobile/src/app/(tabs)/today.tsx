@@ -13,6 +13,7 @@ import { OfflineBanner } from '@/components/OfflineBanner';
 import { Button } from '@/components/fc/Button';
 import { groupStories, useStories, useStoryViews } from '@/features/content/api';
 import { AdSlot } from '@/features/ads/AdSlot';
+import { Coachmark } from '@/features/today/Coachmark';
 import { useLog, useLogs, usePeriods, useProfile, useSaveLog, useSavePeriods } from '@/features/cycle/api';
 import { cycleStats, effectiveSettings } from '@/features/cycle/calendar';
 import { PregnancyTestSheet } from '@/features/insights/PregnancyTest';
@@ -126,6 +127,7 @@ export default function Today() {
   return (
     <SafeAreaView style={styles.screen} edges={['top']}>
       <AppHeader />
+      <Coachmark />
 
       <OfflineBanner />
       <ScrollView contentContainerStyle={styles.body}>
@@ -201,6 +203,16 @@ export default function Today() {
             <Text style={styles.streakCount}>{streakDays}/{streakGoal.days}</Text>
           </Pressable>
         )}
+
+        {/* Luna'nın dolabı: avatar + dolaba kısayol (B-11) */}
+        <Pressable accessibilityRole="button" onPress={() => router.push('/avatar')} style={styles.wardrobeCard}>
+          <Text style={styles.wardrobeAvatar}>{profile.data?.avatar || '🌸'}</Text>
+          <View style={styles.flex}>
+            <Text style={styles.wardrobeTitle}>{t('today.wardrobe.title')}</Text>
+            <Text style={styles.wardrobeSub}>{t(pro ? 'today.wardrobe.subPro' : 'today.wardrobe.sub')}</Text>
+          </View>
+          <Text style={styles.wardrobeCta}>{t('today.wardrobe.cta')}</Text>
+        </Pressable>
 
         {mode === 'pregnancy' ? (
           <PregnancyHome lmp={profile.data?.pregnancy_lmp ?? null} />
@@ -437,6 +449,11 @@ const styles = StyleSheet.create({
   streakBand: { marginHorizontal: 15, flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: '#FFF3D6', borderRadius: 14, paddingHorizontal: 12, paddingVertical: 10 },
   streakText: { flex: 1, fontFamily: fonts.semibold, fontSize: 12, color: palette.ink800 },
   streakCount: { fontFamily: fonts.extrabold, fontSize: 12, color: '#C8901A' },
+  wardrobeCard: { marginHorizontal: 15, flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: palette.violet50, borderRadius: 14, paddingHorizontal: 12, paddingVertical: 10 },
+  wardrobeAvatar: { fontSize: 26 },
+  wardrobeTitle: { fontFamily: fonts.bold, fontSize: 13, color: palette.ink800 },
+  wardrobeSub: { fontFamily: fonts.medium, fontSize: 11.5, color: palette.ink700 },
+  wardrobeCta: { fontFamily: fonts.bold, fontSize: 12, color: palette.violet600 },
   testLink: { marginTop: 8, alignSelf: 'flex-start', backgroundColor: 'rgba(255,255,255,0.22)', paddingHorizontal: 12, paddingVertical: 9, minHeight: 36, justifyContent: 'center', borderRadius: 12 },
   testLinkText: { fontFamily: fonts.bold, fontSize: 12, color: palette.white },
   rangeWhy: { fontFamily: fonts.medium, fontSize: 11, lineHeight: 16, color: palette.ink500, paddingHorizontal: 6 },

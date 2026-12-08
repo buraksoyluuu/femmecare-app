@@ -99,7 +99,13 @@
     "modePregnancyShort": "Pregnancy",
     "toCycleTitle": "Switch to cycle tracking?",
     "toCycleBody": "Your perimenopause records are kept; you can switch back any time.",
-    "toCycleOk": "Switch"
+    "toCycleOk": "Switch",
+    "wardrobe": {
+      "title": "Luna's wardrobe",
+      "sub": "Keep your streak to unlock new outfits 👗",
+      "subPro": "Your PRO outfits are ready — dress up ✨",
+      "cta": "Open"
+    }
   },
   "legal": {
     "medicalDisclaimer": "FemmeCare does not provide medical diagnosis or treatment. Consult your doctor for health decisions.",
@@ -819,7 +825,7 @@
     },
     "newStories": {
       "title": "New stories are waiting 📖",
-      "body": "Catch today's short stories and earn points as you watch."
+      "body": "Catch today's short stories — it takes a minute."
     },
     "readTonight": {
       "title": "A 3-minute read before bed 🌙",
@@ -2385,5 +2391,26 @@
     "new": "NEW",
     "empty": "No notifications yet. Expert answers, community and partner news will show up here.",
     "prefs": "Notification preferences"
+  },
+  "tour": {
+    "log": {
+      "title": "Log today in one tap",
+      "body": "Add mood, symptoms and flow from quick log; predictions get sharper with every entry."
+    },
+    "stories": {
+      "title": "Today's stories",
+      "body": "The colourful rings on top are short stories picked for you. Unread ones stay colourful."
+    },
+    "luna": {
+      "title": "Ask Luna anything",
+      "body": "Your cycle, symptoms or anything you wonder… Luna informs; it is not medical advice."
+    },
+    "wardrobe": {
+      "title": "Luna's wardrobe",
+      "body": "Keep your streak to unlock new outfits. Dress up your avatar!"
+    },
+    "next": "Next",
+    "done": "Let's go",
+    "skip": "Skip"
   }
 }

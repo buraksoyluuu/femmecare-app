@@ -99,7 +99,13 @@
     "modePregnancyShort": "Gebelik",
     "toCycleTitle": "Döngü takibine geçilsin mi?",
     "toCycleBody": "Perimenopoz kayıtların silinmez; istediğin zaman geri dönebilirsin.",
-    "toCycleOk": "Geç"
+    "toCycleOk": "Geç",
+    "wardrobe": {
+      "title": "Luna'nın dolabı",
+      "sub": "Seri yaptıkça yeni kıyafetler açılır 👗",
+      "subPro": "PRO kıyafetlerin hazır, avatarını süsle ✨",
+      "cta": "Aç"
+    }
   },
   "legal": {
     "medicalDisclaimer": "FemmeCare tıbbi tanı veya tedavi sunmaz. Sağlığınla ilgili kararlar için doktoruna danış.",
@@ -819,7 +825,7 @@
     },
     "newStories": {
       "title": "Yeni hikâyeler seni bekliyor 📖",
-      "body": "Bugünün kısa hikâyelerine bir göz at, izledikçe puan kazan."
+      "body": "Bugünün kısa hikâyelerine bir göz at, 1 dakikanı alır."
     },
     "readTonight": {
       "title": "Yatmadan önce 3 dakikalık okuma 🌙",
@@ -2385,5 +2391,26 @@
     "new": "YENİ",
     "empty": "Henüz bildirimin yok. Uzman yanıtları, topluluk ve partner haberleri burada görünecek.",
     "prefs": "Bildirim tercihleri"
+  },
+  "tour": {
+    "log": {
+      "title": "Bugünü tek dokunuşla kaydet",
+      "body": "Ruh halini, belirtilerini ve akıntını hızlı kayıttan ekle; tahminlerin her kayıtla daha isabetli olur."
+    },
+    "stories": {
+      "title": "Günün hikâyeleri",
+      "body": "Üstteki renkli halkalar senin için seçilmiş kısa hikâyeler. Okunmamış olanlar renkli görünür."
+    },
+    "luna": {
+      "title": "Luna'ya her şeyi sor",
+      "body": "Döngün, belirtilerin ya da merak ettiklerin… Luna bilgi verir; tıbbi tavsiye yerine geçmez."
+    },
+    "wardrobe": {
+      "title": "Luna'nın dolabı",
+      "body": "Serini sürdürdükçe yeni kıyafetler açılır. Avatarını istediğin gibi süsle!"
+    },
+    "next": "Devam",
+    "done": "Başlayalım",
+    "skip": "Geç"
   }
 }

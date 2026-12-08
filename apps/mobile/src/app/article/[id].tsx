@@ -9,6 +9,7 @@ import { Button } from '@/components/fc/Button';
 import { markArticleRead, SENSITIVE_CATEGORIES, useArticle, useSavedArticles, useToggleSave } from '@/features/content/api';
 import { useContentPrefs } from '@/features/content/prefs';
 import { Markdown } from '@/features/content/Markdown';
+import { AdSlot } from '@/features/ads/AdSlot';
 import { fonts, palette } from '@/theme/tokens';
 
 /** Makale okuyucu (S6–S9). Yalnızca uzman onaylı, yayınlanmış içerik gelir (RLS). */
@@ -79,6 +80,8 @@ export default function ArticleScreen() {
           <View style={styles.disclaimer}>
             <Text style={styles.disclaimerText}>⚕️ {t('content.disclaimer')}</Text>
           </View>
+          {/* Hassas kategoride (kayıp) reklam gösterilmez. */}
+          {!SENSITIVE_CATEGORIES.includes(a.data.category) && <AdSlot placement="article" />}
         </ScrollView>
       )}
     </SafeAreaView>

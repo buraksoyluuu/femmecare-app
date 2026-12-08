@@ -10,6 +10,7 @@ import { OfflineBanner } from '@/components/OfflineBanner';
 import { useFeed, useGroupList, useGroups } from '@/features/community/api';
 import { DiscoverGroups, MyGroups } from '@/features/community/groups';
 import { PostCard } from '@/features/community/ui';
+import { AdSlot } from '@/features/ads/AdSlot';
 import { useProfile } from '@/features/cycle/api';
 import { pregnancyInfo } from '@/features/tools/pregnancy';
 import { fonts, palette } from '@/theme/tokens';
@@ -78,7 +79,13 @@ export default function Community() {
         data={posts}
         keyExtractor={(p) => p.id}
         contentContainerStyle={styles.list}
-        renderItem={({ item }) => <PostCard post={item} groupLabel={group ? undefined : label(item.group_id)} />}
+        renderItem={({ item, index }) => (
+          <>
+            <PostCard post={item} groupLabel={group ? undefined : label(item.group_id)} />
+            {/* Akışta 5. gönderiden sonra tek reklam alanı (günlük sınır ortak). */}
+            {index === 4 && <AdSlot placement="community" />}
+          </>
+        )}
         onEndReached={() => feed.hasNextPage && !feed.isFetchingNextPage && feed.fetchNextPage()}
         onEndReachedThreshold={0.4}
         refreshControl={<RefreshControl refreshing={feed.isRefetching} onRefresh={() => void feed.refetch()} />}
