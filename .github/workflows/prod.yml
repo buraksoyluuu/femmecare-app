@@ -15,7 +15,7 @@ on:
       prod_asc_app_id:
         description: "iOS prod App Store Connect uygulama kimliği (submit için)"
         type: string
-        default: ""
+        default: "6819404717"
 
 jobs:
   build:

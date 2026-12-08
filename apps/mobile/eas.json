@@ -29,7 +29,8 @@
       "env": {
         "APP_VARIANT": "production",
         "EXPO_PUBLIC_FEATURE_EXPERT": "0",
-        "EXPO_PUBLIC_FEATURE_EXPERT_DOCS": "0"
+        "EXPO_PUBLIC_FEATURE_EXPERT_DOCS": "0",
+        "EXPO_PUBLIC_REVENUECAT_IOS_KEY": "appl_ewsSVGJXhMXOotEEbtKFGyJPIEh"
       },
       "ios": {
         "resourceClass": "m-medium"
