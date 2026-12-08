@@ -1,0 +1,30 @@
+name: ASC build durumu / sürüme bağla (prod iOS)
+
+on:
+  workflow_dispatch:
+    inputs:
+      attach:
+        type: boolean
+        default: false
+
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pyjwt cryptography requests
+      - name: Durum
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_PATH: ${{ github.workspace }}/asc.p8
+        run: |
+          printf '%s' "$ASC_KEY_P8" > "$ASC_KEY_PATH"
+          python scripts/asc/build_status.py 6819404717 ${{ inputs.attach && '--attach' || '' }}
+          rm -f "$ASC_KEY_PATH"
+      - name: EAS build durumu
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        working-directory: apps/mobile
+        run: npx -y eas-cli build:list --platform ios --limit 2 --non-interactive 2>&1 | grep -E "ID|Status|Version|Build number|Error" || true
