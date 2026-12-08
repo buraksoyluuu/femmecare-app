@@ -1,0 +1,31 @@
+name: ASC ekran görüntüleri (prod iOS)
+
+on:
+  workflow_dispatch:
+    inputs:
+      locale:
+        type: string
+        default: tr
+      display_type:
+        type: string
+        default: APP_IPHONE_67
+      glob:
+        type: string
+        default: apps/mobile/public/store-assets/iphone69_*.jpg
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pyjwt cryptography requests
+      - name: Yükle
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_PATH: ${{ github.workspace }}/asc.p8
+        run: |
+          printf '%s' "$ASC_KEY_P8" > "$ASC_KEY_PATH"
+          python scripts/asc/upload_screenshots.py 6819404717 "${{ inputs.locale }}" "${{ inputs.display_type }}" $(ls ${{ inputs.glob }} | sort)
+          rm -f "$ASC_KEY_PATH"
