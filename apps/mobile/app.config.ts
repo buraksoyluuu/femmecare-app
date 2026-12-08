@@ -35,7 +35,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   name: IS_PROD ? 'FemmeCare' : 'FemmeCare Dev',
   slug: 'femmecare',
   scheme: IS_PROD ? 'femmecare' : 'femmecare-dev',
-  version: '0.1.0',
+  version: '1.0',
   orientation: 'portrait',
   icon: './assets/icon.png',
   userInterfaceStyle: 'light',
