@@ -33,12 +33,16 @@ jobs:
               curl -s https://api.expo.dev/graphql -H "Authorization: Bearer $EXPO_TOKEN" -H 'content-type: application/json' \
                 -d "{\"query\":\"{ builds { byId(buildId: \\\"$id\\\") { logFiles } } }\"}" > /tmp/lf.json
               echo "log dosyası: $(jq -r '.data.builds.byId.logFiles | length' /tmp/lf.json)"
+              which brotli zstd || sudo apt-get install -y -qq brotli zstd >/dev/null 2>&1 || true
               n=0
               for u in $(jq -r '.data.builds.byId.logFiles[]?' /tmp/lf.json); do
                 n=$((n+1)); curl -sL "$u" -o /tmp/log$n
-                if gzip -t /tmp/log$n 2>/dev/null; then gunzip -c /tmp/log$n > /tmp/log$n.txt; else cp /tmp/log$n /tmp/log$n.txt; fi
+                if gzip -t /tmp/log$n 2>/dev/null; then gunzip -c /tmp/log$n > /tmp/log$n.txt
+                elif brotli -dc /tmp/log$n > /tmp/log$n.txt 2>/dev/null; then :
+                elif zstd -dcq /tmp/log$n > /tmp/log$n.txt 2>/dev/null; then :
+                else cp /tmp/log$n /tmp/log$n.txt; fi
               done
-              file /tmp/log1 || true
+              file /tmp/log1.txt || true
               head -c 300 /tmp/log1.txt; echo
               grep -aiE "error|\[!\]|fail|could not|unable|incompatible|conflict" /tmp/log*.txt | cut -c1-400 | tail -60 || true
             fi
