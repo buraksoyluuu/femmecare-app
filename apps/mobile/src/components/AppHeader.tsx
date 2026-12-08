@@ -10,6 +10,8 @@ import { shadow } from '@/features/cycle/components';
 import type { Mode } from '@/features/onboarding/model';
 import { useEntitlements } from '@/features/platform/api';
 import { parseAvatar } from '@/features/rewards/api';
+import { useMyLuna } from '@/features/rewards/useLunaLook';
+import { Luna } from '@/components/fc/Luna';
 import { fonts, palette } from '@/theme/tokens';
 
 /**
@@ -27,6 +29,7 @@ export function AppHeader() {
   const initial = profile.data?.avatar ? parseAvatar(profile.data.avatar).base : (name?.[0] ?? 'F').toLocaleUpperCase(locale);
   const preg = mode === 'pregnancy';
   const unread = useUnreadCount();
+  const myLuna = useMyLuna();
 
   return (
     <View style={styles.header}>
@@ -57,7 +60,8 @@ export function AppHeader() {
           <Text style={styles.proText}>{pro ? '✓ ' : ''}{t('today.pro')}</Text>
         </Pressable>
         <Pressable accessibilityRole="button" accessibilityLabel={t('today.luna')} style={styles.wand} onPress={() => router.push('/luna')}>
-          <MaterialCommunityIcons name="magic-staff" size={15} color={palette.violet600} />
+          {/* Figma header: Luna'nın kendisi (dolabıyla) — dokununca Luna AI */}
+          <Luna size={30} items={myLuna.items} color={myLuna.color} />
         </Pressable>
       </View>
     </View>

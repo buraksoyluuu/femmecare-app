@@ -113,7 +113,13 @@
       "cta": "Aç"
     },
     "logCta": "Bugünü kaydet",
-    "logMore": "Kaydı tamamla"
+    "logMore": "Kaydı tamamla",
+    "lunaSays": {
+      "menstrual": "Dinlenme zamanı. Sıcak bir kompres ve bol su iyi gelebilir.",
+      "follicular": "Enerjin yükseliyor! Yeni bir şey denemek için güzel bir gün.",
+      "ovulation": "Tahmini doğurgan günlerindesin. Tahmindir, doğum kontrol yöntemi değildir.",
+      "luteal": "Kendine nazik ol; akşam sıcak bir bitki çayı iyi gelebilir."
+    }
   },
   "legal": {
     "medicalDisclaimer": "FemmeCare tıbbi tanı veya tedavi sunmaz. Sağlığınla ilgili kararlar için doktoruna danış.",
@@ -1175,7 +1181,10 @@
       "crown": "Çiçek tacı",
       "glasses": "Okuma gözlüğü",
       "bow": "Fiyonk",
-      "heart": "Kalp rozeti"
+      "heart": "Kalp rozeti",
+      "coffee": "Kahve",
+      "sleepcap": "Uyku şapkası",
+      "headphones": "Kulaklık"
     },
     "unlock": {
       "partner": "Partnerinle bağlanınca açılır",
@@ -1183,7 +1192,11 @@
       "streak_3": "3 günlük kayıt serisiyle açılır",
       "streak_7": "7 günlük kayıt serisiyle açılır",
       "stories_5": "5 hikâye izleyince açılır",
-      "start": "Hoş geldin hediyesi"
+      "start": "Hoş geldin hediyesi",
+      "first_log": "İlk kaydınla açılır",
+      "logs_30": "30 gün kayıtla açılır",
+      "cycles_3": "3 döngüyle açılır",
+      "stories_20": "20 hikâyeyle açılır"
     },
     "lunaHint": "Luna açtığın kıyafetleri giyer. Dokun, giydir, kaydet 💜",
     "worn": "Luna şu an giyiyor",
@@ -1191,7 +1204,32 @@
     "wear": "Giydir",
     "wearing": "Giyiyor ✓",
     "iconHint": "Profil simgen: toplulukta ve partnerinde görünür.",
-    "saved": "Kaydedildi ✓"
+    "saved": "Kaydedildi ✓",
+    "tabs": {
+      "items": "Aksesuar",
+      "color": "Renk",
+      "bg": "Arka plan"
+    },
+    "colors": {
+      "pink": "Pembe",
+      "mint": "Nane",
+      "peach": "Şeftali",
+      "lilac": "Lila"
+    },
+    "bgs": {
+      "none": "Sade",
+      "rose": "Pembe",
+      "lavender": "Lavanta",
+      "mint": "Nane",
+      "sunset": "Gün batımı",
+      "night": "Gece"
+    },
+    "plain": "Sade",
+    "open": "Açık",
+    "selected": "Seçili",
+    "savedToast": "Luna’nın görünümü kaydedildi",
+    "showHome": "Luna’yı ana ekranda göster",
+    "showHomeSub": "Kapalıyken sade görünüm"
   },
   "donate": {
     "title": "Bağışlarımız",
@@ -1267,6 +1305,66 @@
       "untitled": "Sohbet",
       "note": "Sohbetlerin yalnızca sende saklanır. Silmek için sohbete basılı tut.",
       "new": "Yeni sohbet"
+    },
+    "headerSub": "Yapay zekâ asistanın",
+    "dayN": "{{n}}. gün",
+    "weekN": "{{n}}. hafta",
+    "suggest": {
+      "cat": {
+        "forYou": "Senin için",
+        "pain": "Ağrı",
+        "mood": "Duygu",
+        "nutrition": "Beslenme"
+      },
+      "why": {
+        "logged": "Son kaydında: {{item}}",
+        "late": "Reglin {{n}} gün gecikti",
+        "pregWeek": "{{n}}. haftadasın",
+        "pregnancy": "Gebelik döneminde",
+        "peri": "Perimenopoz döneminde",
+        "ttc": "Hamile kalmayı deniyorsun",
+        "general": "Sık sorulan",
+        "phase": {
+          "menstrual": "Regl dönemindesin",
+          "follicular": "Foliküler fazdasın",
+          "ovulation": "Tahmini yumurtlama dönemindesin",
+          "luteal": "Luteal fazdasın"
+        }
+      },
+      "q": {
+        "headache": "Regl öncesi baş ağrısı neden olur, ne iyi gelir?",
+        "heavyFlow": "Ne kadar kanama “çok yoğun” sayılır, ne zaman hekime gitmeliyim?",
+        "cramp": "Regl kramplarına evde ne iyi gelir?",
+        "bloating": "Regl öncesi şişkinliği nasıl azaltırım?",
+        "cravings": "Regl öncesi tatlı krizi normal mi?",
+        "nausea": "Bulantıya ne iyi gelir?",
+        "fatigue": "Döngüm boyunca neden bu kadar yorgun hissediyorum?",
+        "anxious": "Kaygım döngümle ilişkili olabilir mi?",
+        "low": "PMS ile depresyonu nasıl ayırt ederim?",
+        "moodSwings": "Ruh hali dalgalanmaları hormonlarla mı ilgili?",
+        "acne": "Regl öncesi sivilceler neden çıkar?",
+        "hotFlash": "Sıcak basmalarına ne iyi gelir?",
+        "pregPain": "Gebelikte hangi ağrı ve kanamalarda hemen hekime gitmeliyim?",
+        "pregWeek": "{{n}}. haftada nelere dikkat etmeliyim?",
+        "pregFood": "Gebelikte nelerden kaçınmalıyım?",
+        "pregSleep": "Gebelikte daha iyi uyumak için ne yapabilirim?",
+        "periMood": "Perimenopozda uykumu ve ruh halimi nasıl desteklerim?",
+        "periDoctor": "Perimenopoz belirtilerim için hekimime hangi tedavi seçeneklerini sorabilirim?",
+        "late": "Reglim neden gecikmiş olabilir?",
+        "periodPain": "Regl ağrısı ne zaman normal değildir?",
+        "ironFood": "Regl döneminde demir için ne yemeliyim?",
+        "energyPhase": "Foliküler fazda enerjim neden artar?",
+        "exercisePhase": "Döngüme göre egzersiz planlamak işe yarar mı?",
+        "ovulationSigns": "Yumurtlama belirtileri nelerdir?",
+        "fertileWindow": "Doğurgan dönem tahmini nasıl hesaplanır?",
+        "pmsMood": "Regl öncesi ruh halimi nasıl desteklerim?",
+        "pmsSleep": "Regl öncesi neden uyuyamıyorum?",
+        "ttcTiming": "Gebe kalmak için en uygun zamanlama nedir?",
+        "whenDoctor": "Ne zaman jinekoloğa gitmeliyim?",
+        "painRelief": "Ağrı kesici dışında krampa ne iyi gelir?",
+        "stressCycle": "Stres döngümü etkiler mi?",
+        "magnesium": "Magnezyum işe yarar mı?"
+      }
     }
   },
   "pro": {
@@ -2477,5 +2575,14 @@
     "optionalBody": "Yeni özellikler ve iyileştirmeler seni bekliyor.",
     "cta": "Güncelle",
     "later": "Daha sonra"
+  },
+  "appLock": {
+    "section": "Gizlilik ve güvenlik",
+    "toggle": "Uygulama kilidi (Face ID / parmak izi)",
+    "hint": "Uygulamayı açarken ve 30 sn’den uzun aradan sonra kimliğini doğrularız.",
+    "prompt": "FemmeCare’in kilidini aç",
+    "title": "FemmeCare kilitli",
+    "body": "Verilerin güvende. Devam etmek için kimliğini doğrula.",
+    "unlock": "Kilidi aç"
   }
 }

@@ -1,7 +1,7 @@
 import { features } from '@/config/features';
 import { Feather, MaterialCommunityIcons } from '@expo/vector-icons';
 import { router } from 'expo-router';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -14,7 +14,10 @@ import { Button } from '@/components/fc/Button';
 import { groupStories, useStories, useStoryViews } from '@/features/content/api';
 import { AdSlot } from '@/features/ads/AdSlot';
 import { Coachmark } from '@/features/today/Coachmark';
+import { Luna } from '@/components/fc/Luna';
 import { LunaDressed } from '@/components/fc/LunaDressed';
+import { lookForPhase } from '@/components/fc/lunaSvg';
+import { useMyLuna } from '@/features/rewards/useLunaLook';
 import { useLog, useLogs, usePeriods, useProfile, useSaveLog, useSavePeriods } from '@/features/cycle/api';
 import { useUpdateProfile } from '@/features/profile/api';
 import * as Notifications from 'expo-notifications';
@@ -68,6 +71,7 @@ export default function Today() {
   const partner = usePartner(account);
   const caps = useSetting<PaywallCaps>('paywall');
   const pro = ent.data?.pro ?? false;
+  const myLuna = useMyLuna();
 
   // Proaktif paywall: sıklık sınırlı; ekrana ilk girişte bir kez değerlendirilir.
   useEffect(() => {
@@ -184,7 +188,16 @@ export default function Today() {
         ) : mode === 'perimenopause' ? (
           <PeriHome lastPeriodStart={[...(periods.data ?? [])].map((p) => p.start).sort().pop() ?? null} periRange={profile.data?.peri_last_period ?? null} />
         ) : (
-          <HeroCard hero={hero} fmt={fmt} onMarkPeriod={markPeriodToday} marking={savePeriods.isPending} onTest={() => setTestOpen(true)} />
+          <HeroCard
+            hero={hero}
+            fmt={fmt}
+            onMarkPeriod={markPeriodToday}
+            marking={savePeriods.isPending}
+            onTest={() => setTestOpen(true)}
+            // M1: Luna faza göre hal değiştirir, kullanıcının dolabıyla giyinir; "ana ekranda göster" kapalıysa sade rozet.
+            luna={myLuna.home ? <Pressable accessibilityRole="button" accessibilityLabel={t('avatar.title')} onPress={() => router.push('/avatar')}><Luna size={84} look={lookForPhase('phase' in hero ? hero.phase : null)} items={myLuna.items} color={myLuna.color} /></Pressable> : null}
+            lunaSays={'phase' in hero ? t(`today.lunaSays.${hero.phase}`) : null}
+          />
         )}
         <PregnancyTestSheet
           visible={testOpen}
@@ -354,7 +367,7 @@ function ToolLink({ emoji, label, to }: { emoji: string; label: string; to: '/to
   );
 }
 
-function HeroCard({ hero, fmt, onMarkPeriod, marking, onTest }: { hero: Hero; fmt: (iso: string) => string; onMarkPeriod: () => void; marking: boolean; onTest: () => void }) {
+function HeroCard({ hero, fmt, onMarkPeriod, marking, onTest, luna, lunaSays }: { hero: Hero; fmt: (iso: string) => string; onMarkPeriod: () => void; marking: boolean; onTest: () => void; luna?: ReactNode; lunaSays?: string | null }) {
   const { t } = useTranslation();
   let chip: string | null = null;
   let big: string;
@@ -412,10 +425,13 @@ function HeroCard({ hero, fmt, onMarkPeriod, marking, onTest }: { hero: Hero; fm
             {big}
           </Text>
           {sub && <Text style={styles.heroSub}>{sub}</Text>}
+          {lunaSays && <Text style={styles.heroLuna}>🌙 {lunaSays}</Text>}
         </View>
-        <View style={styles.heroBadge}>
-          <Text style={styles.heroBadgeEmoji}>🌺</Text>
-        </View>
+        {luna ?? (
+          <View style={styles.heroBadge}>
+            <Text style={styles.heroBadgeEmoji}>🌺</Text>
+          </View>
+        )}
       </View>
       {progress != null && (
         <View style={styles.progressWrap}>
@@ -526,6 +542,7 @@ const styles = StyleSheet.create({
   heroSub: { fontFamily: fonts.medium, fontSize: 13.5, color: 'rgba(255,255,255,0.9)', marginTop: 2 },
   heroBadge: { width: 52, height: 52, borderRadius: 14, backgroundColor: 'rgba(255,255,255,0.22)', alignItems: 'center', justifyContent: 'center' },
   heroBadgeEmoji: { fontSize: 24 },
+  heroLuna: { fontFamily: fonts.semibold, fontSize: 14, lineHeight: 19, color: palette.white, marginTop: 8, opacity: 0.95 },
   progressWrap: { gap: 6 },
   progressLabels: { flexDirection: 'row', justifyContent: 'space-between' },
   progressText: { fontFamily: fonts.medium, fontSize: 12.5, color: 'rgba(255,255,255,0.92)' },

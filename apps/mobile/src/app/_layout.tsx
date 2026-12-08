@@ -21,6 +21,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { NotificationSync } from '@/features/notifications/scheduler';
 import { PurchasesSync } from '@/features/pro/PurchasesSync';
 import { VersionGate } from '@/features/update/VersionGate';
+import { AppLock } from '@/features/security/AppLock';
 import { ScreenTracker } from '@/features/analytics/ScreenTracker';
 import { OutboxSync } from '@/features/sync/OutboxSync';
 import { AuthProvider } from '@/providers/AuthProvider';
@@ -102,6 +103,7 @@ export default function RootLayout() {
             <Stack.Screen name="luna" options={{ presentation: 'fullScreenModal' }} />
             <Stack.Screen name="paywall" options={{ presentation: 'fullScreenModal', gestureEnabled: true }} />
           </Stack>
+          <AppLock />
         </AuthProvider>
       </PersistQueryClientProvider>
     </SafeAreaProvider>

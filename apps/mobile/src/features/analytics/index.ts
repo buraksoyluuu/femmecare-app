@@ -6,7 +6,7 @@ import { isProd } from '@/config/env';
  * bağlanmaz; reklam kimliği toplanmaz (firebase.json). Kullanıcı Profil > Gizlilik'ten kapatabilir.
  */
 type Params = Record<string, string | number | boolean>;
-const ALLOWED = new Set(['placement', 'kind', 'plan', 'trigger', 'method', 'source', 'screen', 'result', 'locale']);
+const ALLOWED = new Set(['placement', 'kind', 'plan', 'trigger', 'method', 'source', 'screen', 'result', 'locale', 'items', 'color', 'bg', 'reason']);
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 let fa: any | null | undefined;

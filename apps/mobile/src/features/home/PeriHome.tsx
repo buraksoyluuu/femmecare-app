@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Luna } from '@/components/fc/Luna';
+import { useMyLuna } from '@/features/rewards/useLunaLook';
 import { useToolList, useToolMutations } from '@/features/tools/api';
 import { periToday, splitTags } from '@/features/tools/peri';
 import { HotFlashDetailSheet, MorningCheck } from '@/features/tools/PeriQuick';
@@ -24,6 +25,7 @@ const WEEKDAYS = { tr: ['Pz', 'Pt', 'Sa', 'Ça', 'Pe', 'Cu', 'Ct'], en: ['Su', '
 export function PeriHome({ lastPeriodStart, periRange }: { lastPeriodStart: string | null; periRange?: string | null }) {
   const { t, i18n } = useTranslation();
   const events = useToolList('peri_events', { limit: 500 });
+  const myLuna = useMyLuna();
   const { insert } = useToolMutations('peri_events');
   const [detail, setDetail] = useState<{ id: string; at: string } | null>(null);
   const params = useLocalSearchParams<{ morning?: string }>();
@@ -74,7 +76,7 @@ export function PeriHome({ lastPeriodStart, periRange }: { lastPeriodStart: stri
       {/* Üst kart */}
       <LinearGradient colors={brandGradient} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.hero}>
         <View style={styles.heroLuna} pointerEvents="none">
-          <Luna size={64} bg="transparent" />
+          {myLuna.home && <Luna size={72} look="plain" items={myLuna.items} color={myLuna.color} />}
         </View>
         <Text style={styles.heroKicker}>{t('periHome.kicker')}</Text>
         <Text style={styles.heroTitle}>{t('periHome.today', { count: s.todayCount })}</Text>

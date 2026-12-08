@@ -36,6 +36,7 @@ export type Profile = Timestamps & {
   consent_accepted_at: string | null;
   age_confirmed: boolean;
   avatar: string | null;
+  luna_style?: { color?: string; bg?: string; home?: boolean } | null;
 };
 
 export type Cycle = Timestamps & {

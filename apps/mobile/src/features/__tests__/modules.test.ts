@@ -151,9 +151,9 @@ describe('partner ve dolap', () => {
     expect(s).toMatchObject({ kind: 'cycle', inPeriod: false, daysToPeriod: 13 });
   });
   it('PRO bitince pelerin düşer', () => {
-    const a = composeAvatar('🌙', ['cape', 'scarf'], { start: true, pro: true, partner: true, streak_3: false, streak_7: false, stories_5: false });
+    const a = composeAvatar('🌙', ['cape', 'scarf'], { start: true, pro: true, partner: true, streak_3: false, streak_7: false, stories_5: false, first_log: false, logs_30: false, cycles_3: false, stories_20: false });
     expect(parseAvatar(a)).toEqual({ base: '🌙', items: ['scarf', 'cape'] });
-    expect(composeAvatar('🌙', parseAvatar(a).items, { start: true, pro: false, partner: true, streak_3: false, streak_7: false, stories_5: false })).toBe('🌙🧣');
+    expect(composeAvatar('🌙', parseAvatar(a).items, { start: true, pro: false, partner: true, streak_3: false, streak_7: false, stories_5: false, first_log: false, logs_30: false, cycles_3: false, stories_20: false })).toBe('🌙🧣');
   });
 });
 

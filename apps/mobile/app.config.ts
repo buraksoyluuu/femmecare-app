@@ -82,6 +82,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     'expo-font',
     'expo-apple-authentication',
     'expo-notifications',
+    ['expo-local-authentication', { faceIDPermission: 'FemmeCare, uygulama kilidi açıkken verilerini korumak için Face ID kullanır.' }],
     // Firebase Analytics yalnızca prod derlemede (dev'de yapılandırma dosyası yok).
     ...(IS_PROD
       ? ([

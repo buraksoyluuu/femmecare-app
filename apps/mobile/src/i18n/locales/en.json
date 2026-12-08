@@ -113,7 +113,13 @@
       "cta": "Turn on"
     },
     "logCta": "Log today",
-    "logMore": "Complete today’s log"
+    "logMore": "Complete today’s log",
+    "lunaSays": {
+      "menstrual": "Time to rest. A warm compress and plenty of water may help.",
+      "follicular": "Your energy is rising! A good day to try something new.",
+      "ovulation": "You’re in your estimated fertile days. It’s an estimate, not contraception.",
+      "luteal": "Be kind to yourself; a warm herbal tea tonight may help."
+    }
   },
   "legal": {
     "medicalDisclaimer": "FemmeCare does not provide medical diagnosis or treatment. Consult your doctor for health decisions.",
@@ -1175,7 +1181,10 @@
       "crown": "Flower crown",
       "glasses": "Reading glasses",
       "bow": "Bow",
-      "heart": "Heart pin"
+      "heart": "Heart pin",
+      "coffee": "Coffee",
+      "sleepcap": "Sleep cap",
+      "headphones": "Headphones"
     },
     "unlock": {
       "partner": "Unlocks when you connect with your partner",
@@ -1183,7 +1192,11 @@
       "streak_3": "Unlocks with a 3-day logging streak",
       "streak_7": "Unlocks with a 7-day logging streak",
       "stories_5": "Unlocks after watching 5 stories",
-      "start": "Welcome gift"
+      "start": "Welcome gift",
+      "first_log": "Unlocks with your first log",
+      "logs_30": "Unlocks after 30 logged days",
+      "cycles_3": "Unlocks after 3 cycles",
+      "stories_20": "Unlocks after 20 stories"
     },
     "lunaHint": "Luna wears the outfits you unlock. Tap, dress, save 💜",
     "worn": "Luna is wearing it",
@@ -1191,7 +1204,32 @@
     "wear": "Wear",
     "wearing": "Wearing ✓",
     "iconHint": "Your profile icon: shown in community and to your partner.",
-    "saved": "Saved ✓"
+    "saved": "Saved ✓",
+    "tabs": {
+      "items": "Accessories",
+      "color": "Colour",
+      "bg": "Background"
+    },
+    "colors": {
+      "pink": "Pink",
+      "mint": "Mint",
+      "peach": "Peach",
+      "lilac": "Lilac"
+    },
+    "bgs": {
+      "none": "Plain",
+      "rose": "Rose",
+      "lavender": "Lavender",
+      "mint": "Mint",
+      "sunset": "Sunset",
+      "night": "Night"
+    },
+    "plain": "Plain",
+    "open": "Unlocked",
+    "selected": "Selected",
+    "savedToast": "Luna’s look saved",
+    "showHome": "Show Luna on the home screen",
+    "showHomeSub": "Simple look when off"
   },
   "donate": {
     "title": "Our donations",
@@ -1267,6 +1305,66 @@
       "untitled": "Chat",
       "note": "Your chats are stored only for you. Long-press a chat to delete it.",
       "new": "New chat"
+    },
+    "headerSub": "Your AI assistant",
+    "dayN": "day {{n}}",
+    "weekN": "week {{n}}",
+    "suggest": {
+      "cat": {
+        "forYou": "For you",
+        "pain": "Pain",
+        "mood": "Mood",
+        "nutrition": "Nutrition"
+      },
+      "why": {
+        "logged": "From your last log: {{item}}",
+        "late": "Your period is {{n}} days late",
+        "pregWeek": "You’re in week {{n}}",
+        "pregnancy": "During pregnancy",
+        "peri": "In perimenopause",
+        "ttc": "Trying to conceive",
+        "general": "Often asked",
+        "phase": {
+          "menstrual": "You’re on your period",
+          "follicular": "You’re in the follicular phase",
+          "ovulation": "Estimated ovulation window",
+          "luteal": "You’re in the luteal phase"
+        }
+      },
+      "q": {
+        "headache": "Why do I get headaches before my period, and what helps?",
+        "heavyFlow": "How much bleeding counts as “very heavy”, and when should I see a doctor?",
+        "cramp": "What helps period cramps at home?",
+        "bloating": "How can I reduce bloating before my period?",
+        "cravings": "Are sugar cravings before my period normal?",
+        "nausea": "What helps with nausea?",
+        "fatigue": "Why do I feel so tired during my cycle?",
+        "anxious": "Could my anxiety be linked to my cycle?",
+        "low": "How can I tell PMS from depression?",
+        "moodSwings": "Are mood swings related to hormones?",
+        "acne": "Why do I break out before my period?",
+        "hotFlash": "What helps with hot flashes?",
+        "pregPain": "Which pain or bleeding in pregnancy needs a doctor right away?",
+        "pregWeek": "What should I look out for in week {{n}}?",
+        "pregFood": "What should I avoid during pregnancy?",
+        "pregSleep": "How can I sleep better during pregnancy?",
+        "periMood": "How can I support my sleep and mood in perimenopause?",
+        "periDoctor": "Which treatment options can I ask my doctor about for perimenopause symptoms?",
+        "late": "Why might my period be late?",
+        "periodPain": "When is period pain not normal?",
+        "ironFood": "What should I eat for iron during my period?",
+        "energyPhase": "Why does my energy rise in the follicular phase?",
+        "exercisePhase": "Does planning exercise around my cycle help?",
+        "ovulationSigns": "What are the signs of ovulation?",
+        "fertileWindow": "How is the fertile window estimated?",
+        "pmsMood": "How can I support my mood before my period?",
+        "pmsSleep": "Why can’t I sleep before my period?",
+        "ttcTiming": "What’s the best timing to conceive?",
+        "whenDoctor": "When should I see a gynaecologist?",
+        "painRelief": "Besides painkillers, what helps cramps?",
+        "stressCycle": "Does stress affect my cycle?",
+        "magnesium": "Does magnesium help?"
+      }
     }
   },
   "pro": {
@@ -2477,5 +2575,14 @@
     "optionalBody": "New features and improvements are waiting for you.",
     "cta": "Update",
     "later": "Later"
+  },
+  "appLock": {
+    "section": "Privacy & security",
+    "toggle": "App lock (Face ID / fingerprint)",
+    "hint": "We verify it’s you when the app opens and after more than 30 seconds away.",
+    "prompt": "Unlock FemmeCare",
+    "title": "FemmeCare is locked",
+    "body": "Your data is safe. Verify it’s you to continue.",
+    "unlock": "Unlock"
   }
 }

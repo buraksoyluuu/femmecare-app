@@ -21,7 +21,7 @@ export const AVATARS = ['🌸', '🌙', '🌷', '🦋', '🌻', '🍓', '🐱', 
  * Dolap (PO Kararı 5 + LW0): çift atkı partner eşleşince, yıldız pelerini PRO'da açılır (PRO bitince kilitlenir);
  * kapüşonlu mont 3, çiçek tacı 7 günlük kayıt serisiyle (rozet) kalıcı açılır.
  */
-export type Unlock = 'start' | 'partner' | 'pro' | 'streak_3' | 'streak_7' | 'stories_5';
+export type Unlock = 'start' | 'partner' | 'pro' | 'streak_3' | 'streak_7' | 'stories_5' | 'first_log' | 'logs_30' | 'cycles_3' | 'stories_20';
 export const WARDROBE: { id: string; emoji: string; requires: Unlock }[] = [
   // B-38: ilk gün hemen giydirilebilen başlangıç kıyafetleri — dolap boş/kilitli görünmesin.
   { id: 'bow', emoji: '🎀', requires: 'start' },
@@ -31,6 +31,10 @@ export const WARDROBE: { id: string; emoji: string; requires: Unlock }[] = [
   { id: 'scarf', emoji: '🧣', requires: 'partner' },
   { id: 'cape', emoji: '✨', requires: 'pro' },
   { id: 'glasses', emoji: '👓', requires: 'stories_5' },
+  // Figma M3 ek aksesuarlar: ilk günden ulaşılabilir küçük hedefler + uzun vadeli ödüller.
+  { id: 'coffee', emoji: '☕', requires: 'first_log' },
+  { id: 'sleepcap', emoji: '💤', requires: 'logs_30' },
+  { id: 'headphones', emoji: '🎧', requires: 'stories_20' },
 ];
 
 export { STREAK_GOALS } from './goals';
@@ -42,7 +46,19 @@ export function nextStreakGoal(streak: number) {
 
 /** Rozetlerden + yetkilerden açık dolap öğeleri. */
 export function wardrobeAllowed(badges: string[], ent: { partner?: boolean; pro?: boolean } | undefined): Record<Unlock, boolean> {
-  return { start: true, partner: !!ent?.partner, pro: !!ent?.pro, streak_3: badges.includes('streak_3'), streak_7: badges.includes('streak_7'), stories_5: badges.includes('stories_5') };
+  const has = (b: string) => badges.includes(b);
+  return {
+    start: true,
+    partner: !!ent?.partner,
+    pro: !!ent?.pro,
+    streak_3: has('streak_3'),
+    streak_7: has('streak_7'),
+    stories_5: has('stories_5'),
+    first_log: has('first_log'),
+    logs_30: has('logs_30'),
+    cycles_3: has('cycles_3'),
+    stories_20: has('stories_20'),
+  };
 }
 
 export function parseAvatar(a: string | null | undefined): { base: string; items: string[] } {

@@ -25,6 +25,7 @@ export type ProfilePatch = Partial<{
   notif_lead_days: number;
   favorite_symptoms: string[];
   avatar: string | null;
+  luna_style: { color?: string; bg?: string; home?: boolean };
   notif_private: boolean;
   notif_muted: string[];
 }>;

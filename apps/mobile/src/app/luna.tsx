@@ -1,14 +1,19 @@
 import { Feather } from '@expo/vector-icons';
 import * as Crypto from 'expo-crypto';
 import { router } from 'expo-router';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Alert, FlatList, KeyboardAvoidingView, Modal, Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, Alert, FlatList, KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { track } from '@/features/analytics';
 
 import { Luna } from '@/components/fc/Luna';
-import { qk, useProfile } from '@/features/cycle/api';
+import { qk, useLogs, usePeriods, useProfile } from '@/features/cycle/api';
+import { lookForPhase } from '@/components/fc/lunaSvg';
+import { addDays, toISODate, type Mode } from '@/features/onboarding/model';
+import { personalSuggestions, type SuggestCat } from '@/features/luna/suggest';
+import { useMyLuna } from '@/features/rewards/useLunaLook';
+import { heroFor } from '@/features/today/model';
 import { LEGAL_VERSION, legalDoc } from '@/features/legal/docs';
 import { supabase } from '@/lib/supabase';
 import { useQueryClient } from '@tanstack/react-query';
@@ -16,6 +21,8 @@ import { remaining, useAskLuna, useClearLuna, useLunaMessages, useLunaPrompts, u
 import { openPaywall } from '@/features/pro/paywall';
 import { fonts, palette } from '@/theme/tokens';
 import type { TrackingMode } from '@/types/database';
+
+type SuggestInputMode = 'cycle' | 'ttc' | 'pregnancy' | 'perimenopause';
 
 /** Luna sohbet (M/I/LQ). ⚕️ Genel bilgi verir, teşhis koymaz; kriz mesajına kotadan bağımsız güvenlik yanıtı döner. */
 export default function LunaScreen() {
@@ -29,6 +36,40 @@ export default function LunaScreen() {
   const messages = useLunaMessages(thread);
   const quota = useLunaQuota();
   const prompts = useLunaPrompts(locale, mode);
+  const myLuna = useMyLuna();
+  // LQ1: kişiye özel öneriler (faz, gecikme, gebelik haftası, son 2 günün kayıtları) — cihazda hesaplanır.
+  const today = useMemo(() => new Date(), []);
+  const periods = usePeriods(profile.data?.avg_period_length ?? 5);
+  const recentLogs = useLogs(toISODate(addDays(today, -1)), toISODate(today));
+  const hero = heroFor({
+    mode: mode as Mode,
+    periods: periods.data ?? [],
+    profile: { cycleLength: profile.data?.avg_cycle_length ?? 28, periodLength: profile.data?.avg_period_length ?? 5, regularity: profile.data?.regularity ?? 'unsure' },
+    pregnancyLmp: profile.data?.pregnancy_lmp ?? null,
+    today,
+  });
+  const phase = 'phase' in hero ? hero.phase : null;
+  const cycleDay = 'cycleDay' in hero ? hero.cycleDay : null;
+  const suggestions = useMemo(() => {
+    const recent = [...(recentLogs.data ?? [])].sort((a, b) => b.log_date.localeCompare(a.log_date)).flatMap((l) => Object.keys(l.entries ?? {}).concat(l.flow ? [l.flow] : []));
+    const own = personalSuggestions({
+      mode: mode as SuggestInputMode,
+      phase,
+      cycleDay,
+      lateDays: hero.kind === 'late' ? hero.daysLate : null,
+      pregWeek: hero.kind === 'pregnancy' ? hero.week : null,
+      recent,
+    }).map((s) => ({
+      key: s.id,
+      cat: s.cat,
+      text: t(`luna.suggest.q.${s.q}`, { n: s.reasonVars?.n ?? '' }),
+      reason: t(`luna.suggest.why.${s.reason}`, { n: s.reasonVars?.n ?? '', item: s.reasonVars?.item ? t(`log.item.${s.reasonVars.item}`, { defaultValue: '' }) : '' }),
+    }));
+    const server = (prompts.data ?? []).map((p) => ({ key: `srv-${p.id}`, cat: 'forYou' as SuggestCat, text: p.text, reason: t('luna.suggest.why.general') }));
+    return [...own, ...server].filter((x, i, a) => a.findIndex((y) => y.text === x.text) === i);
+  }, [recentLogs.data, mode, phase, cycleDay, hero, prompts.data, t]);
+  const [cat, setCat] = useState<SuggestCat>('forYou');
+  const shown = (cat === 'forYou' ? suggestions : suggestions.filter((s) => s.cat === cat)).slice(0, 4);
   const ask = useAskLuna();
   const clear = useClearLuna();
   const [text, setText] = useState('');
@@ -97,8 +138,14 @@ export default function LunaScreen() {
             <Feather name="x" size={20} color={palette.ink600} />
           </Pressable>
           <View style={styles.headerMid}>
-            <Luna size={28} />
-            <Text style={styles.title}>Luna</Text>
+            <Luna size={32} look={lookForPhase(phase, mode)} items={myLuna.items} color={myLuna.color} />
+            <View>
+              <Text style={styles.title}>Luna</Text>
+              <Text style={styles.headerSub} numberOfLines={1}>
+                {t('luna.headerSub')}
+                {phase ? ` · ${t(`day.phase.${phase}`)}${cycleDay ? `, ${t('luna.dayN', { n: cycleDay })}` : ''}` : hero.kind === 'pregnancy' ? ` · ${t('luna.weekN', { n: hero.week })}` : ''}
+              </Text>
+            </View>
           </View>
           <View style={styles.headerMid}>
             <Pressable accessibilityRole="button" accessibilityLabel={t('luna.history.title')} hitSlop={10} onPress={() => setHistoryOpen(true)}>
@@ -131,7 +178,7 @@ export default function LunaScreen() {
               <ActivityIndicator color={palette.violet600} />
             ) : (
               <View style={styles.hello}>
-                <Luna size={64} />
+                <Luna size={84} look={lookForPhase(phase, mode)} items={myLuna.items} color={myLuna.color} />
                 <Text style={styles.helloTitle}>{t('luna.hello', { name: profile.data?.display_name ? ` ${profile.data.display_name}` : '' })}</Text>
                 <Text style={styles.helloBody}>{t('luna.helloBody')}</Text>
               </View>
@@ -145,14 +192,46 @@ export default function LunaScreen() {
           ListFooterComponent={pending ? <Text style={styles.typing}>{t('luna.typing')}</Text> : undefined}
         />
 
-        {!pending && (prompts.data?.length ?? 0) > 0 && (
-          <View style={styles.prompts}>
-            {prompts.data!.map((p) => (
-              <Pressable key={p.id} accessibilityRole="button" style={styles.prompt} onPress={() => send(p.text)}>
-                <Text style={styles.promptText}>{p.text}</Text>
-              </Pressable>
-            ))}
-          </View>
+        {!pending && shown.length > 0 && (
+          data.length === 0 ? (
+            <View style={styles.suggestWrap}>
+              <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.cats}>
+                {(['forYou', 'pain', 'mood', 'nutrition'] as SuggestCat[]).map((c) => (
+                  <Pressable key={c} accessibilityRole="tab" accessibilityState={{ selected: cat === c }} aria-selected={cat === c} onPress={() => setCat(c)} style={[styles.cat, cat === c && styles.catOn]}>
+                    <Text style={[styles.catText, cat === c && styles.catTextOn]}>{t(`luna.suggest.cat.${c}`)}</Text>
+                  </Pressable>
+                ))}
+              </ScrollView>
+              {shown.map((p) => (
+                <Pressable
+                  key={p.key}
+                  accessibilityRole="button"
+                  style={styles.card}
+                  onPress={() => {
+                    track('luna_suggestion', { source: p.key.startsWith('srv-') ? 'server' : 'personal', kind: p.cat });
+                    send(p.text);
+                  }}
+                >
+                  <View style={{ flex: 1 }}>
+                    <Text style={styles.cardWhy}>{p.reason}</Text>
+                    <Text style={styles.cardQ}>{p.text}</Text>
+                  </View>
+                  <Feather name="chevron-right" size={18} color={palette.violet600} />
+                </Pressable>
+              ))}
+            </View>
+          ) : (
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.prompts}>
+              {suggestions
+                .filter((p) => !data.some((m) => m.role === 'user' && m.content === p.text))
+                .slice(0, 3)
+                .map((p) => (
+                  <Pressable key={p.key} accessibilityRole="button" style={styles.prompt} onPress={() => send(p.text)}>
+                    <Text style={styles.promptText}>{p.text}</Text>
+                  </Pressable>
+                ))}
+            </ScrollView>
+          )
         )}
 
         <View style={styles.composer}>
@@ -285,7 +364,17 @@ const styles = StyleSheet.create({
   bubbleText: { fontFamily: fonts.medium, fontSize: 15, lineHeight: 22, color: palette.ink800 },
   mineText: { color: palette.white },
   typing: { fontFamily: fonts.medium, fontSize: 13.5, color: palette.ink500, marginTop: 4 },
-  prompts: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, paddingHorizontal: 15, paddingBottom: 8 },
+  prompts: { flexDirection: 'row', gap: 8, paddingHorizontal: 15, paddingBottom: 8 },
+  headerSub: { fontFamily: fonts.medium, fontSize: 12.5, color: palette.ink600, maxWidth: 220 },
+  suggestWrap: { paddingHorizontal: 15, paddingBottom: 8, gap: 8 },
+  cats: { gap: 8, paddingBottom: 2 },
+  cat: { paddingHorizontal: 14, height: 36, borderRadius: 18, backgroundColor: palette.white, borderWidth: 1, borderColor: palette.line, alignItems: 'center', justifyContent: 'center' },
+  catOn: { backgroundColor: palette.rose500, borderColor: palette.rose500 },
+  catText: { fontFamily: fonts.bold, fontSize: 14, color: palette.ink700 },
+  catTextOn: { color: palette.white },
+  card: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: palette.white, borderRadius: 16, padding: 14, borderWidth: 1, borderColor: palette.line },
+  cardWhy: { fontFamily: fonts.bold, fontSize: 12.5, color: palette.violet600, marginBottom: 2 },
+  cardQ: { fontFamily: fonts.bold, fontSize: 15, lineHeight: 20, color: palette.ink800 },
   prompt: { backgroundColor: palette.white, borderRadius: 16, borderWidth: 1, borderColor: palette.violet100, paddingHorizontal: 12, paddingVertical: 8 },
   promptText: { fontFamily: fonts.semibold, fontSize: 13.5, color: palette.violet600 },
   composer: { backgroundColor: palette.white, padding: 10, gap: 6, borderTopWidth: 1, borderTopColor: palette.line },
