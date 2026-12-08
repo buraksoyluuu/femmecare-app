@@ -34,7 +34,7 @@ jobs:
           token: ${{ secrets.EXPO_TOKEN }}
       - run: npm ci
       - name: Kontroller
-        run: npx tsc --noEmit && npx jest --ci
+        run: npx jest --ci  # tsc Linux CI'da; macOS büyük-küçük harf duyarsız dosya adlarında yanlış alarm verir
       - name: ASC anahtarı
         env:
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}

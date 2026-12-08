@@ -6,7 +6,7 @@ import { Button } from '@/components/fc/Button';
 import { Luna } from '@/components/fc/Luna';
 import { fonts, palette } from '@/theme/tokens';
 
-import { authenticate, loadAppLock, RELOCK_AFTER_MS, useAppLock } from './appLock';
+import { authenticate, loadAppLock, RELOCK_AFTER_MS, useAppLock } from './lockStore';
 
 /** Kilit perdesi: açılışta ve arka plandan 30 sn sonra dönüşte; doğrulayınca kalkar. */
 export function AppLock() {
