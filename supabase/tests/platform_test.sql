@@ -197,3 +197,13 @@ select public.unblock_all();
 select pg_temp.ok(public.get_post('b0000000-0000-0000-0000-0000000000b1') is not null, 'engel kaldırılınca geri gelir');
 select pg_temp.as_user('a0000000-0000-0000-0000-000000000002');
 select pg_temp.ok((public.block_author('post', 'b0000000-0000-0000-0000-0000000000b1')->>'code') = 'self', 'kendini engelleyemez');
+
+-- B-35: örnek (demo) yazar 'sample' bayrağıyla döner
+reset role;
+do $$
+declare v uuid := gen_random_uuid();
+begin
+  insert into auth.users (id, raw_app_meta_data) values (v, '{"demo":true}');
+  if not (public.author_json(v, false)->>'sample')::boolean then raise exception 'sample flag missing'; end if;
+  if (public.author_json(gen_random_uuid(), false)->>'sample')::boolean then raise exception 'sample flag wrong'; end if;
+end $$;
