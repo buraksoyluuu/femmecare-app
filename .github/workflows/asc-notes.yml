@@ -1,0 +1,24 @@
+name: ASC App Review notlarını güncelle
+
+on:
+  workflow_dispatch:
+    inputs:
+      file:
+        type: string
+        default: scripts/asc/review_notes_v1.txt
+
+jobs:
+  notes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pyjwt cryptography requests
+      - env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_PATH: ${{ github.workspace }}/asc.p8
+        run: |
+          printf '%s' "$ASC_KEY_P8" > "$ASC_KEY_PATH"
+          python scripts/asc/review_notes.py 6819404717 "${{ inputs.file }}"
+          rm -f "$ASC_KEY_PATH"

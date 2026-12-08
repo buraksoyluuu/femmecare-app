@@ -1,0 +1,8 @@
+Information for App Review (1.0):
+1. Screen recording: attached to our reply in App Review messages (physical iPhone, build 1.0 (8)). It shows onboarding and consent, sign-in, daily log, calendar, exercises, pregnancy/perimenopause modes, the "Luna" assistant, community Report/Block, the subscription paywall and active PRO state, and account deletion (Profile > Delete my account and data).
+2. Purpose: cycle, pregnancy and perimenopause tracker for adult women (18+) and an optional partner. Informational only; not a medical device; no diagnosis or treatment.
+3. Access: use the demo account above. All features are available after onboarding.
+4. External services: Supabase (auth, database, server functions); Sign in with Apple, Google Sign-In; Apple StoreKit + RevenueCat (subscriptions); a third-party LLM API called only from our server for the "Luna" educational assistant (after in-app consent; not used for ads or training); Google AdMob (non-personalized ads, free users only); APNs via Expo (reminders).
+5. Regions: same functionality in all available regions (Turkish/English). Not distributed in China mainland.
+6. Regulation: no medical services; declared not a regulated medical device; all content is our own.
+7. In-App Purchase: "FemmeCare PRO" auto-renewable group with monthly and yearly plans (yearly has a 1-week free trial). PRO unlocks unlimited Luna questions, cycle patterns/trends, 12-cycle report + doctor PDF, all Luna insights, pregnancy poster/themes/appointment pack, perimenopause analysis, one partner, PRO wardrobe items and icons, and no ads. Restore is available on the paywall.
