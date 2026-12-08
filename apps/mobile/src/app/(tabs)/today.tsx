@@ -14,6 +14,7 @@ import { Button } from '@/components/fc/Button';
 import { groupStories, useStories, useStoryViews } from '@/features/content/api';
 import { AdSlot } from '@/features/ads/AdSlot';
 import { Coachmark } from '@/features/today/Coachmark';
+import { LunaDressed } from '@/components/fc/LunaDressed';
 import { useLog, useLogs, usePeriods, useProfile, useSaveLog, useSavePeriods } from '@/features/cycle/api';
 import { cycleStats, effectiveSettings } from '@/features/cycle/calendar';
 import { PregnancyTestSheet } from '@/features/insights/PregnancyTest';
@@ -206,7 +207,7 @@ export default function Today() {
 
         {/* Luna'nın dolabı: avatar + dolaba kısayol (B-11) */}
         <Pressable accessibilityRole="button" onPress={() => router.push('/avatar')} style={styles.wardrobeCard}>
-          <Text style={styles.wardrobeAvatar}>{profile.data?.avatar || '🌸'}</Text>
+          <LunaDressed items={parseAvatar(profile.data?.avatar).items} size={34} bg={palette.violet50} />
           <View style={styles.flex}>
             <Text style={styles.wardrobeTitle}>{t('today.wardrobe.title')}</Text>
             <Text style={styles.wardrobeSub}>{t(pro ? 'today.wardrobe.subPro' : 'today.wardrobe.sub')}</Text>

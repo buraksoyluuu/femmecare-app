@@ -29,10 +29,11 @@ export async function getOffering(): Promise<PurchasesOffering | null> {
   return o.current ?? null;
 }
 
-export async function buy(pkg: PurchasesPackage): Promise<'ok' | 'cancelled'> {
+/** 'ok-active': mağaza PRO yetkisini anında onayladı (sunucu webhook'unu beklemeye gerek yok). */
+export async function buy(pkg: PurchasesPackage): Promise<'ok' | 'ok-active' | 'cancelled'> {
   try {
-    await Purchases.purchasePackage(pkg);
-    return 'ok';
+    const { customerInfo } = await Purchases.purchasePackage(pkg);
+    return customerInfo?.entitlements?.active?.pro ? 'ok-active' : 'ok';
   } catch (e) {
     if ((e as { userCancelled?: boolean }).userCancelled) return 'cancelled';
     throw e;

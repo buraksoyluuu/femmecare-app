@@ -11,6 +11,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Button } from '@/components/fc/Button';
 import { Luna } from '@/components/fc/Luna';
 import { pk, useEntitlements, useIsAccount, useSetting } from '@/features/platform/api';
+import { supabase } from '@/lib/supabase';
 import { buy, getOffering, purchasesAvailable, restore } from '@/features/pro/purchases';
 import { DEFAULT_CAPS, PRO_FEATURES, recordDismiss, type PaywallCaps } from '@/features/pro/rules';
 import { useProStore } from '@/features/pro/store';
@@ -62,8 +63,20 @@ export default function Paywall() {
     setErr(null);
     try {
       const r = await buy(sel);
-      if (r === 'ok') {
-        // Webhook birkaç saniye sürebilir: kısa aralıklarla hakkı kontrol et.
+      if (r === 'ok-active') {
+        // Mağaza onayı geldi: PRO'yu hemen aç; sunucu (webhook) arka planda eşitlenir, ekran beklemez.
+        qc.setQueriesData({ queryKey: pk.entitlements }, (old: object | undefined) => ({ ...(old ?? {}), pro: true, own: true }));
+        setSuccess(true);
+        void (async () => {
+          for (let i = 0; i < 10; i++) {
+            await new Promise((res) => setTimeout(res, 2000));
+            const { data } = await supabase.rpc('my_entitlements');
+            if ((data as { pro?: boolean } | null)?.pro) break;
+          }
+          qc.invalidateQueries();
+        })();
+      } else if (r === 'ok') {
+        // Mağaza henüz yetkiyi döndürmediyse (nadir) sunucuyu kısa aralıklarla kontrol et.
         for (let i = 0; i < 6; i++) {
           await new Promise((res) => setTimeout(res, 1500));
           const e = await qc.fetchQuery({ queryKey: [...pk.entitlements, 'poll', i], queryFn: async () => (await ent.refetch()).data });

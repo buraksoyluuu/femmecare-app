@@ -1140,8 +1140,8 @@
     "unsave": "Kayıtlılardan çıkar"
   },
   "avatar": {
-    "title": "Avatarım",
-    "pick": "Avatarını seç",
+    "title": "Luna'nın dolabı",
+    "pick": "Profil simgeni seç",
     "wardrobe": "Dolap",
     "items": {
       "scarf": "Çift atkı",
@@ -1156,7 +1156,13 @@
       "streak_3": "3 günlük kayıt serisiyle açılır",
       "streak_7": "7 günlük kayıt serisiyle açılır",
       "stories_5": "5 hikâye izleyince açılır"
-    }
+    },
+    "lunaHint": "Luna açtığın kıyafetleri giyer. Dokun, giydir, kaydet 💜",
+    "worn": "Luna şu an giyiyor",
+    "tapToWear": "Luna'ya giydirmek için dokun",
+    "wear": "Giydir",
+    "wearing": "Giyiyor ✓",
+    "iconHint": "Profil simgen: toplulukta ve partnerinde görünür."
   },
   "donate": {
     "title": "Bağışlarımız",

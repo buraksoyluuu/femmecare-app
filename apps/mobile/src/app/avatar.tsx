@@ -4,6 +4,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/fc/Button';
+import { LunaDressed } from '@/components/fc/LunaDressed';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { useProfile } from '@/features/cycle/api';
 import { useEntitlements } from '@/features/platform/api';
@@ -29,16 +30,10 @@ export default function AvatarScreen() {
     <SafeAreaView style={styles.screen}>
       <ScreenHeader title={t('avatar.title')} />
       <ScrollView contentContainerStyle={styles.body}>
-        <View style={styles.preview}>
-          <Text style={styles.previewText}>{preview}</Text>
-        </View>
-        <Text style={styles.h}>{t('avatar.pick')}</Text>
-        <View style={styles.grid}>
-          {AVATARS.map((a) => (
-            <Pressable key={a} accessibilityRole="radio" accessibilityLabel={`${t('avatar.title', { defaultValue: 'Avatar' })} ${AVATARS.indexOf(a) + 1}`} accessibilityState={{ selected: base === a }} aria-selected={base === a} onPress={() => setBase(a)} style={[styles.cell, base === a && styles.cellOn]}>
-              <Text style={styles.cellText}>{a}</Text>
-            </Pressable>
-          ))}
+        {/* Luna'nın dolabı: Luna, açılmış ve seçilmiş öğeleri giyer. */}
+        <View style={styles.lunaStage}>
+          <LunaDressed items={items.filter((id) => { const w = WARDROBE.find((x) => x.id === id); return !!w && allowed[w.requires]; })} size={120} bg={palette.violet50} />
+          <Text style={styles.lunaHint}>{t('avatar.lunaHint')}</Text>
         </View>
         <Text style={styles.h}>{t('avatar.wardrobe')}</Text>
         {WARDROBE.map((w) => {
@@ -55,11 +50,26 @@ export default function AvatarScreen() {
               <Text style={styles.cellText}>{ok ? w.emoji : '🔒'}</Text>
               <View style={{ flex: 1 }}>
                 <Text style={styles.itemTitle}>{t(`avatar.items.${w.id}`)}</Text>
-                <Text style={styles.itemSub}>{t(`avatar.unlock.${w.requires}`)}</Text>
+                <Text style={styles.itemSub}>{ok ? t(on ? 'avatar.worn' : 'avatar.tapToWear') : t(`avatar.unlock.${w.requires}`)}</Text>
               </View>
+              {ok && <Text style={[styles.wearTag, on && styles.wearTagOn]}>{t(on ? 'avatar.wearing' : 'avatar.wear')}</Text>}
             </Pressable>
           );
         })}
+        <Text style={styles.h}>{t('avatar.pick')}</Text>
+        <View style={styles.previewRow}>
+          <View style={styles.preview}>
+            <Text style={styles.previewText}>{preview}</Text>
+          </View>
+          <Text style={styles.previewSub}>{t('avatar.iconHint')}</Text>
+        </View>
+        <View style={styles.grid}>
+          {AVATARS.map((a) => (
+            <Pressable key={a} accessibilityRole="radio" accessibilityLabel={`${t('avatar.title', { defaultValue: 'Avatar' })} ${AVATARS.indexOf(a) + 1}`} accessibilityState={{ selected: base === a }} aria-selected={base === a} onPress={() => setBase(a)} style={[styles.cell, base === a && styles.cellOn]}>
+              <Text style={styles.cellText}>{a}</Text>
+            </Pressable>
+          ))}
+        </View>
         <Button label={t('common.save')} onPress={() => update.mutate({ avatar: preview })} loading={update.isPending} />
       </ScrollView>
     </SafeAreaView>
@@ -69,8 +79,14 @@ export default function AvatarScreen() {
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: palette.sand },
   body: { padding: 15, gap: 12, paddingBottom: 40 },
-  preview: { alignSelf: 'center', width: 110, height: 110, borderRadius: 55, backgroundColor: palette.white, alignItems: 'center', justifyContent: 'center' },
-  previewText: { fontSize: 44 },
+  lunaStage: { alignItems: 'center', backgroundColor: palette.violet50, borderRadius: 24, paddingVertical: 16, gap: 6 },
+  lunaHint: { fontFamily: fonts.semibold, fontSize: 12, color: palette.ink700, textAlign: 'center' },
+  previewRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  preview: { width: 64, height: 64, borderRadius: 32, backgroundColor: palette.white, alignItems: 'center', justifyContent: 'center' },
+  previewText: { fontSize: 26 },
+  previewSub: { flex: 1, fontFamily: fonts.medium, fontSize: 11.5, color: palette.ink500 },
+  wearTag: { fontFamily: fonts.bold, fontSize: 11.5, color: palette.violet600 },
+  wearTagOn: { color: palette.rose500 },
   h: { fontFamily: fonts.extrabold, fontSize: 13.5, color: palette.ink800 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
   cell: { width: 56, height: 56, borderRadius: 28, backgroundColor: palette.white, alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: 'transparent' },

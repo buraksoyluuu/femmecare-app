@@ -1140,8 +1140,8 @@
     "unsave": "Remove from saved"
   },
   "avatar": {
-    "title": "My avatar",
-    "pick": "Pick your avatar",
+    "title": "Luna's wardrobe",
+    "pick": "Pick your profile icon",
     "wardrobe": "Wardrobe",
     "items": {
       "scarf": "Couple scarf",
@@ -1156,7 +1156,13 @@
       "streak_3": "Unlocks with a 3-day logging streak",
       "streak_7": "Unlocks with a 7-day logging streak",
       "stories_5": "Unlocks after watching 5 stories"
-    }
+    },
+    "lunaHint": "Luna wears the outfits you unlock. Tap, dress, save 💜",
+    "worn": "Luna is wearing it",
+    "tapToWear": "Tap to dress Luna",
+    "wear": "Wear",
+    "wearing": "Wearing ✓",
+    "iconHint": "Your profile icon: shown in community and to your partner."
   },
   "donate": {
     "title": "Our donations",
