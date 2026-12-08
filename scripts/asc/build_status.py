@@ -35,7 +35,8 @@ if '--attach' in sys.argv:
 if '--beta' in sys.argv:
     valid = next((b for b in builds if b['attributes']['processingState'] == 'VALID'), None)
     for g in req('GET', '/betaGroups', params={'filter[app]': app_id})['data']:
-        if g['attributes'].get('isInternalGroup') and valid:
+        print('group', g['attributes']['name'], 'allBuilds=', g['attributes'].get('hasAccessToAllBuilds'))
+        if g['attributes'].get('isInternalGroup') and valid and not g['attributes'].get('hasAccessToAllBuilds'):
             req('POST', f"/betaGroups/{g['id']}/relationships/builds", json={'data': [{'type': 'builds', 'id': valid['id']}]})
             n = len(req('GET', f"/betaGroups/{g['id']}/betaTesters")['data'])
             print('BETA', g['attributes']['name'], 'build', valid['attributes']['version'], 'testers', n)
