@@ -71,7 +71,7 @@ export const typography = {
   button: { fontFamily: fonts.extrabold, fontSize: 14 },
   label: { fontFamily: fonts.bold, fontSize: 12.5 },
   caption: { fontFamily: fonts.medium, fontSize: 13.5, lineHeight: 18 },
-  day: { fontSize: 11.5 },
+  day: { fontSize: 13 },
 } as const;
 
 export const theme = { palette, colors, fonts, spacing, radius, typography };

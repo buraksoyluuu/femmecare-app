@@ -82,11 +82,12 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     'expo-font',
     'expo-apple-authentication',
     'expo-notifications',
-    // Firebase Analytics yalnızca prod derlemede (dev'de yapılandırma dosyası yok). RN Firebase iOS'ta statik framework ister.
+    // Firebase Analytics yalnızca prod derlemede (dev'de yapılandırma dosyası yok).
     ...(IS_PROD
       ? ([
           '@react-native-firebase/app',
-          ['expo-build-properties', { ios: { useFrameworks: 'static', forceStaticLinking: ['RNFBApp', 'RNFBAnalytics'] } }],
+          // RNFB 27: Firebase iOS SDK 13+ yalnızca SPM; SPM + statik bağlama desteklenmiyor → dinamik framework.
+          ['expo-build-properties', { ios: { useFrameworks: 'dynamic' } }],
         ] as (string | [string, Record<string, unknown>])[])
       : []),
     '@react-native-community/datetimepicker',

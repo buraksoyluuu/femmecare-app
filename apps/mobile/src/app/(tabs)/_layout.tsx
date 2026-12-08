@@ -19,7 +19,7 @@ export default function TabsLayout() {
         headerShown: false,
         tabBarActiveTintColor: palette.rose500,
         tabBarInactiveTintColor: palette.ink500,
-        tabBarLabelStyle: { fontFamily: fonts.bold, fontSize: 12 },
+        tabBarLabelStyle: { fontFamily: fonts.bold, fontSize: 12.5 },
         tabBarStyle: { backgroundColor: palette.white, borderTopColor: '#ECEEF3' },
       }}
     >

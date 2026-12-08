@@ -35,7 +35,7 @@ AUDIT_JS = r"""
     if ((r.height < 40 || r.width < 40) && el.textContent.trim()) taps.push(`${Math.round(r.width)}x${Math.round(r.height)}:${el.textContent.trim().slice(0, 24)}`);
   }
   return { small: small.slice(0, 12), smallCount: small.length, taps: taps.slice(0, 12), tapCount: taps.length,
-           text: document.body.innerText.replace(/\s+/g, ' ').slice(0, 420) };
+           text: document.body.innerText.replace(/[\ud800-\udfff]/g, '').replace(/\s+/g, ' ').slice(0, 420) };
 }
 """
 
@@ -48,18 +48,19 @@ def log(name: str, ok: bool, info: str = '') -> None:
 def audit(page, name: str) -> None:
     try:
         a = page.evaluate(AUDIT_JS)
-        print(f"  ── [{name}] ekran: {a['text']}")
+        print(f"  ── [{name}] ekran: {a['text']}".encode('utf-8', 'replace').decode('utf-8'))
         if a['smallCount']:
-            print(f"  ── [{name}] küçük yazı ({a['smallCount']}): {a['small']}")
+            print(f"  ── [{name}] küçük yazı ({a['smallCount']}): {a['small']}".encode('utf-8', 'replace').decode('utf-8'))
         if a['tapCount']:
-            print(f"  ── [{name}] küçük dokunma alanı ({a['tapCount']}): {a['taps']}")
+            print(f"  ── [{name}] küçük dokunma alanı ({a['tapCount']}): {a['taps']}".encode('utf-8', 'replace').decode('utf-8'))
     except Exception as e:  # noqa: BLE001
         print(f"  ── [{name}] denetim yapılamadı: {e}")
 
 
 def tap(page, text: str, *, exact: bool = False, timeout: int = 8000, nth: int = 0) -> bool:
     try:
-        loc = page.get_by_text(text, exact=exact)
+        # Yığındaki gizli (önceki) ekranlar da DOM'da kalır: yalnızca görünür eşleşmeler.
+        loc = page.get_by_text(text, exact=exact).locator('visible=true')
         loc.nth(nth).wait_for(state='visible', timeout=timeout)
         loc.nth(nth).click()
         page.wait_for_timeout(700)
@@ -70,7 +71,7 @@ def tap(page, text: str, *, exact: bool = False, timeout: int = 8000, nth: int =
 
 def tap_tid(page, tid: str, timeout: int = 8000) -> bool:
     try:
-        loc = page.get_by_test_id(tid)
+        loc = page.get_by_test_id(tid).locator('visible=true')
         loc.first.wait_for(state='visible', timeout=timeout)
         loc.first.click()
         page.wait_for_timeout(600)
@@ -95,7 +96,7 @@ def step(page, name: str, fn) -> bool:
 
 def visible(page, text: str, timeout: int = 6000) -> bool:
     try:
-        page.get_by_text(text).first.wait_for(state='visible', timeout=timeout)
+        page.get_by_text(text).locator('visible=true').first.wait_for(state='visible', timeout=timeout)
         return True
     except PWTimeout:
         return False
@@ -122,13 +123,13 @@ def run() -> int:
         step(page, 'Açılış → tanışma (Luna)', lambda: visible(page, 'Başlayalım', 12000))
         step(page, 'Başlayalım → ad sorusu (onam ilk ekran değil)', lambda: tap(page, 'Başlayalım') and visible(page, 'Sana nasıl hitap edeyim?'))
         def name():
-            page.get_by_test_id('name-input').fill('Deneme')
+            page.get_by_test_id('name-input').locator('visible=true').first.fill('Deneme')
             return tap(page, 'Devam', exact=True)
         step(page, 'Ad gir → Devam', name)
         step(page, 'Amaç: Regl döngümü takip etmek', lambda: tap_tid(page, 'goal-cycle') and tap(page, 'Devam', exact=True))
         def last_period():
             d = time.strftime('%Y-%m-%d', time.localtime(time.time() - 12 * 86400))
-            page.locator('input[type="date"]').first.fill(d)
+            page.locator('input[type="date"] >> visible=true').first.fill(d)
             page.wait_for_timeout(400)
             return tap(page, 'Devam', exact=True)
         step(page, 'Son regl tarihi (12 gün önce)', last_period)
@@ -153,7 +154,7 @@ def run() -> int:
             return True
         step(page, 'İlk giriş turu (4 adım)', tour)
         step(page, 'Bugün: ana kart en üstte, Bugünü kaydet butonu', lambda: visible(page, 'Bugünü kaydet'))
-        step(page, 'Hızlı kayıt kutusu (dokun)', lambda: page.locator('[data-testid^="quick-"]').first.click() or True)
+        step(page, 'Hızlı kayıt kutusu (dokun)', lambda: page.locator('[data-testid^="quick-"] >> visible=true').first.click() or True)
         def log_flow():
             if not tap(page, 'Kaydı tamamla', timeout=4000) and not tap(page, 'Bugünü kaydet', timeout=4000):
                 return False
@@ -174,7 +175,7 @@ def run() -> int:
         go(page, '/community')
         step(page, 'Topluluk: örnek gönderi etiketi (B-35)', lambda: visible(page, 'Örnek paylaşım', 8000))
         def open_post():
-            page.locator('[role="button"]').filter(has_text=re.compile(r'\w{20,}')).first.click()
+            page.get_by_text('Örnek paylaşım').locator('visible=true').first.click()
             page.wait_for_timeout(2000)
             return visible(page, 'Şikâyet et', 5000) or visible(page, 'Bildir', 3000)
         step(page, 'Gönderi detayı: Şikâyet/Engelle butonları', open_post)
@@ -198,7 +199,7 @@ def run() -> int:
         go(page, '/report')
         step(page, 'Döngü karnesi açılır', lambda: visible(page, 'Karne', 6000) or visible(page, 'rapor', 3000))
         go(page, '/articles')
-        step(page, 'Makaleler listesi', lambda: page.locator('[role="button"]').count() > 3)
+        step(page, 'Makaleler listesi → makale aç', lambda: tap(page, 'Döngünün 4 evresi') and visible(page, 'Menstruasyon', 6000))
         go(page, '/calendar')
         step(page, 'Takvim: grafik/boş durum metni', lambda: visible(page, 'grafiğin', 4000) or visible(page, 'Döngü', 4000))
         go(page, '/luna')

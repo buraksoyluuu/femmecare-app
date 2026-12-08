@@ -43,7 +43,7 @@ const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: palette.sand, paddingHorizontal: 20, paddingBottom: spacing.xl },
   content: { flex: 1, justifyContent: 'center', alignItems: 'center', gap: 16 },
   title: { fontFamily: fonts.extrabold, fontSize: 22, color: palette.ink800, textAlign: 'center' },
-  body: { fontFamily: fonts.medium, fontSize: 14.5, lineHeight: 21, color: palette.ink500, textAlign: 'center' },
+  body: { fontFamily: fonts.medium, fontSize: 16, lineHeight: 23, color: palette.ink600, textAlign: 'center' },
   actions: { gap: spacing.lg },
-  link: { fontFamily: fonts.bold, fontSize: 13.5, color: palette.violet600, textAlign: 'center' },
+  link: { fontFamily: fonts.bold, fontSize: 15, color: palette.violet600, textAlign: 'center', paddingVertical: 12 },
 });

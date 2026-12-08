@@ -132,7 +132,7 @@ export function EmergencySheet({ visible, onClose }: { visible: boolean; onClose
 
 export const styles = StyleSheet.create({
   sampleBadge: { backgroundColor: palette.ink100, borderRadius: 8, paddingHorizontal: 7, paddingVertical: 2 },
-  sampleText: { fontFamily: fonts.bold, fontSize: 12, color: palette.ink600 },
+  sampleText: { fontFamily: fonts.bold, fontSize: 13, color: palette.ink600 },
   card: { backgroundColor: palette.white, borderRadius: 18, padding: 14, gap: 8 },
   authorRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   avatar: { width: 26, height: 26, borderRadius: 13, backgroundColor: palette.violet50, alignItems: 'center', justifyContent: 'center' },
