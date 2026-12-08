@@ -1,0 +1,35 @@
+name: iOS IPA'yı doğrudan App Store Connect'e yükle (EAS Submit yedeği)
+
+on:
+  workflow_dispatch:
+    inputs:
+      build_id:
+        description: "EAS build ID"
+        type: string
+        required: true
+
+jobs:
+  upload:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - name: IPA adresini al ve indir
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+          BUILD_ID: ${{ inputs.build_id }}
+        run: |
+          url=$(curl -s https://api.expo.dev/graphql -H "Authorization: Bearer $EXPO_TOKEN" -H 'content-type: application/json' \
+            -d "{\"query\":\"{ builds { byId(buildId: \\\"$BUILD_ID\\\") { platform status artifacts { buildUrl } } } }\"}" | jq -r '.data.builds.byId.artifacts.buildUrl')
+          test -n "$url" && test "$url" != "null"
+          curl -sL "$url" -o app.ipa
+          ls -la app.ipa
+      - name: Yükle (altool, ASC API anahtarı)
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          mkdir -p ~/.appstoreconnect/private_keys
+          printf '%s' "$ASC_KEY_P8" > ~/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8
+          xcrun altool --upload-app -f app.ipa -t ios --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID" --output-format normal
+          rm -f ~/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8
