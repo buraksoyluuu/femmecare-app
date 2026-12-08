@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -13,7 +13,7 @@ import { useProfile } from '@/features/cycle/api';
 import { useEntitlements } from '@/features/platform/api';
 import { openPaywall } from '@/features/pro/paywall';
 import { useUpdateProfile } from '@/features/profile/api';
-import { AVATARS, composeAvatar, parseAvatar, useBadges, WARDROBE, wardrobeAllowed, type Unlock } from '@/features/rewards/api';
+import { AVATARS, composeAvatar, parseAvatar, useBadges, useCheckBadges, WARDROBE, wardrobeAllowed, type Unlock } from '@/features/rewards/api';
 import { LUNA_BG_OPTIONS, LUNA_COLOR_OPTIONS, parseLunaStyle } from '@/features/rewards/lunaStyle';
 import { fonts, palette } from '@/theme/tokens';
 
@@ -26,6 +26,11 @@ type Tab = 'items' | 'color' | 'bg';
 export default function AvatarScreen() {
   const profile = useProfile();
   const badges = useBadges();
+  // Kilitler güncel olsun: dolap açılınca rozetler sunucuda yeniden hesaplanır (ör. ilk kayıt → Kahve, Nane).
+  const { mutate: checkBadges } = useCheckBadges();
+  useEffect(() => {
+    checkBadges();
+  }, [checkBadges]);
   // Seçimler sunucudaki hâlden başlar: profil ve rozetler gelmeden düzenleyici açılmaz.
   if (!profile.data || badges.isLoading) {
     return (

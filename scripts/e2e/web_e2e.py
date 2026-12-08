@@ -191,7 +191,7 @@ def run() -> int:
         # ── Dolap (B-38), Ödüller (B-32), Paywall (B-37), Rapor, Makaleler, Luna ──
         go(page, '/avatar')
         step(page, 'Dolap: Aksesuar → Fiyonk giydir', lambda: tap(page, 'Fiyonk') and visible(page, 'Giyiyor'))
-        step(page, 'Dolap: Renk sekmesi → Nane (ilk kayıtla açık)', lambda: tap(page, 'Renk', exact=True) and tap(page, 'Nane', exact=True) and visible(page, 'Seçili'))
+        step(page, 'Dolap: Renk sekmesi → Nane (ilk kayıtla açık)', lambda: tap(page, 'Renk', exact=True) and tap(page, 'Nane', exact=True) and not visible(page, 'İlk kaydınla açılır', 1500))
         step(page, 'Dolap: Arka plan → Lavanta + Kaydet + bildirim', lambda: tap(page, 'Arka plan', exact=True) and tap(page, 'Lavanta', exact=True) and tap(page, 'Kaydet', exact=True) and visible(page, 'görünümü kaydedildi', 5000))
         go(page, '/rewards')
         step(page, 'Ödüller: sıradaki ödül kartı', lambda: visible(page, 'SIRADAKİ ÖDÜLÜN'))
@@ -205,7 +205,7 @@ def run() -> int:
         go(page, '/calendar')
         step(page, 'Takvim: grafik/boş durum metni', lambda: visible(page, 'grafiğin', 4000) or visible(page, 'Döngü', 4000))
         go(page, '/luna')
-        step(page, 'Luna: kişisel öneriler + kategori sekmeleri', lambda: visible(page, 'Senin için', 8000) and visible(page, 'Son kaydında', 3000) and tap(page, 'Beslenme', exact=True))
+        step(page, 'Luna: kişisel öneriler + kategori sekmeleri', lambda: visible(page, 'Senin için', 8000) and visible(page, 'Tahmini yumurtlama dönemindesin', 3000) and tap(page, 'Beslenme', exact=True) and visible(page, 'Magnezyum', 3000))
         go(page, '/settings/notifications')
         step(page, 'Bildirim ayarları', lambda: visible(page, 'Bildirim', 6000))
 
