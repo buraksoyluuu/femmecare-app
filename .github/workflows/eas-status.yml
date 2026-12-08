@@ -31,9 +31,16 @@ jobs:
               -d "{\"query\":\"{ builds { byId(buildId: \\\"$id\\\") { id platform status appVersion appBuildVersion error { message errorCode } } } }\"}" | jq -c '.data.builds.byId // .errors'
             if [ "$LOGS" = "true" ]; then
               curl -s https://api.expo.dev/graphql -H "Authorization: Bearer $EXPO_TOKEN" -H 'content-type: application/json' \
-                -d "{\"query\":\"{ builds { byId(buildId: \\\"$id\\\") { logFiles } } }\"}" | jq -r '.data.builds.byId.logFiles[]?' > /tmp/logs.txt
-              while read -r u; do curl -sL --compressed "$u" | (gunzip -c 2>/dev/null || cat); done < /tmp/logs.txt | jq -r 'select(.msg != null) | .msg' 2>/dev/null \
-                | grep -iE "error|\\[!\\]|fail|could not|unable|undefined|incompatible|conflict" | grep -v "^\\s*$" | tail -60 || true
+                -d "{\"query\":\"{ builds { byId(buildId: \\\"$id\\\") { logFiles } } }\"}" > /tmp/lf.json
+              echo "log dosyası: $(jq -r '.data.builds.byId.logFiles | length' /tmp/lf.json)"
+              n=0
+              for u in $(jq -r '.data.builds.byId.logFiles[]?' /tmp/lf.json); do
+                n=$((n+1)); curl -sL "$u" -o /tmp/log$n
+                if gzip -t /tmp/log$n 2>/dev/null; then gunzip -c /tmp/log$n > /tmp/log$n.txt; else cp /tmp/log$n /tmp/log$n.txt; fi
+              done
+              cat /tmp/log*.txt 2>/dev/null | grep -aoE '"msg":"[^"]*"' | sed 's/^"msg":"//; s/"$//' > /tmp/msgs.txt || true
+              echo "satır: $(wc -l < /tmp/msgs.txt)"
+              grep -aniE "error|\[!\]|fail|could not|unable|incompatible|conflict" /tmp/msgs.txt | tail -50 || true
             fi
           done
           for sid in ${SUBS//,/ }; do
