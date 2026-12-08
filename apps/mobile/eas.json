@@ -30,7 +30,8 @@
         "APP_VARIANT": "production",
         "EXPO_PUBLIC_FEATURE_EXPERT": "0",
         "EXPO_PUBLIC_FEATURE_EXPERT_DOCS": "0",
-        "EXPO_PUBLIC_REVENUECAT_IOS_KEY": "appl_ewsSVGJXhMXOotEEbtKFGyJPIEh"
+        "EXPO_PUBLIC_REVENUECAT_IOS_KEY": "appl_ewsSVGJXhMXOotEEbtKFGyJPIEh",
+        "EXPO_PUBLIC_REVENUECAT_ANDROID_KEY": "goog_TwTMEBfDODUxPTEVXnMkqvMLyCk"
       },
       "ios": {
         "resourceClass": "m-medium"

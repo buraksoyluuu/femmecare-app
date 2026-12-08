@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "477945156552",
+    "project_id": "femmecare-8daf6",
+    "storage_bucket": "femmecare-8daf6.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:477945156552:android:5927f35dda432936f3a6fd",
+        "android_client_info": {
+          "package_name": "app.femmecare.pair"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCzbXPcSVlcf0HuvFIWobyck_yHfNICc18"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:477945156552:android:4df8477e13e7299cf3a6fd",
+        "android_client_info": {
+          "package_name": "app.femmecare.pair.dev"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCzbXPcSVlcf0HuvFIWobyck_yHfNICc18"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
