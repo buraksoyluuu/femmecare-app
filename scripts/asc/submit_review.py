@@ -1,7 +1,7 @@
 """ASC: abonelik inceleme görüntüsü yükler, abonelikleri sürümle gönderime ekler, istenirse sürümü incelemeye gönderir.
 Kullanım: python submit_review.py <app_id> <screenshot> <sub_id...> [--submit]
 """
-import hashlib, os, sys, time
+import hashlib, json, os, sys, time
 import jwt, requests
 
 API = 'https://api.appstoreconnect.apple.com/v1'
@@ -44,7 +44,13 @@ for sid in subs:
     print('sub state', sid, sub['data']['attributes']['state'])
     r, code = req('POST', '/subscriptionSubmissions', ok=(409,), json={'data': {'type': 'subscriptionSubmissions',
         'relationships': {'subscription': {'data': {'type': 'subscriptions', 'id': sid}}}}})
-    print('subscriptionSubmission', sid, code, str(r)[:400] if code >= 400 else 'ok')
+    print('subscriptionSubmission', sid, code, json.dumps(r)[:4000] if code >= 400 else 'ok')
+
+app, _ = req('GET', f'/apps/{app_id}')
+print('contentRights', app['data']['attributes'].get('contentRightsDeclaration'))
+if not app['data']['attributes'].get('contentRightsDeclaration'):
+    req('PATCH', f'/apps/{app_id}', json={'data': {'type': 'apps', 'id': app_id, 'attributes': {'contentRightsDeclaration': 'DOES_NOT_USE_THIRD_PARTY_CONTENT'}}})
+    print('contentRights set')
 
 if '--submit' in sys.argv:
     vers, _ = req('GET', f'/apps/{app_id}/appStoreVersions', params={'filter[platform]': 'IOS'})
@@ -55,6 +61,6 @@ if '--submit' in sys.argv:
     r, code = req('POST', '/reviewSubmissionItems', ok=(409,), json={'data': {'type': 'reviewSubmissionItems', 'relationships': {
         'reviewSubmission': {'data': {'type': 'reviewSubmissions', 'id': rs['id']}},
         'appStoreVersion': {'data': {'type': 'appStoreVersions', 'id': ver['id']}}}}})
-    print('item', code, str(r)[:600] if code >= 400 else 'ok')
+    print('item', code, json.dumps(r)[:4000] if code >= 400 else 'ok')
     r, _ = req('PATCH', f"/reviewSubmissions/{rs['id']}", json={'data': {'type': 'reviewSubmissions', 'id': rs['id'], 'attributes': {'submitted': True}}})
     print('SUBMITTED', r['data']['attributes']['state'])
