@@ -1,3 +1,4 @@
+import { File, Paths } from 'expo-file-system';
 import * as Print from 'expo-print';
 import * as Sharing from 'expo-sharing';
 import { useMemo, useState } from 'react';
@@ -13,8 +14,20 @@ import { addDays, toISODate } from '@/features/onboarding/model';
 import { useIsPro } from '@/features/platform/api';
 import { openPaywall } from '@/features/pro/paywall';
 import { buildReport, FREE_CYCLES, PRO_CYCLES } from '@/features/report/model';
+import { pdfFileName } from '@/features/report/fileName';
 import { reportHtml } from '@/features/report/pdf';
 import { fonts, palette } from '@/theme/tokens';
+
+function pdfFile(uri: string, lang: string): string {
+  try {
+    const dest = new File(Paths.cache, pdfFileName(lang));
+    if (dest.exists) dest.delete();
+    new File(uri).copy(dest);
+    return dest.uri;
+  } catch {
+    return uri;
+  }
+}
 
 /** D1–D7 Döngü Karnem. Ücretsiz: son 3 döngü. PRO: 12 döngü + doktor PDF'i. ⚕️ Tanı koymaz. */
 export default function ReportScreen() {
@@ -41,7 +54,8 @@ export default function ReportScreen() {
       const r = withSymptoms ? base : { ...base, topSymptoms: [], cycles: base.cycles.map((c) => ({ ...c, topSymptoms: [] })) };
       setShareOpen(false);
       const { uri } = await Print.printToFileAsync({ html: reportHtml(r, { t, locale, name: profile.data?.display_name ?? null, birthYear: profile.data?.birth_year ?? null }) });
-      await Sharing.shareAsync(uri, { mimeType: 'application/pdf', UTI: 'com.adobe.pdf', dialogTitle: t('report.pdf') });
+      const file = pdfFile(uri, i18n.language);
+      await Sharing.shareAsync(file, { mimeType: 'application/pdf', UTI: 'com.adobe.pdf', dialogTitle: t('report.pdf') });
     } finally {
       setBusy(false);
     }
@@ -169,36 +183,36 @@ function summaryText(r: ReturnType<typeof buildReport>, t: TFunction) {
 const styles = StyleSheet.create({
   backdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.35)' },
   sheet: { backgroundColor: palette.white, padding: 20, gap: 10, borderTopLeftRadius: 22, borderTopRightRadius: 22, paddingBottom: 34 },
-  sheetLabel: { fontFamily: fonts.bold, fontSize: 11, letterSpacing: 0.6, color: palette.ink500, textTransform: 'uppercase', marginTop: 4 },
+  sheetLabel: { fontFamily: fonts.bold, fontSize: 12.5, letterSpacing: 0.6, color: palette.ink500, textTransform: 'uppercase', marginTop: 4 },
   sheetRow: { flexDirection: 'row', gap: 8 },
   sheetChip: { flex: 1, paddingVertical: 9, borderRadius: 12, backgroundColor: palette.ink100, alignItems: 'center' },
   sheetChipOn: { backgroundColor: palette.rose500 },
-  sheetChipText: { fontFamily: fonts.semibold, fontSize: 12, color: palette.ink700 },
+  sheetChipText: { fontFamily: fonts.semibold, fontSize: 13.5, color: palette.ink700 },
   sheetChipTextOn: { color: palette.white },
   sheetToggle: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   screen: { flex: 1, backgroundColor: palette.sand },
   body: { padding: 15, gap: 12, paddingBottom: 40 },
-  empty: { fontFamily: fonts.medium, fontSize: 13, color: palette.ink500, textAlign: 'center', marginTop: 40, paddingHorizontal: 20 },
+  empty: { fontFamily: fonts.medium, fontSize: 14.5, color: palette.ink500, textAlign: 'center', marginTop: 40, paddingHorizontal: 20 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
   tile: { width: '48%', flexGrow: 1, backgroundColor: palette.white, borderRadius: 16, padding: 14 },
   tileVal: { fontFamily: fonts.extrabold, fontSize: 17, color: palette.ink800 },
-  tileLabel: { fontFamily: fonts.medium, fontSize: 11, color: palette.ink500 },
+  tileLabel: { fontFamily: fonts.medium, fontSize: 12.5, color: palette.ink500 },
   flags: { backgroundColor: palette.violet50, borderRadius: 16, padding: 14, gap: 4 },
-  flagsTitle: { fontFamily: fonts.extrabold, fontSize: 13, color: palette.violet600 },
-  flag: { fontFamily: fonts.medium, fontSize: 12, color: palette.ink700 },
-  flagNote: { fontFamily: fonts.medium, fontSize: 11, color: palette.ink500, marginTop: 4 },
+  flagsTitle: { fontFamily: fonts.extrabold, fontSize: 14.5, color: palette.violet600 },
+  flag: { fontFamily: fonts.medium, fontSize: 13.5, color: palette.ink700 },
+  flagNote: { fontFamily: fonts.medium, fontSize: 12.5, color: palette.ink500, marginTop: 4 },
   h: { fontFamily: fonts.extrabold, fontSize: 14, color: palette.ink800, marginTop: 6 },
   cycle: { backgroundColor: palette.white, borderRadius: 14, padding: 12, gap: 6 },
   cycleHead: { flexDirection: 'row', justifyContent: 'space-between' },
-  cycleDate: { fontFamily: fonts.bold, fontSize: 12.5, color: palette.ink800 },
-  cycleLen: { fontFamily: fonts.extrabold, fontSize: 12.5, color: palette.rose700 },
+  cycleDate: { fontFamily: fonts.bold, fontSize: 14, color: palette.ink800 },
+  cycleLen: { fontFamily: fonts.extrabold, fontSize: 14, color: palette.rose700 },
   barTrack: { flexDirection: 'row', height: 8, borderRadius: 4, backgroundColor: palette.sand, overflow: 'hidden' },
   barPeriod: { backgroundColor: palette.red500 },
-  cycleMeta: { fontFamily: fonts.medium, fontSize: 11, color: palette.ink500 },
-  more: { fontFamily: fonts.bold, fontSize: 12, color: palette.violet600, textAlign: 'center' },
+  cycleMeta: { fontFamily: fonts.medium, fontSize: 12.5, color: palette.ink500 },
+  more: { fontFamily: fonts.bold, fontSize: 13.5, color: palette.violet600, textAlign: 'center' },
   card: { backgroundColor: palette.white, borderRadius: 16, padding: 14, gap: 8 },
   symRow: { flexDirection: 'row', justifyContent: 'space-between' },
-  symName: { fontFamily: fonts.semibold, fontSize: 12.5, color: palette.ink700 },
-  symVal: { fontFamily: fonts.bold, fontSize: 12.5, color: palette.ink800 },
-  disclaimer: { fontFamily: fonts.medium, fontSize: 11, color: palette.ink500, textAlign: 'center' },
+  symName: { fontFamily: fonts.semibold, fontSize: 14, color: palette.ink700 },
+  symVal: { fontFamily: fonts.bold, fontSize: 14, color: palette.ink800 },
+  disclaimer: { fontFamily: fonts.medium, fontSize: 12.5, color: palette.ink500, textAlign: 'center' },
 });

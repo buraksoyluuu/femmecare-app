@@ -29,7 +29,7 @@ import {
   type Regularity,
   type StepId,
 } from '@/features/onboarding/model';
-import { useOnboarding } from '@/features/onboarding/store';
+import { consentComplete, useOnboarding } from '@/features/onboarding/store';
 import { OptionCard, StepScaffold, Stepper } from '@/features/onboarding/ui';
 import { fonts, palette, radius, spacing } from '@/theme/tokens';
 
@@ -52,7 +52,8 @@ function StepScreen({ step }: { step: StepId }) {
 
   const go = () => {
     const next = nextAfter(step, useOnboarding.getState().answers);
-    router.push(next === 'preparing' ? '/onboarding/preparing' : `/onboarding/${next}`);
+    // B-28: son sorudan sonra açık rıza; rıza zaten verildiyse doğrudan hazırlık.
+    router.push(next === 'preparing' ? (consentComplete(useOnboarding.getState().consent) ? '/onboarding/preparing' : '/onboarding/consent') : `/onboarding/${next}`);
   };
 
   const onSkip = canSkip(step)
@@ -429,10 +430,10 @@ const styles = StyleSheet.create({
     height: 52,
   },
   inputError: { borderColor: palette.red600 },
-  error: { fontFamily: fonts.medium, fontSize: 11.5, color: palette.red600 },
-  ok: { fontFamily: fonts.bold, fontSize: 12, color: palette.violet600 },
+  error: { fontFamily: fonts.medium, fontSize: 13, color: palette.red600 },
+  ok: { fontFamily: fonts.bold, fontSize: 13.5, color: palette.violet600 },
   preview: { backgroundColor: palette.white, borderRadius: radius.md, padding: 14, gap: 4 },
-  previewHead: { fontFamily: fonts.semibold, fontSize: 11, color: palette.ink500 },
-  previewText: { fontFamily: fonts.bold, fontSize: 12.5, color: palette.ink800 },
-  hintSmall: { fontFamily: fonts.medium, fontSize: 11, color: palette.ink500 },
+  previewHead: { fontFamily: fonts.semibold, fontSize: 12.5, color: palette.ink500 },
+  previewText: { fontFamily: fonts.bold, fontSize: 14, color: palette.ink800 },
+  hintSmall: { fontFamily: fonts.medium, fontSize: 12.5, color: palette.ink500 },
 });

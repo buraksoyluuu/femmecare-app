@@ -64,8 +64,8 @@ function textFor(i: Insight, t: TFunction): string {
 const styles = StyleSheet.create({
   card: { backgroundColor: palette.violet50, borderRadius: 20, padding: 16, gap: 8 },
   head: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  title: { fontFamily: fonts.extrabold, fontSize: 13.5, color: palette.violet600 },
-  text: { fontFamily: fonts.medium, fontSize: 12.5, lineHeight: 18, color: palette.ink700 },
-  locked: { fontFamily: fonts.bold, fontSize: 12, color: palette.violet600 },
-  ask: { fontFamily: fonts.bold, fontSize: 12, color: palette.violet600, textAlign: 'right', paddingVertical: 12 },
+  title: { fontFamily: fonts.extrabold, fontSize: 15, color: palette.violet600 },
+  text: { fontFamily: fonts.medium, fontSize: 14, lineHeight: 20, color: palette.ink700 },
+  locked: { fontFamily: fonts.bold, fontSize: 13.5, color: palette.violet600 },
+  ask: { fontFamily: fonts.bold, fontSize: 13.5, color: palette.violet600, textAlign: 'right', paddingVertical: 12 },
 });

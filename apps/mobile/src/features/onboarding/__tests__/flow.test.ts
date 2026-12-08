@@ -24,8 +24,8 @@ describe('akış', () => {
     expect(nextAfter('OB4', { mode: 'perimenopause' })).toBe('OB5p');
   });
   it('ilerleme moda göre hesaplanır', () => {
-    expect(progressOf('OB4', { mode: 'cycle' })).toEqual({ current: 2, total: 7 });
-    expect(progressOf('OB8', { mode: 'pregnancy' })).toEqual({ current: 4, total: 5 });
+    expect(progressOf('OB4', { mode: 'cycle' })).toEqual({ current: 2, total: 5 });
+    expect(progressOf('OB9', { mode: 'pregnancy' })).toEqual({ current: 4, total: 4 });
   });
   it('taslaktan dönüş kaldığı adıma gider', () => {
     expect(resumeRoute(null)).toBe('/onboarding');

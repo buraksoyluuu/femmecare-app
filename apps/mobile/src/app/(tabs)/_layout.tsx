@@ -7,9 +7,8 @@ import { useProfile } from '@/features/cycle/api';
 import { fonts, palette } from '@/theme/tokens';
 
 /**
- * Alt gezinme moda göre değişir.
- * Siklus/perimenopoz (BottomNav-A): Bugün · Takvim & Analiz · Topluluk · Ağrı & Sakinleşme · Profil
- * Gebelik (Figma 05–08): Bebeğim · Ay Ay Gelişim · Anne Kulübü · Sancı & Egzersiz · Profil
+ * Alt gezinme: ekranlar moda göre değişse de sekme adları sabit kalır (B-34),
+ * mod değiştiren kullanıcı yönünü kaybetmesin. Bugün · Takvim · Topluluk · Rahatla/Doğum · Profil
  */
 export default function TabsLayout() {
   const { t } = useTranslation();
@@ -20,20 +19,20 @@ export default function TabsLayout() {
         headerShown: false,
         tabBarActiveTintColor: palette.rose500,
         tabBarInactiveTintColor: palette.ink500,
-        tabBarLabelStyle: { fontFamily: fonts.bold, fontSize: 11 },
+        tabBarLabelStyle: { fontFamily: fonts.bold, fontSize: 12 },
         tabBarStyle: { backgroundColor: palette.white, borderTopColor: '#ECEEF3' },
       }}
     >
       <Tabs.Screen
         name="today"
         options={{
-          title: preg ? t('tabs.baby') : t('tabs.today'),
+          title: t('tabs.today'),
           tabBarIcon: ({ color }) => (preg ? <MaterialCommunityIcons name="baby-face-outline" size={19} color={color as string} /> : <Feather name="home" size={18} color={color as string} />),
         }}
       />
       <Tabs.Screen
         name="months"
-        options={{ href: preg ? undefined : null, title: t('tabs.months'), tabBarIcon: ({ color }) => <Feather name="calendar" size={18} color={color as string} /> }}
+        options={{ href: preg ? undefined : null, title: t('tabs.calendar'), tabBarIcon: ({ color }) => <Feather name="calendar" size={18} color={color as string} /> }}
       />
       <Tabs.Screen
         name="calendar"
@@ -41,7 +40,7 @@ export default function TabsLayout() {
       />
       <Tabs.Screen
         name="community"
-        options={{ title: preg ? t('tabs.momsClub') : t('tabs.community'), tabBarIcon: ({ color }) => <MaterialCommunityIcons name="comment-multiple-outline" size={18} color={color as string} /> }}
+        options={{ title: t('tabs.community'), tabBarIcon: ({ color }) => <MaterialCommunityIcons name="comment-multiple-outline" size={18} color={color as string} /> }}
       />
       <Tabs.Screen
         name="relief"

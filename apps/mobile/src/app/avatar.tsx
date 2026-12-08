@@ -25,6 +25,7 @@ export default function AvatarScreen() {
   const badges = useBadges();
   const allowed = wardrobeAllowed((badges.data ?? []).map((b) => b.badge), ent.data);
   const preview = composeAvatar(base, items, allowed);
+  const dirty = preview !== (profile.data?.avatar ?? '🌸');
 
   return (
     <SafeAreaView style={styles.screen}>
@@ -57,11 +58,11 @@ export default function AvatarScreen() {
           );
         })}
         <Text style={styles.h}>{t('avatar.pick')}</Text>
+        <Text style={styles.previewSub}>{t('avatar.iconHint')}</Text>
         <View style={styles.previewRow}>
           <View style={styles.preview}>
             <Text style={styles.previewText}>{preview}</Text>
           </View>
-          <Text style={styles.previewSub}>{t('avatar.iconHint')}</Text>
         </View>
         <View style={styles.grid}>
           {AVATARS.map((a) => (
@@ -70,8 +71,11 @@ export default function AvatarScreen() {
             </Pressable>
           ))}
         </View>
-        <Button label={t('common.save')} onPress={() => update.mutate({ avatar: preview })} loading={update.isPending} />
       </ScrollView>
+      {/* Kaydet her zaman görünür (yapışkan alt çubuk): kullanıcı giydirdikten sonra aşağı kaydırmak zorunda kalmaz. */}
+      <View style={styles.footer}>
+        <Button label={update.isSuccess && !dirty ? t('avatar.saved') : t('common.save')} onPress={() => update.mutate({ avatar: preview })} loading={update.isPending} disabled={!dirty} />
+      </View>
     </SafeAreaView>
   );
 }
@@ -80,19 +84,20 @@ const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: palette.sand },
   body: { padding: 15, gap: 12, paddingBottom: 40 },
   lunaStage: { alignItems: 'center', backgroundColor: palette.violet50, borderRadius: 24, paddingVertical: 16, gap: 6 },
-  lunaHint: { fontFamily: fonts.semibold, fontSize: 12, color: palette.ink700, textAlign: 'center' },
+  lunaHint: { fontFamily: fonts.semibold, fontSize: 14, color: palette.ink700, textAlign: 'center' },
   previewRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   preview: { width: 64, height: 64, borderRadius: 32, backgroundColor: palette.white, alignItems: 'center', justifyContent: 'center' },
   previewText: { fontSize: 26 },
-  previewSub: { flex: 1, fontFamily: fonts.medium, fontSize: 11.5, color: palette.ink500 },
-  wearTag: { fontFamily: fonts.bold, fontSize: 11.5, color: palette.violet600 },
+  previewSub: { fontFamily: fonts.medium, fontSize: 13.5, color: palette.ink600 },
+  wearTag: { fontFamily: fonts.bold, fontSize: 14, color: palette.violet600 },
   wearTagOn: { color: palette.rose500 },
-  h: { fontFamily: fonts.extrabold, fontSize: 13.5, color: palette.ink800 },
+  h: { fontFamily: fonts.extrabold, fontSize: 16, marginTop: 6, color: palette.ink800 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
   cell: { width: 56, height: 56, borderRadius: 28, backgroundColor: palette.white, alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: 'transparent' },
   cellOn: { borderColor: palette.rose500, backgroundColor: palette.rose100 },
   cellText: { fontSize: 26 },
   item: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: palette.white, borderRadius: 16, padding: 12, borderWidth: 2, borderColor: 'transparent' },
-  itemTitle: { fontFamily: fonts.bold, fontSize: 13, color: palette.ink800 },
-  itemSub: { fontFamily: fonts.medium, fontSize: 11, color: palette.ink500 },
+  itemTitle: { fontFamily: fonts.bold, fontSize: 15, color: palette.ink800 },
+  itemSub: { fontFamily: fonts.medium, fontSize: 13, color: palette.ink600 },
+  footer: { padding: 15, paddingTop: 8, backgroundColor: palette.sand, borderTopWidth: 1, borderTopColor: palette.line },
 });

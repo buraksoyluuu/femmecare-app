@@ -8,7 +8,7 @@ import { Button } from '@/components/fc/Button';
 import { appleSignInAvailable, signInWithApple, signInWithGoogle, type SocialResult } from '@/lib/socialAuth';
 import { colors, radius, spacing, typography } from '@/theme/tokens';
 
-type Props = { mode: 'signup' | 'signin'; onDone: () => void };
+type Props = { mode: 'signup' | 'signin'; onDone: (r: { linked: boolean }) => void };
 
 /** Apple (yalnızca iOS) + Google (iOS ve Android). Hepsi aynı tek kullanıcı kuralına uyar. */
 export function SocialButtons({ mode, onDone }: Props) {
@@ -27,7 +27,7 @@ export function SocialButtons({ mode, onDone }: Props) {
     setError(null);
     const result = await fn();
     setBusy(false);
-    if (result.status === 'ok') onDone();
+    if (result.status === 'ok') onDone({ linked: result.linked });
     else if (result.status === 'error') setError(t('auth.socialError'));
   }
 
@@ -52,6 +52,8 @@ export function SocialButtons({ mode, onDone }: Props) {
         loading={busy}
         onPress={() => run(signInWithGoogle)}
       />
+      {/* B-26: Google ekranında altyapı alan adı görünür; kullanıcı önceden bilsin, oltalama sanmasın. */}
+      <Text style={styles.trust}>🔒 {t('auth.googleTrust')}</Text>
       {error && <Text style={styles.error}>{error}</Text>}
       <View style={styles.dividerRow}>
         <View style={styles.line} />
@@ -66,6 +68,7 @@ const styles = StyleSheet.create({
   wrap: { gap: spacing.md },
   apple: { height: 46, width: '100%' },
   error: { ...typography.caption, color: colors.danger },
+  trust: { ...typography.caption, fontSize: 13, lineHeight: 18, color: colors.textSecondary, textAlign: 'center' },
   dividerRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   line: { flex: 1, height: StyleSheet.hairlineWidth, backgroundColor: colors.border },
   or: { ...typography.caption, color: colors.textMuted },

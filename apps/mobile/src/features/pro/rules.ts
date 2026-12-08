@@ -29,7 +29,7 @@ export function recordDismiss(h: PaywallHistory, now: number, caps: PaywallCaps)
   return { ...h, dismissStreak: (expired ? 0 : h.dismissStreak) + 1, lastDismissAt: now };
 }
 
-export const PRO_FEATURES = ['luna', 'patterns', 'report', 'insights', 'expert', 'pregnancy', 'peri', 'partner', 'wardrobe', 'adFree'] as const;
+export const PRO_FEATURES = ['luna', 'adFree', 'report', 'insights', 'patterns', 'partner', 'pregnancy', 'peri', 'wardrobe', 'expert'] as const;
 
 /** Reklam (yalnızca ücretsiz): ilk günden itibaren, günde ≤max_per_day. first_days_free yalnızca sunucu >0 verirse uygulanır. */
 export type AdCaps = { enabled: boolean; first_days_free?: number; max_per_day: number };

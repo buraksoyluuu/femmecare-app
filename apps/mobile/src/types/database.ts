@@ -103,7 +103,7 @@ export type GroupListItem = Omit<CommunityGroup, 'active'> & {
   member_count: number; active_count: number; my_status: 'member' | 'pending' | null; notify: boolean | null; new_count: number;
 };
 export type ActivityItem = { kind: 'reply'; post_id: string; at: string; who: string | null } | { kind: 'likes'; post_id: string; at: string; count: number };
-export type Author = { anonymous: true } | { anonymous: false; alias: string | null; avatar: string | null; role: string | null; title: string | null };
+export type Author = { anonymous: true } | { anonymous: false; alias: string | null; avatar: string | null; role: string | null; title: string | null; sample?: boolean };
 export type FeedPost = {
   id: string; group_id: string; body: string; status: PostStatus; created_at: string; reply_count: number; like_count: number;
   author: Author | null; mine: boolean; liked: boolean;

@@ -61,5 +61,5 @@ const styles = StyleSheet.create({
   dots: { flexDirection: 'row', gap: 6, marginVertical: 4 },
   dot: { width: 7, height: 7, borderRadius: 4, backgroundColor: palette.ink100 },
   dotOn: { backgroundColor: palette.violet600, width: 18 },
-  skip: { fontFamily: fonts.semibold, fontSize: 13, color: palette.ink700, marginTop: 4 },
+  skip: { fontFamily: fonts.semibold, fontSize: 14.5, color: palette.ink700, marginTop: 4 },
 });

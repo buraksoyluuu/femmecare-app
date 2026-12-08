@@ -90,11 +90,11 @@ function Row({ title, sub, value, onChange }: { title: string; sub?: string; val
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: palette.sand },
   body: { padding: 15, gap: 10, paddingBottom: 40 },
-  intro: { fontFamily: fonts.medium, fontSize: 12.5, color: palette.ink600 },
-  section: { fontFamily: fonts.bold, fontSize: 11, letterSpacing: 0.6, color: palette.ink500, marginTop: 6, textTransform: 'uppercase' },
+  intro: { fontFamily: fonts.medium, fontSize: 14, color: palette.ink600 },
+  section: { fontFamily: fonts.bold, fontSize: 12.5, letterSpacing: 0.6, color: palette.ink500, marginTop: 6, textTransform: 'uppercase' },
   card: { backgroundColor: palette.white, borderRadius: 16, paddingHorizontal: 14 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 12, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: palette.line },
-  rowTitle: { fontFamily: fonts.bold, fontSize: 13, color: palette.ink800 },
-  rowSub: { fontFamily: fonts.medium, fontSize: 11.5, color: palette.ink500, marginTop: 2 },
-  note: { fontFamily: fonts.medium, fontSize: 11, color: palette.ink500, textAlign: 'center', marginTop: 6 },
+  rowTitle: { fontFamily: fonts.bold, fontSize: 14.5, color: palette.ink800 },
+  rowSub: { fontFamily: fonts.medium, fontSize: 13, color: palette.ink500, marginTop: 2 },
+  note: { fontFamily: fonts.medium, fontSize: 12.5, color: palette.ink500, textAlign: 'center', marginTop: 6 },
 });

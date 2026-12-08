@@ -23,7 +23,7 @@ async function complete(system: string, messages: Msg[]): Promise<string | null>
     const res = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
       headers: { 'x-api-key': ANTHROPIC_KEY ?? '', 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
-      body: JSON.stringify({ model, max_tokens: 500, system, messages }),
+      body: JSON.stringify({ model, max_tokens: 350, system, messages }),
     });
     if (!res.ok) { console.error('anthropic', res.status, await res.text()); return null; }
     const out = await res.json();
@@ -32,7 +32,7 @@ async function complete(system: string, messages: Msg[]): Promise<string | null>
   const res = await fetch('https://api.openai.com/v1/chat/completions', {
     method: 'POST',
     headers: { authorization: `Bearer ${OPENAI_KEY ?? ''}`, 'content-type': 'application/json' },
-    body: JSON.stringify({ model, max_completion_tokens: 500, messages: [{ role: 'system', content: system }, ...messages] }),
+    body: JSON.stringify({ model, max_completion_tokens: 350, messages: [{ role: 'system', content: system }, ...messages] }),
   });
   if (!res.ok) { console.error('openai', res.status, await res.text()); return null; }
   const out = await res.json();
@@ -49,12 +49,36 @@ const MODE_TR: Record<string, string> = {
   cycle: 'döngü takibi', ttc: 'gebe kalmaya çalışıyor', pregnancy: 'gebe', perimenopause: 'perimenopoz',
 };
 
+const DAY_MS = 86_400_000;
+export function cycleContext(mode: string, lastStart: string | null, cycleLen: number | null, lmp: string | null, now = new Date()): string {
+  const days = (iso: string) => Math.floor((Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()) - Date.parse(iso + 'T00:00:00Z')) / DAY_MS);
+  if (mode === 'pregnancy' && lmp) {
+    const d = days(lmp);
+    if (d >= 0 && d < 300) return `Today the user is ${Math.floor(d / 7)} weeks ${d % 7} days pregnant.`;
+    return '';
+  }
+  if (!lastStart) return 'No period dates logged yet.';
+  const d = days(lastStart);
+  if (d < 0) return '';
+  if (mode === 'perimenopause') return `Last period started ${d} days ago.`;
+  const len = cycleLen ?? 28;
+  const cycleDay = d + 1;
+  const left = len - d;
+  const phase = cycleDay <= 5 ? 'menstrual' : cycleDay < len - 16 ? 'follicular' : cycleDay <= len - 12 ? 'around ovulation (estimate)' : 'luteal';
+  return left >= 0
+    ? `Today is cycle day ${cycleDay} (${phase} phase, estimate); next period expected in about ${left} days.`
+    : `Today is cycle day ${cycleDay}; the period is ${-left} days later than the typical cycle length.`;
+}
+
 function systemPrompt(locale: 'tr' | 'en', mode: string, extra: string) {
   const lang = locale === 'tr' ? 'Türkçe' : 'English';
   return [
     `You are Luna, the friendly companion inside FemmeCare, a cycle, pregnancy and perimenopause tracking app. Reply in ${lang}.`,
     `The user is in "${mode}" mode (${MODE_TR[mode] ?? mode}). ${extra}`,
-    'Be warm, clear and brief (at most ~120 words). Give general, evidence-based wellbeing information only.',
+    'Be warm, clear and SHORT: 2–4 sentences or up to 4 short bullets, at most ~70 words. Answer the actual question first, in the first sentence. Give general, evidence-based wellbeing information only.',
+    'Personalize: when the user context below is relevant (cycle day, phase, days to next period, pregnancy week), refer to it naturally in one short clause, e.g. "You are on day 22, so…". Never invent data that is not given.',
+    'Do not repeat the same caveat or the "not medical advice" line in every answer; the app already shows a standing disclaimer. Mention seeing a doctor only when the question or the clinical reference points below actually call for it.',
+    'Never start with generic filler such as "Great question" or a restatement of the question.',
     locale === 'tr'
       ? 'Türkçe yazarken kullanıcıya "sen" diye hitap et (siz değil), sade ve doğal bir dil kullan. Tıbbi terimleri yanlış bağlamda kullanma (ör. "düşük" kelimesini yalnızca gebelik kaybı anlamında kullan). Markdown kullanma (yıldız, diyez yok); madde gerekiyorsa "• " ile kısa satırlar yaz. En fazla 6 kısa madde.'
       : 'Use a warm, informal second person.',
@@ -64,7 +88,6 @@ function systemPrompt(locale: 'tr' | 'en', mode: string, extra: string) {
     'When symptoms could need care (very heavy bleeding, severe pain, fever, bleeding or pain in pregnancy, reduced baby movements, fainting), tell the user to contact a doctor or emergency services (112 in Türkiye).',
     'If the user mentions self-harm or suicide, respond only with empathy and urge them to contact emergency services or a trusted person.',
     'Do not ask for or repeat personal identifiers. Do not discuss topics unrelated to health, cycle and wellbeing; gently steer back.',
-    'End medical-sounding answers with a one-line reminder that this is not medical advice.',
   ].join('\n');
 }
 
@@ -116,18 +139,21 @@ Deno.serve(async (req) => {
   if (qErr) return json(500, { code: 'quota_error' });
   if (!allowed) return json(402, { code: 'limit', quota });
 
-  const [{ data: profile }, { data: history }] = await Promise.all([
+  const [{ data: profile }, { data: history }, { data: lastCycles }] = await Promise.all([
     admin.from('profiles').select('mode, display_name, avg_cycle_length, avg_period_length, regularity, pregnancy_lmp').eq('id', uid).maybeSingle(),
     (thread
       ? admin.from('luna_messages').select('role, content').eq('user_id', uid).eq('thread_id', thread)
       : admin.from('luna_messages').select('role, content').eq('user_id', uid).is('thread_id', null)
     ).eq('safety', false).order('id', { ascending: false }).limit(10),
+    admin.from('cycles').select('start_date').eq('user_id', uid).order('start_date', { ascending: false }).limit(1),
   ]);
   const mode = profile?.mode ?? 'cycle';
   const extra = [
     profile?.avg_cycle_length ? `Typical cycle ${profile.avg_cycle_length} days, period ${profile.avg_period_length ?? '?'} days.` : '',
     profile?.regularity === 'pcos' ? 'User reported PCOS.' : '',
     profile?.pregnancy_lmp ? `Last menstrual period (pregnancy dating): ${profile.pregnancy_lmp}.` : '',
+    // B-36: kişisel bağlam — yalnızca Luna rızasında yazan döngü özeti (bugünkü gün/evre, gebelik haftası); belirti/not gönderilmez.
+    cycleContext(mode, lastCycles?.[0]?.start_date ?? null, profile?.avg_cycle_length ?? null, profile?.pregnancy_lmp ?? null),
   ].join(' ');
 
   const messages = [...(history ?? []).reverse(), { role: 'user', content: message }];

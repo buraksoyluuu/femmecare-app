@@ -29,7 +29,14 @@ export function AuthorLine({ author, createdAt }: { author: Author | null; creat
           <Text style={styles.staffText}>{author.role === 'expert' ? `✓ ${author.title ?? t('community.expert')}` : t('community.moderator')}</Text>
         </View>
       )}
-      <Text style={styles.time}>· {t(`community.ago.${ago.key}`, { n: ago.n })}</Text>
+      {author && !author.anonymous && author.sample ? (
+        // B-35: örnek gönderi — gerçek kullanıcı gibi görünmesin, tarih yerine şeffaf etiket.
+        <View style={styles.sampleBadge}>
+          <Text style={styles.sampleText}>{t('community.sample')}</Text>
+        </View>
+      ) : (
+        <Text style={styles.time}>· {t(`community.ago.${ago.key}`, { n: ago.n })}</Text>
+      )}
     </View>
   );
 }
@@ -124,24 +131,26 @@ export function EmergencySheet({ visible, onClose }: { visible: boolean; onClose
 }
 
 export const styles = StyleSheet.create({
+  sampleBadge: { backgroundColor: palette.ink100, borderRadius: 8, paddingHorizontal: 7, paddingVertical: 2 },
+  sampleText: { fontFamily: fonts.bold, fontSize: 12, color: palette.ink600 },
   card: { backgroundColor: palette.white, borderRadius: 18, padding: 14, gap: 8 },
   authorRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   avatar: { width: 26, height: 26, borderRadius: 13, backgroundColor: palette.violet50, alignItems: 'center', justifyContent: 'center' },
   avatarText: { fontSize: 14 },
-  authorName: { fontFamily: fonts.bold, fontSize: 12, color: palette.ink800, maxWidth: 140 },
+  authorName: { fontFamily: fonts.bold, fontSize: 13.5, color: palette.ink800, maxWidth: 140 },
   staffBadge: { backgroundColor: palette.violet100, borderRadius: 8, paddingHorizontal: 6, paddingVertical: 2 },
-  staffText: { fontFamily: fonts.bold, fontSize: 11, color: palette.violet600 },
-  time: { fontFamily: fonts.medium, fontSize: 11, color: palette.ink500 },
-  pending: { fontFamily: fonts.semibold, fontSize: 11, color: palette.violet600 },
-  body: { fontFamily: fonts.medium, fontSize: 13.5, lineHeight: 20, color: palette.ink800 },
+  staffText: { fontFamily: fonts.bold, fontSize: 12.5, color: palette.violet600 },
+  time: { fontFamily: fonts.medium, fontSize: 12.5, color: palette.ink500 },
+  pending: { fontFamily: fonts.semibold, fontSize: 12.5, color: palette.violet600 },
+  body: { fontFamily: fonts.medium, fontSize: 15, lineHeight: 22, color: palette.ink800 },
   meta: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  group: { fontFamily: fonts.semibold, fontSize: 11, color: palette.ink500 },
+  group: { fontFamily: fonts.semibold, fontSize: 12.5, color: palette.ink500 },
   counts: { flexDirection: 'row', alignItems: 'center', gap: 4 },
-  count: { fontFamily: fonts.semibold, fontSize: 11, color: palette.ink500, marginRight: 8 },
+  count: { fontFamily: fonts.semibold, fontSize: 12.5, color: palette.ink500, marginRight: 8 },
   safety: { flex: 1, padding: 28, justifyContent: 'center', gap: 14, backgroundColor: palette.violet50 },
   safetyEmoji: { fontSize: 44, textAlign: 'center' },
   safetyTitle: { fontFamily: fonts.extrabold, fontSize: 18, color: palette.ink800, textAlign: 'center' },
-  safetyBody: { fontFamily: fonts.medium, fontSize: 13.5, lineHeight: 20, color: palette.ink700, textAlign: 'center' },
+  safetyBody: { fontFamily: fonts.medium, fontSize: 15, lineHeight: 22, color: palette.ink700, textAlign: 'center' },
   scrim: { flex: 1, backgroundColor: 'rgba(27,31,50,0.45)', justifyContent: 'flex-end' },
   sheet: { backgroundColor: palette.white, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 22, gap: 12, paddingBottom: 36 },
 });

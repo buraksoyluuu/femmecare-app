@@ -39,8 +39,8 @@ const styles = StyleSheet.create({
   body: { padding: 22, gap: 14, alignItems: 'center' },
   emoji: { fontSize: 48 },
   title: { fontFamily: fonts.extrabold, fontSize: 19, color: palette.ink800, textAlign: 'center' },
-  text: { fontFamily: fonts.medium, fontSize: 13, lineHeight: 20, color: palette.ink600, textAlign: 'center' },
+  text: { fontFamily: fonts.medium, fontSize: 14.5, lineHeight: 22, color: palette.ink600, textAlign: 'center' },
   card: { alignSelf: 'stretch', backgroundColor: palette.white, borderRadius: 20, padding: 20, alignItems: 'center', gap: 4 },
   amount: { fontFamily: fonts.extrabold, fontSize: 30, color: palette.rose700 },
-  muted: { fontFamily: fonts.medium, fontSize: 11, color: palette.ink500 },
+  muted: { fontFamily: fonts.medium, fontSize: 12.5, color: palette.ink500 },
 });

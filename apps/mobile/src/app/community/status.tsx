@@ -110,7 +110,7 @@ const styles = StyleSheet.create({
   card: { backgroundColor: palette.white, borderRadius: 18, padding: 16, gap: 8 },
   alert: { backgroundColor: palette.rose100 },
   cardTitle: { fontFamily: fonts.extrabold, fontSize: 14, color: palette.ink800 },
-  text: { fontFamily: fonts.medium, fontSize: 12.5, lineHeight: 18, color: palette.ink600 },
-  input: { backgroundColor: palette.sand, borderRadius: 12, padding: 10, minHeight: 70, fontFamily: fonts.medium, fontSize: 12.5, color: palette.ink800 },
-  badge: { fontFamily: fonts.bold, fontSize: 11.5, color: palette.violet600 },
+  text: { fontFamily: fonts.medium, fontSize: 14, lineHeight: 20, color: palette.ink600 },
+  input: { backgroundColor: palette.sand, borderRadius: 12, padding: 10, minHeight: 70, fontFamily: fonts.medium, fontSize: 14, color: palette.ink800 },
+  badge: { fontFamily: fonts.bold, fontSize: 13, color: palette.violet600 },
 });

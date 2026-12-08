@@ -90,19 +90,19 @@ export default function Kicks() {
 }
 
 const styles = StyleSheet.create({
-  early: { fontFamily: fonts.medium, fontSize: 12.5, color: palette.ink600, backgroundColor: '#EEF4FF', borderRadius: 12, padding: 10, textAlign: 'center' },
+  early: { fontFamily: fonts.medium, fontSize: 14, color: palette.ink600, backgroundColor: '#EEF4FF', borderRadius: 12, padding: 10, textAlign: 'center' },
   screen: { flex: 1, backgroundColor: palette.sand },
   body: { padding: 20, gap: 14, alignItems: 'stretch' },
   timer: { fontFamily: fonts.extrabold, fontSize: 28, color: palette.ink800, textAlign: 'center' },
   big: { alignSelf: 'center', width: 200, height: 200, borderRadius: 100, backgroundColor: palette.rose500, alignItems: 'center', justifyContent: 'center' },
   bigNum: { fontFamily: fonts.extrabold, fontSize: 56, color: palette.white },
-  bigLabel: { fontFamily: fonts.bold, fontSize: 13, color: palette.white },
-  good: { fontFamily: fonts.bold, fontSize: 12.5, color: '#1F9D6B', textAlign: 'center' },
-  warn: { fontFamily: fonts.bold, fontSize: 12.5, color: palette.red600, textAlign: 'center' },
-  info: { fontFamily: fonts.medium, fontSize: 13, lineHeight: 19, color: palette.ink700, textAlign: 'center' },
+  bigLabel: { fontFamily: fonts.bold, fontSize: 14.5, color: palette.white },
+  good: { fontFamily: fonts.bold, fontSize: 14, color: '#1F9D6B', textAlign: 'center' },
+  warn: { fontFamily: fonts.bold, fontSize: 14, color: palette.red600, textAlign: 'center' },
+  info: { fontFamily: fonts.medium, fontSize: 14.5, lineHeight: 21, color: palette.ink700, textAlign: 'center' },
   list: { padding: 15, gap: 8 },
-  h: { fontFamily: fonts.extrabold, fontSize: 13, color: palette.ink800, marginBottom: 4 },
+  h: { fontFamily: fonts.extrabold, fontSize: 14.5, color: palette.ink800, marginBottom: 4 },
   row: { flexDirection: 'row', justifyContent: 'space-between', backgroundColor: palette.white, borderRadius: 12, padding: 12 },
-  rowText: { fontFamily: fonts.medium, fontSize: 12, color: palette.ink700 },
-  rowVal: { fontFamily: fonts.bold, fontSize: 12, color: palette.ink800 },
+  rowText: { fontFamily: fonts.medium, fontSize: 13.5, color: palette.ink700 },
+  rowVal: { fontFamily: fonts.bold, fontSize: 13.5, color: palette.ink800 },
 });

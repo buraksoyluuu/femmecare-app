@@ -60,7 +60,7 @@ export function AdSlot({ placement }: { placement: 'today' | 'article' | 'commun
 const styles = StyleSheet.create({
   adWrap: { alignItems: 'center', gap: 4 },
   card: { backgroundColor: palette.violet50, borderRadius: 16, padding: 14, gap: 6 },
-  tag: { fontFamily: fonts.bold, fontSize: 11, color: palette.ink500, letterSpacing: 0.5 },
-  title: { fontFamily: fonts.extrabold, fontSize: 13, color: palette.violet600 },
-  sub: { fontFamily: fonts.medium, fontSize: 11, color: palette.ink600 },
+  tag: { fontFamily: fonts.bold, fontSize: 12.5, color: palette.ink500, letterSpacing: 0.5 },
+  title: { fontFamily: fonts.extrabold, fontSize: 14.5, color: palette.violet600 },
+  sub: { fontFamily: fonts.medium, fontSize: 12.5, color: palette.ink600 },
 });

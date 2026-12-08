@@ -19,5 +19,5 @@ export function ComingSoon({ title }: { title: string }) {
 const styles = StyleSheet.create({
   screen: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 12, backgroundColor: palette.sand },
   title: { fontFamily: fonts.extrabold, fontSize: 18, color: palette.ink800 },
-  body: { fontFamily: fonts.medium, fontSize: 13, color: palette.ink500 },
+  body: { fontFamily: fonts.medium, fontSize: 14.5, color: palette.ink500 },
 });

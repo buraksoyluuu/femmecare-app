@@ -72,10 +72,10 @@ const styles = StyleSheet.create({
   avatarText: { fontFamily: fonts.extrabold, fontSize: 15, color: palette.white },
   title: { fontFamily: fonts.extrabold, fontSize: 14.5, color: palette.ink800 },
   accent: { color: '#F0506B' },
-  sub: { fontFamily: fonts.medium, fontSize: 11, color: '#62687C', marginTop: 2 },
+  sub: { fontFamily: fonts.medium, fontSize: 12.5, color: '#62687C', marginTop: 2 },
   bell: { width: 40, height: 40, borderRadius: 20, backgroundColor: palette.ink100, alignItems: 'center', justifyContent: 'center' },
   dot: { position: 'absolute', top: 4, right: 3, width: 7, height: 7, borderRadius: 4, backgroundColor: '#F0506B', borderWidth: 1.5, borderColor: palette.ink100 },
   pro: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: '#FFF1C7', borderRadius: 20, paddingHorizontal: 12, height: 40 },
-  proText: { fontFamily: fonts.extrabold, fontSize: 11, color: '#7C4A03' },
+  proText: { fontFamily: fonts.extrabold, fontSize: 12.5, color: '#7C4A03' },
   wand: { width: 40, height: 40, borderRadius: 20, backgroundColor: palette.violet50, alignItems: 'center', justifyContent: 'center' },
 });

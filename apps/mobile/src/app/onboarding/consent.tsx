@@ -9,6 +9,7 @@ import { CheckRow, StepScaffold } from '@/features/onboarding/ui';
 import { fonts, palette } from '@/theme/tokens';
 
 /**
+ * B-28: Onam artık ilk ekran değil; sorular cihazda (sunucuya gönderilmeden) toplanır, kayıttan hemen önce açık rıza alınır.
  * OB2 Güven — açık rıza + 18 yaş (E2 kuralları aynen). Üçü de işaretlenmeden devam edilemez.
  * ⚖️ KVKK aydınlatma ve açık rıza metinleri hukuk onayı bekliyor; "Oku" şimdilik yer tutucu sayfaya gider.
  */
@@ -26,7 +27,7 @@ export default function OB2() {
       title={t('ob.ob2.title')}
       hint={t('ob.ob2.body')}
       onBack={() => router.back()}
-      primary={{ label: t('ob.continue'), disabled: !consentComplete(consent), onPress: () => router.push('/onboarding/OB3') }}
+      primary={{ label: t('ob.continue'), disabled: !consentComplete(consent), onPress: () => router.replace('/onboarding/preparing') }}
     >
       <Luna size={56} />
       <CheckRow
@@ -50,5 +51,5 @@ export default function OB2() {
 }
 
 const styles = StyleSheet.create({
-  note: { fontFamily: fonts.medium, fontSize: 11, color: palette.ink500 },
+  note: { fontFamily: fonts.medium, fontSize: 12.5, color: palette.ink500 },
 });

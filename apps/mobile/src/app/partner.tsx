@@ -183,7 +183,7 @@ const styles = StyleSheet.create({
   backdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.35)' },
   sheet: { backgroundColor: palette.white, padding: 20, gap: 12, borderTopLeftRadius: 22, borderTopRightRadius: 22, paddingBottom: 34 },
   phone: { backgroundColor: palette.ink50, borderRadius: 24, padding: 18, gap: 8, borderWidth: 6, borderColor: palette.ink800 },
-  phoneKicker: { fontFamily: fonts.bold, fontSize: 11, letterSpacing: 0.8, color: palette.violet600, textTransform: 'uppercase' },
+  phoneKicker: { fontFamily: fonts.bold, fontSize: 12.5, letterSpacing: 0.8, color: palette.violet600, textTransform: 'uppercase' },
   phoneTitle: { fontFamily: fonts.extrabold, fontSize: 15, color: palette.ink800 },
   screen: { flex: 1, backgroundColor: palette.sand },
   header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 14, paddingVertical: 10, backgroundColor: palette.white },
@@ -192,14 +192,14 @@ const styles = StyleSheet.create({
   card: { backgroundColor: palette.white, borderRadius: 18, padding: 16, gap: 10 },
   big: { fontSize: 36, textAlign: 'center' },
   cardTitle: { fontFamily: fonts.extrabold, fontSize: 15, color: palette.ink800 },
-  text: { fontFamily: fonts.medium, fontSize: 13, lineHeight: 19, color: palette.ink700, flexShrink: 1 },
-  muted: { fontFamily: fonts.medium, fontSize: 11, color: palette.ink500 },
-  tip: { fontFamily: fonts.semibold, fontSize: 12, color: palette.violet600, backgroundColor: palette.violet50, borderRadius: 12, padding: 10 },
-  pro: { fontFamily: fonts.bold, fontSize: 12, color: palette.violet600, textAlign: 'center' },
+  text: { fontFamily: fonts.medium, fontSize: 14.5, lineHeight: 21, color: palette.ink700, flexShrink: 1 },
+  muted: { fontFamily: fonts.medium, fontSize: 12.5, color: palette.ink500 },
+  tip: { fontFamily: fonts.semibold, fontSize: 13.5, color: palette.violet600, backgroundColor: palette.violet50, borderRadius: 12, padding: 10 },
+  pro: { fontFamily: fonts.bold, fontSize: 13.5, color: palette.violet600, textAlign: 'center' },
   row: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 10 },
   code: { fontFamily: fonts.extrabold, fontSize: 32, letterSpacing: 6, textAlign: 'center', color: palette.rose700 },
   input: { backgroundColor: palette.sand, borderRadius: 14, height: 50, fontFamily: fonts.extrabold, fontSize: 22, letterSpacing: 6, textAlign: 'center', color: palette.ink800 },
-  err: { fontFamily: fonts.semibold, fontSize: 12, color: palette.red600, textAlign: 'center' },
+  err: { fontFamily: fonts.semibold, fontSize: 13.5, color: palette.red600, textAlign: 'center' },
 });
 
 /** FR5 partner uygulamasında hafta kartı (izin "Gebelik haftası" açıksa görünür). ⚕️ */
@@ -225,7 +225,7 @@ function PartnerWeekCard({ week }: { week: number }) {
 const weekStyles = StyleSheet.create({
   card: { flexDirection: 'row', alignItems: 'center', gap: 14, borderRadius: 24, padding: 16, marginVertical: 4 },
   circle: { width: 64, height: 64, borderRadius: 32, backgroundColor: 'rgba(255,255,255,0.16)', alignItems: 'center', justifyContent: 'center' },
-  kicker: { fontFamily: fonts.semibold, fontSize: 11, color: 'rgba(255,255,255,0.85)' },
+  kicker: { fontFamily: fonts.semibold, fontSize: 12.5, color: 'rgba(255,255,255,0.85)' },
   title: { fontFamily: fonts.extrabold, fontSize: 14, color: '#FFFFFF', marginTop: 2 },
-  sub: { fontFamily: fonts.medium, fontSize: 11, color: 'rgba(255,255,255,0.85)', marginTop: 2 },
+  sub: { fontFamily: fonts.medium, fontSize: 12.5, color: 'rgba(255,255,255,0.85)', marginTop: 2 },
 });

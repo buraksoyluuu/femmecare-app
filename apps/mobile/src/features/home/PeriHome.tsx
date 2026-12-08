@@ -11,7 +11,7 @@ import { useToolList, useToolMutations } from '@/features/tools/api';
 import { periToday, splitTags } from '@/features/tools/peri';
 import { HotFlashDetailSheet, MorningCheck } from '@/features/tools/PeriQuick';
 import { daysBetween, parseISODate, toISODate } from '@/features/onboarding/model';
-import { fonts, palette } from '@/theme/tokens';
+import { brandGradient, fonts, palette } from '@/theme/tokens';
 import { usePeriReminders } from '@/features/tools/periReminders';
 import { syncHotFlashWidget } from '@/widgets/sync';
 
@@ -72,14 +72,16 @@ export function PeriHome({ lastPeriodStart, periRange }: { lastPeriodStart: stri
   return (
     <View style={{ gap: 12, marginHorizontal: 15 }}>
       {/* Üst kart */}
-      <LinearGradient colors={['#F2A24E', '#C4621B']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.hero}>
+      <LinearGradient colors={brandGradient} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.hero}>
         <View style={styles.heroLuna} pointerEvents="none">
           <Luna size={64} bg="transparent" />
         </View>
         <Text style={styles.heroKicker}>{t('periHome.kicker')}</Text>
         <Text style={styles.heroTitle}>{t('periHome.today', { count: s.todayCount })}</Text>
         <Text style={styles.heroSub}>
-          {s.diff === 0
+          {s.todayCount === 0 && !s.avg7
+            ? t('periHome.firstHint')
+            : s.diff === 0
             ? t('periHome.same', { avg: s.avg7 })
             : t(s.diff < 0 ? 'periHome.less' : 'periHome.more', { n: Math.abs(s.diff), avg: s.avg7 })}
         </Text>
@@ -235,50 +237,50 @@ function Quick({ emoji, label, onPress, accent }: { emoji: string; label: string
 const styles = StyleSheet.create({
   hero: { borderRadius: 24, padding: 18, gap: 6, overflow: 'hidden' },
   heroLuna: { position: 'absolute', right: 10, top: -2 },
-  heroKicker: { alignSelf: 'flex-start', fontFamily: fonts.bold, fontSize: 11, color: palette.white, backgroundColor: 'rgba(255,255,255,0.22)', borderRadius: 12, paddingHorizontal: 10, paddingVertical: 4, overflow: 'hidden' },
+  heroKicker: { alignSelf: 'flex-start', fontFamily: fonts.bold, fontSize: 12.5, color: palette.white, backgroundColor: 'rgba(255,255,255,0.22)', borderRadius: 12, paddingHorizontal: 10, paddingVertical: 4, overflow: 'hidden' },
   heroTitle: { fontFamily: fonts.extrabold, fontSize: 21, color: palette.white, marginTop: 4, paddingRight: 60 },
-  heroSub: { fontFamily: fonts.medium, fontSize: 11, color: 'rgba(255,255,255,0.92)' },
+  heroSub: { fontFamily: fonts.medium, fontSize: 12.5, color: 'rgba(255,255,255,0.92)' },
   heroRow: { flexDirection: 'row', gap: 8, marginTop: 8 },
   heroBtnGlass: { flex: 1, backgroundColor: 'rgba(255,255,255,0.22)', borderRadius: 22, height: 44, alignItems: 'center', justifyContent: 'center' },
-  heroBtnGlassText: { fontFamily: fonts.extrabold, fontSize: 11, color: palette.white },
+  heroBtnGlassText: { fontFamily: fonts.extrabold, fontSize: 14, color: palette.white },
   heroBtn: { flex: 1, backgroundColor: palette.white, borderRadius: 22, height: 44, alignItems: 'center', justifyContent: 'center' },
-  heroBtnText: { fontFamily: fonts.extrabold, fontSize: 11, color: '#C4621B' },
+  heroBtnText: { fontFamily: fonts.extrabold, fontSize: 14, color: palette.rose500 },
   card: { backgroundColor: palette.white, borderRadius: 20, padding: 15, gap: 9 },
   rowBetween: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  cardTitle: { fontFamily: fonts.extrabold, fontSize: 12, color: palette.ink800 },
-  muted: { fontFamily: fonts.medium, fontSize: 11, color: '#62687C' },
+  cardTitle: { fontFamily: fonts.extrabold, fontSize: 13.5, color: palette.ink800 },
+  muted: { fontFamily: fonts.medium, fontSize: 12.5, color: '#62687C' },
   quickRow: { flexDirection: 'row', gap: 8 },
   quick: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 4, height: 70, borderRadius: 14, backgroundColor: '#F4F5F8' },
   quickAccent: { backgroundColor: '#FFF1E3', borderWidth: 1.5, borderColor: '#F2A24E' },
-  quickText: { fontFamily: fonts.bold, fontSize: 11, color: palette.ink700, textAlign: 'center' },
+  quickText: { fontFamily: fonts.bold, fontSize: 12.5, color: palette.ink700, textAlign: 'center' },
   entry: { flexDirection: 'row', gap: 10, alignItems: 'center' },
-  entryTime: { fontFamily: fonts.extrabold, fontSize: 11, color: '#C4621B', width: 40 },
-  entryText: { fontFamily: fonts.bold, fontSize: 11, color: palette.ink800 },
-  entryTags: { flex: 1, fontFamily: fonts.medium, fontSize: 11, color: '#62687C' },
+  entryTime: { fontFamily: fonts.extrabold, fontSize: 12.5, color: '#C4621B', width: 40 },
+  entryText: { fontFamily: fonts.bold, fontSize: 12.5, color: palette.ink800 },
+  entryTags: { flex: 1, fontFamily: fonts.medium, fontSize: 12.5, color: '#62687C' },
   cool: { flexDirection: 'row', alignItems: 'center', gap: 12, borderRadius: 20, padding: 15 },
-  coolTitle: { fontFamily: fonts.extrabold, fontSize: 12.5, color: palette.white },
-  coolSub: { fontFamily: fonts.medium, fontSize: 11, color: 'rgba(255,255,255,0.92)', marginTop: 3 },
-  coolBtn: { fontFamily: fonts.extrabold, fontSize: 11, color: '#3F74D6', backgroundColor: palette.white, paddingHorizontal: 14, paddingVertical: 8, borderRadius: 14, overflow: 'hidden' },
+  coolTitle: { fontFamily: fonts.extrabold, fontSize: 14, color: palette.white },
+  coolSub: { fontFamily: fonts.medium, fontSize: 12.5, color: 'rgba(255,255,255,0.92)', marginTop: 3 },
+  coolBtn: { fontFamily: fonts.extrabold, fontSize: 12.5, color: '#3F74D6', backgroundColor: palette.white, paddingHorizontal: 14, paddingVertical: 8, borderRadius: 14, overflow: 'hidden' },
   luna: { flexDirection: 'row', gap: 12, alignItems: 'center', backgroundColor: '#F3EEFD', borderRadius: 20, padding: 15 },
-  lunaKicker: { fontFamily: fonts.extrabold, fontSize: 10, letterSpacing: 0.4, color: '#7C3AED' },
-  link: { fontFamily: fonts.extrabold, fontSize: 11, color: '#7C3AED', marginTop: 2 },
+  lunaKicker: { fontFamily: fonts.extrabold, fontSize: 12, letterSpacing: 0.4, color: '#7C3AED' },
+  link: { fontFamily: fonts.extrabold, fontSize: 12.5, color: '#7C3AED', marginTop: 2 },
   barRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  barLabel: { width: 92, fontFamily: fonts.semibold, fontSize: 11, color: palette.ink800 },
+  barLabel: { width: 92, fontFamily: fonts.semibold, fontSize: 12.5, color: palette.ink800 },
   barTrack: { flex: 1, height: 8, borderRadius: 4, backgroundColor: '#EEF0F4', overflow: 'hidden' },
   barFill: { height: 8, borderRadius: 4, backgroundColor: '#F2A24E' },
-  barPct: { width: 36, textAlign: 'right', fontFamily: fonts.bold, fontSize: 11, color: palette.ink800 },
-  note: { fontFamily: fonts.medium, fontSize: 11, color: '#62687C' },
+  barPct: { width: 36, textAlign: 'right', fontFamily: fonts.bold, fontSize: 12.5, color: palette.ink800 },
+  note: { fontFamily: fonts.medium, fontSize: 12.5, color: '#62687C' },
   nights: { flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 4 },
   night: { alignItems: 'center', gap: 4 },
-  sweat: { fontSize: 11, height: 14 },
+  sweat: { fontSize: 12.5, height: 14 },
   barBox: { height: 80, justifyContent: 'flex-end' },
   sleepBar: { width: 20, borderRadius: 6, backgroundColor: '#8D9CF0' },
   sleepBarLow: { backgroundColor: '#C9D0FA' },
   sleepBarEmpty: { backgroundColor: '#EEF0F4' },
-  nightDay: { fontFamily: fonts.semibold, fontSize: 11, color: '#62687C' },
-  sleepSub: { fontFamily: fonts.medium, fontSize: 11, color: palette.ink700 },
+  nightDay: { fontFamily: fonts.semibold, fontSize: 12.5, color: '#62687C' },
+  sleepSub: { fontFamily: fonts.medium, fontSize: 12.5, color: palette.ink700 },
   remLink: { alignSelf: 'center', paddingVertical: 12, paddingHorizontal: 8 },
-  redFlag: { fontFamily: fonts.bold, fontSize: 11, lineHeight: 15, color: '#B4233F' },
+  redFlag: { fontFamily: fonts.bold, fontSize: 12.5, lineHeight: 17, color: '#B4233F' },
   progress: { height: 8, borderRadius: 4, backgroundColor: '#EEF0F4', overflow: 'hidden' },
   progressFill: { height: 8, borderRadius: 4, backgroundColor: '#F2A24E' },
 });

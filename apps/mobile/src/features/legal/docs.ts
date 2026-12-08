@@ -117,7 +117,7 @@ const tr: Record<LegalDocId, LegalDoc> = {
       {
         p: [
           'Luna bir yapay zekâ asistanıdır; genel bilgi verir, tanı koymaz ve tedavi önermez. Acil bir durumda 112\'yi arayın.',
-          'Luna\'yı kullandığınızda yazdığınız mesaj ve yanıtı kişiselleştirmek için döngü özetiniz (takip modu, ortalama döngü/regl süresi, düzen bilgisi) yanıt üretilmesi amacıyla yapay zekâ sağlayıcısına (Anthropic PBC veya OpenAI LLC, ABD) iletilir. Sağlayıcılar bu verileri model eğitiminde kullanmaz; yazışmalarınız sizin hesabınızda saklanır ve istediğiniz an silebilirsiniz.',
+          'Luna\'yı kullandığınızda yazdığınız mesaj ve yanıtı kişiselleştirmek için döngü özetiniz (takip modu, ortalama döngü/regl süresi, düzen bilgisi, son regl başlangıcından hesaplanan bugünkü döngü günü/gebelik haftası) yanıt üretilmesi amacıyla yapay zekâ sağlayıcısına (Anthropic PBC veya OpenAI LLC, ABD) iletilir. Sağlayıcılar bu verileri model eğitiminde kullanmaz; yazışmalarınız sizin hesabınızda saklanır ve istediğiniz an silebilirsiniz.',
           'Mesajlarınıza ad, telefon, adres gibi kimliğinizi belirleyen bilgiler yazmamanızı öneririz.',
           'Devam ederek bu aktarıma açık rıza vermiş olursunuz. Rızanızı vermezseniz Uygulama\'nın diğer tüm özelliklerini kullanmaya devam edebilirsiniz.',
         ],
@@ -338,7 +338,7 @@ const en: Record<LegalDocId, LegalDoc> = {
       {
         p: [
           'Luna is an AI assistant. It gives general information, does not diagnose or prescribe. In an emergency call your local emergency number.',
-          'When you use Luna, your message and a cycle summary (tracking mode, average cycle/period length, regularity) are sent to an AI provider (Anthropic PBC or OpenAI LLC, USA) to generate a reply. Providers do not train on this data; conversations are stored in your account and you can delete them anytime.',
+          'When you use Luna, your message and a cycle summary (tracking mode, average cycle/period length, regularity, and today’s cycle day/pregnancy week calculated from your last period start) are sent to an AI provider (Anthropic PBC or OpenAI LLC, USA) to generate a reply. Providers do not train on this data; conversations are stored in your account and you can delete them anytime.',
           'Please avoid writing your name, phone number or address in messages.',
           'By continuing you give explicit consent to this transfer. If you decline, all other features remain available.',
         ],

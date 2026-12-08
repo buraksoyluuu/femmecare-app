@@ -41,6 +41,8 @@ export default function Paywall() {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
+  const [showAll, setShowAll] = useState(false);
+  const visibleFeatures = orderFeatures(PRO_FEATURES.filter((f) => f !== 'expert' || features.expert), trigger);
 
   useEffect(() => {
     if (!purchasesAvailable) return;
@@ -126,12 +128,18 @@ export default function Paywall() {
         <Text style={styles.title}>{trigger === 'luna_limit' ? t('pro.lunaLimitTitle') : t('pro.title')}</Text>
         <Text style={styles.sub}>{trigger === 'luna_limit' ? t('pro.lunaLimitBody') : t('pro.sub')}</Text>
         <View style={styles.features}>
-          {PRO_FEATURES.filter((f) => f !== 'expert' || features.expert).map((f) => (
+          {/* B-37: en etkili 4 madde önde; gerisi "Tümünü gör" altında. */}
+          {visibleFeatures.slice(0, showAll ? undefined : TOP_FEATURES).map((f) => (
             <View key={f} style={styles.feature}>
               <Text style={styles.check}>✓</Text>
               <Text style={styles.featureText}>{t(`pro.features.${f}`)}</Text>
             </View>
           ))}
+          {!showAll && visibleFeatures.length > TOP_FEATURES && (
+            <Pressable accessibilityRole="button" onPress={() => setShowAll(true)} hitSlop={8}>
+              <Text style={styles.more}>{t('pro.seeAll', { n: visibleFeatures.length - TOP_FEATURES })}</Text>
+            </Pressable>
+          )}
         </View>
         <Text style={styles.freeNote}>{t('pro.freeNote')}</Text>
 
@@ -185,31 +193,41 @@ export default function Paywall() {
 }
 
 const styles = StyleSheet.create({
-  trial: { fontFamily: fonts.bold, fontSize: 12, color: palette.violet600, marginTop: 2 },
+  trial: { fontFamily: fonts.bold, fontSize: 13, color: palette.violet600, marginTop: 2 },
   screen: { flex: 1, backgroundColor: palette.white },
   center: { alignItems: 'center', justifyContent: 'center', padding: 28, gap: 14 },
   header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 18, paddingVertical: 10 },
-  restore: { fontFamily: fonts.bold, fontSize: 12.5, color: palette.violet600 },
+  restore: { fontFamily: fonts.bold, fontSize: 14, color: palette.violet600 },
   body: { padding: 22, gap: 14, alignItems: 'center' },
   title: { fontFamily: fonts.extrabold, fontSize: 22, color: palette.ink800, textAlign: 'center' },
-  sub: { fontFamily: fonts.medium, fontSize: 13.5, color: palette.ink600, textAlign: 'center', lineHeight: 20 },
+  sub: { fontFamily: fonts.medium, fontSize: 15, color: palette.ink600, textAlign: 'center', lineHeight: 20 },
   features: { alignSelf: 'stretch', gap: 8, backgroundColor: palette.violet50, borderRadius: 18, padding: 16 },
   feature: { flexDirection: 'row', gap: 10 },
   check: { fontFamily: fonts.extrabold, color: palette.violet600 },
-  featureText: { flex: 1, fontFamily: fonts.semibold, fontSize: 12.5, color: palette.ink800 },
-  freeNote: { fontFamily: fonts.medium, fontSize: 11, color: palette.ink500, textAlign: 'center' },
+  featureText: { flex: 1, fontFamily: fonts.semibold, fontSize: 14.5, lineHeight: 20, color: palette.ink800 },
+  more: { fontFamily: fonts.bold, fontSize: 14, color: palette.violet600, marginTop: 2 },
+  freeNote: { fontFamily: fonts.medium, fontSize: 13, color: palette.ink600, textAlign: 'center' },
   pkg: { alignSelf: 'stretch', flexDirection: 'row', alignItems: 'center', borderWidth: 1.5, borderColor: palette.line, borderRadius: 16, padding: 14 },
   pkgOn: { borderColor: palette.violet600, backgroundColor: palette.violet50 },
-  pkgTitle: { fontFamily: fonts.extrabold, fontSize: 14, color: palette.ink800 },
-  pkgSub: { fontFamily: fonts.medium, fontSize: 11, color: palette.ink500 },
+  pkgTitle: { fontFamily: fonts.extrabold, fontSize: 16, color: palette.ink800 },
+  pkgSub: { fontFamily: fonts.medium, fontSize: 13, color: palette.ink600 },
   price: { fontFamily: fonts.extrabold, fontSize: 15, color: palette.ink800 },
   unavailable: { fontFamily: fonts.medium, fontSize: 12, color: palette.ink500, textAlign: 'center' },
   err: { fontFamily: fonts.semibold, fontSize: 12, color: palette.red600, textAlign: 'center' },
-  legal: { fontFamily: fonts.medium, fontSize: 11, lineHeight: 14, color: palette.ink500, textAlign: 'center' },
+  legal: { fontFamily: fonts.medium, fontSize: 12, lineHeight: 16, color: palette.ink600, textAlign: 'center' },
   links: { flexDirection: 'row', gap: 16 },
-  link: { fontFamily: fonts.bold, fontSize: 11, color: palette.ink600 },
+  link: { fontFamily: fonts.bold, fontSize: 13, color: palette.ink600 },
   footer: { padding: 15, gap: 6 },
 });
+
+const TOP_FEATURES = 4;
+/** Tetikleyen özellik (ör. luna_limit → luna) listenin başına gelir; kullanıcı neden burada olduğunu ilk satırda görür. */
+const TRIGGER_FEATURE: Record<string, string> = { luna_limit: 'luna', luna: 'luna', insights: 'insights', report: 'report', wardrobe: 'wardrobe', peri: 'peri' };
+function orderFeatures<T extends string>(list: readonly T[], trigger?: string): T[] {
+  const first = trigger ? TRIGGER_FEATURE[trigger] : undefined;
+  if (!first || !list.includes(first as T)) return [...list];
+  return [first as T, ...list.filter((f) => f !== first)];
+}
 
 /** Yıllık paketin aylığa göre yüzde tasarrufu (mağaza fiyatlarından). */
 function savingVsMonthly(pkgs: { packageType: string; product: { price: number } }[], annual: { product: { price: number } }) {

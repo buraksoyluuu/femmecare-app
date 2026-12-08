@@ -57,7 +57,7 @@ export function ErrorBoundary({ error, retry }: ErrorBoundaryProps) {
     <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', padding: 28, gap: 14, backgroundColor: '#FBF7F4' }}>
       <Text style={{ fontSize: 40 }}>🌙</Text>
       <Text style={{ fontSize: 17, fontWeight: '800', color: '#1B1F32', textAlign: 'center' }}>Bir şeyler ters gitti / Something went wrong</Text>
-      <Text selectable style={{ fontSize: 12, color: '#6B6F82', textAlign: 'center' }}>{error.message}</Text>
+      <Text selectable style={{ fontSize: 13.5, color: '#6B6F82', textAlign: 'center' }}>{error.message}</Text>
       <Pressable accessibilityRole="button" onPress={retry} style={{ backgroundColor: '#C8455F', paddingHorizontal: 22, paddingVertical: 12, borderRadius: 14 }}>
         <Text style={{ color: '#fff', fontWeight: '800' }}>Tekrar dene / Try again</Text>
       </Pressable>

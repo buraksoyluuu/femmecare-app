@@ -1,0 +1,23 @@
+name: Web export (uçtan uca test için)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: apps/mobile } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - name: Expo web export
+        env:
+          EXPO_PUBLIC_SUPABASE_URL: ${{ secrets.EXPO_PUBLIC_SUPABASE_URL }}
+          EXPO_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.EXPO_PUBLIC_SUPABASE_ANON_KEY }}
+          EXPO_PUBLIC_FEATURE_EXPERT: "0"
+          EXPO_PUBLIC_FEATURE_EXPERT_DOCS: "0"
+        run: npx expo export --platform web --output-dir dist
+      - uses: actions/upload-artifact@v4
+        with: { name: web-dist, path: apps/mobile/dist, retention-days: 3 }

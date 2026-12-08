@@ -110,7 +110,9 @@
       "title": "Reminders are off",
       "sub": "Don't miss period, exercise and Luna reminders",
       "cta": "Turn on"
-    }
+    },
+    "logCta": "Log today",
+    "logMore": "Complete today’s log"
   },
   "legal": {
     "medicalDisclaimer": "FemmeCare does not provide medical diagnosis or treatment. Consult your doctor for health decisions.",
@@ -154,7 +156,8 @@
     "or": "or",
     "socialError": "Could not complete sign-in. Please try again.",
     "googleSignup": "Continue with Google",
-    "googleSignin": "Sign in with Google"
+    "googleSignin": "Sign in with Google",
+    "googleTrust": "Google may show “…supabase.co” — that’s FemmeCare’s secure sign-in server."
   },
   "ob": {
     "skip": "Skip",
@@ -166,12 +169,12 @@
     },
     "ob1": {
       "title": "I’m Luna, your cycle companion",
-      "body": "A few short questions and I’ll prepare a plan just for you. It takes 1 minute.",
+      "body": "With 4–5 quick questions I’ll build your personal plan: period predictions, reminders and daily insights. Takes a minute.",
       "start": "Let’s start",
       "haveAccount": "I already have an account · Sign in"
     },
     "ob2": {
-      "title": "Trust first 💜",
+      "title": "Your plan is ready — one last step 💜",
       "body": "Your health data is processed only to give you tracking and predictions. It is never sold or used for ad targeting, and is shared only with the providers that run the service and people you choose (your partner, the expert you ask).",
       "kvkk": "I have read the Privacy Notice (KVKK)",
       "health": "I explicitly consent to the processing of my health data (required)",
@@ -363,6 +366,12 @@
         "mood": "You can write to Luna anytime"
       },
       "default": "Log anything from Today in one tap"
+    },
+    "merge": {
+      "title": "This account knows you 👋",
+      "body": "This Google/Apple account already has a profile: {{saved}}. Your new answers: {{fresh}}. Your logs were merged — which profile should we continue with?",
+      "keepSaved": "Keep my saved profile",
+      "useNew": "Use my new answers"
     }
   },
   "tabs": {
@@ -411,7 +420,7 @@
     },
     "chart": {
       "title": "Last {{n}} Cycles",
-      "empty": "Two logged periods unlock your chart — mark the next one and it will be waiting here 📈",
+      "empty": "Mark your second period and your cycle chart will appear here 📈",
       "days": "{{n}} days"
     },
     "editBanner": {
@@ -458,7 +467,7 @@
       "luteal": "Luteal phase"
     },
     "cycleDay": "Cycle day {{n}}",
-    "noLog": "Nothing logged for this day.",
+    "noLog": "Want to add a note for this day? It only takes a few taps.",
     "predictedPeriod": "Predicted period day",
     "predictedFertile": "Predicted fertile day",
     "flow": "Flow",
@@ -741,7 +750,11 @@
     "version": "Version {{v}}",
     "me": "My space",
     "getPro": "Get PRO",
-    "proActive": "PRO active · manage subscription"
+    "proActive": "PRO active · manage subscription",
+    "more": "More",
+    "settings": "Settings",
+    "legalPrivacy": "Legal & privacy",
+    "change": "Change"
   },
   "notif": {
     "lockPlaceholder": "A new reminder from FemmeCare",
@@ -1110,7 +1123,8 @@
     "blockedBody": "You won't see this person's content anymore. If it's abusive, please report it too.",
     "blocksTitle": "Blocked people",
     "blocksBody": "You have blocked {{n}} people.",
-    "unblockAll": "Unblock everyone"
+    "unblockAll": "Unblock everyone",
+    "sample": "Sample post · FemmeCare team"
   },
   "ads": {
     "label": "SPONSORED",
@@ -1151,28 +1165,32 @@
   },
   "avatar": {
     "title": "Luna's wardrobe",
-    "pick": "Pick your profile icon",
+    "pick": "Your community icon",
     "wardrobe": "Wardrobe",
     "items": {
       "scarf": "Couple scarf",
       "cape": "Star cape",
       "hoodie": "Hoodie",
       "crown": "Flower crown",
-      "glasses": "Reading glasses"
+      "glasses": "Reading glasses",
+      "bow": "Bow",
+      "heart": "Heart pin"
     },
     "unlock": {
       "partner": "Unlocks when you connect with your partner",
       "pro": "Unlocks with PRO",
       "streak_3": "Unlocks with a 3-day logging streak",
       "streak_7": "Unlocks with a 7-day logging streak",
-      "stories_5": "Unlocks after watching 5 stories"
+      "stories_5": "Unlocks after watching 5 stories",
+      "start": "Welcome gift"
     },
     "lunaHint": "Luna wears the outfits you unlock. Tap, dress, save 💜",
     "worn": "Luna is wearing it",
     "tapToWear": "Tap to dress Luna",
     "wear": "Wear",
     "wearing": "Wearing ✓",
-    "iconHint": "Your profile icon: shown in community and to your partner."
+    "iconHint": "Your profile icon: shown in community and to your partner.",
+    "saved": "Saved ✓"
   },
   "donate": {
     "title": "Our donations",
@@ -1185,7 +1203,7 @@
   "insight": {
     "title": "Insight from Luna",
     "askLuna": "Ask Luna",
-    "logNudge": "You haven't logged today yet. A few taps make your predictions stronger.",
+    "logNudge": "Log today in a few taps — every entry makes your predictions sharper ✨",
     "logNudgePeri": "How are you today? As you log hot flashes and sleep, we'll spot your patterns together.",
     "logNudgePreg": "How are you today? Logging symptoms makes them easier to show your doctor at check-ups.",
     "streak": "You've logged {{n}} days in a row, great job! 🔥",
@@ -1295,7 +1313,8 @@
     "successTitle": "Welcome to PRO! ✨",
     "successBody": "All PRO features are unlocked. If you have a partner, they get PRO too.",
     "viaPartner": "You have PRO through your partner's subscription.",
-    "activeTitle": "PRO is active ✨"
+    "activeTitle": "PRO is active ✨",
+    "seeAll": "+{{n}} more benefits · See all"
   },
   "partner": {
     "title": "Partner",
@@ -1439,7 +1458,9 @@
       "rule": "Streak: at least one log a day (mood, symptom or period).",
       "wear": "Wear it now",
       "wardrobe": "See wardrobe"
-    }
+    },
+    "streakZero": "Start your streak today 🔥",
+    "nextTitle": "YOUR NEXT REWARD"
   },
   "tools": {
     "periDoctor": {
@@ -2353,7 +2374,9 @@
     "sleepAvg": "Average sleep quality {{q}}/5 · {{n}} nights with sweats (💦)",
     "postMenoBleed": "It’s been 12 months since your last period. Any bleeding from now on (even spotting) should be checked by a doctor.",
     "widgetHot": "Hot flash",
-    "widgetToday": "today"
+    "widgetToday": "today",
+    "today_zero": "A calm day so far 🌿",
+    "firstHint": "When a hot flash comes, tap +1 below — we’ll spot your patterns together."
   },
   "labor": {
     "title": "Labor & exercise",

@@ -27,7 +27,7 @@ export default function OB1() {
         <Text style={styles.body}>{t('ob.ob1.body')}</Text>
       </View>
       <View style={styles.actions}>
-        <Button label={t('ob.ob1.start')} onPress={() => router.push('/onboarding/consent')} />
+        <Button label={t('ob.ob1.start')} onPress={() => router.push('/onboarding/OB3')} />
         <Pressable
           accessibilityRole="link"
           onPress={() => router.push({ pathname: '/auth', params: { mode: 'signin', from: 'onboarding' } })}
@@ -43,7 +43,7 @@ const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: palette.sand, paddingHorizontal: 20, paddingBottom: spacing.xl },
   content: { flex: 1, justifyContent: 'center', alignItems: 'center', gap: 16 },
   title: { fontFamily: fonts.extrabold, fontSize: 22, color: palette.ink800, textAlign: 'center' },
-  body: { fontFamily: fonts.medium, fontSize: 13, lineHeight: 19, color: palette.ink500, textAlign: 'center' },
+  body: { fontFamily: fonts.medium, fontSize: 14.5, lineHeight: 21, color: palette.ink500, textAlign: 'center' },
   actions: { gap: spacing.lg },
-  link: { fontFamily: fonts.bold, fontSize: 12, color: palette.violet600, textAlign: 'center' },
+  link: { fontFamily: fonts.bold, fontSize: 13.5, color: palette.violet600, textAlign: 'center' },
 });

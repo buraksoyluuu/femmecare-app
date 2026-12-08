@@ -9,6 +9,8 @@ const SLOTS: Record<string, { emoji: string; x: number; y: number; s: number; be
   scarf: { emoji: '🧣', x: 0.05, y: 0.5, s: 0.36 },
   glasses: { emoji: '👓', x: 0.02, y: 0.28, s: 0.34 },
   crown: { emoji: '🌼', x: 0.12, y: -0.22, s: 0.38 },
+  bow: { emoji: '🎀', x: 0.62, y: -0.08, s: 0.3 },
+  heart: { emoji: '💗', x: -0.12, y: 0.66, s: 0.26 },
 };
 
 export function LunaDressed({ items, size = 120, look = 'pro', bg }: { items: string[]; size?: number; look?: LunaLook; bg?: string }) {

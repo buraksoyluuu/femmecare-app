@@ -110,7 +110,9 @@
       "title": "Hatırlatmalar kapalı",
       "sub": "Regl, egzersiz ve Luna hatırlatmalarını kaçırma",
       "cta": "Aç"
-    }
+    },
+    "logCta": "Bugünü kaydet",
+    "logMore": "Kaydı tamamla"
   },
   "legal": {
     "medicalDisclaimer": "FemmeCare tıbbi tanı veya tedavi sunmaz. Sağlığınla ilgili kararlar için doktoruna danış.",
@@ -154,7 +156,8 @@
     "or": "veya",
     "socialError": "Giriş tamamlanamadı. Tekrar dene.",
     "googleSignup": "Google ile devam et",
-    "googleSignin": "Google ile giriş yap"
+    "googleSignin": "Google ile giriş yap",
+    "googleTrust": "Google ekranında “…supabase.co” adresini görebilirsin: bu, FemmeCare’in güvenli giriş sunucusudur."
   },
   "ob": {
     "skip": "Atla",
@@ -166,12 +169,12 @@
     },
     "ob1": {
       "title": "Ben Luna, senin döngü arkadaşın",
-      "body": "Birkaç kısa soruyla sana özel bir plan hazırlayacağım. 1 dakika sürer.",
+      "body": "4–5 kısa soruyla sana özel bir plan hazırlayacağım; regl tahmini, hatırlatmalar ve günlük içgörüler. 1 dakika sürer.",
       "start": "Başlayalım",
       "haveAccount": "Zaten hesabım var · Giriş yap"
     },
     "ob2": {
-      "title": "Önce güven 💜",
+      "title": "Planın hazır, son bir adım 💜",
       "body": "Sağlık verilerin yalnızca sana takip ve tahmin sunmak için işlenir. Satılmaz, reklam hedeflemesinde kullanılmaz. Yalnızca hizmeti çalıştıran altyapı sağlayıcılarımızla ve senin seçtiğin kişilerle (partnerin, sorduğun uzman) paylaşılır.",
       "kvkk": "KVKK Aydınlatma Metni’ni okudum",
       "health": "Sağlık verilerimin işlenmesine açık rıza veriyorum (zorunlu)",
@@ -363,6 +366,12 @@
         "mood": "Luna’ya istediğin an yazabilirsin"
       },
       "default": "Bugün’den tek dokunuşla kayıt girebilirsin"
+    },
+    "merge": {
+      "title": "Bu hesap seni tanıyor 👋",
+      "body": "Bu Google/Apple hesabında kayıtlı bir profilin var: {{saved}}. Az önce verdiğin cevaplar: {{fresh}}. Kayıtların birleştirildi; hangi profille devam edelim?",
+      "keepSaved": "Kayıtlı profilimle devam et",
+      "useNew": "Yeni cevaplarımı kullan"
     }
   },
   "tabs": {
@@ -411,7 +420,7 @@
     },
     "chart": {
       "title": "Son {{n}} Döngü Analizi",
-      "empty": "Grafiğin için 2 regl kaydı yeterli; ikincisini işaretleyince burada seni bekliyor olacak 📈",
+      "empty": "İkinci reglini işaretlediğinde döngü grafiğin burada çizilecek 📈",
       "days": "{{n}} gün"
     },
     "editBanner": {
@@ -458,7 +467,7 @@
       "luteal": "Luteal faz"
     },
     "cycleDay": "Döngünün {{n}}. günü",
-    "noLog": "Bu gün için kayıt yok.",
+    "noLog": "Bu güne bir not düşmek ister misin? Birkaç dokunuşla eklenir.",
     "predictedPeriod": "Tahmini regl günü",
     "predictedFertile": "Tahmini doğurgan gün",
     "flow": "Regl akışı",
@@ -741,7 +750,11 @@
     "version": "Sürüm {{v}}",
     "me": "Benim alanım",
     "getPro": "PRO'ya geç",
-    "proActive": "PRO aktif · aboneliği yönet"
+    "proActive": "PRO aktif · aboneliği yönet",
+    "more": "Daha fazla",
+    "settings": "Ayarlar",
+    "legalPrivacy": "Yasal ve gizlilik",
+    "change": "Değiştir"
   },
   "notif": {
     "lockPlaceholder": "FemmeCare'den yeni bir hatırlatma",
@@ -1110,7 +1123,8 @@
     "blockedBody": "Bu kişinin içerikleri artık sana gösterilmeyecek. Kötüye kullanım varsa şikâyet etmeyi de unutma.",
     "blocksTitle": "Engellediklerim",
     "blocksBody": "{{n}} kişiyi engelledin.",
-    "unblockAll": "Tüm engelleri kaldır"
+    "unblockAll": "Tüm engelleri kaldır",
+    "sample": "Örnek paylaşım · FemmeCare ekibi"
   },
   "ads": {
     "label": "SPONSORLU",
@@ -1151,28 +1165,32 @@
   },
   "avatar": {
     "title": "Luna'nın dolabı",
-    "pick": "Profil simgeni seç",
+    "pick": "Toplulukta görünen simgen",
     "wardrobe": "Dolap",
     "items": {
       "scarf": "Çift atkı",
       "cape": "Yıldız pelerini",
       "hoodie": "Kapüşonlu mont",
       "crown": "Çiçek tacı",
-      "glasses": "Okuma gözlüğü"
+      "glasses": "Okuma gözlüğü",
+      "bow": "Fiyonk",
+      "heart": "Kalp rozeti"
     },
     "unlock": {
       "partner": "Partnerinle bağlanınca açılır",
       "pro": "PRO ile açılır",
       "streak_3": "3 günlük kayıt serisiyle açılır",
       "streak_7": "7 günlük kayıt serisiyle açılır",
-      "stories_5": "5 hikâye izleyince açılır"
+      "stories_5": "5 hikâye izleyince açılır",
+      "start": "Hoş geldin hediyesi"
     },
     "lunaHint": "Luna açtığın kıyafetleri giyer. Dokun, giydir, kaydet 💜",
     "worn": "Luna şu an giyiyor",
     "tapToWear": "Luna'ya giydirmek için dokun",
     "wear": "Giydir",
     "wearing": "Giyiyor ✓",
-    "iconHint": "Profil simgen: toplulukta ve partnerinde görünür."
+    "iconHint": "Profil simgen: toplulukta ve partnerinde görünür.",
+    "saved": "Kaydedildi ✓"
   },
   "donate": {
     "title": "Bağışlarımız",
@@ -1185,7 +1203,7 @@
   "insight": {
     "title": "Luna'dan içgörü",
     "askLuna": "Luna'ya sor",
-    "logNudge": "Bugün henüz kayıt girmedin. Birkaç dokunuşla kaydet, tahminlerin güçlensin.",
+    "logNudge": "Birkaç dokunuşla bugünü kaydet; tahminlerin her kayıtla daha isabetli olur ✨",
     "logNudgePeri": "Bugün nasılsın? Sıcak basması ve uyku kayıtların arttıkça örüntülerini birlikte görürüz.",
     "logNudgePreg": "Bugün nasılsın? Belirtilerini kaydedersen kontrolde hekimine göstermesi kolaylaşır.",
     "streak": "{{n}} gündür kayıt giriyorsun, harika gidiyorsun! 🔥",
@@ -1295,7 +1313,8 @@
     "successTitle": "PRO'ya hoş geldin! ✨",
     "successBody": "Tüm PRO özellikler açıldı. Partnerin varsa o da PRO'dan yararlanır.",
     "viaPartner": "Partnerinin aboneliği sayesinde PRO'sun.",
-    "activeTitle": "PRO aktif ✨"
+    "activeTitle": "PRO aktif ✨",
+    "seeAll": "+{{n}} avantaj daha · Tümünü gör"
   },
   "partner": {
     "title": "Partner",
@@ -1439,7 +1458,9 @@
       "rule": "Seri: her gün en az bir kayıt (ruh hali, belirti ya da regl).",
       "wear": "Hemen tak",
       "wardrobe": "Dolabı gör"
-    }
+    },
+    "streakZero": "Serini bugün başlat 🔥",
+    "nextTitle": "SIRADAKİ ÖDÜLÜN"
   },
   "tools": {
     "periDoctor": {
@@ -2353,7 +2374,9 @@
     "sleepAvg": "Ortalama uyku kalitesi {{q}}/5 · {{n}} gece terlemeli gece (💦)",
     "postMenoBleed": "12 aydır regl olmadın. Bundan sonra olan her kanama (lekelenme dahil) mutlaka hekime gösterilmeli.",
     "widgetHot": "Sıcak basması",
-    "widgetToday": "bugün"
+    "widgetToday": "bugün",
+    "today_zero": "Bugün sakin geçiyor 🌿",
+    "firstHint": "Sıcak basması olunca aşağıdaki +1’e dokun; örüntülerini birlikte görelim."
   },
   "labor": {
     "title": "Sancı & Egzersiz",

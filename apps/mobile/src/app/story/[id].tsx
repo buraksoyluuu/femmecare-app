@@ -135,7 +135,7 @@ const styles = StyleSheet.create({
   barOn: { backgroundColor: palette.white },
   barDark: { backgroundColor: 'rgba(27,31,50,0.18)' },
   barOnDark: { backgroundColor: palette.ink800 },
-  endBody: { fontFamily: fonts.medium, fontSize: 13.5, lineHeight: 20, color: 'rgba(255,255,255,0.85)', textAlign: 'center' },
+  endBody: { fontFamily: fonts.medium, fontSize: 15, lineHeight: 22, color: 'rgba(255,255,255,0.85)', textAlign: 'center' },
   top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 16, paddingVertical: 12 },
   storyTitle: { fontFamily: fonts.extrabold, fontSize: 14, color: palette.white },
   stage: { flex: 1, flexDirection: 'row' },
@@ -144,6 +144,6 @@ const styles = StyleSheet.create({
   emoji: { fontSize: 64 },
   text: { fontFamily: fonts.extrabold, fontSize: 22, lineHeight: 30, color: palette.white, textAlign: 'center' },
   more: { marginHorizontal: 20, marginBottom: 10, height: 48, borderRadius: 14, backgroundColor: palette.white, alignItems: 'center', justifyContent: 'center' },
-  moreText: { fontFamily: fonts.extrabold, fontSize: 13, color: palette.rose700 },
-  approved: { fontFamily: fonts.medium, fontSize: 11, color: 'rgba(255,255,255,0.85)', textAlign: 'center', marginBottom: 12 },
+  moreText: { fontFamily: fonts.extrabold, fontSize: 14.5, color: palette.rose700 },
+  approved: { fontFamily: fonts.medium, fontSize: 12.5, color: 'rgba(255,255,255,0.85)', textAlign: 'center', marginBottom: 12 },
 });

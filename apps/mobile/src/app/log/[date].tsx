@@ -15,6 +15,7 @@ import { favoriteItemIds } from '@/features/log/favorites';
 import { SymptomTile } from '@/features/log/SymptomTile';
 import { MAX_FAVORITES, useUpdateProfile } from '@/features/profile/api';
 import { useCheckBadges } from '@/features/rewards/api';
+import { shouldCelebrate } from '@/features/rewards/goals';
 import { StreakSheet } from '@/features/rewards/StreakSheet';
 import { useInterstitial } from '@/features/ads/useInterstitial';
 import { toISODate, type Mode } from '@/features/onboarding/model';
@@ -96,7 +97,12 @@ function LogForm({ date, initial }: { date: string; initial: DailyLog | null }) 
   const afterSave = () => {
     track('log_saved');
     badges.mutate(undefined, {
-      onSuccess: (b) => setStreakInfo({ streak: b.streak, badges: b.new }),
+      onSuccess: (b) => {
+        if (shouldCelebrate(b.streak, b.new)) return setStreakInfo({ streak: b.streak, badges: b.new });
+        // B-41: ara günlerde sessizce dön; yorucu tekrar yok.
+        router.back();
+        if (!sawWarning) interstitial('log_saved');
+      },
       onError: () => router.back(),
     });
   };
@@ -442,40 +448,40 @@ function FavoritesEditor({ mode, initial, onClose }: { mode: Mode; initial: stri
 
 const styles = StyleSheet.create({
   redSection: { backgroundColor: '#FFF3F4', borderWidth: 1, borderColor: '#F8D0D6', borderRadius: 22, padding: 15, gap: 10 },
-  redTitle: { fontFamily: fonts.extrabold, fontSize: 13, color: '#B4233F' },
-  redNote: { fontFamily: fonts.medium, fontSize: 11, color: '#8A2A3E' },
+  redTitle: { fontFamily: fonts.extrabold, fontSize: 14.5, color: '#B4233F' },
+  redNote: { fontFamily: fonts.medium, fontSize: 12.5, color: '#8A2A3E' },
   linkRow: { backgroundColor: '#F3EEFD', borderRadius: 14, paddingHorizontal: 13, paddingVertical: 11 },
-  linkText: { fontFamily: fonts.extrabold, fontSize: 12, color: '#6D28D9' },
+  linkText: { fontFamily: fonts.extrabold, fontSize: 13.5, color: '#6D28D9' },
   screen: { flex: 1, backgroundColor: palette.sand },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: palette.sand },
   header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingVertical: 10, backgroundColor: palette.white },
   headerText: { flex: 1, alignItems: 'center' },
   title: { fontFamily: fonts.extrabold, fontSize: 16, color: palette.ink800 },
-  sub: { fontFamily: fonts.medium, fontSize: 11, color: palette.ink500 },
+  sub: { fontFamily: fonts.medium, fontSize: 12.5, color: palette.ink500 },
   body: { padding: 15, gap: 12, paddingBottom: 30 },
   section: { backgroundColor: palette.white, borderRadius: 18, padding: 14, gap: 12 },
   sectionHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  sectionTitle: { fontFamily: fonts.extrabold, fontSize: 12.5, color: palette.ink800 },
-  sectionRight: { fontFamily: fonts.bold, fontSize: 12, color: palette.rose500, paddingVertical: 12, paddingLeft: 12 },
+  sectionTitle: { fontFamily: fonts.extrabold, fontSize: 14, color: palette.ink800 },
+  sectionRight: { fontFamily: fonts.bold, fontSize: 13.5, color: palette.rose500, paddingVertical: 12, paddingLeft: 12 },
   closeBtn: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center', marginLeft: -12 },
   tiles: { flexDirection: 'row', flexWrap: 'wrap', rowGap: 14, justifyContent: 'flex-start' },
   search: { flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: palette.white, borderRadius: 14, paddingHorizontal: 12 },
-  searchInput: { flex: 1, height: 42, fontFamily: fonts.medium, fontSize: 12, color: palette.ink800 },
-  muted: { fontFamily: fonts.medium, fontSize: 11, color: palette.ink500 },
+  searchInput: { flex: 1, height: 42, fontFamily: fonts.medium, fontSize: 13.5, color: palette.ink800 },
+  muted: { fontFamily: fonts.medium, fontSize: 12.5, color: palette.ink500 },
   measures: { flexDirection: 'row', gap: spacing.sm },
-  measure: { flex: 1, height: 40, borderRadius: 20, borderWidth: 1, borderColor: palette.line, paddingHorizontal: 10, justifyContent: 'center', fontFamily: fonts.semibold, fontSize: 11, color: palette.ink800 },
-  measureText: { fontFamily: fonts.semibold, fontSize: 11, color: palette.ink800 },
-  note: { backgroundColor: palette.white, borderRadius: radius.md, padding: 12, minHeight: 56, fontFamily: fonts.medium, fontSize: 12, color: palette.ink800 },
-  hint: { fontFamily: fonts.medium, fontSize: 11, color: palette.ink500, textAlign: 'center' },
-  tipBanner: { fontFamily: fonts.medium, fontSize: 12, color: palette.ink600, backgroundColor: '#FFF6E5', borderRadius: 12, paddingHorizontal: 12, paddingVertical: 8 },
-  error: { fontFamily: fonts.medium, fontSize: 11.5, color: palette.red600, textAlign: 'center' },
+  measure: { flex: 1, height: 40, borderRadius: 20, borderWidth: 1, borderColor: palette.line, paddingHorizontal: 10, justifyContent: 'center', fontFamily: fonts.semibold, fontSize: 12.5, color: palette.ink800 },
+  measureText: { fontFamily: fonts.semibold, fontSize: 12.5, color: palette.ink800 },
+  note: { backgroundColor: palette.white, borderRadius: radius.md, padding: 12, minHeight: 56, fontFamily: fonts.medium, fontSize: 13.5, color: palette.ink800 },
+  hint: { fontFamily: fonts.medium, fontSize: 12.5, color: palette.ink500, textAlign: 'center' },
+  tipBanner: { fontFamily: fonts.medium, fontSize: 13.5, color: palette.ink600, backgroundColor: '#FFF6E5', borderRadius: 12, paddingHorizontal: 12, paddingVertical: 8 },
+  error: { fontFamily: fonts.medium, fontSize: 13, color: palette.red600, textAlign: 'center' },
   footer: { padding: 15, backgroundColor: palette.white },
   scrim: { flex: 1, backgroundColor: 'rgba(27,31,50,0.45)', justifyContent: 'flex-end' },
   sheet: { backgroundColor: palette.white, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 20, gap: 10, paddingBottom: 34 },
   grabber: { alignSelf: 'center', width: 40, height: 4, borderRadius: 2, backgroundColor: palette.line },
   sheetTitle: { fontFamily: fonts.extrabold, fontSize: 16, color: palette.ink800 },
-  sheetIntro: { fontFamily: fonts.medium, fontSize: 11.5, color: palette.ink600 },
-  bullet: { fontFamily: fonts.medium, fontSize: 11.5, color: palette.ink800 },
+  sheetIntro: { fontFamily: fonts.medium, fontSize: 13, color: palette.ink600 },
+  bullet: { fontFamily: fonts.medium, fontSize: 13, color: palette.ink800 },
   emergency: { backgroundColor: palette.rose100, borderRadius: 12, padding: 12 },
   sevRow: { flexDirection: 'row', gap: 8 },
   sevOpt: { flex: 1, alignItems: 'center', gap: 8, paddingVertical: 14, borderRadius: 14, borderWidth: 1, borderColor: palette.line },
@@ -483,7 +489,7 @@ const styles = StyleSheet.create({
   sevDots: { flexDirection: 'row', gap: 4 },
   sevDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: palette.line },
   sevDotOn: { backgroundColor: palette.rose500 },
-  sevLabel: { fontFamily: fonts.semibold, fontSize: 11.5, color: palette.ink600 },
+  sevLabel: { fontFamily: fonts.semibold, fontSize: 13, color: palette.ink600 },
   sevLabelOn: { fontFamily: fonts.extrabold, color: palette.rose700 },
-  emergencyText: { fontFamily: fonts.bold, fontSize: 11.5, color: palette.red600 },
+  emergencyText: { fontFamily: fonts.bold, fontSize: 13, color: palette.red600 },
 });

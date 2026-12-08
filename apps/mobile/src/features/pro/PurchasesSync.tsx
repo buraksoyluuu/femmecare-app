@@ -28,7 +28,7 @@ export function PurchasesSync() {
     if (!avatar || pro === undefined) return;
     const p = parseAvatar(avatar);
     // Seri ödülleri kalıcıdır; yalnızca PRO/partner öğeleri yetki bitince çıkarılır.
-    const allowed = composeAvatar(p.base, p.items, { pro: !!pro, partner: !!partner, streak_3: true, streak_7: true, stories_5: true });
+    const allowed = composeAvatar(p.base, p.items, { start: true, pro: !!pro, partner: !!partner, streak_3: true, streak_7: true, stories_5: true });
     if (allowed !== avatar) mutate({ avatar: allowed });
   }, [avatar, pro, partner, mutate]);
 

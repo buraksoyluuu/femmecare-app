@@ -37,7 +37,7 @@ import { addDays, toISODate, type Mode } from '@/features/onboarding/model';
 import { heroFor, QUICK_ITEMS, storyTopicMeta, type Hero } from '@/features/today/model';
 import { isAnonymous } from '@/lib/auth';
 import { useAuth } from '@/providers/AuthProvider';
-import { fonts, palette } from '@/theme/tokens';
+import { brandGradient, fonts, palette } from '@/theme/tokens';
 
 /** Bugün (Figma S1 · 124:1250). */
 export default function Today() {
@@ -178,66 +178,7 @@ export default function Today() {
           </ScrollView>
         )}
 
-        {/* D2 döngün tamamlandı */}
-        {done && (
-          <Pressable accessibilityRole="button" onPress={() => router.push('/cycle-summary')} style={styles.doneCard}>
-            <Text style={{ fontSize: 22 }}>🎉</Text>
-            <View style={styles.flex}>
-              <Text style={styles.doneTitle}>
-                {t('cycleSummary.cardTitle', { month: new Date(done.start + 'T12:00:00').toLocaleDateString(locale, { month: 'long' }) })}
-              </Text>
-              <Text style={styles.doneSub}>
-                {t(done.allNormal ? 'cycleSummary.cardNormal' : 'cycleSummary.cardCheck', { n: done.cycleDays })}
-              </Text>
-            </View>
-            <Text style={styles.doneCta}>{t('cycleSummary.see')} ›</Text>
-          </Pressable>
-        )}
-
-        {/* LW1 seri bandı */}
-        {streakDays > 0 && streakGoal && (
-          <Pressable accessibilityRole="button" onPress={() => router.push('/rewards')} style={styles.streakBand}>
-            <Text style={styles.streakText}>
-              🔥 {t('today.streak.days', { count: streakDays })} ·{' '}
-              {t(loggedToday ? 'today.streak.nextTomorrow' : 'today.streak.nextToday', {
-                count: streakGoal.days - streakDays,
-                item: t(`avatar.items.${streakGoal.item}`),
-              })}
-            </Text>
-            <Text style={styles.streakCount}>{streakDays}/{streakGoal.days}</Text>
-          </Pressable>
-        )}
-
-        {/* Bildirimler kapalıysa: tek dokunuşla aç (izin ister). */}
-        {profile.data && !profile.data.notif_enabled && (
-          <Pressable
-            accessibilityRole="button"
-            onPress={async () => {
-              const res = await Notifications.requestPermissionsAsync().catch(() => ({ granted: false }));
-              if (res.granted) updateProfile.mutate({ notif_enabled: true });
-              else router.push('/settings/notifications');
-            }}
-            style={styles.notifCard}
-          >
-            <Text style={styles.wardrobeAvatar}>🔔</Text>
-            <View style={styles.flex}>
-              <Text style={styles.wardrobeTitle}>{t('today.notifOff.title')}</Text>
-              <Text style={styles.wardrobeSub}>{t('today.notifOff.sub')}</Text>
-            </View>
-            <Text style={styles.wardrobeCta}>{t('today.notifOff.cta')}</Text>
-          </Pressable>
-        )}
-
-        {/* Luna'nın dolabı: avatar + dolaba kısayol (B-11) */}
-        <Pressable accessibilityRole="button" onPress={() => router.push('/avatar')} style={styles.wardrobeCard}>
-          <LunaDressed items={parseAvatar(profile.data?.avatar).items} size={34} bg={palette.violet50} />
-          <View style={styles.flex}>
-            <Text style={styles.wardrobeTitle}>{t('today.wardrobe.title')}</Text>
-            <Text style={styles.wardrobeSub}>{t(pro ? 'today.wardrobe.subPro' : 'today.wardrobe.sub')}</Text>
-          </View>
-          <Text style={styles.wardrobeCta}>{t('today.wardrobe.cta')}</Text>
-        </Pressable>
-
+        {/* B-30: önce tek ana kart (bugünün durumu) + tek kayıt eylemi; ikincil kartlar altta. */}
         {mode === 'pregnancy' ? (
           <PregnancyHome lmp={profile.data?.pregnancy_lmp ?? null} />
         ) : mode === 'perimenopause' ? (
@@ -283,15 +224,73 @@ export default function Today() {
               );
             })}
           </View>
-          <Pressable accessibilityRole="button" onPress={() => router.push({ pathname: '/log/[date]', params: { date: todayIso } })}>
-            <Text style={styles.fullLog}>{t('today.fullLog')} ›</Text>
-          </Pressable>
+          <Button label={t(Object.keys(entries).length ? 'today.logMore' : 'today.logCta')} onPress={() => router.push({ pathname: '/log/[date]', params: { date: todayIso } })} />
         </View>
+        )}
+
+        {/* Bildirimler kapalıysa: tek dokunuşla aç (izin ister). */}
+        {profile.data && !profile.data.notif_enabled && (
+          <Pressable
+            accessibilityRole="button"
+            onPress={async () => {
+              const res = await Notifications.requestPermissionsAsync().catch(() => ({ granted: false }));
+              if (res.granted) updateProfile.mutate({ notif_enabled: true });
+              else router.push('/settings/notifications');
+            }}
+            style={styles.notifCard}
+          >
+            <Text style={styles.wardrobeAvatar}>🔔</Text>
+            <View style={styles.flex}>
+              <Text style={styles.wardrobeTitle}>{t('today.notifOff.title')}</Text>
+              <Text style={styles.wardrobeSub}>{t('today.notifOff.sub')}</Text>
+            </View>
+            <Text style={styles.wardrobeCta}>{t('today.notifOff.cta')}</Text>
+          </Pressable>
+        )}
+
+        {/* D2 döngün tamamlandı */}
+        {done && (
+          <Pressable accessibilityRole="button" onPress={() => router.push('/cycle-summary')} style={styles.doneCard}>
+            <Text style={{ fontSize: 22 }}>🎉</Text>
+            <View style={styles.flex}>
+              <Text style={styles.doneTitle}>
+                {t('cycleSummary.cardTitle', { month: new Date(done.start + 'T12:00:00').toLocaleDateString(locale, { month: 'long' }) })}
+              </Text>
+              <Text style={styles.doneSub}>
+                {t(done.allNormal ? 'cycleSummary.cardNormal' : 'cycleSummary.cardCheck', { n: done.cycleDays })}
+              </Text>
+            </View>
+            <Text style={styles.doneCta}>{t('cycleSummary.see')} ›</Text>
+          </Pressable>
+        )}
+
+        {/* LW1 seri bandı */}
+        {streakDays > 0 && streakGoal && (
+          <Pressable accessibilityRole="button" onPress={() => router.push('/rewards')} style={styles.streakBand}>
+            <Text style={styles.streakText}>
+              🔥 {t('today.streak.days', { count: streakDays })} ·{' '}
+              {t(loggedToday ? 'today.streak.nextTomorrow' : 'today.streak.nextToday', {
+                count: streakGoal.days - streakDays,
+                item: t(`avatar.items.${streakGoal.item}`),
+              })}
+            </Text>
+            <Text style={styles.streakCount}>{streakDays}/{streakGoal.days}</Text>
+          </Pressable>
         )}
 
         <View style={{ marginHorizontal: 15 }}>
           <InsightCard insights={insights} pro={pro} />
         </View>
+
+        {/* Luna'nın dolabı: avatar + dolaba kısayol (B-11) */}
+        <Pressable accessibilityRole="button" onPress={() => router.push('/avatar')} style={styles.wardrobeCard}>
+          <LunaDressed items={parseAvatar(profile.data?.avatar).items} size={34} bg={palette.violet50} />
+          <View style={styles.flex}>
+            <Text style={styles.wardrobeTitle}>{t('today.wardrobe.title')}</Text>
+            <Text style={styles.wardrobeSub}>{t(pro ? 'today.wardrobe.subPro' : 'today.wardrobe.sub')}</Text>
+          </View>
+          <Text style={styles.wardrobeCta}>{t('today.wardrobe.cta')}</Text>
+        </Pressable>
 
         {/* Doktora / Ebeye danış (E5) */}
         {features.expert && (
@@ -401,7 +400,7 @@ function HeroCard({ hero, fmt, onMarkPeriod, marking, onTest }: { hero: Hero; fm
   }
 
   return (
-    <View style={styles.hero} testID={`hero-${hero.kind}`}>
+    <LinearGradient colors={brandGradient} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.hero} testID={`hero-${hero.kind}`}>
       <View style={styles.heroTop}>
         <View style={styles.flex}>
           {chip && (
@@ -456,39 +455,39 @@ function HeroCard({ hero, fmt, onMarkPeriod, marking, onTest }: { hero: Hero; fm
           <Text style={styles.heroBtnLightText}>{t('today.toRelief')}</Text>
         </Pressable>
       </View>
-    </View>
+    </LinearGradient>
   );
 }
 
 const styles = StyleSheet.create({
   doctor: { marginHorizontal: 15, flexDirection: 'row', alignItems: 'center', gap: 11, backgroundColor: '#E8FAF1', borderRadius: 18, padding: 15, borderWidth: 1, borderColor: '#CDEFE0' },
   doctorTile: { width: 41, height: 41, borderRadius: 12, backgroundColor: '#10AE71', alignItems: 'center', justifyContent: 'center' },
-  doctorTitle: { fontFamily: fonts.extrabold, fontSize: 12, color: palette.ink800 },
-  doctorSub: { fontFamily: fonts.medium, fontSize: 11, color: '#62687C', marginTop: 2 },
-  doctorBtn: { fontFamily: fonts.extrabold, fontSize: 11, color: palette.white, backgroundColor: '#0E8F63', paddingHorizontal: 14, paddingVertical: 7, borderRadius: 14, overflow: 'hidden' },
+  doctorTitle: { fontFamily: fonts.extrabold, fontSize: 13.5, color: palette.ink800 },
+  doctorSub: { fontFamily: fonts.medium, fontSize: 12.5, color: '#62687C', marginTop: 2 },
+  doctorBtn: { fontFamily: fonts.extrabold, fontSize: 12.5, color: palette.white, backgroundColor: '#0E8F63', paddingHorizontal: 14, paddingVertical: 7, borderRadius: 14, overflow: 'hidden' },
   doneCard: { marginHorizontal: 15, flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: palette.violet50, borderRadius: 16, padding: 12 },
-  doneTitle: { fontFamily: fonts.extrabold, fontSize: 13, color: palette.ink800 },
-  doneSub: { fontFamily: fonts.medium, fontSize: 11.5, color: palette.ink600 },
-  doneCta: { fontFamily: fonts.bold, fontSize: 12, color: palette.violet600 },
+  doneTitle: { fontFamily: fonts.extrabold, fontSize: 14.5, color: palette.ink800 },
+  doneSub: { fontFamily: fonts.medium, fontSize: 13, color: palette.ink600 },
+  doneCta: { fontFamily: fonts.bold, fontSize: 13.5, color: palette.violet600 },
   streakBand: { marginHorizontal: 15, flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: '#FFF3D6', borderRadius: 14, paddingHorizontal: 12, paddingVertical: 10 },
-  streakText: { flex: 1, fontFamily: fonts.semibold, fontSize: 12, color: palette.ink800 },
-  streakCount: { fontFamily: fonts.extrabold, fontSize: 12, color: '#C8901A' },
+  streakText: { flex: 1, fontFamily: fonts.semibold, fontSize: 13.5, color: palette.ink800 },
+  streakCount: { fontFamily: fonts.extrabold, fontSize: 13.5, color: '#C8901A' },
   wardrobeCard: { marginHorizontal: 15, flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: palette.violet50, borderRadius: 14, paddingHorizontal: 12, paddingVertical: 10 },
   wardrobeAvatar: { fontSize: 26 },
   notifCard: { marginHorizontal: 15, flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: '#FFF4DE', borderRadius: 14, paddingHorizontal: 12, paddingVertical: 10 },
-  wardrobeTitle: { fontFamily: fonts.bold, fontSize: 13, color: palette.ink800 },
-  wardrobeSub: { fontFamily: fonts.medium, fontSize: 11.5, color: palette.ink700 },
-  wardrobeCta: { fontFamily: fonts.bold, fontSize: 12, color: palette.violet600 },
+  wardrobeTitle: { fontFamily: fonts.bold, fontSize: 14.5, color: palette.ink800 },
+  wardrobeSub: { fontFamily: fonts.medium, fontSize: 13, color: palette.ink700 },
+  wardrobeCta: { fontFamily: fonts.bold, fontSize: 13.5, color: palette.violet600 },
   testLink: { marginTop: 8, alignSelf: 'flex-start', backgroundColor: 'rgba(255,255,255,0.22)', paddingHorizontal: 12, paddingVertical: 9, minHeight: 36, justifyContent: 'center', borderRadius: 12 },
-  testLinkText: { fontFamily: fonts.bold, fontSize: 12, color: palette.white },
-  rangeWhy: { fontFamily: fonts.medium, fontSize: 11, lineHeight: 16, color: palette.ink500, paddingHorizontal: 6 },
+  testLinkText: { fontFamily: fonts.bold, fontSize: 13.5, color: palette.white },
+  rangeWhy: { fontFamily: fonts.medium, fontSize: 12.5, lineHeight: 18, color: palette.ink500, paddingHorizontal: 6 },
   partner: { marginHorizontal: 15, backgroundColor: palette.white, borderRadius: 18, padding: 14, gap: 4, ...shadow },
-  partnerTitle: { fontFamily: fonts.extrabold, fontSize: 13, color: palette.ink800 },
-  partnerText: { fontFamily: fonts.medium, fontSize: 12, color: palette.ink600 },
+  partnerTitle: { fontFamily: fonts.extrabold, fontSize: 14.5, color: palette.ink800 },
+  partnerText: { fontFamily: fonts.medium, fontSize: 13.5, color: palette.ink600 },
   tools: { marginHorizontal: 15, flexDirection: 'row', gap: 8 },
   tool: { flex: 1, backgroundColor: palette.white, borderRadius: 16, paddingVertical: 12, paddingHorizontal: 6, alignItems: 'center', gap: 4, ...shadow },
   toolEmoji: { fontSize: 20 },
-  toolLabel: { fontFamily: fonts.bold, fontSize: 11, color: palette.ink700, textAlign: 'center' },
+  toolLabel: { fontFamily: fonts.bold, fontSize: 12.5, color: palette.ink700, textAlign: 'center' },
   screen: { flex: 1, backgroundColor: palette.sand },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: palette.sand, padding: 24 },
   flex: { flex: 1 },
@@ -498,15 +497,15 @@ const styles = StyleSheet.create({
   avatarText: { fontFamily: fonts.extrabold, fontSize: 15, color: palette.white },
   appTitle: { fontFamily: fonts.extrabold, fontSize: 14.5, color: palette.ink800 },
   appAccent: { color: palette.rose500 },
-  appSub: { fontFamily: fonts.medium, fontSize: 11, color: '#9AA0B2' },
+  appSub: { fontFamily: fonts.medium, fontSize: 12.5, color: '#9AA0B2' },
   iconBtn: { width: 44, height: 44, borderRadius: 22, backgroundColor: '#F2F3F7', alignItems: 'center', justifyContent: 'center' },
   wand: { backgroundColor: palette.violet50 },
   proPill: { flexDirection: 'row', alignItems: 'center', gap: 5, backgroundColor: '#FFF1C7', borderRadius: 18, paddingHorizontal: 10, height: 36 },
-  proText: { fontFamily: fonts.extrabold, fontSize: 11, color: '#7C4A03' },
+  proText: { fontFamily: fonts.extrabold, fontSize: 12.5, color: '#7C4A03' },
   segment: { flexDirection: 'row', backgroundColor: palette.ink150, borderRadius: 16, padding: 3 },
   segItem: { flex: 1, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
   segActive: { backgroundColor: palette.white, ...shadow },
-  segText: { fontFamily: fonts.bold, fontSize: 12, color: '#6B7286' },
+  segText: { fontFamily: fonts.bold, fontSize: 13.5, color: '#6B7286' },
   segTextActive: { color: palette.ink800 },
   body: { paddingBottom: 30, gap: 12 },
   stories: { paddingHorizontal: 15, paddingVertical: 10, gap: 12 },
@@ -517,43 +516,43 @@ const styles = StyleSheet.create({
   storyGap: { flex: 1, borderRadius: 29, backgroundColor: palette.white, padding: 3 },
   storyInner: { flex: 1, borderRadius: 26, alignItems: 'center', justifyContent: 'center' },
   storyEmoji: { fontSize: 24 },
-  storyLabel: { fontFamily: fonts.bold, fontSize: 11, color: palette.ink800, textAlign: 'center' },
+  storyLabel: { fontFamily: fonts.bold, fontSize: 12.5, color: palette.ink800, textAlign: 'center' },
   storyLabelRead: { color: palette.ink500, fontFamily: fonts.semibold },
-  hero: { marginHorizontal: 15, borderRadius: 24, padding: 18, gap: 14, backgroundColor: '#C8455F', ...shadow },
+  hero: { marginHorizontal: 15, borderRadius: 24, padding: 18, gap: 14, backgroundColor: brandGradient[0], ...shadow },
   heroTop: { flexDirection: 'row', gap: 10 },
   heroChip: { alignSelf: 'flex-start', backgroundColor: 'rgba(255,255,255,0.22)', borderRadius: 12, paddingHorizontal: 12, paddingVertical: 5, marginBottom: 8 },
-  heroChipText: { fontFamily: fonts.bold, fontSize: 11, color: palette.white },
+  heroChipText: { fontFamily: fonts.bold, fontSize: 12.5, color: palette.white },
   heroBig: { fontFamily: fonts.extrabold, fontSize: 28, color: palette.white },
-  heroSub: { fontFamily: fonts.medium, fontSize: 12, color: 'rgba(255,255,255,0.9)', marginTop: 2 },
+  heroSub: { fontFamily: fonts.medium, fontSize: 13.5, color: 'rgba(255,255,255,0.9)', marginTop: 2 },
   heroBadge: { width: 52, height: 52, borderRadius: 14, backgroundColor: 'rgba(255,255,255,0.22)', alignItems: 'center', justifyContent: 'center' },
   heroBadgeEmoji: { fontSize: 24 },
   progressWrap: { gap: 6 },
   progressLabels: { flexDirection: 'row', justifyContent: 'space-between' },
-  progressText: { fontFamily: fonts.medium, fontSize: 11, color: 'rgba(255,255,255,0.92)' },
+  progressText: { fontFamily: fonts.medium, fontSize: 12.5, color: 'rgba(255,255,255,0.92)' },
   errText: { fontFamily: fonts.medium, fontSize: 14, color: palette.ink600, textAlign: 'center', marginBottom: 12 },
-  fertNote: { fontFamily: fonts.medium, fontSize: 11, color: 'rgba(255,255,255,0.85)', marginTop: 6 },
+  fertNote: { fontFamily: fonts.medium, fontSize: 12.5, color: 'rgba(255,255,255,0.85)', marginTop: 6 },
   track: { height: 7, borderRadius: 4, backgroundColor: 'rgba(255,255,255,0.3)' },
   fill: { height: 7, borderRadius: 4, backgroundColor: palette.white },
   heroActions: { flexDirection: 'row', gap: 10 },
   heroBtn: { flex: 1, height: 44, borderRadius: 12, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6 },
   heroBtnGlass: { backgroundColor: 'rgba(255,255,255,0.2)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.35)' },
-  heroBtnGlassText: { fontFamily: fonts.bold, fontSize: 12, color: palette.white },
+  heroBtnGlassText: { fontFamily: fonts.bold, fontSize: 13.5, color: palette.white },
   heroBtnLight: { backgroundColor: palette.white },
-  heroBtnLightText: { fontFamily: fonts.bold, fontSize: 12, color: palette.rose700 },
+  heroBtnLightText: { fontFamily: fonts.bold, fontSize: 13.5, color: palette.rose700 },
   feel: { marginHorizontal: 15, backgroundColor: palette.white, borderRadius: 20, padding: 14, gap: 12, ...shadow },
   feelHead: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   dot: { width: 10, height: 10, borderRadius: 5, backgroundColor: '#F4A12B' },
-  feelTitle: { flex: 1, fontFamily: fonts.extrabold, fontSize: 13, color: palette.ink800 },
-  feelDate: { fontFamily: fonts.medium, fontSize: 11, color: palette.ink500 },
+  feelTitle: { flex: 1, fontFamily: fonts.extrabold, fontSize: 14.5, color: palette.ink800 },
+  feelDate: { fontFamily: fonts.medium, fontSize: 12.5, color: palette.ink500 },
   feelRow: { flexDirection: 'row', gap: 8 },
   feelTile: { flex: 1, backgroundColor: '#F6F7FA', borderRadius: 14, paddingVertical: 12, alignItems: 'center', gap: 6, borderWidth: 1.5, borderColor: 'transparent' },
   feelTileOn: { backgroundColor: palette.rose100, borderColor: palette.rose500 },
   feelEmoji: { fontSize: 20 },
-  feelLabel: { fontFamily: fonts.semibold, fontSize: 11, color: palette.ink800 },
+  feelLabel: { fontFamily: fonts.semibold, fontSize: 12.5, color: palette.ink800 },
   feelLabelOn: { color: palette.rose700, fontFamily: fonts.extrabold },
-  fullLog: { fontFamily: fonts.bold, fontSize: 12, color: palette.rose700, textAlign: 'right', paddingVertical: 12 },
+  fullLog: { fontFamily: fonts.bold, fontSize: 13.5, color: palette.rose700, textAlign: 'right', paddingVertical: 12 },
   guest: { marginHorizontal: 15, backgroundColor: palette.white, borderRadius: 16, padding: 14, gap: 10 },
-  guestText: { fontFamily: fonts.medium, fontSize: 11.5, color: palette.ink600 },
-  disclaimer: { marginHorizontal: 15, fontFamily: fonts.medium, fontSize: 11, color: palette.ink500, textAlign: 'center' },
+  guestText: { fontFamily: fonts.medium, fontSize: 13, color: palette.ink600 },
+  disclaimer: { marginHorizontal: 15, fontFamily: fonts.medium, fontSize: 12.5, color: palette.ink500, textAlign: 'center' },
 });
 

@@ -73,7 +73,7 @@ const styles = StyleSheet.create({
     borderColor: palette.white,
   },
   badgeWarn: { backgroundColor: palette.red600 },
-  badgeText: { fontFamily: fonts.extrabold, fontSize: 11, color: palette.white },
-  label: { fontFamily: fonts.semibold, fontSize: 11, color: palette.ink600, textAlign: 'center' },
+  badgeText: { fontFamily: fonts.extrabold, fontSize: 12.5, color: palette.white },
+  label: { fontFamily: fonts.semibold, fontSize: 12.5, color: palette.ink600, textAlign: 'center' },
   labelOn: { color: palette.rose700, fontFamily: fonts.extrabold },
 });

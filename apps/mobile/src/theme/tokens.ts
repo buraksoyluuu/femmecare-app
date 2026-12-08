@@ -30,6 +30,9 @@ export const palette = {
   white: '#FFFFFF',
 } as const;
 
+/** B-33: tek marka dili — ana kartlar bu degradeyi, birincil eylemler rose500'ü kullanır (beyaz yazı AA). */
+export const brandGradient = ['#C8455F', '#7C3AED'] as const;
+
 export const colors = {
   primary: palette.rose500,
   primaryStrong: palette.rose700,
@@ -65,9 +68,9 @@ export const typography = {
   title: { fontFamily: fonts.extrabold, fontSize: 26, lineHeight: 32 },
   heading: { fontFamily: fonts.bold, fontSize: 18, lineHeight: 24 },
   body: { fontFamily: fonts.medium, fontSize: 15, lineHeight: 21 },
-  button: { fontFamily: fonts.extrabold, fontSize: 12 },
-  label: { fontFamily: fonts.bold, fontSize: 10.5 },
-  caption: { fontFamily: fonts.medium, fontSize: 12, lineHeight: 16 },
+  button: { fontFamily: fonts.extrabold, fontSize: 14 },
+  label: { fontFamily: fonts.bold, fontSize: 12.5 },
+  caption: { fontFamily: fonts.medium, fontSize: 13.5, lineHeight: 18 },
   day: { fontSize: 11.5 },
 } as const;
 

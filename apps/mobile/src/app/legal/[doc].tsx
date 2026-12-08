@@ -50,7 +50,7 @@ const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: palette.white, padding: 20 },
   body: { gap: spacing.sm, paddingBottom: 24 },
   title: { fontFamily: fonts.extrabold, fontSize: 20, color: palette.ink800 },
-  meta: { fontFamily: fonts.medium, fontSize: 12, color: palette.ink500, marginBottom: 4 },
+  meta: { fontFamily: fonts.medium, fontSize: 13.5, color: palette.ink500, marginBottom: 4 },
   h: { fontFamily: fonts.bold, fontSize: 15, color: palette.ink800, marginTop: 10 },
-  text: { fontFamily: fonts.medium, fontSize: 13.5, lineHeight: 20, color: palette.ink600 },
+  text: { fontFamily: fonts.medium, fontSize: 15, lineHeight: 22, color: palette.ink600 },
 });

@@ -21,14 +21,14 @@ const today = new Date(2026, 10, 24); // 24 Kasım 2026
 
 describe('adım akışı (OB-AKIŞ)', () => {
   it('siklus ve hamile kalmak 7 adım', () => {
-    expect(stepsFor('cycle')).toHaveLength(7);
+    expect(stepsFor('cycle')).toHaveLength(5);
     expect(stepsFor('ttc')).toEqual(stepsFor('cycle'));
   });
-  it('gebelik 5 adım, OB5g içerir', () => {
-    expect(stepsFor('pregnancy')).toEqual(['OB3', 'OB4', 'OB5g', 'OB8', 'OB9']);
+  it('gebelik 4 adım, OB5g içerir', () => {
+    expect(stepsFor('pregnancy')).toEqual(['OB3', 'OB4', 'OB5g', 'OB9']);
   });
-  it('perimenopoz 5 adım, OB5p içerir', () => {
-    expect(stepsFor('perimenopause')).toEqual(['OB3', 'OB4', 'OB5p', 'OB8', 'OB9']);
+  it('perimenopoz 4 adım, OB5p içerir', () => {
+    expect(stepsFor('perimenopause')).toEqual(['OB3', 'OB4', 'OB5p', 'OB9']);
   });
   it('mod seçilmeden siklus akışı varsayılır', () => {
     expect(stepsFor(undefined)).toEqual(stepsFor('cycle'));

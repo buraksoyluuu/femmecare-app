@@ -63,13 +63,14 @@ export const LIMITS = {
 export function stepsFor(mode: Mode | undefined): StepId[] {
   switch (mode) {
     case 'pregnancy':
-      return ['OB3', 'OB4', 'OB5g', 'OB8', 'OB9'];
+      return ['OB3', 'OB4', 'OB5g', 'OB9'];
     case 'perimenopause':
-      return ['OB3', 'OB4', 'OB5p', 'OB8', 'OB9'];
+      return ['OB3', 'OB4', 'OB5p', 'OB9'];
     case 'ttc':
     case 'cycle':
     default:
-      return ['OB3', 'OB4', 'OB5', 'OB6', 'OB7', 'OB8', 'OB9'];
+      // B-29: belirtiler (OB8) ve düzen (OB6) onboarding'den çıktı; varsayılanla başlar, Ayarlar'dan değişir.
+      return ['OB3', 'OB4', 'OB5', 'OB7', 'OB9'];
   }
 }
 
