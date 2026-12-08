@@ -194,3 +194,17 @@ describe('tam ekran reklam kuralı', () => {
     expect(canShowInterstitial(st, { placements: ['story_done'] }, base)).toBe(false);
   });
 });
+
+describe('zorunlu / isteğe bağlı güncelleme', () => {
+  const { updateState, cmpVersion } = require('../update/version') as typeof import('../update/version');
+  it('sürüm karşılaştırma', () => {
+    expect(cmpVersion('1.0', '1.0.0')).toBe(0);
+    expect(cmpVersion('1.2', '1.10')).toBe(-1);
+  });
+  it('min altı zorunlu, latest altı isteğe bağlı', () => {
+    expect(updateState('1.0', { min: '1.1', latest: '1.2' })).toBe('required');
+    expect(updateState('1.1', { min: '1.1', latest: '1.2' })).toBe('optional');
+    expect(updateState('1.2', { min: '1.1', latest: '1.2' })).toBe('ok');
+    expect(updateState('1.0', null)).toBe('ok');
+  });
+});

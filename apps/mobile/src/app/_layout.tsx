@@ -20,6 +20,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { NotificationSync } from '@/features/notifications/scheduler';
 import { PurchasesSync } from '@/features/pro/PurchasesSync';
+import { VersionGate } from '@/features/update/VersionGate';
 import { OutboxSync } from '@/features/sync/OutboxSync';
 import { AuthProvider } from '@/providers/AuthProvider';
 import { installErrorReporting, reportError } from '@/lib/errorReporting';
@@ -86,6 +87,7 @@ export default function RootLayout() {
           <NotificationSync />
           <OutboxSync />
           <PurchasesSync />
+          <VersionGate />
           <StatusBar style="dark" />
           <Stack screenOptions={{ headerShown: false }}>
             <Stack.Screen

@@ -2443,5 +2443,13 @@
     "next": "Devam",
     "done": "Başlayalım",
     "skip": "Geç"
+  },
+  "update": {
+    "requiredTitle": "Güncelleme gerekli",
+    "requiredBody": "FemmeCare'in bu sürümü artık desteklenmiyor. Devam etmek için lütfen en son sürüme güncelle; verilerin güvende.",
+    "optionalTitle": "Yeni sürüm hazır ✨",
+    "optionalBody": "Yeni özellikler ve iyileştirmeler seni bekliyor.",
+    "cta": "Güncelle",
+    "later": "Daha sonra"
   }
 }
