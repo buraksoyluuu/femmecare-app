@@ -1,8 +1,11 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 import { qk } from '@/features/cycle/api';
 import { LIMITS, validateName, type Mode, type Regularity } from '@/features/onboarding/model';
+import { ensureSession } from '@/lib/auth';
 import { supabase } from '@/lib/supabase';
+import { useOnboarding } from '@/features/onboarding/store';
 import type { NotifSlot } from '@/types/database';
 
 /** K6: "Sık kullandıkların" üst sınırı. */
@@ -71,6 +74,13 @@ export function useDeleteAccount() {
       const { error } = await supabase.rpc('delete_my_account');
       if (error) throw error;
       await supabase.auth.signOut({ scope: 'local' });
+      // Cihazdaki taslak ve önbellek de temizlenir; uygulama yeni (anonim) oturumla en baştan açılır.
+      useOnboarding.getState().reset();
+      const keys = (await AsyncStorage.getAllKeys().catch(() => [] as readonly string[])).filter(
+        (k) => k.startsWith('fc.') || k.startsWith('onboarding-'),
+      );
+      if (keys.length) await AsyncStorage.multiRemove(keys).catch(() => undefined);
+      await ensureSession();
     },
     onSuccess: () => qc.clear(),
   });

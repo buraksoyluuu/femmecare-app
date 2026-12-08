@@ -11,13 +11,19 @@ import { unregisterPushToken } from '@/features/notifications/push';
  *   girilen döngü/kayıt verisi taşınmaz, olduğu yerde kalır.
  * - "Giriş yap": mevcut hesaba geçilir; anonim oturumdaki veri o hesaba birleştirilir.
  */
-export async function ensureSession(): Promise<Session> {
-  const { data } = await supabase.auth.getSession();
-  if (data.session) return data.session;
-
-  const { data: anon, error } = await supabase.auth.signInAnonymously();
-  if (error || !anon.session) throw error ?? new Error('Anonim oturum açılamadı');
-  return anon.session;
+let inflight: Promise<Session> | null = null;
+/** Aynı anda birden çok çağrı (çıkış + oturum dinleyicisi) tek anonim oturum açar. */
+export function ensureSession(): Promise<Session> {
+  inflight ??= (async () => {
+    const { data } = await supabase.auth.getSession();
+    if (data.session) return data.session;
+    const { data: anon, error } = await supabase.auth.signInAnonymously();
+    if (error || !anon.session) throw error ?? new Error('Anonim oturum açılamadı');
+    return anon.session;
+  })().finally(() => {
+    inflight = null;
+  });
+  return inflight;
 }
 
 export function isAnonymous(session: Session | null): boolean {

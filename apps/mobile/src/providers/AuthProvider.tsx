@@ -33,8 +33,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       .then((session) => mounted && setState({ session, loading: false, error: null }))
       .catch((error: Error) => mounted && setState({ session: null, loading: false, error }));
 
-    const { data } = supabase.auth.onAuthStateChange((_event, session) => {
-      if (mounted) setState((prev) => ({ ...prev, session }));
+    const { data } = supabase.auth.onAuthStateChange((event, session) => {
+      if (!mounted) return;
+      setState((prev) => ({ ...prev, session }));
+      // Oturum düştüyse (hesap silme, süresi dolma) uygulama hesapsız devam eder; açılış ekranı beklemede kalmaz.
+      if (event === 'SIGNED_OUT' && !session)
+        ensureSession()
+          .then((s) => mounted && setState({ session: s, loading: false, error: null }))
+          .catch((error: Error) => mounted && setState({ session: null, loading: false, error }));
     });
 
     return () => {
