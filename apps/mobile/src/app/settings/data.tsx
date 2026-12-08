@@ -21,7 +21,7 @@ const CATEGORIES = {
   library: ['article_saves', 'article_reads', 'story_views'],
 } as const;
 type Cat = keyof typeof CATEGORIES;
-const EXPORT_TABLES = ['profiles', ...Object.values(CATEGORIES).flat(), 'expert_questions', 'user_badges', 'group_memberships', 'notification_opens'] as const;
+const EXPORT_TABLES = ['profiles', ...Object.values(CATEGORIES).flat(), 'expert_questions', 'user_badges', 'group_memberships'] as const;
 
 async function counts() {
   const out: Record<Cat, number> = { cycle: 0, tools: 0, luna: 0, library: 0 };
