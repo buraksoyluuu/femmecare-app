@@ -16,6 +16,8 @@ import { AdSlot } from '@/features/ads/AdSlot';
 import { Coachmark } from '@/features/today/Coachmark';
 import { LunaDressed } from '@/components/fc/LunaDressed';
 import { useLog, useLogs, usePeriods, useProfile, useSaveLog, useSavePeriods } from '@/features/cycle/api';
+import { useUpdateProfile } from '@/features/profile/api';
+import * as Notifications from 'expo-notifications';
 import { cycleStats, effectiveSettings } from '@/features/cycle/calendar';
 import { PregnancyTestSheet } from '@/features/insights/PregnancyTest';
 import { PeriHome } from '@/features/home/PeriHome';
@@ -46,6 +48,7 @@ export default function Today() {
   const todayIso = toISODate(today);
 
   const profile = useProfile();
+  const updateProfile = useUpdateProfile();
   const mode = (profile.data?.mode ?? 'cycle') as Mode;
   const settings = {
     cycleLength: profile.data?.avg_cycle_length ?? 28,
@@ -202,6 +205,26 @@ export default function Today() {
               })}
             </Text>
             <Text style={styles.streakCount}>{streakDays}/{streakGoal.days}</Text>
+          </Pressable>
+        )}
+
+        {/* Bildirimler kapalıysa: tek dokunuşla aç (izin ister). */}
+        {profile.data && !profile.data.notif_enabled && (
+          <Pressable
+            accessibilityRole="button"
+            onPress={async () => {
+              const res = await Notifications.requestPermissionsAsync().catch(() => ({ granted: false }));
+              if (res.granted) updateProfile.mutate({ notif_enabled: true });
+              else router.push('/settings/notifications');
+            }}
+            style={styles.notifCard}
+          >
+            <Text style={styles.wardrobeAvatar}>🔔</Text>
+            <View style={styles.flex}>
+              <Text style={styles.wardrobeTitle}>{t('today.notifOff.title')}</Text>
+              <Text style={styles.wardrobeSub}>{t('today.notifOff.sub')}</Text>
+            </View>
+            <Text style={styles.wardrobeCta}>{t('today.notifOff.cta')}</Text>
           </Pressable>
         )}
 
@@ -452,6 +475,7 @@ const styles = StyleSheet.create({
   streakCount: { fontFamily: fonts.extrabold, fontSize: 12, color: '#C8901A' },
   wardrobeCard: { marginHorizontal: 15, flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: palette.violet50, borderRadius: 14, paddingHorizontal: 12, paddingVertical: 10 },
   wardrobeAvatar: { fontSize: 26 },
+  notifCard: { marginHorizontal: 15, flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: '#FFF4DE', borderRadius: 14, paddingHorizontal: 12, paddingVertical: 10 },
   wardrobeTitle: { fontFamily: fonts.bold, fontSize: 13, color: palette.ink800 },
   wardrobeSub: { fontFamily: fonts.medium, fontSize: 11.5, color: palette.ink700 },
   wardrobeCta: { fontFamily: fonts.bold, fontSize: 12, color: palette.violet600 },

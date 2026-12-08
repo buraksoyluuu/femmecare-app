@@ -62,7 +62,15 @@ export default function DaySheet() {
         {info && !isFuture && <Chip label={t('day.cycleDay', { n: info.cycleDay })} />}
         {isFuture && predicted.period.has(date) && <Chip label={t('day.predictedPeriod')} tone="purple" />}
         {isFuture && predicted.fertile.has(date) && <Chip label={t('day.predictedFertile')} tone="purple" />}
+        {isFuture && info && <Chip label={t('day.predictedCycleDay', { n: info.cycleDay })} />}
       </View>
+
+      {isFuture && (
+        <>
+          <Text style={styles.muted}>{t('day.futureInfo')}</Text>
+          <Button label={t('day.addAppointment')} kind="outline" onPress={() => router.replace('/tools/appointments')} />
+        </>
+      )}
 
       {!isFuture && (
         <>

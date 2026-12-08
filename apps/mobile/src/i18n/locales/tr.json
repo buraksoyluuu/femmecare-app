@@ -105,6 +105,11 @@
       "sub": "Seri yaptıkça yeni kıyafetler açılır 👗",
       "subPro": "PRO kıyafetlerin hazır, avatarını süsle ✨",
       "cta": "Aç"
+    },
+    "notifOff": {
+      "title": "Hatırlatmalar kapalı",
+      "sub": "Regl, egzersiz ve Luna hatırlatmalarını kaçırma",
+      "cta": "Aç"
     }
   },
   "legal": {
@@ -462,7 +467,10 @@
     "periodEnded": "Regl bu gün bitti",
     "addLog": "Kayıt ekle",
     "editLog": "Kaydı düzenle",
-    "close": "Kapat"
+    "close": "Kapat",
+    "predictedCycleDay": "Tahmini döngü günü {{n}}",
+    "futureInfo": "Bu gün henüz gelmedi. Gün geldiğinde kaydını buradan girebilirsin; şimdiden bir randevu ekleyebilirsin.",
+    "addAppointment": "Bu güne randevu ekle"
   },
   "log": {
     "title": "Bugünü kaydet",
@@ -666,7 +674,7 @@
       "emergency": "Bayılma hissi ya da çok hızlı kanama varsa beklemeden 112’yi ara.",
       "ask": "Doktora / Ebeye sor",
       "call": "112’yi ara",
-      "ok": "Anladım, kaydet"
+      "ok": "Anladım"
     },
     "editList": "Listeni düzenle",
     "favoritesEmpty": "Sık kullandığın belirtileri seç, burada hızlıca işaretle.",
@@ -1284,7 +1292,8 @@
     "purchaseError": "Satın alma tamamlanamadı. Ödeme alınmadıysa tekrar deneyebilirsin.",
     "successTitle": "PRO'ya hoş geldin! ✨",
     "successBody": "Tüm PRO özellikler açıldı. Partnerin varsa o da PRO'dan yararlanır.",
-    "viaPartner": "Partnerinin aboneliği sayesinde PRO'sun."
+    "viaPartner": "Partnerinin aboneliği sayesinde PRO'sun.",
+    "activeTitle": "PRO aktif ✨"
   },
   "partner": {
     "title": "Partner",

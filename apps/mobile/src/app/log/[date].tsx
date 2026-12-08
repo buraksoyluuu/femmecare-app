@@ -259,7 +259,7 @@ function LogForm({ date, initial }: { date: string; initial: DailyLog | null }) 
       </ScrollView>
 
       <View style={styles.footer}>
-        <Button label={count ? t('log.save', { count }) : t('log.saveEmpty')} onPress={submit} loading={save.isPending} />
+        <Button label={count ? t('log.save', { count }) : t('log.saveEmpty')} onPress={submit} loading={save.isPending} disabled={!!warn} />
       </View>
 
       <WarningSheet id={warn} onClose={() => setWarn(null)} />
@@ -278,7 +278,7 @@ function LogForm({ date, initial }: { date: string; initial: DailyLog | null }) 
       )}
       <SeveritySheet id={sevFor} value={sevFor ? entries[sevFor] ?? 0 : 0} onPick={pickSeverity} onClose={() => setSevFor(null)} />
       {editFavs && <FavoritesEditor mode={mode} initial={favorites} onClose={() => setEditFavs(false)} />}
-      {streakInfo && (
+      {streakInfo && !warn && (
         <StreakSheet
           streak={streakInfo.streak}
           newBadges={streakInfo.badges}

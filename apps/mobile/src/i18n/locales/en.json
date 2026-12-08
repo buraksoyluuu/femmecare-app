@@ -105,6 +105,11 @@
       "sub": "Keep your streak to unlock new outfits 👗",
       "subPro": "Your PRO outfits are ready — dress up ✨",
       "cta": "Open"
+    },
+    "notifOff": {
+      "title": "Reminders are off",
+      "sub": "Don't miss period, exercise and Luna reminders",
+      "cta": "Turn on"
     }
   },
   "legal": {
@@ -462,7 +467,10 @@
     "periodEnded": "Period ended this day",
     "addLog": "Add log",
     "editLog": "Edit log",
-    "close": "Close"
+    "close": "Close",
+    "predictedCycleDay": "Predicted cycle day {{n}}",
+    "futureInfo": "This day hasn't come yet. You can log it when it arrives, or add an appointment now.",
+    "addAppointment": "Add an appointment for this day"
   },
   "log": {
     "title": "Log today",
@@ -666,7 +674,7 @@
       "emergency": "If you feel faint or bleeding is very fast, call 112 right away.",
       "ask": "Ask a doctor / midwife",
       "call": "Call 112",
-      "ok": "Got it, save"
+      "ok": "Got it"
     },
     "editList": "Edit your list",
     "favoritesEmpty": "Pick the symptoms you log most to tap them here quickly.",
@@ -1284,7 +1292,8 @@
     "purchaseError": "Purchase couldn't be completed. If you weren't charged, you can try again.",
     "successTitle": "Welcome to PRO! ✨",
     "successBody": "All PRO features are unlocked. If you have a partner, they get PRO too.",
-    "viaPartner": "You have PRO through your partner's subscription."
+    "viaPartner": "You have PRO through your partner's subscription.",
+    "activeTitle": "PRO is active ✨"
   },
   "partner": {
     "title": "Partner",

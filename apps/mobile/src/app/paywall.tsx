@@ -96,7 +96,7 @@ export default function Paywall() {
     return (
       <SafeAreaView style={[styles.screen, styles.center]}>
         <Luna size={80} look="pro" />
-        <Text style={styles.title}>{t('pro.successTitle')}</Text>
+        <Text style={styles.title}>{t(success ? 'pro.successTitle' : 'pro.activeTitle')}</Text>
         <Text style={styles.sub}>{ent.data?.own === false && ent.data?.partner ? t('pro.viaPartner') : t('pro.successBody')}</Text>
         <Button label={t('common.done')} onPress={() => router.back()} />
       </SafeAreaView>
