@@ -8,8 +8,8 @@
  * Yayın öncesi: CONTROLLER alanları doldurulur, metin Türkiye'de KVKK alanında yetkili bir avukata son kez okutulur
  * ve VERBİS kaydı (gerekliyse) yapılır.
  */
-export const LEGAL_VERSION = '2026-12-v2';
-export const LEGAL_UPDATED = { tr: '5 Aralık 2026', en: '5 December 2026' };
+export const LEGAL_VERSION = '2026-12-v3';
+export const LEGAL_UPDATED = { tr: '8 Aralık 2026', en: '8 December 2026' };
 
 /** Veri sorumlusu gerçek kişidir (şahıs geliştirici hesabı). Şirket kurulursa burası ve metinler güncellenir. */
 export const CONTROLLER = {
@@ -62,6 +62,7 @@ const tr: Record<LegalDocId, LegalDoc> = {
           '• Barındırma ve veritabanı: Supabase Inc. (sunucular yurt dışında olabilir).',
           '• Bildirimler: Expo (650 Industries Inc.), Apple Push Notification Service ve Google Firebase Cloud Messaging. Bildirim metni, ayarlarınıza göre kilit ekranında gizlenir.',
           '• Abonelik: RevenueCat Inc., Apple ve Google mağazaları.',
+          '• Kullanım analitiği: Google LLC (Firebase Analytics). Yalnızca hangi ekranların açıldığı ve hangi özelliklerin kullanıldığı (ör. "kayıt kaydedildi", "paywall açıldı") kimliğinize bağlanmadan ölçülür; sağlık verisi, kayıt içerikleri ve reklam kimliği gönderilmez. Profil > Yasal bölümünden kapatabilirsiniz.',
           '• Reklam (yalnızca ücretsiz sürüm): Google LLC (AdMob). Yalnızca kişiselleştirilmemiş reklam istenir; sağlık verisi, kullanıcı kimliği veya kayıtlarınız Google\'a gönderilmez. Google reklamı sunmak, sahtekârlığı önlemek ve ölçmek için cihaz ve IP bilgisini kendi politikası kapsamında işler.',
           '• Luna: yalnızca Luna\'yı kullanmayı kabul ederseniz, yazdığınız mesaj ve döngü özetiniz (mod, ortalama döngü süresi gibi) yanıt üretmek için yapay zekâ sağlayıcısına (Anthropic PBC veya OpenAI LLC) iletilir. Sağlayıcılar bu verileri kendi modellerini eğitmek için kullanmaz.',
           '• Uzmana sor: sorunuz ve eklediğiniz belgeler yalnızca sizin talebinizle, yanıt veren hekim/ebe ile paylaşılır.',
@@ -289,6 +290,7 @@ const en: Record<LegalDocId, LegalDoc> = {
           '• Hosting/database: Supabase Inc. (servers may be outside Turkey).',
           '• Notifications: Expo (650 Industries Inc.), Apple Push Notification Service, Google Firebase Cloud Messaging.',
           '• Subscriptions: RevenueCat Inc., Apple, Google.',
+          '• Usage analytics: Google LLC (Firebase Analytics). Only which screens are opened and which features are used (e.g. "log saved", "paywall opened") are measured, not linked to your identity; no health data, log contents or advertising ID are sent. You can turn it off in Profile > Legal.',
           '• Ads (free version only): Google LLC (AdMob). Only non-personalised ads are requested; no health data, user ID or logs are sent to Google. Google processes device and IP data to serve ads, prevent fraud and measure, under its own policy.',
           '• Luna: only if you agree to use Luna, your message and a cycle summary are sent to an AI provider (Anthropic PBC or OpenAI LLC) to generate a reply. Providers do not use this data to train their models.',
           '• Ask an expert: your question and documents are shared only with the answering doctor/midwife, at your request.',

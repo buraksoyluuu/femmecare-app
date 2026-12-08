@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import type { PurchasesOffering, PurchasesPackage } from 'react-native-purchases';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { track } from '@/features/analytics';
 
 import { Button } from '@/components/fc/Button';
 import { Luna } from '@/components/fc/Luna';
@@ -24,6 +25,9 @@ import { fonts, palette } from '@/theme/tokens';
 export default function Paywall() {
   const { t } = useTranslation();
   const { trigger } = useLocalSearchParams<{ trigger?: string }>();
+  useEffect(() => {
+    track('paywall_view', { trigger: trigger ?? 'none' });
+  }, [trigger]);
   const qc = useQueryClient();
   const ent = useEntitlements();
   const account = useIsAccount();
@@ -62,10 +66,12 @@ export default function Paywall() {
     setBusy(true);
     setErr(null);
     try {
+      track('purchase_start', { plan: sel.packageType ?? 'unknown', trigger: trigger ?? 'none' });
       const r = await buy(sel);
       if (r === 'ok-active') {
         // Mağaza onayı geldi: PRO'yu hemen aç; sunucu (webhook) arka planda eşitlenir, ekran beklemez.
         qc.setQueriesData({ queryKey: pk.entitlements }, (old: object | undefined) => ({ ...(old ?? {}), pro: true, own: true }));
+        track('purchase_success', { plan: sel.packageType ?? 'unknown' });
         setSuccess(true);
         void (async () => {
           for (let i = 0; i < 10; i++) {

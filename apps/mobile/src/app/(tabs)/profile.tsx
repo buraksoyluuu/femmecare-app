@@ -2,11 +2,14 @@ import { features } from '@/config/features';
 import Constants from 'expo-constants';
 import * as Notifications from 'expo-notifications';
 import { router } from 'expo-router';
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { showAdPrivacyOptions } from '@/features/ads/sdk';
 import { ActivityIndicator, Linking, Platform, Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { setAnalyticsEnabled } from '@/features/analytics';
+import { ANALYTICS_OFF_KEY } from '@/features/analytics/ScreenTracker';
 
 import { Chip } from '@/components/fc/Chip';
 import { useProfile } from '@/features/cycle/api';
@@ -51,6 +54,12 @@ export default function ProfileScreen() {
   const [pendingMode, setPendingMode] = useState<Mode | null>(null);
   const [lmp, setLmp] = useState<Date | null>(null);
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [analyticsOn, setAnalyticsOn] = useState(true);
+  useEffect(() => {
+    AsyncStorage.getItem(ANALYTICS_OFF_KEY)
+      .then((v) => setAnalyticsOn(v !== '1'))
+      .catch(() => undefined);
+  }, []);
   const [confirmSignOut, setConfirmSignOut] = useState(false);
   const [permDenied, setPermDenied] = useState(false);
 
@@ -231,6 +240,25 @@ export default function ProfileScreen() {
           <Row label={t('legal.privacy')} onPress={() => router.push({ pathname: '/legal/[doc]', params: { doc: 'privacy' } })} />
           <Row label={t('legal.terms')} onPress={() => router.push({ pathname: '/legal/[doc]', params: { doc: 'terms' } })} />
           {Platform.OS !== 'web' && <Row label={t('legal.adPrivacy')} onPress={() => void showAdPrivacyOptions()} />}
+          {Platform.OS !== 'web' && (
+            <View style={styles.switchRow}>
+              <View style={{ flex: 1 }}>
+                <Text style={styles.label}>{t('legal.analytics')}</Text>
+                <Text style={styles.warn}>{t('legal.analyticsHint')}</Text>
+              </View>
+              <Switch
+                value={analyticsOn}
+                onValueChange={(v) => {
+                  setAnalyticsOn(v);
+                  setAnalyticsEnabled(v);
+                  AsyncStorage.setItem(ANALYTICS_OFF_KEY, v ? '0' : '1').catch(() => undefined);
+                }}
+                trackColor={{ true: palette.violet600, false: palette.ink200 }}
+                thumbColor={palette.white}
+                accessibilityLabel={t('legal.analytics')}
+              />
+            </View>
+          )}
           <Text style={styles.sub}>{t('profile.medicalBody')}</Text>
         </Section>
 

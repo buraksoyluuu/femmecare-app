@@ -4,6 +4,7 @@ import { useLocalSearchParams } from 'expo-router';
 import { AccessibilityInfo, Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useInterstitial } from '@/features/ads/useInterstitial';
+import { track } from '@/features/analytics';
 
 import { Button } from '@/components/fc/Button';
 import { Ring } from '@/components/fc/Ring';
@@ -36,6 +37,7 @@ export default function Kegel() {
     if (s.phase === 'done') {
       coach.say('done');
       interstitial('exercise_done');
+      track('exercise_done', { kind: 'kegel' });
       return;
     }
     const total = s.phase === 'squeeze' ? KEGEL.squeeze : s.phase === 'rest' ? KEGEL.restBetweenSets : KEGEL.release;

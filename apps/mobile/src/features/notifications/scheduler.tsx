@@ -1,6 +1,7 @@
 import * as Notifications from 'expo-notifications';
 import { router } from 'expo-router';
 import { useEffect } from 'react';
+import { track } from '@/features/analytics';
 
 import { useToolList } from '@/features/tools/api';
 import { useTranslation } from 'react-i18next';
@@ -62,6 +63,7 @@ function Sync() {
         .from('notification_opens' as never)
         .insert({ kind: action === 'period-started' || action === 'period-not-yet' ? `${kind}:${action}` : kind, deeplink: typeof data?.deeplink === 'string' ? data.deeplink.slice(0, 200) : null, source: typeof data?.kind === 'string' ? 'local' : 'remote', cold_start: coldStart } as never)
         .then(() => undefined, () => undefined);
+      track('notification_open', { kind: kind.slice(0, 40), source: typeof data?.kind === 'string' ? 'local' : 'remote' });
       if (action === 'period-started') {
         const d = toISODate(new Date());
         savePeriods.mutate({ from: d, to: d, periods: [{ start: d, end: d }] });

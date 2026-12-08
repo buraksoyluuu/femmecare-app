@@ -126,7 +126,9 @@
       "health": "Sağlık verisi açık rıza metni",
       "terms": "Kullanım koşulları",
       "privacy": "Gizlilik politikası"
-    }
+    },
+    "analytics": "Kullanım analitiği",
+    "analyticsHint": "Sağlık verisi gönderilmez; yalnızca ekran ve özellik kullanımı."
   },
   "auth": {
     "signupTab": "Hesap oluştur",

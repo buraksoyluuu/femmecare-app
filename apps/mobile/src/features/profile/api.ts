@@ -1,5 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { track } from '@/features/analytics';
 
 import { qk } from '@/features/cycle/api';
 import { LIMITS, validateName, type Mode, type Regularity } from '@/features/onboarding/model';
@@ -73,6 +74,7 @@ export function useDeleteAccount() {
       }
       const { error } = await supabase.rpc('delete_my_account');
       if (error) throw error;
+      track('account_deleted');
       await supabase.auth.signOut({ scope: 'local' });
       // Cihazdaki taslak ve önbellek de temizlenir; uygulama yeni (anonim) oturumla en baştan açılır.
       useOnboarding.getState().reset();

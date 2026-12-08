@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useInterstitial } from '@/features/ads/useInterstitial';
+import { track } from '@/features/analytics';
 
 import { Button } from '@/components/fc/Button';
 import { useMarkStoryViewed, useStories } from '@/features/content/api';
@@ -49,7 +50,10 @@ export default function StoryScreen() {
   };
 
   useEffect(() => {
-    if (story) markViewed.mutate(story.id);
+    if (story) {
+      markViewed.mutate(story.id);
+      track('story_view');
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [story?.id]);
 

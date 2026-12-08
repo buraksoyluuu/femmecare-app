@@ -208,3 +208,14 @@ describe('zorunlu / isteğe bağlı güncelleme', () => {
     expect(updateState('1.0', null)).toBe('ok');
   });
 });
+
+describe('analitik: sağlık verisi gönderilmez', () => {
+  const { clean, screenName } = require('../analytics') as typeof import('../analytics');
+  it('yalnızca izinli parametreler geçer', () => {
+    expect(clean({ placement: 'log_saved', symptom: 'cramp', mood: 'sad', plan: 'ANNUAL' } as never)).toEqual({ placement: 'log_saved', plan: 'ANNUAL' });
+  });
+  it('ekran adı rota şablonudur', () => {
+    expect(screenName(['(tabs)', 'today'])).toBe('/today');
+    expect(screenName(['log', '[date]'])).toBe('/log/[date]');
+  });
+});

@@ -41,6 +41,8 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   userInterfaceStyle: 'light',
   ios: {
     bundleIdentifier: IS_PROD ? BUNDLE_ID_BASE : `${BUNDLE_ID_BASE}.dev`,
+    // Firebase Analytics (yalnızca prod): istemci yapılandırması, gizli değil.
+    ...(IS_PROD ? { googleServicesFile: './GoogleService-Info.prod.plist' } : {}),
     supportsTablet: false,
     usesAppleSignIn: true,
     config: { usesNonExemptEncryption: false },
@@ -80,6 +82,13 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     'expo-font',
     'expo-apple-authentication',
     'expo-notifications',
+    // Firebase Analytics yalnızca prod derlemede (dev'de yapılandırma dosyası yok). RN Firebase iOS'ta statik framework ister.
+    ...(IS_PROD
+      ? ([
+          '@react-native-firebase/app',
+          ['expo-build-properties', { ios: { useFrameworks: 'static', forceStaticLinking: ['RNFBApp', 'RNFBAnalytics'] } }],
+        ] as (string | [string, Record<string, unknown>])[])
+      : []),
     '@react-native-community/datetimepicker',
     // Reklam (AdMob): yalnızca kişiselleştirilmemiş, bağlamsal reklam. Kimlikler AdMob hesabı buraksoyluu@gmail.com (FemmeCare & Pair).
     [

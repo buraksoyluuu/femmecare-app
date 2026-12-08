@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Alert, FlatList, KeyboardAvoidingView, Modal, Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { track } from '@/features/analytics';
 
 import { Luna } from '@/components/fc/Luna';
 import { qk, useProfile } from '@/features/cycle/api';
@@ -58,6 +59,7 @@ export default function LunaScreen() {
   }, [messages.data?.length, pending]);
 
   const send = (msg: string) => {
+    track('luna_ask');
     const m = msg.trim();
     if (!m) return;
     if (needsConsent) return;

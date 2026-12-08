@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Alert, Linking, Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { track } from '@/features/analytics';
 
 import { Button } from '@/components/fc/Button';
 import { useLog, usePeriods, useProfile, useSaveLog, useSavePeriods } from '@/features/cycle/api';
@@ -92,11 +93,13 @@ function LogForm({ date, initial }: { date: string; initial: DailyLog | null }) 
   };
 
   // LW2/M4: seri ilerlemesi ya da yeni aksesuar kutlaması; kapatınca geri döner.
-  const afterSave = () =>
+  const afterSave = () => {
+    track('log_saved');
     badges.mutate(undefined, {
       onSuccess: (b) => setStreakInfo({ streak: b.streak, badges: b.new }),
       onError: () => router.back(),
     });
+  };
   const [askPeriod, setAskPeriod] = useState(false);
   const savePeriods = useSavePeriods();
   const answerPeriod = (yes: boolean) => {

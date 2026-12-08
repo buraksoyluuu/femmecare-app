@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { AccessibilityInfo, Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useInterstitial } from '@/features/ads/useInterstitial';
+import { track } from '@/features/analytics';
 
 import { Ring } from '@/components/fc/Ring';
 import { VoiceToggle } from '@/features/voice/VoiceToggle';
@@ -56,6 +57,7 @@ export default function Breathe() {
     if (done) {
       coach.say('done');
       interstitial('exercise_done');
+      track('exercise_done', { kind: 'breathe' });
       return;
     }
     const cue = cueFor(phase.id, left, phase.sec);

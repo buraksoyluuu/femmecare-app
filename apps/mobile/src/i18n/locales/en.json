@@ -126,7 +126,9 @@
       "health": "Explicit consent for health data",
       "terms": "Terms of use",
       "privacy": "Privacy policy"
-    }
+    },
+    "analytics": "Usage analytics",
+    "analyticsHint": "No health data is sent; only screen and feature usage."
   },
   "auth": {
     "signupTab": "Create account",

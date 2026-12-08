@@ -1,5 +1,6 @@
 import i18n from '@/i18n';
 import { supabase } from '@/lib/supabase';
+import { track } from '@/features/analytics';
 
 import { finalize, type Answers } from './model';
 
@@ -8,6 +9,7 @@ import { LEGAL_VERSION } from '@/features/legal/docs';
 export const CONSENT_VERSION = LEGAL_VERSION;
 
 export async function completeOnboarding(answers: Answers) {
+  track('onboarding_complete');
   const a = finalize(answers);
   const { error } = await supabase.rpc('complete_onboarding', {
     payload: {

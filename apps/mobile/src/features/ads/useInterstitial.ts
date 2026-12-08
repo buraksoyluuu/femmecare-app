@@ -1,4 +1,5 @@
 import { useCallback, useEffect } from 'react';
+import { track } from '@/features/analytics';
 
 import { toISODate } from '@/features/onboarding/model';
 import { useEntitlements, useSetting } from '@/features/platform/api';
@@ -40,6 +41,7 @@ export function useInterstitial() {
       setTimeout(() => {
         void showInterstitialIfReady().then((shown) => {
           if (!shown) return;
+          track('ad_interstitial', { placement });
           const cur = useProStore.getState().inter;
           useProStore.getState().set({ inter: { day: today, count: (cur.day === today ? cur.count : 0) + 1, lastAt: now } });
         });
