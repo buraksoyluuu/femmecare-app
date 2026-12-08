@@ -287,7 +287,7 @@ export default function Today() {
           <LunaDressed items={parseAvatar(profile.data?.avatar).items} size={34} bg={palette.violet50} />
           <View style={styles.flex}>
             <Text style={styles.wardrobeTitle}>{t('today.wardrobe.title')}</Text>
-            <Text style={styles.wardrobeSub}>{t(pro ? 'today.wardrobe.subPro' : 'today.wardrobe.sub')}</Text>
+            <Text style={styles.wardrobeSub}>{t(pro ? 'today.wardrobe.subPro' : parseAvatar(profile.data?.avatar).items.length === 0 ? 'today.wardrobe.subGift' : 'today.wardrobe.sub')}</Text>
           </View>
           <Text style={styles.wardrobeCta}>{t('today.wardrobe.cta')}</Text>
         </Pressable>

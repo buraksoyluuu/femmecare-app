@@ -73,7 +73,7 @@
     "periSince": "Son reglinden bu yana {{n}} gün",
     "periNone": "Regl kaydı yok",
     "periSub": "Belirtilerini her gün tek dokunuşla kaydedebilirsin.",
-    "toCalendar": "Takvim & Analiz",
+    "toCalendar": "Takvimim",
     "toRelief": "Ağrı & Sakinleşme",
     "feel": "Bugün Nasıl Hissediyorsun?",
     "feelSaved": "Kaydedildi 💜",
@@ -104,7 +104,8 @@
       "title": "Luna'nın dolabı",
       "sub": "Seri yaptıkça yeni kıyafetler açılır 👗",
       "subPro": "PRO kıyafetlerin hazır, avatarını süsle ✨",
-      "cta": "Aç"
+      "cta": "Aç",
+      "subGift": "Hoş geldin hediyen hazır: Luna’ya fiyonk tak 🎀"
     },
     "notifOff": {
       "title": "Hatırlatmalar kapalı",

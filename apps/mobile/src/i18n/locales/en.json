@@ -73,7 +73,7 @@
     "periSince": "{{n}} days since your last period",
     "periNone": "No period logged",
     "periSub": "Log your symptoms every day in one tap.",
-    "toCalendar": "Calendar & Insights",
+    "toCalendar": "My calendar",
     "toRelief": "Pain & Calm",
     "feel": "How do you feel today?",
     "feelSaved": "Saved 💜",
@@ -104,7 +104,8 @@
       "title": "Luna's wardrobe",
       "sub": "Keep your streak to unlock new outfits 👗",
       "subPro": "Your PRO outfits are ready — dress up ✨",
-      "cta": "Open"
+      "cta": "Open",
+      "subGift": "Your welcome gift is ready: give Luna a bow 🎀"
     },
     "notifOff": {
       "title": "Reminders are off",
