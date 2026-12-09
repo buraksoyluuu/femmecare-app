@@ -16,9 +16,13 @@ appId: app.femmecare.pair
 - tapOn: ".*Devam.*"
 - extendedWaitUntil: { visible: ".*Hatırlamıyorum.*", timeout: 10000 }
 - tapOn: ".*Hatırlamıyorum.*"
-- runFlow:
-    when: { visible: ".*Devam.*" }
-    commands: [ { tapOn: ".*Devam.*" } ]
+- repeat:
+    while: { notVisible: ".*Şimdi değil.*" }
+    times: 4
+    commands:
+      - runFlow:
+          when: { visible: ".*Devam.*" }
+          commands: [ { tapOn: ".*Devam.*" } ]
 - extendedWaitUntil: { visible: ".*Şimdi değil.*", timeout: 15000 }
 - tapOn: ".*Şimdi değil.*"
 - tapOn: ".*KVKK Aydınlatma Metni.*"
