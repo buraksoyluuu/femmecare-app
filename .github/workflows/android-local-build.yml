@@ -19,6 +19,9 @@ jobs:
       EAS_LOCAL_BUILD_WORKINGDIR: ${{ github.workspace }}/../easbuild
     steps:
       - uses: actions/checkout@v4
+      - name: Disk alanı aç
+        working-directory: .
+        run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost || true
       - uses: actions/setup-java@v4
         with:
           distribution: zulu
@@ -32,9 +35,6 @@ jobs:
         with:
           eas-version: latest
           token: ${{ secrets.EXPO_TOKEN }}
-      - name: Disk alanı aç
-        working-directory: .
-        run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost "$AGENT_TOOLSDIRECTORY" || true
       - run: npm ci
       - name: Kontroller
         run: npx tsc --noEmit && npx jest --ci
