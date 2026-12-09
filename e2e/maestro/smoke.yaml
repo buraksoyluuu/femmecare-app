@@ -71,10 +71,12 @@ appId: app.femmecare.pair
 - tapOn: "Topluluk(,.*)?"
 - tapOn: "Rahatla(,.*)?"
 - tapOn: "Profil(,.*)?"
+- scrollUntilVisible: { element: { text: ".*Ayarlar.*" }, direction: DOWN, timeout: 15000 }
 - tapOn: ".*Ayarlar.*"
 - extendedWaitUntil: { visible: ".*(Dil|DİL|Türkçe|Bildirim|BİLDİRİM).*", timeout: 10000 }
-- back
-- tapOn: ".*Yasal ve gizlilik.*"
-- back
+# iOS'ta Maestro `back` yok → ekrandaki geri düğmesi
+- tapOn: { text: "Geri", index: 0 }
 - tapOn: "Bugün(,.*)?"
 - assertVisible: ".*Bugünü kaydet.*"
+# Luna köşesi her modda ana kartın üstünde
+- assertVisible: "Luna(,.*|\\s.*)?"

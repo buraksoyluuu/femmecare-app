@@ -118,8 +118,12 @@
       "menstrual": "Time to rest. A warm compress and plenty of water may help.",
       "follicular": "Your energy is rising! A good day to try something new.",
       "ovulation": "You’re in your estimated fertile days. It’s an estimate, not contraception.",
-      "luteal": "Be kind to yourself; a warm herbal tea tonight may help."
-    }
+      "luteal": "Be kind to yourself; a warm herbal tea tonight may help.",
+      "pregnancy": "We’re growing together! Have you checked this week’s to-dos? 🌱",
+      "peri": "Give yourself a slower moment today. You can log hot flashes with one tap 🌿",
+      "start": "Hi! Mark your last period and we’ll track your cycle together 🌙"
+    },
+    "lunaAsk": "Ask Luna"
   },
   "legal": {
     "medicalDisclaimer": "FemmeCare does not provide medical diagnosis or treatment. Consult your doctor for health decisions.",

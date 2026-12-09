@@ -208,6 +208,7 @@ export default function ProfileScreen() {
             minimumDate={addDays(today, -LIMITS.lmpMaxWeeksBack * 7)}
             placeholder={t('profile.lmpTitle')}
             onChange={setLmp}
+            compact
           />
         )}
       </Dialog>

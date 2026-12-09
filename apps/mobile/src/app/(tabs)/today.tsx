@@ -14,10 +14,9 @@ import { Button } from '@/components/fc/Button';
 import { groupStories, useStories, useStoryViews } from '@/features/content/api';
 import { AdSlot } from '@/features/ads/AdSlot';
 import { Coachmark } from '@/features/today/Coachmark';
-import { Luna } from '@/components/fc/Luna';
 import { LunaDressed } from '@/components/fc/LunaDressed';
 import { lookForPhase } from '@/components/fc/lunaSvg';
-import { useMyLuna } from '@/features/rewards/useLunaLook';
+import { LunaBubble } from '@/features/today/LunaBubble';
 import { useLog, useLogs, usePeriods, useProfile, useSaveLog, useSavePeriods } from '@/features/cycle/api';
 import { useUpdateProfile } from '@/features/profile/api';
 import * as Notifications from 'expo-notifications';
@@ -71,7 +70,6 @@ export default function Today() {
   const partner = usePartner(account);
   const caps = useSetting<PaywallCaps>('paywall');
   const pro = ent.data?.pro ?? false;
-  const myLuna = useMyLuna();
 
   // Proaktif paywall: sıklık sınırlı; ekrana ilk girişte bir kez değerlendirilir.
   useEffect(() => {
@@ -183,6 +181,19 @@ export default function Today() {
         )}
 
         {/* B-30: önce tek ana kart (bugünün durumu) + tek kayıt eylemi; ikincil kartlar altta. */}
+        {/* Luna her modda aynı yerde: ana kartın üstünde konuşma balonuyla. */}
+        <LunaBubble
+          look={mode === 'pregnancy' ? 'pregnancy' : mode === 'perimenopause' ? 'plain' : lookForPhase('phase' in hero ? hero.phase : null)}
+          message={
+            mode === 'pregnancy'
+              ? t('today.lunaSays.pregnancy')
+              : mode === 'perimenopause'
+                ? t('today.lunaSays.peri')
+                : 'phase' in hero
+                  ? t(`today.lunaSays.${hero.phase}`)
+                  : t('today.lunaSays.start')
+          }
+        />
         {mode === 'pregnancy' ? (
           <PregnancyHome lmp={profile.data?.pregnancy_lmp ?? null} />
         ) : mode === 'perimenopause' ? (
@@ -194,9 +205,6 @@ export default function Today() {
             onMarkPeriod={markPeriodToday}
             marking={savePeriods.isPending}
             onTest={() => setTestOpen(true)}
-            // M1: Luna faza göre hal değiştirir, kullanıcının dolabıyla giyinir; "ana ekranda göster" kapalıysa sade rozet.
-            luna={myLuna.home ? <Pressable accessibilityRole="button" accessibilityLabel={t('avatar.title')} onPress={() => router.push('/avatar')}><Luna size={84} look={lookForPhase('phase' in hero ? hero.phase : null)} items={myLuna.items} color={myLuna.color} /></Pressable> : null}
-            lunaSays={'phase' in hero ? t(`today.lunaSays.${hero.phase}`) : null}
           />
         )}
         <PregnancyTestSheet

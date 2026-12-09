@@ -118,8 +118,12 @@
       "menstrual": "Dinlenme zamanı. Sıcak bir kompres ve bol su iyi gelebilir.",
       "follicular": "Enerjin yükseliyor! Yeni bir şey denemek için güzel bir gün.",
       "ovulation": "Tahmini doğurgan günlerindesin. Tahmindir, doğum kontrol yöntemi değildir.",
-      "luteal": "Kendine nazik ol; akşam sıcak bir bitki çayı iyi gelebilir."
-    }
+      "luteal": "Kendine nazik ol; akşam sıcak bir bitki çayı iyi gelebilir.",
+      "pregnancy": "Bebeğinle birlikte büyüyoruz! Bu haftanın yapılacaklarına göz attın mı? 🌱",
+      "peri": "Bugün kendine biraz yavaşlık tanı. Sıcak basmalarını tek dokunuşla kaydedebilirsin 🌿",
+      "start": "Merhaba! Son reglini işaretlersen döngünü birlikte takip edelim 🌙"
+    },
+    "lunaAsk": "Luna’ya sor"
   },
   "legal": {
     "medicalDisclaimer": "FemmeCare tıbbi tanı veya tedavi sunmaz. Sağlığınla ilgili kararlar için doktoruna danış.",
