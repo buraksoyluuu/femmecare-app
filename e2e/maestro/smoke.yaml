@@ -1,0 +1,68 @@
+# FemmeCare yerel (native) duman testi — iOS simülatöründe PROD yapılandırmasıyla (Firebase açık).
+# Web testinin yakalayamadığı yerel çökmeleri (SDK, Face ID, SVG, analitik) yakalamak için.
+appId: app.femmecare.pair
+---
+- launchApp:
+    clearState: true
+    permissions: { all: deny }
+- extendedWaitUntil: { visible: "Başlayalım", timeout: 30000 }
+- tapOn: "Başlayalım"
+- tapOn: { id: "name-input" }
+- inputText: "Deneme"
+- tapOn: "Devam"
+- tapOn: { id: "goal-cycle" }
+- tapOn: "Devam"
+- tapOn: "Hatırlamıyorum"
+- tapOn: "Devam"
+- tapOn: "Şimdi değil"
+- tapOn: "KVKK Aydınlatma Metni.*"
+- tapOn: "Sağlık verilerimin işlenmesine.*"
+- tapOn: "18 yaşından büyüğüm.*"
+- tapOn: "Devam"
+- extendedWaitUntil: { visible: "Devam", timeout: 20000 }
+- tapOn: "Devam"
+- tapOn: "Şimdilik hesapsız devam et"
+- repeat:
+    times: 5
+    commands:
+      - runFlow:
+          when: { visible: "Devam" }
+          commands: [ { tapOn: "Devam" } ]
+- runFlow:
+    when: { visible: "Başlayalım" }
+    commands: [ { tapOn: "Başlayalım" } ]
+- extendedWaitUntil: { visible: "Bugünü kaydet", timeout: 20000 }
+- takeScreenshot: today
+# Kayıt kaydet
+- tapOn: "Bugünü kaydet"
+- tapOn: "Kramp"
+- tapOn: "Kaydet"
+- runFlow:
+    when: { visible: "(Devam|Tamam|Bitti|Kapat)" }
+    commands: [ { tapOn: "(Devam|Tamam|Bitti|Kapat)" } ]
+- extendedWaitUntil: { visible: "Bugünü kaydet|Kaydı tamamla", timeout: 15000 }
+# Dolap: aksesuar + renk + arka plan + kaydet (iOS çökmesinin olduğu yer)
+- scrollUntilVisible: { element: "Luna.nın dolabı", direction: DOWN, timeout: 20000 }
+- tapOn: "Luna.nın dolabı"
+- extendedWaitUntil: { visible: "Aksesuar", timeout: 15000 }
+- tapOn: "Kahve"
+- tapOn: "Renk"
+- tapOn: "Nane"
+- tapOn: "Arka plan"
+- tapOn: "Lavanta"
+- tapOn: "Kaydet"
+- extendedWaitUntil: { visible: ".*görünümü kaydedildi", timeout: 15000 }
+- extendedWaitUntil: { visible: "Bugünü kaydet", timeout: 15000 }
+- takeScreenshot: after-wardrobe
+# Sekmeler ve kritik ekranlar
+- tapOn: "Takvim"
+- tapOn: "Topluluk"
+- tapOn: "Rahatla"
+- tapOn: "Profil"
+- tapOn: "Ayarlar"
+- assertVisible: "Dil"
+- back
+- tapOn: "Yasal ve gizlilik"
+- back
+- tapOn: "Bugün"
+- assertVisible: "Bugünü kaydet"
