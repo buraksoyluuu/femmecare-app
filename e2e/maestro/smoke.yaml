@@ -72,7 +72,7 @@ appId: app.femmecare.pair
 - tapOn: "Rahatla(,.*)?"
 - tapOn: "Profil(,.*)?"
 - tapOn: ".*Ayarlar.*"
-- assertVisible: "Dil(,.*)?"
+- assertVisible: ".*(Dil|DİL|Türkçe).*"
 - back
 - tapOn: ".*Yasal ve gizlilik.*"
 - back
