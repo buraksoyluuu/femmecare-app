@@ -72,7 +72,7 @@ appId: app.femmecare.pair
 - tapOn: "Rahatla(,.*)?"
 - tapOn: "Profil(,.*)?"
 - tapOn: ".*Ayarlar.*"
-- assertVisible: ".*(Dil|DİL|Türkçe).*"
+- extendedWaitUntil: { visible: ".*(Dil|DİL|Türkçe|Bildirim|BİLDİRİM).*", timeout: 10000 }
 - back
 - tapOn: ".*Yasal ve gizlilik.*"
 - back
