@@ -34,6 +34,9 @@ jobs:
         with:
           eas-version: latest
           token: ${{ secrets.EXPO_TOKEN }}
+      # CocoaPods/SPM github.com klonlarında anonim hız sınırı (403) olmasın.
+      - name: GitHub klonları için kimlik
+        run: git config --global url."https://x-access-token:${{ github.token }}@github.com/".insteadOf "https://github.com/"
       - run: npm ci
       - name: Modül tarama süresini uzat
         run: |

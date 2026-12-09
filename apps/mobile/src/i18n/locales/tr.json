@@ -1869,7 +1869,7 @@
     "week": {
       "title": "{{w}}. Hafta",
       "kicker": "{{w}}. HAFTA",
-      "trimester": "{{n}}. trimester",
+      "trimester": "{{n}}. Trimester",
       "size": "Bebeğin bir {{fruit}} boyunda",
       "left": "Doğuma ~{{n}} gün",
       "babyTitle": "Bu hafta bebeğin",
@@ -1957,7 +1957,7 @@
         "veg": "Sebze",
         "animal": "Hayvan"
       },
-      "measure": "Boy ~{{cm}} cm ({{how}}) · ~{{g}}",
+      "measure": "Boy ~{{cm}} cm ({{how}}) · {{g}}",
       "crl": "baş-popo",
       "chl": "baş-topuk",
       "chip": "H{{w}}",
@@ -2019,14 +2019,15 @@
       "save": "Kaydet",
       "saved": "Kart galerine kaydedildi.",
       "saveDenied": "Kaydetmek için fotoğraf izni gerekiyor. Ayarlar’dan izin verebilirsin.",
-      "chlNote": "Bu haftadan itibaren boyu baştan topuğa ölçüyoruz; bu yüzden ölçü birden büyüdü."
+      "chlNote": "Bu haftadan itibaren boyu baştan topuğa ölçüyoruz; bu yüzden ölçü birden büyüdü.",
+      "trimesterKicker": "{{n}}. TRİMESTER"
     },
     "months": {
       "title": "Ay Ay Gelişim",
       "intro": "40 haftalık rehber: bir haftaya dokun, bebeğin ve senin için o haftayı gör.",
       "month": "{{m}}. Ay ({{from}} – {{to}}. Haftalar)",
       "active": "Aktif Dönem",
-      "weekShort": "{{w}}. hf",
+      "weekShort": "{{w}}. hafta",
       "guide": "40 Hafta & Ay Ay Gebelik Rehberi",
       "done": "Tamamlandı",
       "locked": "Henüz gelmedi",
@@ -2046,7 +2047,7 @@
     "collection": {
       "title": "Yolculuğumuz",
       "intro": "Her yeni haftada koleksiyonuna bir meyve eklenir. Doğumdan sonra tüm yolculuğu tek bir posterde saklayabilirsin.",
-      "week": "{{w}}. hf",
+      "week": "{{w}}. hafta",
       "inDays": "{{n}} gün",
       "locked": "Henüz açılmadı",
       "next": "Sırada {{w}}. hafta: {{fruit}} · {{n}} gün sonra açılır",
@@ -2420,7 +2421,7 @@
     "appSub": "Gebelik Takibi & Anne Sağlığı",
     "kicker": "{{tri}}. Trimester · {{w}}. Hafta",
     "thisWeek": "Bebeğin bu hafta",
-    "size": "bir {{fruit}} boyunda",
+    "size": "Bir {{fruit}} boyunda",
     "left": "Doğuma kalan",
     "days": "{{n}} gün",
     "due": "Tahmini doğum",
@@ -2432,7 +2433,14 @@
     "allTools": "Tüm gebelik araçları",
     "setDate": "Gebelik tarihini ekle",
     "setDateSub": "Son adet ya da tahmini doğum tarihini gir; haftanı hesaplayalım.",
-    "partnerSees": "Partnerim Ne Görecek?"
+    "partnerSees": "Partnerim Ne Görecek?",
+    "earlyLabel": "Yolculuk başlıyor",
+    "early1": "Hazırlık haftaları",
+    "early2": "Döllenme zamanı",
+    "early3": "Yerleşme yolda",
+    "earlySub": "Gebelik haftası son adet tarihinden sayılır; ilk haftalarda bebek henüz ölçülecek boyutta değil. İlk boy kartın {{n}} gün sonra (4. hafta) açılır.",
+    "peekWeek4": "4. haftaya göz at",
+    "weekChip": "{{w}}. hafta"
   },
   "periHome": {
     "appSub": "Perimenopoz Takibi",

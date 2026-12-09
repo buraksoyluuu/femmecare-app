@@ -1957,7 +1957,7 @@
         "veg": "Veggie",
         "animal": "Animal"
       },
-      "measure": "Length ~{{cm}} cm ({{how}}) · ~{{g}}",
+      "measure": "Length ~{{cm}} cm ({{how}}) · {{g}}",
       "crl": "crown-rump",
       "chl": "crown-heel",
       "chip": "W{{w}}",
@@ -2019,7 +2019,8 @@
       "save": "Save",
       "saved": "Card saved to your photos.",
       "saveDenied": "Photo permission is needed to save. You can allow it in Settings.",
-      "chlNote": "From this week we measure from head to heel, which is why the length jumps."
+      "chlNote": "From this week we measure from head to heel, which is why the length jumps.",
+      "trimesterKicker": "TRIMESTER {{n}}"
     },
     "months": {
       "title": "Month by month",
@@ -2420,7 +2421,7 @@
     "appSub": "Pregnancy & maternal health",
     "kicker": "Trimester {{tri}} · Week {{w}}",
     "thisWeek": "Your baby this week",
-    "size": "is the size of a {{fruit}}",
+    "size": "The size of a {{fruit}}",
     "left": "Days to go",
     "days": "{{n}} days",
     "due": "Due date",
@@ -2432,7 +2433,14 @@
     "allTools": "All pregnancy tools",
     "setDate": "Add your pregnancy date",
     "setDateSub": "Enter your last period or due date and we'll calculate your week.",
-    "partnerSees": "What will my partner see?"
+    "partnerSees": "What will my partner see?",
+    "earlyLabel": "Your journey begins",
+    "early1": "Getting-ready weeks",
+    "early2": "Conception time",
+    "early3": "Implantation is on its way",
+    "earlySub": "Pregnancy weeks are counted from your last period; in the first weeks the baby isn’t measurable yet. Your first size card unlocks in {{n}} days (week 4).",
+    "peekWeek4": "Peek at week 4",
+    "weekChip": "Week {{w}}"
   },
   "periHome": {
     "appSub": "Perimenopause tracking",

@@ -87,10 +87,10 @@ export default function WeekDetail() {
             <FruitArt fruit={theme === 'fruit' ? card.fruit : undefined} emoji={item.emoji} size={52} label={item.name} />
           </View>
           <View style={styles.flex}>
-            <Text style={styles.kicker}>{t('tools.week.kicker', { w: week })} · {t('tools.week.trimester', { n: trimesterOf(week) })}</Text>
+            <Text style={styles.kicker}>{t('tools.week.kicker', { w: week })} · {t('tools.week.trimesterKicker', { n: trimesterOf(week) })}</Text>
             <Text style={styles.title}>{t('tools.week.size', { fruit: item.name })}</Text>
             <Text style={styles.sub}>
-              {t('tools.week.measure', { cm: fmtCm(card.cm), how: t(headHeel(week) ? 'tools.week.chl' : 'tools.week.crl'), g: fmtWeight(card.g) })}
+              {t('tools.week.measure', { cm: fmtCm(card.cm), how: t(headHeel(week) ? 'tools.week.chl' : 'tools.week.crl'), g: (card.g > 0 ? '~' : '') + fmtWeight(card.g) })}
             </Text>
             {isCurrent && info && <Text style={styles.badge}>{t('tools.week.left', { n: info.daysLeft })}</Text>}
           </View>
