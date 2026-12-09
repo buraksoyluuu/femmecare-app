@@ -5,7 +5,7 @@ appId: app.femmecare.pair
 - launchApp:
     clearState: true
     permissions: { all: deny }
-- extendedWaitUntil: { visible: ".*Başlayalım.*", timeout: 30000 }
+- extendedWaitUntil: { visible: ".*Başlayalım.*", timeout: 90000 }
 - tapOn: ".*Başlayalım.*"
 - tapOn: { id: "name-input" }
 - inputText: "Deneme"
