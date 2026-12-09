@@ -75,7 +75,7 @@ function AvatarEditor() {
       { avatar, luna_style: { color, bg, home } },
       {
         onSuccess: () => {
-          track('wardrobe_saved', { items: worn.length, color, bg });
+          track('wardrobe_saved', { item_count: worn.length, color, bg });
           setToast(true);
           setTimeout(() => router.back(), 900);
         },

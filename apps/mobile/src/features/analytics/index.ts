@@ -6,7 +6,11 @@ import { isProd } from '@/config/env';
  * bağlanmaz; reklam kimliği toplanmaz (firebase.json). Kullanıcı Profil > Gizlilik'ten kapatabilir.
  */
 type Params = Record<string, string | number | boolean>;
-const ALLOWED = new Set(['placement', 'kind', 'plan', 'trigger', 'method', 'source', 'screen', 'result', 'locale', 'items', 'color', 'bg', 'reason']);
+// ⚠️ Firebase'in ayrılmış parametreleri (ör. "items" yalnızca dizi kabul eder; sayı verilirse iOS SDK uygulamayı çökertir)
+// burada ASLA bulunmamalı — analytics.test.ts bunu denetler.
+export const RESERVED = ['items', 'value', 'currency', 'transaction_id', 'item_id', 'item_name'] as const;
+const ALLOWED = new Set(['placement', 'kind', 'plan', 'trigger', 'method', 'source', 'screen', 'result', 'locale', 'item_count', 'color', 'bg', 'reason']);
+export const ALLOWED_PARAMS = ALLOWED;
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 let fa: any | null | undefined;
@@ -24,7 +28,10 @@ function sdk() {
 export const clean = (p?: Params): Params | undefined => {
   if (!p) return undefined;
   const out: Params = {};
-  for (const [k, v] of Object.entries(p)) if (ALLOWED.has(k) && v !== undefined && v !== null) out[k] = typeof v === 'string' ? v.slice(0, 60) : v;
+  for (const [k, v] of Object.entries(p)) {
+    if (!ALLOWED.has(k) || (RESERVED as readonly string[]).includes(k) || v === undefined || v === null) continue;
+    out[k] = typeof v === 'string' ? v.slice(0, 60) : v;
+  }
   return out;
 };
 
