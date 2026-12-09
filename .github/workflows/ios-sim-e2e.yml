@@ -80,6 +80,7 @@ jobs:
             maestro --device "$UDID" test e2e/maestro/smoke.yaml --debug-output maestro-debug 2>&1 | tee m$i.log
             st=${PIPESTATUS[0]}; set -e
             if [ "$st" = 0 ]; then ok=1; break; fi
-            echo "deneme $i başarısız"
+            echo "deneme $i başarısız — ekrandaki metinler:"
+            maestro --device "$UDID" hierarchy 2>/dev/null | python3 -c "import json,sys,re;t=sys.stdin.read();print(sorted(set(x for x in re.findall(r'\"(?:accessibilityText|text|title)\"\s*:\s*\"([^\"]{2,60})\"',t)))[:80])" || true
           done
           [ "$ok" = 1 ] || (echo "=== ÇÖKME / HATA ==="; find maestro-debug -name "commands-*.json" -exec python3 -c "import json,sys;[print(c.get('metadata',{}).get('status'),json.dumps(c.get('command'))[:160]) for c in json.load(open(sys.argv[1]))]" {} \; | tail -25; xcrun simctl spawn "$UDID" log show --last 5m --predicate 'process == "FemmeCare"' --style compact | grep -iE "exception|crash|fatal|terminat|error" | tail -60; ls ~/Library/Logs/DiagnosticReports/ | tail -5; for f in $(ls -t ~/Library/Logs/DiagnosticReports/FemmeCare* 2>/dev/null | head -1); do head -120 "$f"; done; exit 1)
