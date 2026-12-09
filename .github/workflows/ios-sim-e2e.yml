@@ -43,13 +43,19 @@ jobs:
           sed -i '' 's/timeout: 5000/timeout: 60000/' node_modules/expo-modules-autolinking/build/platforms/apple/moduleScanner.js
       - name: Simülatör derlemesi önbelleği (uygulama kodu değişmediyse yeniden derleme yok)
         id: simcache
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: sim.tar.gz
           key: sim-${{ hashFiles('apps/mobile/src/**', 'apps/mobile/assets/**', 'apps/mobile/package-lock.json', 'apps/mobile/app.config.ts', 'apps/mobile/eas.json') }}
       - name: Simülatör derlemesi (prod yapılandırma)
         if: steps.simcache.outputs.cache-hit != 'true'
         run: eas build --platform ios --profile simulator-prod --local --non-interactive --output "$GITHUB_WORKSPACE/sim.tar.gz"
+      - name: Simülatör derlemesini önbelleğe kaydet (test başarısız olsa da)
+        if: steps.simcache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: sim.tar.gz
+          key: ${{ steps.simcache.outputs.cache-primary-key }}
       - name: Maestro kur
         working-directory: .
         run: |
@@ -57,6 +63,7 @@ jobs:
           echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
       - name: Simülatörde çalıştır + akış
         working-directory: .
+        shell: bash
         run: |
           mkdir -p sim && tar -xzf sim.tar.gz -C sim
           APP=$(find sim -name "*.app" -maxdepth 3 | head -1); echo "app=$APP"
@@ -65,5 +72,14 @@ jobs:
           xcrun simctl boot "$UDID" || true
           xcrun simctl bootstatus "$UDID" -b
           xcrun simctl install "$UDID" "$APP"
-          export MAESTRO_DRIVER_STARTUP_TIMEOUT=180000
-          maestro --device "$UDID" test e2e/maestro/smoke.yaml --debug-output maestro-debug || (echo "=== ÇÖKME / HATA ==="; find maestro-debug -name "commands-*.json" -exec python3 -c "import json,sys;[print(c.get('metadata',{}).get('status'),json.dumps(c.get('command'))[:160]) for c in json.load(open(sys.argv[1]))]" {} \; | tail -25; xcrun simctl spawn "$UDID" log show --last 5m --predicate 'process == "FemmeCare"' --style compact | grep -iE "exception|crash|fatal|terminat|error" | tail -60; ls ~/Library/Logs/DiagnosticReports/ | tail -5; for f in $(ls -t ~/Library/Logs/DiagnosticReports/FemmeCare* 2>/dev/null | head -1); do head -120 "$f"; done; exit 1)
+          export MAESTRO_DRIVER_STARTUP_TIMEOUT=420000 MAESTRO_CLI_NO_ANALYTICS=1
+          sleep 30
+          ok=0
+          for i in 1 2 3; do
+            set +e
+            maestro --device "$UDID" test e2e/maestro/smoke.yaml --debug-output maestro-debug 2>&1 | tee m$i.log
+            st=${PIPESTATUS[0]}; set -e
+            if [ "$st" = 0 ]; then ok=1; break; fi
+            echo "deneme $i başarısız"; grep -q "driver not ready" m$i.log || break
+          done
+          [ "$ok" = 1 ] || (echo "=== ÇÖKME / HATA ==="; find maestro-debug -name "commands-*.json" -exec python3 -c "import json,sys;[print(c.get('metadata',{}).get('status'),json.dumps(c.get('command'))[:160]) for c in json.load(open(sys.argv[1]))]" {} \; | tail -25; xcrun simctl spawn "$UDID" log show --last 5m --predicate 'process == "FemmeCare"' --style compact | grep -iE "exception|crash|fatal|terminat|error" | tail -60; ls ~/Library/Logs/DiagnosticReports/ | tail -5; for f in $(ls -t ~/Library/Logs/DiagnosticReports/FemmeCare* 2>/dev/null | head -1); do head -120 "$f"; done; exit 1)
