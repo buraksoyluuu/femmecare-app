@@ -45,8 +45,10 @@ appId: app.femmecare.pair
 - takeScreenshot: today
 # Kayıt kaydet
 - tapOn: ".*Bugünü kaydet.*"
-- tapOn: "Kramp(,.*|\\s.*)?"
-- tapOn: "Kaydet"
+- runFlow:
+    when: { visible: ".*Kramp.*" }
+    commands: [ { tapOn: ".*Kramp.*" } ]
+- tapOn: "Kaydet(,.*)?"
 - runFlow:
     when: { visible: "(Devam|Tamam|Bitti|Kapat)" }
     commands: [ { tapOn: "(Devam|Tamam|Bitti|Kapat)" } ]
