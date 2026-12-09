@@ -9,11 +9,17 @@ appId: app.femmecare.pair
 - tapOn: "Başlayalım"
 - tapOn: { id: "name-input" }
 - inputText: "Deneme"
+- hideKeyboard
 - tapOn: "Devam"
-- tapOn: { id: "goal-cycle" }
+- extendedWaitUntil: { visible: "Regl döngümü takip etmek", timeout: 10000 }
+- tapOn: "Regl döngümü takip etmek"
 - tapOn: "Devam"
+- extendedWaitUntil: { visible: "Hatırlamıyorum", timeout: 10000 }
 - tapOn: "Hatırlamıyorum"
-- tapOn: "Devam"
+- runFlow:
+    when: { visible: "Devam" }
+    commands: [ { tapOn: "Devam" } ]
+- extendedWaitUntil: { visible: "Şimdi değil", timeout: 15000 }
 - tapOn: "Şimdi değil"
 - tapOn: "KVKK Aydınlatma Metni.*"
 - tapOn: "Sağlık verilerimin işlenmesine.*"
