@@ -1,0 +1,45 @@
+name: Android prod build (GitHub Linux, EAS --local) + Play kapalı test taslağı
+
+# EAS'in ücretsiz Android bulut kotası dolunca: aynı EAS kimlik bilgileriyle (keystore) GitHub makinesinde derleme,
+# ardından EAS Submit ile Play'e (alpha/kapalı test, taslak). İncelemedeki sürümü yayına almaz.
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    defaults:
+      run:
+        working-directory: apps/mobile
+    env:
+      EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+      EXPO_PUBLIC_SUPABASE_URL: ${{ secrets.EXPO_PUBLIC_SUPABASE_URL }}
+      EXPO_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.EXPO_PUBLIC_SUPABASE_ANON_KEY }}
+      EAS_LOCAL_BUILD_WORKINGDIR: ${{ github.workspace }}/../easbuild
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: zulu
+          java-version: 17
+      - uses: android-actions/setup-android@v3
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/mobile/package-lock.json
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+      - name: Disk alanı aç
+        working-directory: .
+        run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost "$AGENT_TOOLSDIRECTORY" || true
+      - run: npm ci
+      - name: Kontroller
+        run: npx tsc --noEmit && npx jest --ci
+      - name: Build (yerel)
+        run: eas build --platform android --profile production --local --non-interactive --output "$GITHUB_WORKSPACE/app.aab"
+      - name: Play'e gönder (kapalı test, taslak)
+        run: eas submit --platform android --profile production --path "$GITHUB_WORKSPACE/app.aab" --non-interactive --wait
