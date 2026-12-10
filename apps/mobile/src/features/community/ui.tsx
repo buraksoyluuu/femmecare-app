@@ -19,7 +19,7 @@ export function AuthorLine({ author, createdAt }: { author: Author | null; creat
   return (
     <View style={styles.authorRow}>
       <View style={styles.avatar}>
-        <Text style={styles.avatarText}>{author && !author.anonymous ? author.avatar ?? '🌸' : '🌙'}</Text>
+        <Text style={styles.avatarText}>{author && !author.anonymous ? (author.avatar === 'luna' ? '🌙' : author.avatar ?? '🌸') : '🌙'}</Text>
       </View>
       <Text style={styles.authorName} numberOfLines={1}>
         {name}

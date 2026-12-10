@@ -125,7 +125,7 @@ export function engagementPlan(i: PlanInput): PlannedNotification[] {
   add({ id: 'comeback-3', at: at(addDays(i.now, 3), 12), key: 'comeback', deeplink: '/(tabs)/today' });
   add({ id: 'comeback-7', at: at(addDays(i.now, 7), 12), key: 'comeback7', deeplink: '/luna' });
   for (const k of [2, 6, 10]) add({ id: `luna-${k}`, at: at(addDays(i.now, k), 13), key: 'lunaAsk', deeplink: '/luna' });
-  for (const k of [1, 5, 9, 12]) add({ id: `stories-${k}`, at: at(addDays(i.now, k), 11), key: 'newStories', deeplink: '/(tabs)/today' });
+  for (const k of [1, 5, 9, 12]) add({ id: `stories-${k}`, at: at(addDays(i.now, k), 11), key: 'newStories', deeplink: '/story/next' }); // B-18: okunmamış ilk hikâye
   for (const k of [3, 8, 13]) add({ id: `article-${k}`, at: at(addDays(i.now, k), 21), key: 'readTonight', deeplink: '/articles' });
   if (i.mode === 'pregnancy' && i.pregnancyLmp) {
     const week = Math.floor(daysBetween(parseISODate(i.pregnancyLmp), i.now) / 7);

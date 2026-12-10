@@ -1,0 +1,28 @@
+# Ortak: bildirim izni "Şimdi değil" → rızalar → hesapsız devam → tur
+appId: app.femmecare.pair
+---
+- repeat:
+    while: { notVisible: ".*Şimdi değil.*" }
+    times: 4
+    commands:
+      - runFlow:
+          when: { visible: ".*Devam.*" }
+          commands: [ { tapOn: ".*Devam.*" } ]
+- extendedWaitUntil: { visible: ".*Şimdi değil.*", timeout: 15000 }
+- tapOn: ".*Şimdi değil.*"
+- tapOn: ".*KVKK Aydınlatma Metni.*"
+- tapOn: ".*Sağlık verilerimin işlenmesine.*"
+- tapOn: ".*18 yaşından büyüğüm.*"
+- tapOn: ".*Devam.*"
+- extendedWaitUntil: { visible: ".*Devam.*", timeout: 20000 }
+- tapOn: ".*Devam.*"
+- tapOn: ".*Şimdilik hesapsız devam et.*"
+- repeat:
+    times: 5
+    commands:
+      - runFlow:
+          when: { visible: ".*Devam.*" }
+          commands: [ { tapOn: ".*Devam.*" } ]
+- runFlow:
+    when: { visible: ".*Başlayalım.*" }
+    commands: [ { tapOn: ".*Başlayalım.*" } ]

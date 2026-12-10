@@ -4,6 +4,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Luna } from '@/components/fc/Luna';
 import type { LunaLook } from '@/components/fc/lunaSvg';
+import { TourTarget } from '@/features/tour/TourTarget';
 import { useMyLuna } from '@/features/rewards/useLunaLook';
 import { fonts, palette } from '@/theme/tokens';
 
@@ -18,9 +19,11 @@ export function LunaBubble({ look, message }: { look: LunaLook; message: string 
   if (!my.home) return null;
   return (
     <View style={styles.row}>
-      <Pressable accessibilityRole="button" accessibilityLabel={t('avatar.title')} onPress={() => router.push('/avatar')} hitSlop={6}>
-        <Luna size={76} look={look} items={my.items} color={my.color} />
-      </Pressable>
+      <TourTarget id="wardrobe">
+        <Pressable accessibilityRole="button" accessibilityLabel={t('avatar.title')} onPress={() => router.push('/avatar')} hitSlop={6}>
+          <Luna size={76} look={look} items={my.items} color={my.color} />
+        </Pressable>
+      </TourTarget>
       <Pressable accessibilityRole="button" accessibilityHint={t('today.lunaAsk')} onPress={() => router.push('/luna')} style={styles.bubble}>
         <View style={styles.tail} />
         <Text style={styles.name}>Luna</Text>

@@ -8,7 +8,8 @@ import { useInterstitial } from '@/features/ads/useInterstitial';
 import { track } from '@/features/analytics';
 
 import { Button } from '@/components/fc/Button';
-import { useMarkStoryViewed, useStories } from '@/features/content/api';
+import { useMarkStoryViewed, useStories, useStoryViews } from '@/features/content/api';
+import { nextUnreadStory } from '@/features/content/stories';
 import { useProfile } from '@/features/cycle/api';
 import type { Mode } from '@/features/onboarding/model';
 import { fonts, palette } from '@/theme/tokens';
@@ -26,11 +27,14 @@ export function isLight(hex: string) {
 
 /** Story oynatıcı (S2–S5): dokun ileri/geri, üstte ilerleme çubukları, son slaytta "Devamını oku". */
 export default function StoryScreen() {
-  const { id } = useLocalSearchParams<{ id: string }>();
+  const { id: rawId } = useLocalSearchParams<{ id: string }>();
   const { t, i18n } = useTranslation();
   const profile = useProfile();
   const stories = useStories(i18n.language === 'tr' ? 'tr' : 'en', (profile.data?.mode ?? 'cycle') as Mode);
   const markViewed = useMarkStoryViewed();
+  const views = useStoryViews();
+  // B-18: /story/next → şeritteki ilk okunmamış hikâye
+  const id = rawId === 'next' ? nextUnreadStory(stories.data ?? [], views.data ?? new Set())?.id : rawId;
   const story = stories.data?.find((s) => s.id === id);
   const [index, setIndex] = useState(0);
   const [ended, setEnded] = useState(false);

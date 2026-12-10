@@ -125,6 +125,11 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   experiments: { typedRoutes: true },
   extra: {
     appVariant: VARIANT,
+    // B-26b: Google OAuth istemci kimlikleri (gizli değil). iOS: PKCE ile doğrudan Google; Android: Credential Manager (web istemcisi).
+    googleWebClientId: '507470702303-1b94qe6ob17m81741u1tfn8o3rfrd37h.apps.googleusercontent.com',
+    googleIosClientId: IS_PROD
+      ? '507470702303-k0tfighggi4d9gmh8a7et8grau92rh6b.apps.googleusercontent.com'
+      : '507470702303-5blgp3iiebi8lbtaiqhqehpmcqcrlc1j.apps.googleusercontent.com',
     eas: { projectId: EAS_PROJECT_ID },
   },
   updates: { url: `https://u.expo.dev/${EAS_PROJECT_ID}` },

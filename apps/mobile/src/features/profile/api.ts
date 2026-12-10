@@ -33,6 +33,7 @@ export type ProfilePatch = Partial<{
 /** İstemci tarafı doğrulama; veritabanı kısıtları ikinci savunma hattı. */
 export function validatePatch(p: ProfilePatch): string | null {
   if (p.display_name != null && !validateName(p.display_name).ok) return 'name';
+  if (p.avatar != null && (p.avatar.length === 0 || p.avatar.length > 40)) return 'avatar';
   if (p.avg_cycle_length != null && (p.avg_cycle_length < LIMITS.cycleLength.min || p.avg_cycle_length > LIMITS.cycleLength.max)) return 'cycle';
   if (p.avg_period_length != null && (p.avg_period_length < LIMITS.periodLength.min || p.avg_period_length > LIMITS.periodLength.max)) return 'period';
   if (p.mode === 'pregnancy' && !p.pregnancy_lmp) return 'lmp';

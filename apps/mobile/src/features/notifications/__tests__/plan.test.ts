@@ -154,7 +154,7 @@ describe('PM6 perimenopoz araç hatırlatıcıları', () => {
 
   describe('etkileşim bildirimleri ve deeplink', () => {
     const all = { ...base, muted: [] as string[] };
-    const ROUTES = /^\/(\(tabs\)\/(today|calendar|relief)(\?.*)?|log\/\d{4}-\d{2}-\d{2}|tools\/(week\/\d+|kegel|breathe|kicks|appointments|peri)|cycle-summary|rewards|luna|articles)$/;
+    const ROUTES = /^\/(\(tabs\)\/(today|calendar|relief)(\?.*)?|log\/\d{4}-\d{2}-\d{2}|tools\/(week\/\d+|kegel|breathe|kicks|appointments|peri)|cycle-summary|rewards|luna|articles|story\/next)$/;
 
     it('her bildirimin bilinen bir ekrana deeplink\'i var', () => {
       for (const mode of ['cycle', 'ttc', 'perimenopause'] as const)

@@ -1,0 +1,37 @@
+# Gebelik modu uçtan uca: onboarding (haftayı seçerek) → ana sayfa → Luna köşesi → haftanın sayfası → kayıt → Doğum sekmesi
+appId: app.femmecare.pair
+---
+- launchApp:
+    clearState: true
+    permissions: { all: deny }
+- extendedWaitUntil: { visible: ".*Başlayalım.*", timeout: 90000 }
+- tapOn: ".*Başlayalım.*"
+- tapOn: { id: "name-input" }
+- inputText: "Gebe"
+- hideKeyboard
+- tapOn: ".*Devam.*"
+- extendedWaitUntil: { visible: ".*Hamileyim.*", timeout: 10000 }
+- tapOn: ".*Hamileyim.*"
+- tapOn: ".*Devam.*"
+- extendedWaitUntil: { visible: ".*Emin değilim.*", timeout: 10000 }
+- tapOn: { id: "preg-unsure" }
+- extendedWaitUntil: { visible: "12\\+0", timeout: 5000 }
+- runFlow: sub/finish-onboarding.yaml
+- extendedWaitUntil: { visible: ".*(Bebeğin bu hafta|BEBEĞİN BU HAFTA).*", timeout: 30000 }
+- assertVisible: ".*12\\. hafta.*"
+- assertVisible: "Luna(,.*|\\s.*)?"
+- takeScreenshot: pregnancy-home
+- tapOn: ".*Bu haftayı keşfet.*"
+- extendedWaitUntil: { visible: ".*TRİMESTER.*", timeout: 15000 }
+- tapOn: { text: "Geri", index: 0 }
+- scrollUntilVisible: { element: { text: ".*Kaydı tamamla.*" }, direction: DOWN, timeout: 15000 }
+- tapOn: ".*Kaydı tamamla.*"
+- runFlow:
+    when: { visible: "Kaydet(,.*)?" }
+    commands: [ { tapOn: "Kaydet(,.*)?" } ]
+- runFlow:
+    when: { visible: "(Devam|Tamam|Bitti|Kapat)" }
+    commands: [ { tapOn: "(Devam|Tamam|Bitti|Kapat)" } ]
+- tapOn: "Doğum(,.*)?"
+- tapOn: "Bugün(,.*)?"
+- extendedWaitUntil: { visible: ".*(Bebeğin bu hafta|BEBEĞİN BU HAFTA).*", timeout: 15000 }

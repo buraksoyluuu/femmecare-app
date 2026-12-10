@@ -209,6 +209,7 @@ export type Database = {
       my_block_count: { Args: Record<string, never>; Returns: number };
       unblock_all: { Args: Record<string, never>; Returns: undefined };
       accept_community_rules: { Args: { p_alias: string }; Returns: { ok: boolean; code?: 'account_required' | 'alias_invalid' | 'alias_taken' } };
+      update_community_alias: { Args: { p_alias: string }; Returns: { ok: boolean; code?: 'invalid' | 'taken' | 'too_soon' | 'not_member' | 'auth'; next?: string } };
       my_community_status: { Args: Record<string, never>; Returns: CommunityStatus };
       submit_appeal: { Args: { p_sanction: string; p_text: string }; Returns: { ok: boolean } };
       list_groups: { Args: Record<string, never>; Returns: GroupListItem[] };

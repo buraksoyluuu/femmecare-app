@@ -12,3 +12,9 @@ export function groupStories(stories: Story[], viewed: Set<string>) {
   }));
   return groups.sort((a, b) => (a.topic === 'forYou' ? -1 : b.topic === 'forYou' ? 1 : Number(b.unread) - Number(a.unread)));
 }
+
+/** B-18: bildirimden gelince açılacak hikâye — şerit sırasıyla ilk okunmamış (hepsi okunduysa ilk hikâye). */
+export function nextUnreadStory(stories: Story[], viewed: Set<string>): Story | undefined {
+  const groups = groupStories(stories, viewed);
+  return groups.find((g) => g.unread)?.firstUnread ?? groups[0]?.firstUnread;
+}

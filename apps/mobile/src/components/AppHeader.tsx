@@ -11,6 +11,7 @@ import type { Mode } from '@/features/onboarding/model';
 import { useEntitlements } from '@/features/platform/api';
 import { parseAvatar } from '@/features/rewards/api';
 import { useMyLuna } from '@/features/rewards/useLunaLook';
+import { TourTarget } from '@/features/tour/TourTarget';
 import { Luna } from '@/components/fc/Luna';
 import { fonts, palette } from '@/theme/tokens';
 
@@ -59,10 +60,12 @@ export function AppHeader() {
           <MaterialCommunityIcons name="crown" size={13} color="#D98A0B" />
           <Text style={styles.proText}>{pro ? '✓ ' : ''}{t('today.pro')}</Text>
         </Pressable>
+        <TourTarget id="luna">
         <Pressable accessibilityRole="button" accessibilityLabel={t('today.luna')} style={styles.wand} onPress={() => router.push('/luna')}>
           {/* Figma header: Luna'nın kendisi (dolabıyla) — dokununca Luna AI */}
           <Luna size={30} items={myLuna.items} color={myLuna.color} />
         </Pressable>
+        </TourTarget>
       </View>
     </View>
   );

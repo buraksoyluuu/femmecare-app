@@ -10,13 +10,12 @@ import { Luna } from '@/components/fc/Luna';
 import { supabase } from '@/lib/supabase';
 import { fonts, palette } from '@/theme/tokens';
 
+import { STORE_LINKS } from '@/features/invite/share';
+
 import { updateState, type VersionPolicy } from './version';
 
 type Cfg = { ios?: VersionPolicy; android?: VersionPolicy; message_tr?: string; message_en?: string };
-const STORE = {
-  ios: 'https://apps.apple.com/app/id6819404717',
-  android: 'https://play.google.com/store/apps/details?id=app.femmecare.pair',
-};
+const STORE = STORE_LINKS;
 
 /**
  * Zorunlu / isteğe bağlı güncelleme. Eşikler sunucuda: app_settings.app_version = { ios: { min, latest }, android: { min, latest } }.

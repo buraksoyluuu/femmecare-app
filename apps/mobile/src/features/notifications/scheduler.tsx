@@ -1,3 +1,4 @@
+import { copyKey, variantFor } from './ab';
 import * as Notifications from 'expo-notifications';
 import { router } from 'expo-router';
 import { useEffect } from 'react';
@@ -56,12 +57,13 @@ function Sync() {
       if (HANDLED.has(nid)) return;
       HANDLED.add(nid);
       const action = r.actionIdentifier;
-      const data = r.notification.request.content.data as { deeplink?: unknown; kind?: unknown; type?: unknown } | undefined;
+      const data = r.notification.request.content.data as { deeplink?: unknown; kind?: unknown; type?: unknown; variant?: unknown } | undefined;
+      const variant = data?.variant === 'a' || data?.variant === 'b' ? data.variant : null;
       // B-16 açılma analitiği: yalnızca bildirim türü ve rota (sağlık içeriği yok); hata akışı etkilemez.
       const kind = typeof data?.kind === 'string' ? data.kind : typeof data?.type === 'string' ? data.type : 'unknown';
       void supabase
         .from('notification_opens' as never)
-        .insert({ kind: action === 'period-started' || action === 'period-not-yet' ? `${kind}:${action}` : kind, deeplink: typeof data?.deeplink === 'string' ? data.deeplink.slice(0, 200) : null, source: typeof data?.kind === 'string' ? 'local' : 'remote', cold_start: coldStart } as never)
+        .insert({ kind: action === 'period-started' || action === 'period-not-yet' ? `${kind}:${action}` : kind, deeplink: typeof data?.deeplink === 'string' ? data.deeplink.slice(0, 200) : null, source: typeof data?.kind === 'string' ? 'local' : 'remote', cold_start: coldStart, variant } as never)
         .then(() => undefined, () => undefined);
       track('notification_open', { kind: kind.slice(0, 40), source: typeof data?.kind === 'string' ? 'local' : 'remote' });
       if (action === 'period-started') {
@@ -121,18 +123,29 @@ function Sync() {
       await Notifications.cancelAllScheduledNotificationsAsync();
       if (cancelled) return;
       // iOS en fazla 64 bekleyen yerel bildirim tutar; en yakın 60 tanesi planlanır (uygulama her açılışta yeniler).
+      const planned: { notif_id: string; kind: string; variant: 'a' | 'b' | null; fire_at: string }[] = [];
       for (const n of plan.slice(0, 60)) {
+        const variant = variantFor(session?.user.id, n.key);
+        const ck = copyKey(n.key, variant);
+        planned.push({ notif_id: n.id.slice(0, 80), kind: n.key, variant, fire_at: n.at.toISOString() });
         await Notifications.scheduleNotificationAsync({
           identifier: n.id,
           content: {
             // NT3 gizli mod: kilit ekranında sağlık bilgisi görünmez.
-            title: n.private ? 'FemmeCare' : t(`notif.${n.key}.title`, n.params ?? {}),
-            body: n.private ? t('notif.lockPlaceholder') : t(`notif.${n.key}.body`, n.params ?? {}),
-            data: { deeplink: n.deeplink, kind: n.key },
+            title: n.private ? 'FemmeCare' : t(`${ck}.title`, n.params ?? {}),
+            body: n.private ? t('notif.lockPlaceholder') : t(`${ck}.body`, n.params ?? {}),
+            data: { deeplink: n.deeplink, kind: n.key, ...(variant ? { variant } : {}) },
             categoryIdentifier: n.category === 'periodStart' ? PERIOD_CATEGORY : CATEGORY,
           },
           trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: n.at },
         });
+      }
+      // B-19: açılma oranı paydası (yalnızca tür/varyant/zaman; içerik yok). Hata akışı etkilemez.
+      if (session && planned.length) {
+        void supabase
+          .from('notification_plan' as never)
+          .upsert(planned as never, { onConflict: 'user_id,notif_id,fire_at', ignoreDuplicates: true })
+          .then(() => undefined, () => undefined);
       }
     })().catch(() => {});
     return () => {

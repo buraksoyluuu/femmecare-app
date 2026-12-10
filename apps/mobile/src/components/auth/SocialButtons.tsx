@@ -53,7 +53,7 @@ export function SocialButtons({ mode, onDone }: Props) {
         onPress={() => run(signInWithGoogle)}
       />
       {/* B-26: Google ekranında altyapı alan adı görünür; kullanıcı önceden bilsin, oltalama sanmasın. */}
-      <Text style={styles.trust}>🔒 {t('auth.googleTrust')}</Text>
+      {Platform.OS === 'web' && <Text style={styles.trust}>🔒 {t('auth.googleTrust')}</Text>}
       {error && <Text style={styles.error}>{error}</Text>}
       <View style={styles.dividerRow}>
         <View style={styles.line} />

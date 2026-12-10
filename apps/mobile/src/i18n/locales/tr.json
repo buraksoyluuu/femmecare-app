@@ -179,8 +179,8 @@
       "title": "Merhaba, ben Luna 🌙"
     },
     "ob1": {
-      "title": "Ben Luna, senin döngü arkadaşın",
-      "body": "4–5 kısa soruyla sana özel bir plan hazırlayacağım; regl tahmini, hatırlatmalar ve günlük içgörüler. 1 dakika sürer.",
+      "title": "Merhaba, ben Luna 🌙 Bundan sonra yanındayım",
+      "body": "Regl, gebelik ya da perimenopoz… Hangi dönemdeysen birlikte takip edelim. 4–5 kısa soruyla sana özel planını hazırlıyorum, 1 dakikanı alır.",
       "start": "Başlayalım",
       "haveAccount": "Zaten hesabım var · Giriş yap"
     },
@@ -765,53 +765,58 @@
     "more": "Daha fazla",
     "settings": "Ayarlar",
     "legalPrivacy": "Yasal ve gizlilik",
-    "change": "Değiştir"
+    "change": "Değiştir",
+    "help": "Yardım & SSS"
   },
   "notif": {
     "lockPlaceholder": "FemmeCare'den yeni bir hatırlatma",
     "periodSoon": {
-      "title": "Hatırlatma 🌸",
-      "body": "Reglin {{n}} gün sonra başlayabilir. Yanında ped/tampon olsun."
+      "title": "Luna’dan küçük bir not 🌸",
+      "body": "Reglin {{n}} gün içinde gelebilir. Çantana bir ped/tampon atmayı unutma, sonra bana teşekkür edersin 💕"
     },
     "periodToday": {
-      "title": "Bugün o gün mü? 🩸",
-      "body": "Başladıysa butona dokun, gerisini biz hallederiz. Başlamadıysa da sorun yok."
+      "title": "Bugün o gün mü, canım? 🩸",
+      "body": "Başladıysa tek dokunuş yeter, gerisini ben hallederim. Başlamadıysa da hiç dert etme."
     },
     "fertileTomorrow": {
-      "title": "Doğurgan günler 💜",
-      "body": "Doğurgan günlerin yarın başlıyor."
+      "title": "Yarın yeni bir dönem başlıyor 💜",
+      "body": "Tahmini doğurgan günlerin yarın başlıyor. Takvimin seni bekliyor."
     },
     "ovulationToday": {
-      "title": "Yumurtlama günü 💜",
-      "body": "Bugün tahmini yumurtlama günün."
+      "title": "Bugün senin günün olabilir 💜",
+      "body": "Tahmini yumurtlama günündesin. Kendine iyi bak."
     },
     "pregnancyWeek": {
-      "title": "{{week}}. haftaya girdin! 🎉",
-      "body": "Bebeğin artık bir $t(tools.fruit.{{fruit}}) boyunda. Bu haftanın yeniliklerine bak."
+      "title": "{{week}}. haftaya hoş geldin! 🎉",
+      "body": "Bebeğin artık bir $t(tools.fruit.{{fruit}}) kadar. Bu hafta neler değişiyor, birlikte bakalım mı?"
     },
     "periCheckin": {
       "title": "Bugün nasılsın? 🌿",
-      "body": "Sıcak basması, uyku ve ruh halini tek dokunuşla kaydet."
+      "body": "Sana iyi gelen ve gelmeyen ne vardı? Tek dokunuşla anlat, örüntüleri birlikte görelim."
     },
     "markPeriod": {
-      "title": "Tahminini hazırlayalım",
-      "body": "Son reglini işaretlersen bir sonrakini tahmin edebilirim."
+      "title": "Seni daha iyi tanımak istiyorum 🌙",
+      "body": "Son reglini işaretlersen bir sonrakini senin için tahmin edebilirim."
     },
     "appointment": {
       "title": "Randevu hatırlatması 🗓️",
       "body": "{{title}} · {{time}}"
     },
     "pms": {
-      "title": "PMS dönemi yaklaşıyor 🌙",
-      "body": "Önümüzdeki günlerde kendine biraz daha nazik ol; Ağrı & Sakinleşme'de sana iyi gelecek öneriler var."
+      "title": "Biraz kendine nazik olma zamanı 🌙",
+      "body": "PMS günlerin yaklaşıyor. Ağrı & Sakinleşme’de sana iyi gelecek küçük şeyler hazırladım."
     },
     "late": {
-      "title": "Reglin birkaç gün gecikti",
-      "body": "Stres, uyku ve seyahat de döngüyü kaydırabilir. İstersen bugünü kaydet ya da test sonucunu ekle."
+      "title": "Reglin birkaç gün gecikti, sakin ol 🤍",
+      "body": "Stres, uyku ve yolculuk da döngüyü kaydırabilir. İstersen bugünü kaydet ya da test sonucunu ekle."
     },
     "streak": {
-      "title": "Serini sürdür 🔥",
-      "body": "Bugün henüz kayıt yok. Tek dokunuşla ruh halini ekle, Luna serini korusun."
+      "title": "Bugün seni görmedim 🔥",
+      "body": "Tek dokunuşla nasıl hissettiğini ekle, serin bozulmasın. Luna burada.",
+      "b": {
+        "title": "Serin seni bekliyor 🔥",
+        "body": "Bugünün kaydı 10 saniye sürer. Luna’nın dolabı dolsun!"
+      }
     },
     "actions": {
       "started": "🩸 Başladı, işaretle",
@@ -819,59 +824,67 @@
     },
     "periMorning": {
       "title": "Günaydın 🌤️ Gece nasıl geçti?",
-      "body": "Üç dokunuşla uykunu kaydet: terleme, uyanma ve uyku kalitesi."
+      "body": "Uykunu üç dokunuşla kaydet: terleme, uyanma, uyku kalitesi. Hepsi bu."
     },
     "periEvening": {
-      "title": "Bugünü kaydedelim mi?",
-      "body": "Sıcak basmaları ve belirtilerini kaydetmek bir dakika sürer."
+      "title": "Günü birlikte kapatalım mı? 🌙",
+      "body": "Sıcak basmalarını ve belirtilerini kaydetmek bir dakikanı alır."
     },
     "water": {
-      "title": "Bir bardak su 💧",
-      "body": "Düzenli su içmek sıcak basmalarında rahatlatabilir."
+      "title": "Bir bardak su molası 💧",
+      "body": "Düzenli su içmek sıcak basmalarında rahatlatabilir. Şerefe! 🥂"
     },
     "periWeekly": {
-      "title": "Haftalık özetin hazır 📊",
+      "title": "Haftan nasıl geçti? 📊",
       "body": "Sıcak basmaların ve tetikleyicilerin bu hafta nasıl değişti, birlikte bakalım."
     },
     "cycleReport": {
       "title": "Döngü raporun hazır 📊",
-      "body": "Geçen döngünü senin için özetledim: süre, belirtiler ve ruh halin. Bir bakalım mı?"
+      "body": "Geçen döngünü senin için özetledim: süre, belirtiler ve ruh halin. Bir göz atalım mı?"
     },
     "exerciseKegel": {
       "title": "5 dakikalık kegel molası 💪",
-      "body": "Pelvik taban egzersizi seni bekliyor. Birlikte yapalım mı?"
+      "body": "Pelvik tabanın sana teşekkür edecek. Birlikte yapalım mı?"
     },
     "exerciseBreathe": {
-      "title": "Bir nefeslik mola 🌬️",
-      "body": "2 dakikalık nefes egzersiziyle günü biraz yavaşlatalım."
+      "title": "Derin bir nefes al 🌬️",
+      "body": "2 dakikalık nefes egzersiziyle günü biraz yavaşlatalım. Ben buradayım."
     },
     "comeback": {
-      "title": "Seni özledik 💜",
-      "body": "Birkaç gündür yoksun. Bugün nasıl hissettiğini tek dokunuşla kaydet, Luna seni bekliyor."
+      "title": "Seni özledim 💜",
+      "body": "Birkaç gündür görüşemedik. Bugün nasıl hissettiğini merak ediyorum.",
+      "b": {
+        "title": "Bugün kendine 1 dakika ayırır mısın? 🌷",
+        "body": "Nasıl hissettiğini tek dokunuşla yaz; Luna da seni merak ediyor."
+      }
     },
     "comeback7": {
-      "title": "Luna bir şey sormak istiyor 🌙",
+      "title": "Luna seni soruyor 🌙",
       "body": "Bir haftadır konuşmadık. Aklındaki soruyu sor, birlikte bakalım."
     },
     "lunaAsk": {
-      "title": "Luna'ya bugünün sorusunu sor ✨",
-      "body": "Döngün, belirtilerin ya da merak ettiğin her şey; Luna yanıtlamaya hazır."
+      "title": "Bugün merak ettiğin bir şey var mı? ✨",
+      "body": "Döngün, belirtilerin ya da aklına takılan her şey; sor, birlikte konuşalım.",
+      "b": {
+        "title": "Luna’nın bugün sana bir sorusu var 🌙",
+        "body": "Kendini nasıl hissediyorsun? Konuşalım mı?"
+      }
     },
     "newStories": {
-      "title": "Yeni hikâyeler seni bekliyor 📖",
-      "body": "Bugünün kısa hikâyelerine bir göz at; 5 hikâyede Luna okuma gözlüğü kazanıyor 👓"
+      "title": "Sana yeni hikâyeler ayırdım 📖",
+      "body": "Bugünün kısa hikâyelerine göz at; 5 hikâyede Luna okuma gözlüğünü takıyor 👓"
     },
     "readTonight": {
       "title": "Yatmadan önce 3 dakikalık okuma 🌙",
-      "body": "Senin için seçtiğimiz kısa bir yazı hazır."
+      "body": "Senin için seçtiğim kısa bir yazı hazır. Çayını al, gel."
     },
     "kicks": {
-      "title": "Bebeğinle bir mola 👶",
-      "body": "Hareket sayımı için güzel bir an. Uygulamada birlikte sayalım."
+      "title": "Bebeğinle küçük bir buluşma 👶",
+      "body": "Hareket sayımı için güzel bir an. Birlikte sayalım mı?"
     },
     "streakGoal": {
       "title": "Ödülüne {{count}} kayıt kaldı 🎁",
-      "body": "Bugün kaydedersen serin sürer; Luna'nın $t(avatar.items.{{item}}) ödülüne çok az kaldı!"
+      "body": "Bugün kaydedersen serin sürer; Luna’nın $t(avatar.items.{{item}}) ödülü neredeyse senin!"
     }
   },
   "content": {
@@ -1474,7 +1487,8 @@
     },
     "weekKicker": "Bebeğiniz bu hafta",
     "weekSize": "bir {{fruit}} boyunda",
-    "weekSub": "{{w}}. hafta · {{n}} gün kaldı"
+    "weekSub": "{{w}}. hafta · {{n}} gün kaldı",
+    "lunaFor": "Luna’dan sana 🌙"
   },
   "report": {
     "title": "Döngü Karnem",
@@ -2596,5 +2610,84 @@
     "title": "FemmeCare kilitli",
     "body": "Verilerin güvende. Devam etmek için kimliğini doğrula.",
     "unlock": "Kilidi aç"
+  },
+  "invite": {
+    "title": "Arkadaşını davet et 💌",
+    "sub": "Sevdiğin kadınlarla FemmeCare’i paylaş",
+    "message": "Kızlar, döngümü, gebeliğimi ve kendimi takip ettiğim çok tatlı bir uygulama buldum: FemmeCare 🌸 İçinde Luna diye bir ay var, her gün halimi soruyor 💜 Sen de dene, birlikte kullanalım!\n\niPhone: {{ios}}\nAndroid: {{android}}"
+  },
+  "help": {
+    "title": "Yardım & SSS",
+    "faq": "Sık sorulanlar",
+    "more": "Daha fazla",
+    "replayTour": "İpuçlarını yeniden göster",
+    "contact": "Bize yaz",
+    "medical": "FemmeCare bilgilendirme amaçlıdır; tıbbi tanı ya da tedavinin yerine geçmez. Acil bir durumda 112’yi ara.",
+    "q": {
+      "predict": "Regl tahminim nasıl hesaplanıyor?",
+      "irregular": "Döngüm düzensiz, tahminler doğru olur mu?",
+      "privacy": "Verilerim kimlerle paylaşılıyor?",
+      "partner": "Partnerim neleri görebilir?",
+      "pregnancy": "Gebelik haftam nasıl hesaplanıyor?",
+      "peri": "Perimenopoz modunda neleri takip edebilirim?",
+      "luna": "Luna kim, ne yapabilir?",
+      "pro": "PRO’yu nasıl iptal ederim?",
+      "delete": "Hesabımı ve verilerimi nasıl silerim?"
+    },
+    "a": {
+      "predict": "Kaydettiğin son reglerin başlangıç tarihlerinden ortalama döngü uzunluğunu hesaplıyorum. Ne kadar çok kayıt girersen tahmin o kadar isabetli olur. Tahmindir, doğum kontrol yöntemi değildir.",
+      "irregular": "Düzensiz döngülerde tek bir gün yerine bir tarih aralığı gösteriyorum. Uzun süre gecikme ya da çok sık kanama olursa hekimine danışmanı öneririm.",
+      "privacy": "Sağlık verilerin reklam için hiçbir zaman kullanılmaz ve satılmaz. Yalnızca senin izin verdiğin kadarı partnerinle paylaşılır. Ayrıntılar Yasal ve gizlilik bölümünde.",
+      "partner": "Sadece Partner ekranında açtığın başlıklar: döngü ve tahminler, ruh hali, belirtiler. Cinsel sağlık kayıtların, notların ve ölçümlerin asla paylaşılmaz.",
+      "pregnancy": "Son adet tarihinin ilk gününden (SAT) itibaren sayıyorum; tahmini doğum tarihi SAT + 280 gündür. Hekiminin ultrason tarihi farklıysa onunkini esas al.",
+      "peri": "Sıcak basması, gece terlemesi, uyku, ruh hali ve düzensiz regllerini kaydedebilir, haftalık özetinle tetikleyicilerini görebilirsin.",
+      "luna": "Luna senin döngü arkadaşın 🌙 Sorularını yanıtlar, kayıtlarına göre kişisel öneriler sunar ve seri tuttukça dolabı genişler. Bilgi verir; tıbbi tavsiye yerine geçmez.",
+      "pro": "Aboneliğini App Store ya da Google Play’deki abonelikler sayfasından iptal edebilirsin; Profil › PRO aktif satırı seni oraya götürür.",
+      "delete": "Profil › Hesabı sil ile hesabını ve tüm verilerini kalıcı olarak silebilirsin. Önce Profil › Verilerim’den verilerini indirebilirsin."
+    }
+  },
+  "profileEdit": {
+    "title": "Profili düzenle",
+    "tab": {
+      "emoji": "Emoji",
+      "luna": "Luna",
+      "initial": "Baş harf"
+    },
+    "lunaHint": "Avatarın, dolabında giydirdiğin Luna olur 🌙",
+    "name": "Adın",
+    "nameErr": "Ad 1–40 karakter olmalı.",
+    "alias": "Topluluk takma adın",
+    "aliasHint": "3–20 karakter; harf, rakam, _ ve nokta. 7 günde bir değiştirebilirsin.",
+    "aliasNone": "Topluluğa katıldığında burada takma adını düzenleyebilirsin.",
+    "aliasErr": {
+      "invalid": "Takma ad 3–20 karakter olmalı; harf, rakam, _ ve nokta kullanabilirsin.",
+      "taken": "Bu takma ad alınmış, başka bir tane dene.",
+      "too_soon": "Takma adını 7 günde bir değiştirebilirsin.",
+      "not_member": "Önce topluluk kurallarını kabul etmelisin.",
+      "auth": "Bunun için hesap gerekli."
+    },
+    "error": "Kaydedilemedi, tekrar dener misin?",
+    "save": "Kaydet",
+    "open": "Profili düzenle"
+  },
+  "notifStats": {
+    "title": "Bildirim panosu",
+    "note": "Son 30 gün · yerel bildirimler. Payda: planlanıp vakti geçen bildirimler (yaklaşık). Yalnızca yöneticiler görür.",
+    "empty": "Veri yok ya da yetkin yok.",
+    "col": {
+      "kind": "Tür",
+      "variant": "Var.",
+      "planned": "Plan",
+      "opens": "Açılış",
+      "rate": "Oran"
+    }
+  },
+  "expertInbox": {
+    "title": "Uzman gelen kutusu",
+    "note": "Yanıtın kullanıcıya \"muayene yerine geçmez\" uyarısıyla gösterilir. Acil belirtilerde 112’ye yönlendir.",
+    "empty": "Bekleyen soru yok 🎉",
+    "placeholder": "Yanıtını yaz (en az 20 karakter)…",
+    "send": "Yanıtı gönder",
+    "open": "Uzman gelen kutusu"
   }
 }

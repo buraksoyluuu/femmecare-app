@@ -1,4 +1,7 @@
+import Constants from 'expo-constants';
 import * as AppleAuthentication from 'expo-apple-authentication';
+import { Platform } from 'react-native';
+import { GoogleId } from '../../modules/google-id/src';
 import * as Crypto from 'expo-crypto';
 import * as Linking from 'expo-linking';
 import * as WebBrowser from 'expo-web-browser';
@@ -119,7 +122,93 @@ async function oauthSignIn(provider: Provider): Promise<OAuthOutcome> {
   return runBrowserFlow(data.url);
 }
 
+// ---------------------------------------------------------------------------
+// B-26b: Native Google — kullanıcı Supabase alan adını görmez.
+// iOS: ASWebAuthenticationSession + PKCE ile doğrudan accounts.google.com (iOS istemcisi, gizli anahtar yok).
+// Android: Credential Manager sistem hesap seçicisi. İkisinde de nonce kontrolü açık kalır.
+type Extra = { googleWebClientId?: string; googleIosClientId?: string };
+const extra = (Constants.expoConfig?.extra ?? {}) as Extra;
+
+/** RN'in URL/URLSearchParams desteği kısmi → elle. */
+const qs = (o: Record<string, string>) => Object.entries(o).map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(v)}`).join('&');
+export function queryParam(url: string, key: string): string | null {
+  const part = url.split(/[?#]/).slice(1).join('&');
+  for (const kv of part.split('&')) {
+    const [k, v = ''] = kv.split('=');
+    if (decodeURIComponent(k) === key) return decodeURIComponent(v.replace(/\+/g, ' '));
+  }
+  return null;
+}
+const b64url = (b64: string) => b64.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+
+async function nonces() {
+  const raw = Crypto.randomUUID();
+  const hashed = await Crypto.digestStringAsync(Crypto.CryptoDigestAlgorithm.SHA256, raw);
+  return { raw, hashed };
+}
+
+type NativeGoogle = { ok: true; idToken: string; rawNonce: string } | { ok: false; cancelled: boolean; fallback: boolean };
+
+async function iosGoogleIdToken(): Promise<NativeGoogle> {
+  const clientId = extra.googleIosClientId;
+  if (!clientId) return { ok: false, cancelled: false, fallback: true };
+  const scheme = `com.googleusercontent.apps.${clientId.replace('.apps.googleusercontent.com', '')}`;
+  const redirectUri = `${scheme}:/oauth2redirect`;
+  const verifier = (Crypto.randomUUID() + Crypto.randomUUID()).replace(/-/g, '');
+  const challenge = b64url(
+    await Crypto.digestStringAsync(Crypto.CryptoDigestAlgorithm.SHA256, verifier, { encoding: Crypto.CryptoEncoding.BASE64 }),
+  );
+  const { raw, hashed } = await nonces();
+  const state = Crypto.randomUUID();
+  const q = qs({
+    client_id: clientId,
+    redirect_uri: redirectUri,
+    response_type: 'code',
+    scope: 'openid email profile',
+    code_challenge: challenge,
+    code_challenge_method: 'S256',
+    nonce: hashed,
+    state,
+    prompt: 'select_account',
+  });
+  const res = await WebBrowser.openAuthSessionAsync(`https://accounts.google.com/o/oauth2/v2/auth?${q}`, redirectUri);
+  if (res.type !== 'success') return { ok: false, cancelled: true, fallback: false };
+  const code = queryParam(res.url, 'code');
+  if (!code || queryParam(res.url, 'state') !== state) return { ok: false, cancelled: false, fallback: true };
+  const tok = await fetch('https://oauth2.googleapis.com/token', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: qs({ client_id: clientId, code, code_verifier: verifier, grant_type: 'authorization_code', redirect_uri: redirectUri }),
+  });
+  const json = (await tok.json()) as { id_token?: string };
+  return json.id_token ? { ok: true, idToken: json.id_token, rawNonce: raw } : { ok: false, cancelled: false, fallback: true };
+}
+
+async function androidGoogleIdToken(): Promise<NativeGoogle> {
+  if (!GoogleId || !extra.googleWebClientId) return { ok: false, cancelled: false, fallback: true };
+  const { raw, hashed } = await nonces();
+  try {
+    const r = await GoogleId.signIn(extra.googleWebClientId, hashed);
+    return { ok: true, idToken: r.idToken, rawNonce: raw };
+  } catch (e) {
+    const code = typeof e === 'object' && e && 'code' in e ? String((e as { code: unknown }).code) : '';
+    return code === 'E_CANCELLED' ? { ok: false, cancelled: true, fallback: false } : { ok: false, cancelled: false, fallback: true };
+  }
+}
+
 export async function signInWithGoogle(): Promise<SocialResult> {
+  try {
+    const native = Platform.OS === 'ios' ? await iosGoogleIdToken() : Platform.OS === 'android' ? await androidGoogleIdToken() : null;
+    if (native?.ok) return completeWithIdToken('google', native.idToken, native.rawNonce);
+    if (native && !native.fallback) return { status: 'cancelled' };
+    return await browserGoogle();
+  } catch {
+    return browserGoogle();
+  }
+}
+
+/** Yedek yol: Supabase üzerinden tarayıcı OAuth (native yol çalışmazsa). */
+async function browserGoogle(): Promise<SocialResult> {
   try {
     const { data } = await supabase.auth.getSession();
 

@@ -218,7 +218,17 @@ function PregnancyStep({ today }: { today: Date }) {
   return (
     <View style={styles.gap}>
       {(['lmp', 'edd', 'unsure'] as const).map((k) => (
-        <OptionCard key={k} testID={`preg-${k}`} title={t(`ob.ob5g.${k}`)} selected={kind === k} onPress={() => setKind(k)} />
+        <OptionCard
+          key={k}
+          testID={`preg-${k}`}
+          title={t(`ob.ob5g.${k}`)}
+          selected={kind === k}
+          onPress={() => {
+            setKind(k);
+            // Görünen varsayılan (12+0) gerçekten seçili olsun; yoksa "Devam" sebepsiz kapalı kalıyordu.
+            if (k === 'unsure') apply(pregnancyFromWeeks(gestationWeeks ?? 12, gestationDays ?? 0, today));
+          }}
+        />
       ))}
       {kind !== 'unsure' ? (
         <DateField

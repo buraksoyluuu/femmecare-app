@@ -179,8 +179,8 @@
       "title": "Hi, I’m Luna 🌙"
     },
     "ob1": {
-      "title": "I’m Luna, your cycle companion",
-      "body": "With 4–5 quick questions I’ll build your personal plan: period predictions, reminders and daily insights. Takes a minute.",
+      "title": "Hi, I’m Luna 🌙 I’ve got you from here",
+      "body": "Period, pregnancy or perimenopause — whatever stage you’re in, let’s track it together. A few quick questions and your personal plan is ready in a minute.",
       "start": "Let’s start",
       "haveAccount": "I already have an account · Sign in"
     },
@@ -765,113 +765,126 @@
     "more": "More",
     "settings": "Settings",
     "legalPrivacy": "Legal & privacy",
-    "change": "Change"
+    "change": "Change",
+    "help": "Help & FAQ"
   },
   "notif": {
     "lockPlaceholder": "A new reminder from FemmeCare",
     "periodSoon": {
-      "title": "Reminder 🌸",
-      "body": "Your period may start in {{n}} days. Keep a pad or tampon handy."
+      "title": "A little note from Luna 🌸",
+      "body": "Your period may start in {{n}} days. Pop a pad or tampon in your bag — you’ll thank me later 💕"
     },
     "periodToday": {
       "title": "Is today the day? 🩸",
-      "body": "If it started, tap the button and we'll handle the rest. If not, no worries."
+      "body": "If it started, one tap is enough and I’ll handle the rest. If not, no worries at all."
     },
     "fertileTomorrow": {
-      "title": "Fertile days 💜",
-      "body": "Your fertile days start tomorrow."
+      "title": "A new phase starts tomorrow 💜",
+      "body": "Your estimated fertile days begin tomorrow. Your calendar is ready."
     },
     "ovulationToday": {
-      "title": "Ovulation day 💜",
-      "body": "Today is your predicted ovulation day."
+      "title": "Today might be your day 💜",
+      "body": "It’s your estimated ovulation day. Take good care of yourself."
     },
     "pregnancyWeek": {
-      "title": "You’re in week {{week}}! 🎉",
-      "body": "Your baby is now the size of a $t(tools.fruit.{{fruit}}). See what’s new this week."
+      "title": "Welcome to week {{week}}! 🎉",
+      "body": "Your baby is now about the size of a $t(tools.fruit.{{fruit}}). Shall we see what’s new this week?"
     },
     "periCheckin": {
       "title": "How are you today? 🌿",
-      "body": "Log hot flashes, sleep and mood in one tap."
+      "body": "What helped and what didn’t? Tell me in one tap and we’ll spot patterns together."
     },
     "markPeriod": {
-      "title": "Let’s set up your prediction",
-      "body": "Mark your last period and I can predict the next one."
+      "title": "I’d love to know you better 🌙",
+      "body": "Mark your last period and I can predict your next one for you."
     },
     "appointment": {
       "title": "Appointment reminder 🗓️",
       "body": "{{title}} · {{time}}"
     },
     "pms": {
-      "title": "PMS days are coming 🌙",
-      "body": "Be a little gentler with yourself in the coming days; Relief has tips that may help."
+      "title": "Time to be extra kind to yourself 🌙",
+      "body": "PMS days are coming. I’ve gathered a few soothing ideas in Pain & Relief."
     },
     "late": {
-      "title": "Your period is a few days late",
-      "body": "Stress, sleep and travel can shift your cycle. Log today or add a test result if you like."
+      "title": "Your period is a few days late — breathe 🤍",
+      "body": "Stress, sleep and travel can shift your cycle too. Log today or add a test result if you like."
     },
     "streak": {
-      "title": "Keep your streak 🔥",
-      "body": "No log yet today. Add your mood with one tap and keep Luna's streak going."
+      "title": "Haven’t seen you today 🔥",
+      "body": "Add how you feel in one tap to keep your streak. Luna’s here.",
+      "b": {
+        "title": "Your streak is waiting 🔥",
+        "body": "Today’s log takes 10 seconds. Let’s fill Luna’s wardrobe!"
+      }
     },
     "actions": {
       "started": "🩸 Started, mark it",
       "notYet": "Not yet"
     },
     "periMorning": {
-      "title": "Good morning 🌤️ How was your night?",
-      "body": "Log your sleep in three taps: sweats, wake-ups and sleep quality."
+      "title": "Good morning 🌤️ How was the night?",
+      "body": "Log your sleep in three taps: sweats, wake-ups, quality. That’s it."
     },
     "periEvening": {
-      "title": "Shall we log today?",
-      "body": "Logging hot flashes and symptoms takes a minute."
+      "title": "Shall we close the day together? 🌙",
+      "body": "Logging hot flashes and symptoms takes just a minute."
     },
     "water": {
-      "title": "A glass of water 💧",
-      "body": "Staying hydrated can ease hot flashes."
+      "title": "Water break 💧",
+      "body": "Staying hydrated may ease hot flashes. Cheers! 🥂"
     },
     "periWeekly": {
-      "title": "Your weekly summary is ready 📊",
-      "body": "See how your hot flashes and triggers changed this week."
+      "title": "How was your week? 📊",
+      "body": "Let’s look at how your hot flashes and triggers changed this week."
     },
     "cycleReport": {
       "title": "Your cycle report is ready 📊",
-      "body": "I summarised your last cycle: length, symptoms and mood. Take a look?"
+      "body": "I summarized your last cycle: length, symptoms and mood. Take a look?"
     },
     "exerciseKegel": {
-      "title": "A 5-minute kegel break 💪",
-      "body": "Your pelvic floor exercise is waiting. Shall we do it together?"
+      "title": "5-minute kegel break 💪",
+      "body": "Your pelvic floor will thank you. Shall we do it together?"
     },
     "exerciseBreathe": {
-      "title": "Take a breath 🌬️",
-      "body": "Slow the day down with a 2-minute breathing exercise."
+      "title": "Take a deep breath 🌬️",
+      "body": "Let’s slow the day down with a 2-minute breathing exercise. I’m here."
     },
     "comeback": {
-      "title": "We missed you 💜",
-      "body": "It's been a few days. Log how you feel with one tap — Luna is waiting."
+      "title": "I missed you 💜",
+      "body": "We haven’t talked in a few days. I’d love to know how you’re feeling.",
+      "b": {
+        "title": "Got 1 minute for yourself today? 🌷",
+        "body": "Tell me how you feel in one tap; Luna’s curious about you too."
+      }
     },
     "comeback7": {
-      "title": "Luna has a question 🌙",
-      "body": "We haven't talked in a week. Ask what's on your mind."
+      "title": "Luna’s asking about you 🌙",
+      "body": "It’s been a week. Ask what’s on your mind and we’ll look together."
     },
     "lunaAsk": {
-      "title": "Ask Luna today's question ✨",
-      "body": "Your cycle, symptoms or anything you're curious about — Luna is ready."
+      "title": "Anything on your mind today? ✨",
+      "body": "Your cycle, symptoms or anything you’re curious about — ask and let’s talk.",
+      "b": {
+        "title": "Luna has a question for you today 🌙",
+        "body": "How are you feeling? Shall we talk?"
+      }
     },
     "newStories": {
-      "title": "New stories are waiting 📖",
-      "body": "Catch today's short stories — at 5 stories Luna earns reading glasses 👓"
+      "title": "I saved new stories for you 📖",
+      "body": "Check out today’s short stories; at 5 stories Luna puts on her reading glasses 👓"
     },
     "readTonight": {
       "title": "A 3-minute read before bed 🌙",
-      "body": "We picked a short article for you."
+      "body": "I picked a short read just for you. Grab your tea and come over."
     },
     "kicks": {
-      "title": "A moment with your baby 👶",
-      "body": "A good time for a kick count. Let's count together in the app."
+      "title": "A little moment with your baby 👶",
+      "body": "A good time for a kick count. Shall we count together?"
     },
     "streakGoal": {
-      "title": "{{count}} log(s) to your reward 🎁",
-      "body": "Log today to keep your streak — Luna's $t(avatar.items.{{item}}) is almost yours!"
+      "title": "{{count}} logs to your reward 🎁",
+      "body": "Log today to keep your streak; Luna’s $t(avatar.items.{{item}}) is almost yours!"
     }
   },
   "content": {
@@ -1474,7 +1487,8 @@
     },
     "weekKicker": "Your baby this week",
     "weekSize": "is the size of a {{fruit}}",
-    "weekSub": "Week {{w}} · {{n}} days to go"
+    "weekSub": "Week {{w}} · {{n}} days to go",
+    "lunaFor": "Luna for you 🌙"
   },
   "report": {
     "title": "My Cycle Report",
@@ -2596,5 +2610,84 @@
     "title": "FemmeCare is locked",
     "body": "Your data is safe. Verify it’s you to continue.",
     "unlock": "Unlock"
+  },
+  "invite": {
+    "title": "Invite a friend 💌",
+    "sub": "Share FemmeCare with the women you love",
+    "message": "I found the sweetest app for tracking my cycle, pregnancy and well-being: FemmeCare 🌸 There’s a little moon called Luna who checks in on me every day 💜 Try it so we can use it together!\n\niPhone: {{ios}}\nAndroid: {{android}}"
+  },
+  "help": {
+    "title": "Help & FAQ",
+    "faq": "Frequently asked",
+    "more": "More",
+    "replayTour": "Show tips again",
+    "contact": "Write to us",
+    "medical": "FemmeCare is for information only and does not replace medical diagnosis or treatment. In an emergency, call your local emergency number.",
+    "q": {
+      "predict": "How is my period predicted?",
+      "irregular": "My cycle is irregular — are predictions accurate?",
+      "privacy": "Who is my data shared with?",
+      "partner": "What can my partner see?",
+      "pregnancy": "How is my pregnancy week calculated?",
+      "peri": "What can I track in perimenopause mode?",
+      "luna": "Who is Luna and what can she do?",
+      "pro": "How do I cancel PRO?",
+      "delete": "How do I delete my account and data?"
+    },
+    "a": {
+      "predict": "I use the start dates of your recent periods to calculate your average cycle length. The more you log, the more accurate it gets. It’s an estimate, not a method of contraception.",
+      "irregular": "For irregular cycles I show a date range instead of a single day. If your period is very late or bleeding is very frequent, please talk to your doctor.",
+      "privacy": "Your health data is never used for ads and never sold. Only what you allow is shared with your partner. Details are in Legal & privacy.",
+      "partner": "Only the topics you turn on in Partner: cycle and predictions, mood, symptoms. Sexual health logs, notes and measurements are never shared.",
+      "pregnancy": "I count from the first day of your last menstrual period (LMP); the estimated due date is LMP + 280 days. If your doctor’s ultrasound date differs, go with theirs.",
+      "peri": "You can log hot flashes, night sweats, sleep, mood and irregular periods, and see your triggers in a weekly summary.",
+      "luna": "Luna is your cycle companion 🌙 She answers your questions, gives personal suggestions based on your logs, and her wardrobe grows as you keep your streak. She informs; she doesn’t replace medical advice.",
+      "pro": "Cancel from the subscriptions page in the App Store or Google Play; the Profile › PRO active row takes you there.",
+      "delete": "Profile › Delete account permanently removes your account and all data. You can download your data first from Profile › My data."
+    }
+  },
+  "profileEdit": {
+    "title": "Edit profile",
+    "tab": {
+      "emoji": "Emoji",
+      "luna": "Luna",
+      "initial": "Initial"
+    },
+    "lunaHint": "Your avatar becomes the Luna you dressed in her wardrobe 🌙",
+    "name": "Your name",
+    "nameErr": "Name must be 1–40 characters.",
+    "alias": "Community nickname",
+    "aliasHint": "3–20 characters; letters, digits, _ and dot. You can change it once every 7 days.",
+    "aliasNone": "Once you join the community, you can edit your nickname here.",
+    "aliasErr": {
+      "invalid": "Nickname must be 3–20 characters; letters, digits, _ and dot.",
+      "taken": "That nickname is taken — try another.",
+      "too_soon": "You can change your nickname once every 7 days.",
+      "not_member": "Accept the community rules first.",
+      "auth": "You need an account for this."
+    },
+    "error": "Couldn’t save — try again?",
+    "save": "Save",
+    "open": "Edit profile"
+  },
+  "notifStats": {
+    "title": "Notification dashboard",
+    "note": "Last 30 days · local notifications. Denominator: planned notifications whose time has passed (approx.). Admins only.",
+    "empty": "No data or no permission.",
+    "col": {
+      "kind": "Kind",
+      "variant": "Var.",
+      "planned": "Planned",
+      "opens": "Opens",
+      "rate": "Rate"
+    }
+  },
+  "expertInbox": {
+    "title": "Expert inbox",
+    "note": "Your answer is shown with a \"does not replace an examination\" notice. Refer urgent symptoms to emergency services.",
+    "empty": "No pending questions 🎉",
+    "placeholder": "Write your answer (at least 20 characters)…",
+    "send": "Send answer",
+    "open": "Expert inbox"
   }
 }

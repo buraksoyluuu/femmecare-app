@@ -14,6 +14,7 @@ import { Button } from '@/components/fc/Button';
 import { groupStories, useStories, useStoryViews } from '@/features/content/api';
 import { AdSlot } from '@/features/ads/AdSlot';
 import { Coachmark } from '@/features/today/Coachmark';
+import { TourTarget } from '@/features/tour/TourTarget';
 import { LunaDressed } from '@/components/fc/LunaDressed';
 import { lookForPhase } from '@/components/fc/lunaSvg';
 import { LunaBubble } from '@/features/today/LunaBubble';
@@ -139,6 +140,7 @@ export default function Today() {
       <ScrollView contentContainerStyle={styles.body}>
         {/* Story şeridi — yalnızca yayınlanmış içerik varsa */}
         {stories.data && stories.data.length > 0 && (
+          <TourTarget id="stories">
           <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.storyBand} contentContainerStyle={styles.stories}>
             {/* LB1: şeridin başında sabit "Tümü" → makale kütüphanesi */}
             <Pressable accessibilityRole="button" style={styles.story} onPress={() => router.push('/articles')}>
@@ -178,6 +180,7 @@ export default function Today() {
               );
             })}
           </ScrollView>
+          </TourTarget>
         )}
 
         {/* B-30: önce tek ana kart (bugünün durumu) + tek kayıt eylemi; ikincil kartlar altta. */}
@@ -219,6 +222,7 @@ export default function Today() {
 
         {/* Bugün nasıl hissediyorsun (perimenopozda hızlı kayıt PeriHome'da) */}
         {mode !== 'perimenopause' && (
+        <TourTarget id="log">
         <View style={styles.feel}>
           <View style={styles.feelHead}>
             <View style={styles.dot} />
@@ -247,6 +251,7 @@ export default function Today() {
           </View>
           <Button label={t(Object.keys(entries).length ? 'today.logMore' : 'today.logCta')} onPress={() => router.push({ pathname: '/log/[date]', params: { date: todayIso } })} />
         </View>
+        </TourTarget>
         )}
 
         {/* Bildirimler kapalıysa: tek dokunuşla aç (izin ister). */}

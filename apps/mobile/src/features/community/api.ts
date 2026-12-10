@@ -283,3 +283,19 @@ export function compactCount(n: number, lang: string): string {
   const v = (n / 1000).toFixed(1).replace(/\.0$/, '');
   return lang === 'tr' ? `${v.replace('.', ',')}B` : `${v}K`;
 }
+
+/** B-52: topluluk takma adını değiştir (7 günde bir; benzersiz). */
+export function useUpdateAlias() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (alias: string): Promise<{ ok: boolean; code?: 'invalid' | 'taken' | 'too_soon' | 'not_member' | 'auth'; next?: string }> => {
+      const { data, error } = await supabase.rpc('update_community_alias', { p_alias: alias.trim() });
+      if (error) throw error;
+      return data;
+    },
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ck.status });
+      qc.invalidateQueries({ queryKey: ['community', 'feed'] });
+    },
+  });
+}

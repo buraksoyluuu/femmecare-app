@@ -1,4 +1,5 @@
 import { features } from '@/config/features';
+import { useQuery } from '@tanstack/react-query';
 import Constants from 'expo-constants';
 import { router } from 'expo-router';
 import { useState } from 'react';
@@ -14,6 +15,9 @@ import { OptionCard } from '@/features/onboarding/ui';
 import { useIsPro } from '@/features/platform/api';
 import { manageSubscriptions } from '@/features/pro/purchases';
 import { useDeleteAccount, useUpdateProfile, type ProfilePatch } from '@/features/profile/api';
+import { supabase } from '@/lib/supabase';
+import { inviteFriends } from '@/features/invite/share';
+import { UserAvatar } from '@/features/profile/UserAvatar';
 import { profileStyles as styles, Row, Section } from '@/features/profile/ui';
 import { isAnonymous, signOut } from '@/lib/auth';
 import { useAuth } from '@/providers/AuthProvider';
@@ -74,17 +78,26 @@ export default function ProfileScreen() {
   };
 
   const version = Constants.expoConfig?.version ?? '';
+  // B-24: uzman/admin için gelen kutusu girişi (rol sunucuda doğrulanır).
+  const staffRole = useQuery({
+    queryKey: ['my-staff-role', session?.user.id],
+    enabled: !!session && !guest,
+    queryFn: async () => {
+      const { data } = await supabase.rpc('my_staff_role' as never);
+      return (data as string | null) ?? null;
+    },
+  });
 
   return (
     <SafeAreaView style={styles.screen} edges={['top']}>
       <ScrollView contentContainerStyle={styles.body}>
         {/* Kimlik */}
         <View style={styles.idCard}>
-          <View style={styles.avatar}>
-            <Text style={styles.avatarText}>{(p.display_name?.[0] ?? 'F').toLocaleUpperCase()}</Text>
-          </View>
+          <Pressable accessibilityRole="button" accessibilityLabel={t('profileEdit.open')} onPress={() => router.push('/settings/profile-edit')}>
+            <UserAvatar avatar={p.avatar} name={p.display_name} />
+          </Pressable>
           <View style={styles.flex}>
-            <Pressable accessibilityRole="button" accessibilityLabel={t('profile.editName')} onPress={() => setNameDraft(p.display_name ?? '')}>
+            <Pressable accessibilityRole="button" accessibilityLabel={t('profile.editName')} onPress={() => router.push('/settings/profile-edit')}>
               <Text style={styles.name}>{p.display_name || t('profile.guest')} ✏️</Text>
             </Pressable>
             <Text style={styles.sub}>{guest ? t('profile.guestSub') : t('profile.signedIn', { email: session?.user.email ?? '' })}</Text>
@@ -129,10 +142,12 @@ export default function ProfileScreen() {
           <Row label={`✨ ${pro ? t('profile.proActive') : t('profile.getPro')}`} onPress={() => (pro ? manage() : router.push({ pathname: '/paywall', params: { trigger: 'profile' } }))} />
           <Row label={`🙂 ${t('avatar.title')}`} onPress={() => router.push('/avatar')} />
           <Row label={`💞 ${t('partner.title')}`} onPress={() => router.push('/partner')} />
+          <Row label={t('invite.title')} onPress={() => inviteFriends(t, 'profile')} />
           <Row label={`🏅 ${t('rewards.title')}`} onPress={() => router.push('/rewards')} />
           {birth.data && <Row label={`🖼️ ${t('tools.journeyPoster.title')}`} onPress={() => router.push('/tools/poster')} />}
           <Row label={`📊 ${t(p.mode === 'perimenopause' ? 'report.titlePeri' : 'report.title')}`} onPress={() => router.push('/report')} />
           {features.expert && <Row label={`👩‍⚕️ ${t('expert.title')}`} onPress={() => router.push('/expert')} />}
+          {staffRole.data === 'expert' || staffRole.data === 'admin' ? <Row label={`🩺 ${t('expertInbox.open')}`} onPress={() => router.push('/expert-inbox')} /> : null}
           <Row label={`🛡️ ${t('community.status')}`} onPress={() => router.push('/community/status')} />
           <Row label={`💗 ${t('donate.title')}`} onPress={() => router.push('/donate')} />
         </Section>
@@ -140,6 +155,7 @@ export default function ProfileScreen() {
         <Section title={t('profile.more')}>
           <Row label={`⚙️ ${t('profile.settings')}`} onPress={() => router.push('/settings')} />
           <Row label={`⚖️ ${t('profile.legalPrivacy')}`} onPress={() => router.push('/settings/legal')} />
+          <Row label={`💬 ${t('profile.help')}`} onPress={() => router.push('/settings/help')} />
         </Section>
 
         <Section title={t('profile.account')}>
@@ -149,7 +165,7 @@ export default function ProfileScreen() {
         </Section>
 
         {update.isError && <Text style={styles.warn}>{t('profile.error')}</Text>}
-        <Text style={styles.version}>{t('profile.version', { v: version })}</Text>
+        <Text style={styles.version} onLongPress={() => router.push('/settings/notif-stats')}>{t('profile.version', { v: version })}</Text>
       </ScrollView>
 
       {/* İsim */}

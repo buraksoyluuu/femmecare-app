@@ -6,6 +6,8 @@ import { useTranslation } from 'react-i18next';
 import { Alert, Modal, Pressable, ScrollView, Share, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { Luna } from '@/components/fc/Luna';
+import { lookForPhase } from '@/components/fc/lunaSvg';
 import { Button } from '@/components/fc/Button';
 import { cycleDayInfo } from '@/features/cycle/calendar';
 import { usePeriods, useProfile } from '@/features/cycle/api';
@@ -81,7 +83,14 @@ export default function PartnerScreen() {
                   {t('partner.recent')}: {Object.keys(p.recent[0].entries).map((k) => t(`log.item.${k}`)).join(', ') || '—'}
                 </Text>
               ) : null}
-              <Text style={styles.tip}>💡 {t(`partner.tips.${sum?.kind === 'cycle' ? sum.phase ?? 'none' : sum?.kind ?? 'none'}`, { defaultValue: t('partner.tips.none') })}</Text>
+              {/* B-51: partner tarafında Luna — eşinin fazına göre giyinir ve sana ipucu verir. */}
+              <View style={styles.lunaRow}>
+                <Luna size={64} look={sum?.kind === 'pregnancy' ? 'pregnancy' : lookForPhase(sum?.kind === 'cycle' ? sum.phase ?? null : null)} />
+                <View style={styles.lunaBubble}>
+                  <Text style={styles.lunaName}>{t('partner.lunaFor')}</Text>
+                  <Text style={styles.text}>{t(`partner.tips.${sum?.kind === 'cycle' ? sum.phase ?? 'none' : sum?.kind ?? 'none'}`, { defaultValue: t('partner.tips.none') })}</Text>
+                </View>
+              </View>
             </View>
             <Pressable accessibilityRole="button" onPress={() => router.push('/partner-games')} style={styles.games}>
               <Text style={{ fontSize: 24 }}>🎲</Text>
@@ -166,7 +175,13 @@ export default function PartnerScreen() {
             <Text style={styles.phoneTitle}>
               {myPhase && (p?.my_share.cycle ?? true) ? t('partner.preview.phase', { phase: t(`day.phase.${myPhase}`) }) : t('partner.preview.noCycle')}
             </Text>
-            <Text style={styles.text}>💡 {t(`partner.tips.${myPhase ?? 'none'}`, { defaultValue: t('partner.tips.none') })}</Text>
+            <View style={styles.lunaRow}>
+              <Luna size={52} look={lookForPhase(myPhase)} />
+              <View style={styles.lunaBubble}>
+                <Text style={styles.lunaName}>{t('partner.lunaFor')}</Text>
+                <Text style={styles.text}>{t(`partner.tips.${myPhase ?? 'none'}`, { defaultValue: t('partner.tips.none') })}</Text>
+              </View>
+            </View>
             <Text style={styles.phoneKicker}>{t('partner.preview.gestures')}</Text>
             <Text style={styles.text}>{t('partner.preview.gestureList')}</Text>
           </View>
@@ -179,6 +194,9 @@ export default function PartnerScreen() {
 }
 
 const styles = StyleSheet.create({
+  lunaRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 4 },
+  lunaBubble: { flex: 1, backgroundColor: palette.violet50, borderRadius: 16, padding: 12, gap: 2 },
+  lunaName: { fontFamily: fonts.extrabold, fontSize: 12.5, color: palette.violet600 },
   games: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: '#FDE9EC', borderRadius: 18, padding: 14 },
   backdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.35)' },
   sheet: { backgroundColor: palette.white, padding: 20, gap: 12, borderTopLeftRadius: 22, borderTopRightRadius: 22, paddingBottom: 34 },
