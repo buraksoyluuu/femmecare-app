@@ -123,7 +123,24 @@
       "peri": "Bugün kendine biraz yavaşlık tanı. Sıcak basmalarını tek dokunuşla kaydedebilirsin 🌿",
       "start": "Merhaba! Son reglini işaretlersen döngünü birlikte takip edelim 🌙"
     },
-    "lunaAsk": "Luna’ya sor"
+    "lunaAsk": "Luna’ya sor",
+    "youngNote": "İlk yıllarda döngüler düzensiz olabilir; bu çoğu zaman normaldir.",
+    "ttc": {
+      "toWindow_one": "Doğurgan pencereye {{count}} gün",
+      "toWindow_other": "Doğurgan pencereye {{count}} gün",
+      "inWindow": "Doğurgan penceredesin",
+      "peak": "Doğurgan penceredesin · En yüksek olasılık: {{when}}",
+      "today": "bugün",
+      "tomorrow": "yarın",
+      "ovulation": "Tahmini yumurtlama: {{date}}",
+      "chance": "Gebe kalma ihtimali: {{level}}"
+    },
+    "ttcQuick": {
+      "lh": "Yumurtlama testi",
+      "cervical": "Servikal akıntı",
+      "bbt": "Bazal ısı",
+      "intimacy": "İlişki"
+    }
   },
   "legal": {
     "medicalDisclaimer": "FemmeCare tıbbi tanı veya tedavi sunmaz. Sağlığınla ilgili kararlar için doktoruna danış.",
@@ -198,7 +215,9 @@
       "hint": "İstersen boş bırakabilirsin.",
       "placeholder": "Adın ya da takma adın",
       "errEmpty": "Lütfen bir isim yaz ya da Atla’ya dokun.",
-      "errLong": "En fazla 30 karakter."
+      "errLong": "En fazla 30 karakter.",
+      "birthYear": "Doğum yılın (isteğe bağlı)",
+      "birthYearHint": "Sana uygun bilgiler göstermemize yardım eder; kimseyle paylaşılmaz."
     },
     "ob4": {
       "title": "FemmeCare’i ne için kullanacaksın?",
@@ -427,12 +446,14 @@
       "avgPeriod": "Ortalama regl",
       "nextPeriod": "Sonraki regl",
       "days": "{{n}} gün",
-      "none": "—"
+      "none": "—",
+      "basedOn": "{{c}} döngüye göre"
     },
     "chart": {
       "title": "Son {{n}} Döngü Analizi",
       "empty": "İkinci reglini işaretlediğinde döngü grafiğin burada çizilecek 📈",
-      "days": "{{n}} gün"
+      "days": "{{n}} gün",
+      "band": "Yeşil bant: 21–35 gün (normal aralık)"
     },
     "editBanner": {
       "title": "Regl günlerini düzenle",
@@ -468,7 +489,28 @@
     },
     "saved": "Kaydedildi 💜 Tahminlerin güncellendi",
     "savedOffline": "Kaydedildi · bağlantı gelince eşitlenecek",
-    "saveError": "Kaydedemedik, bir daha deneyelim mi?"
+    "saveError": "Kaydedemedik, bir daha deneyelim mi?",
+    "peri": {
+      "sinceLast": "Son regl",
+      "periods12m": "Son 12 ayda regl",
+      "noData": {
+        "title": "Son reglini işaretle",
+        "body": "Son regl tarihini takvimde işaretlersen, regl olmayan günlerini senin için sayarım."
+      },
+      "recent": {
+        "title": "Son regl: {{n}} gün önce",
+        "body": "Perimenopozda regl aralıkları uzayıp kısalabilir. Düzensizlikleri kaydetmen, hekiminle konuşurken işe yarar."
+      },
+      "gap": {
+        "title": "{{n}} gündür regl olmadın",
+        "body": "Perimenopozda atlanan regller sık görülür. 12 ay kesintisiz regl olmaması menopoz eşiği kabul edilir; {{left}} gün kaldı. Bu bir tanı değildir."
+      },
+      "threshold": {
+        "title": "12 aydır regl olmadın",
+        "body": "12 ay kesintisiz regl olmaması menopoz eşiği olarak kabul edilir. Bunu hekiminle konuşmanı öneririz; bu sonrasında olabilecek kanamalar da hekime danışılmalıdır."
+      }
+    },
+    "avgCycleSubFew": "{{c}} döngüye göre ~{{n}} gün"
   },
   "day": {
     "phase": {
@@ -712,7 +754,9 @@
     "babyCard": "Bebek & kasılmalar",
     "countKicks": "Bebek hareketlerini say",
     "openContractions": "Kasılma sayacını aç",
-    "pregWeek": "{{w}}. hafta"
+    "pregWeek": "{{w}}. hafta",
+    "sinceLast": "Son regl: {{n}} gün önce",
+    "noLastPeriod": "Son regl kaydı yok"
   },
   "profile": {
     "guest": "Misafir kullanıcı",
@@ -931,7 +975,46 @@
     "holdShort": "Tut",
     "exhaleShort": "Ver",
     "hint": "Rahat bir pozisyonda otur, gözlerini kapatabilirsin.",
-    "done": "Tamamlandı"
+    "done": "Tamamlandı",
+    "sub": {
+      "cramp": "Ağrı & sakinleşme",
+      "hotFlash": "Sıcak basması & uyku",
+      "pregnancy": "Bel ağrısı, uyku & nefes"
+    },
+    "sets": {
+      "cramp": {
+        "title": "Kramp için",
+        "heat": "Sıcak uygulama",
+        "heatSub": "Karnına ılık termofor koy",
+        "move": "Hafif hareket",
+        "moveSub": "Kısa yürüyüş ya da esneme",
+        "water": "Su iç",
+        "waterSub": "Gün boyu düzenli",
+        "doctor": "Ağrın günlük hayatını engelliyorsa, ağrı kesiciye rağmen geçmiyorsa ya da her ay artıyorsa bir hekime başvur."
+      },
+      "hotFlash": {
+        "title": "Sıcak basması için",
+        "cooling": "Soğutma nefesi",
+        "coolingSub": "Yavaş, derin nefesle 3 dakika",
+        "layers": "Katmanlı giyin",
+        "layersSub": "Çıkarılabilir ince katmanlar, yanında su",
+        "sleep": "Uyku rutini",
+        "sleepSub": "Serin oda, sabit yatış saati, akşam kafein ve alkolü azalt",
+        "pelvic": "Pelvik taban egzersizi",
+        "pelvicSub": "Günde 5 dakika; idrar kaçırmayı azaltmaya yardımcı olabilir",
+        "doctor": "Sıcak basmaları uykunu ve günlük hayatını belirgin şekilde etkiliyorsa tedavi seçeneklerini hekiminle konuş."
+      },
+      "pregnancy": {
+        "title": "Rahatlaman için",
+        "back": "Bel ağrısı",
+        "backSub": "Dik otur, düz taban ayakkabı giy, hafif esneme",
+        "sleepPos": "Uyku pozisyonu",
+        "sleepPosSub": "Sol yanına yat, dizlerinin arasına yastık koy",
+        "breath": "Nefes",
+        "breathSub": "Kutu nefes ile 2 dakika",
+        "doctor": "Şiddetli karın ağrısı, kanama, sıvı gelmesi ya da bebek hareketlerinde azalma olursa hemen hekimine başvur."
+      }
+    }
   },
   "gate": {
     "default": "Bu özellik için hesap gerekiyor. Verilerin hesabına taşınır.",
@@ -1430,7 +1513,10 @@
     "successBody": "Tüm PRO özellikler açıldı. Partnerin varsa o da PRO'dan yararlanır.",
     "viaPartner": "Partnerinin aboneliği sayesinde PRO'sun.",
     "activeTitle": "PRO aktif ✨",
-    "seeAll": "+{{n}} avantaj daha · Tümünü gör"
+    "seeAll": "+{{n}} avantaj daha · Tümünü gör",
+    "processing": "İşleniyor…",
+    "timeout": "Mağazadan 30 saniyedir yanıt gelmedi. Bağlantını kontrol edip tekrar dener misin?",
+    "retry": "Tekrar dene"
   },
   "partner": {
     "title": "Partner",
@@ -1537,6 +1623,11 @@
       "create": "PDF oluştur",
       "partner": "Partnerimle özet paylaş",
       "partnerText": "FemmeCare döngü özetim:"
+    },
+    "reg": {
+      "regular": "Düzenli",
+      "variable": "Değişken",
+      "insufficient": "Yeterli veri yok"
     }
   },
   "rewards": {
@@ -2354,7 +2445,8 @@
     "cardTitle": "{{month}} döngün tamamlandı 🎉",
     "cardNormal": "{{n}} gün · tüm değerler normal aralıkta. Karnene göz at!",
     "cardCheck": "{{n}} gün · bazı değerlere göz atmanı öneririz.",
-    "see": "Gör"
+    "see": "Gör",
+    "cardVariable": "{{n}} gün · döngü uzunluğun değişken görünüyor. Döngü Karnene göz at."
   },
   "games": {
     "title": "Çift oyunları",
@@ -2501,7 +2593,30 @@
     "widgetHot": "Sıcak basması",
     "widgetToday": "bugün",
     "today_zero": "Bugün sakin geçiyor 🌿",
-    "firstHint": "Sıcak basması olunca aşağıdaki +1’e dokun; örüntülerini birlikte görelim."
+    "firstHint": "Sıcak basması olunca aşağıdaki +1’e dokun; örüntülerini birlikte görelim.",
+    "level": {
+      "calm": "Bugün sakin geçiyor 🌿",
+      "light": "Bugün hafif bir gün",
+      "intense": "Bugün yoğun bir gün"
+    },
+    "countHot_one": "{{count}} sıcak basması",
+    "countHot_other": "{{count}} sıcak basması",
+    "countSweat_one": "{{count}} terleme",
+    "countSweat_other": "{{count}} terleme",
+    "intenseTip": "Rahatla’da soğutma nefesi ve uyku önerileri",
+    "nightSweatPlus": "Gece terlemesi +1",
+    "kind": {
+      "hot_flash": "Sıcak basması",
+      "night_sweat": "Gece terlemesi"
+    },
+    "longPressHint": "Düzenlemek ya da silmek için kayda dokun.",
+    "saved": "Kaydedildi",
+    "undo": "Geri al",
+    "addDetail": "Detay ekle",
+    "dupTitle": "Bir tane daha mı eklensin?",
+    "dupBody": "Son 1 dakika içinde zaten bir {{kind}} kaydettin. Yeni bir kayıt mı?",
+    "dupYes": "Evet, ekle",
+    "delete": "Kaydı sil"
   },
   "labor": {
     "title": "Sancı & Egzersiz",
@@ -2689,5 +2804,26 @@
     "placeholder": "Yanıtını yaz (en az 20 karakter)…",
     "send": "Yanıtı gönder",
     "open": "Uzman gelen kutusu"
+  },
+  "mode": {
+    "sub": {
+      "cycle": "Döngü Takibi",
+      "ttc": "Gebelik Planlama",
+      "pregnancy": "Gebelik · {{w}}. hafta",
+      "perimenopause": "Perimenopoz"
+    }
+  },
+  "privacyCard": {
+    "title": "Gizlilik"
+  },
+  "display": {
+    "section": "Gösterim",
+    "chance": "“Gebe kalma ihtimali” göstergesi",
+    "chanceHint": "Ana kartta doğurganlık olasılığını göster. Kapatırsan takvimde doğurgan günler yine görünür."
+  },
+  "header": {
+    "goPro": "PRO’ya geç",
+    "proActive": "PRO",
+    "lunaHint": "Uzun basınca Luna’nın dolabı açılır"
   }
 }

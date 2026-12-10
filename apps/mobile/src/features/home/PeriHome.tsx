@@ -8,7 +8,9 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Luna } from '@/components/fc/Luna';
 import { useToolList, useToolMutations } from '@/features/tools/api';
-import { periToday, splitTags } from '@/features/tools/peri';
+import { groupEntries, isQuickDuplicate, PERI_ICON, periToday, splitTags, type VasoKind } from '@/features/tools/peri';
+import { Dialog } from '@/features/cycle/components';
+import { track } from '@/features/analytics';
 import { HotFlashDetailSheet, MorningCheck } from '@/features/tools/PeriQuick';
 import { daysBetween, parseISODate, toISODate } from '@/features/onboarding/model';
 import { brandGradient, fonts, palette } from '@/theme/tokens';
@@ -24,8 +26,16 @@ const WEEKDAYS = { tr: ['Pz', 'Pt', 'Sa', 'Ça', 'Pe', 'Cu', 'Ct'], en: ['Su', '
 export function PeriHome({ lastPeriodStart, periRange }: { lastPeriodStart: string | null; periRange?: string | null }) {
   const { t, i18n } = useTranslation();
   const events = useToolList('peri_events', { limit: 500 });
-  const { insert } = useToolMutations('peri_events');
-  const [detail, setDetail] = useState<{ id: string; at: string } | null>(null);
+  const { insert, remove } = useToolMutations('peri_events');
+  const [detail, setDetail] = useState<{ id: string; at: string; kind: string; intensity: number; trigger_tag: string | null } | null>(null);
+  // Madde 4: 5 sn "Kaydedildi · Geri al" + 60 sn içinde aynı tür için onay.
+  const [snack, setSnack] = useState<{ id: string; at: string; kind: VasoKind } | null>(null);
+  const [confirmKind, setConfirmKind] = useState<VasoKind | null>(null);
+  useEffect(() => {
+    if (!snack) return;
+    const tm = setTimeout(() => setSnack(null), 5000);
+    return () => clearTimeout(tm);
+  }, [snack]);
   const params = useLocalSearchParams<{ morning?: string }>();
   const [morningState, setMorning] = useState(false);
   const morning = morningState || params.morning === '1'; // PM4 bildiriminden açılır
@@ -45,7 +55,7 @@ export function PeriHome({ lastPeriodStart, periRange }: { lastPeriodStart: stri
 
   // PM6 widget: bekleyen "+1"leri kaydet, sayıyı güncelle (uygulama açılınca ve öne gelince).
   const iconOnly = usePeriReminders((x) => x.widgetIconOnly);
-  const todayCount = s.todayCount;
+  const todayCount = s.todayHot; // widget yalnızca sıcak basmasını sayar
   useEffect(() => {
     if (!events.data) return;
     const run = () => {
@@ -59,10 +69,18 @@ export function PeriHome({ lastPeriodStart, periRange }: { lastPeriodStart: stri
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [events.data, iconOnly, todayCount]);
 
-  const plusOne = async () => {
+  const addVaso = async (kind: VasoKind, force = false) => {
+    if (!force && isQuickDuplicate(events.data ?? [], kind)) return setConfirmKind(kind);
     const at = new Date().toISOString();
-    const row = await insert.mutateAsync({ kind: 'hot_flash', at, intensity: 2 });
-    setDetail({ id: row.id, at });
+    const row = await insert.mutateAsync({ kind, at, intensity: 2 });
+    setSnack({ id: row.id, at, kind });
+    track('log_saved', { kind, source: 'peri_quick' });
+  };
+  const undo = async () => {
+    if (!snack) return;
+    const id = snack.id;
+    setSnack(null);
+    await remove.mutateAsync(id);
   };
 
   const rated = s.nights.filter((n) => n.quality != null);
@@ -76,7 +94,12 @@ export function PeriHome({ lastPeriodStart, periRange }: { lastPeriodStart: stri
         <View style={styles.heroLuna} pointerEvents="none">
         </View>
         <Text style={styles.heroKicker}>{t('periHome.kicker')}</Text>
-        <Text style={styles.heroTitle}>{t('periHome.today', { count: s.todayCount })}</Text>
+        <Text style={styles.heroTitle}>{t(`periHome.level.${s.level}`)}</Text>
+        {s.todayCount > 0 && (
+          <Text style={styles.heroCount}>
+            {PERI_ICON.hot_flash} {t('periHome.countHot', { count: s.todayHot })} · {PERI_ICON.night_sweat} {t('periHome.countSweat', { count: s.todaySweat })}
+          </Text>
+        )}
         <Text style={styles.heroSub}>
           {s.todayCount === 0 && !s.avg7
             ? t('periHome.firstHint')
@@ -84,6 +107,11 @@ export function PeriHome({ lastPeriodStart, periRange }: { lastPeriodStart: stri
             ? t('periHome.same', { avg: s.avg7 })
             : t(s.diff < 0 ? 'periHome.less' : 'periHome.more', { n: Math.abs(s.diff), avg: s.avg7 })}
         </Text>
+        {s.level === 'intense' && (
+          <Pressable accessibilityRole="link" onPress={() => router.push('/(tabs)/relief')}>
+            <Text style={styles.heroLink}>❄️ {t('periHome.intenseTip')} ›</Text>
+          </Pressable>
+        )}
         <View style={styles.heroRow}>
           <Pressable accessibilityRole="button" onPress={() => router.push('/tools/peri')} style={styles.heroBtnGlass}>
             <Text style={styles.heroBtnGlassText}>{t('periHome.analysis')}</Text>
@@ -101,12 +129,24 @@ export function PeriHome({ lastPeriodStart, periRange }: { lastPeriodStart: stri
           <Text style={styles.muted}>{t('periHome.oneTap')}</Text>
         </View>
         <View style={styles.quickRow}>
-          <Quick emoji="🔥" label={t('periHome.hotFlash')} onPress={plusOne} accent />
-          <Quick emoji="💦" label={t('tools.peri.nightSweat')} onPress={() => insert.mutate({ kind: 'night_sweat', at: new Date().toISOString(), intensity: 2 })} />
+          <Quick emoji={PERI_ICON.hot_flash} label={t('periHome.hotFlash')} onPress={() => addVaso('hot_flash')} accent />
+          <Quick emoji={PERI_ICON.night_sweat} label={t('periHome.nightSweatPlus')} onPress={() => addVaso('night_sweat')} />
           <Quick emoji="😴" label={t('periHome.sleep')} onPress={() => setMorning(true)} />
           <Quick emoji="🎢" label={t('periHome.mood')} onPress={() => router.push({ pathname: '/log/[date]', params: { date: todayIso } })} />
         </View>
       </View>
+
+      {snack && (
+        <View style={styles.snack} accessibilityLiveRegion="polite">
+          <Text style={styles.snackText}>{PERI_ICON[snack.kind]} {t('periHome.saved')}</Text>
+          <Pressable accessibilityRole="button" onPress={() => { const sn = snack; setSnack(null); setDetail({ id: sn.id, at: sn.at, kind: sn.kind, intensity: 2, trigger_tag: null }); }} hitSlop={8}>
+            <Text style={styles.snackBtn}>{t('periHome.addDetail')}</Text>
+          </Pressable>
+          <Pressable accessibilityRole="button" onPress={undo} hitSlop={8}>
+            <Text style={styles.snackBtn}>{t('periHome.undo')}</Text>
+          </Pressable>
+        </View>
+      )}
 
       {/* Bugün zaman çizelgesi */}
       {todays.length > 0 && (
@@ -115,13 +155,24 @@ export function PeriHome({ lastPeriodStart, periRange }: { lastPeriodStart: stri
             <Text style={styles.cardTitle}>{t('periHome.todayTitle')}</Text>
             <Text style={styles.muted}>{t('periHome.entries', { count: todays.length })}</Text>
           </View>
-          {todays.map((e) => (
-            <View key={e.id} style={styles.entry}>
+          {groupEntries(todays).map((e) => (
+            <Pressable
+              key={e.id}
+              accessibilityRole="button"
+              accessibilityHint={t('periHome.longPressHint')}
+              onLongPress={() => setDetail({ id: e.id, at: e.at, kind: e.kind, intensity: e.intensity, trigger_tag: e.trigger_tag })}
+              onPress={() => setDetail({ id: e.id, at: e.at, kind: e.kind, intensity: e.intensity, trigger_tag: e.trigger_tag })}
+              style={styles.entry}
+            >
               <Text style={styles.entryTime}>{new Date(e.at).toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' })}</Text>
-              <Text style={styles.entryText}>{e.kind === 'hot_flash' ? '🔥' : '💦'} {t(`log.severity.l${e.intensity}`)}</Text>
+              <Text style={styles.entryText}>
+                {PERI_ICON[e.kind] ?? '•'} {t(`periHome.kind.${e.kind}`)} · {t(`log.severity.l${e.intensity}`)}
+                {e.count > 1 ? `  ×${e.count}` : ''}
+              </Text>
               <Text style={styles.entryTags} numberOfLines={1}>{splitTags(e.trigger_tag).map((g) => t(`tools.peri.triggers.${g}`)).join(' · ')}</Text>
-            </View>
+            </Pressable>
           ))}
+          <Text style={styles.note}>{t('periHome.longPressHint')}</Text>
         </View>
       )}
 
@@ -219,7 +270,27 @@ export function PeriHome({ lastPeriodStart, periRange }: { lastPeriodStart: stri
         {sinceLast != null && sinceLast >= 365 && <Text style={styles.redFlag}>⚠️ {t('periHome.postMenoBleed')}</Text>}
       </Pressable>
 
-      <HotFlashDetailSheet eventId={detail?.id ?? null} at={detail?.at ?? null} onClose={() => setDetail(null)} />
+      <HotFlashDetailSheet
+        eventId={detail?.id ?? null}
+        at={detail?.at ?? null}
+        kind={detail?.kind}
+        initial={detail ? { intensity: detail.intensity, tags: splitTags(detail.trigger_tag) } : undefined}
+        onDelete={detail ? async () => { await remove.mutateAsync(detail.id); setDetail(null); } : undefined}
+        onClose={() => setDetail(null)}
+      />
+
+
+      <Dialog
+        visible={!!confirmKind}
+        icon={confirmKind ? PERI_ICON[confirmKind] : '•'}
+        iconBg="#FFF1E3"
+        title={t('periHome.dupTitle')}
+        body={t('periHome.dupBody', { kind: confirmKind ? t(`periHome.kind.${confirmKind}`).toLocaleLowerCase(i18n.language === 'tr' ? 'tr-TR' : 'en-GB') : '' })}
+        actions={[
+          { label: t('periHome.dupYes'), kind: 'primary', onPress: () => { const k = confirmKind!; setConfirmKind(null); void addVaso(k, true); } },
+          { label: t('common.cancel'), kind: 'ghost', onPress: () => setConfirmKind(null) },
+        ]}
+      />
     </View>
   );
 }
@@ -238,6 +309,11 @@ const styles = StyleSheet.create({
   heroLuna: { position: 'absolute', right: 10, top: -2 },
   heroKicker: { alignSelf: 'flex-start', fontFamily: fonts.bold, fontSize: 12.5, color: palette.white, backgroundColor: 'rgba(255,255,255,0.22)', borderRadius: 12, paddingHorizontal: 10, paddingVertical: 4, overflow: 'hidden' },
   heroTitle: { fontFamily: fonts.extrabold, fontSize: 21, color: palette.white, marginTop: 4, paddingRight: 60 },
+  heroCount: { fontFamily: fonts.bold, fontSize: 14, color: palette.white },
+  heroLink: { fontFamily: fonts.extrabold, fontSize: 14, color: palette.white, textDecorationLine: 'underline', marginTop: 4 },
+  snack: { flexDirection: 'row', alignItems: 'center', gap: 14, backgroundColor: palette.ink800, borderRadius: 14, paddingHorizontal: 14, paddingVertical: 12 },
+  snackText: { flex: 1, fontFamily: fonts.bold, fontSize: 14, color: palette.white },
+  snackBtn: { fontFamily: fonts.extrabold, fontSize: 14, color: '#FFC6D3' },
   heroSub: { fontFamily: fonts.medium, fontSize: 12.5, color: 'rgba(255,255,255,0.92)' },
   heroRow: { flexDirection: 'row', gap: 8, marginTop: 8 },
   heroBtnGlass: { flex: 1, backgroundColor: 'rgba(255,255,255,0.22)', borderRadius: 22, height: 44, alignItems: 'center', justifyContent: 'center' },

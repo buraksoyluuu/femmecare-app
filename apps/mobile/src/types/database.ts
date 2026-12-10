@@ -16,6 +16,7 @@ export type Profile = Timestamps & {
   language: 'tr' | 'en';
   mode: TrackingMode;
   birth_year: number | null;
+  show_fertility_chance?: boolean | null;
   avg_cycle_length: number | null;
   avg_period_length: number | null;
   onboarding_completed_at: string | null;

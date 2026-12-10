@@ -85,7 +85,7 @@ export function LegendItem({ swatch, label }: { swatch: object; label: string })
   );
 }
 
-export function Legend({ edit }: { edit: boolean }) {
+export function Legend({ edit, predicted = true, fertility = true }: { edit: boolean; predicted?: boolean; fertility?: boolean }) {
   const { t } = useTranslation();
   if (edit) {
     return (
@@ -99,10 +99,10 @@ export function Legend({ edit }: { edit: boolean }) {
   return (
     <View style={styles.legend}>
       <LegendItem swatch={{ backgroundColor: palette.red500 }} label={t('cal.legend.period')} />
-      <LegendItem swatch={{ borderWidth: 1.5, borderStyle: 'dashed', borderColor: palette.rose500 }} label={t('cal.legend.predicted')} />
-      <LegendItem swatch={{ backgroundColor: '#FBEFF2' }} label={t('cal.legend.predictedRange')} />
-      <LegendItem swatch={{ backgroundColor: palette.violet100 }} label={t('cal.legend.fertile')} />
-      <LegendItem swatch={{ backgroundColor: palette.violet500 }} label={t('cal.legend.ovulation')} />
+      {predicted && <LegendItem swatch={{ borderWidth: 1.5, borderStyle: 'dashed', borderColor: palette.rose500 }} label={t('cal.legend.predicted')} />}
+      {predicted && <LegendItem swatch={{ backgroundColor: '#FBEFF2' }} label={t('cal.legend.predictedRange')} />}
+      {fertility && <LegendItem swatch={{ backgroundColor: palette.violet100 }} label={t('cal.legend.fertile')} />}
+      {fertility && <LegendItem swatch={{ backgroundColor: palette.violet500 }} label={t('cal.legend.ovulation')} />}
       <LegendItem swatch={{ backgroundColor: palette.white, borderWidth: 1.5, borderColor: palette.rose500 }} label={t('cal.legend.today')} />
       <LegendItem swatch={{ width: 5, height: 5, borderRadius: 3, backgroundColor: palette.rose500 }} label={t('cal.legend.log')} />
     </View>
@@ -119,28 +119,39 @@ export function StatTile({ value, label }: { value: string; label: string }) {
 }
 
 /** "Son 4 Döngü Analizi" çubuk grafiği (T1). Ölçek 20–35 gün, değer dışındaysa genişler. */
+/** Madde 5: değer etiketli barlar, 0'dan başlayan eksen, 21–35 gün normal bandı. */
 export function CycleChart({ data }: { data: { label: string; days: number }[] }) {
   const { t } = useTranslation();
-  const min = Math.min(20, ...data.map((d) => d.days - 2));
-  const max = Math.max(35, ...data.map((d) => d.days + 2));
-  const ticks = [max, Math.round(min + ((max - min) * 2) / 3), Math.round(min + (max - min) / 3), min];
-  const H = 104;
+  const min = 0;
+  const max = Math.max(40, ...data.map((d) => d.days + 4));
+  const ticks = [max, 35, 21, 0];
+  const H = 120;
+  const y = (v: number) => ((v - min) / (max - min)) * H;
   return (
     <View style={styles.chart} accessibilityRole="summary">
       <View style={styles.chartBody}>
-        <View style={styles.axis}>
+        <View style={[styles.axis, { height: H, justifyContent: 'flex-start' }]}>
           {ticks.map((v) => (
-            <Text key={v} style={styles.tick}>
+            <Text key={v} style={[styles.tick, { position: 'absolute', top: H - y(v) - 7 }]}>
               {v}
             </Text>
           ))}
         </View>
         <View style={[styles.plot, { height: H }]}>
-          {data.map((d) => (
-            <View key={d.label} style={styles.barCol} accessibilityLabel={`${d.label}: ${t('cal.chart.days', { n: d.days })}`}>
-              <View style={[styles.bar, { height: ((d.days - min) / (max - min)) * H }]} />
-            </View>
-          ))}
+          <View
+            pointerEvents="none"
+            accessibilityLabel={t('cal.chart.band')}
+            style={{ position: 'absolute', left: 0, right: 0, bottom: y(21), height: y(35) - y(21), backgroundColor: 'rgba(34,160,107,0.10)', borderRadius: 6 }}
+          />
+          {data.map((d) => {
+            const out = d.days < 21 || d.days > 35;
+            return (
+              <View key={d.label} style={styles.barCol} accessibilityLabel={`${d.label}: ${t('cal.chart.days', { n: d.days })}`}>
+                <Text style={[styles.barValue, out && { color: palette.rose700 }]}>{d.days}</Text>
+                <View style={[styles.bar, { height: y(d.days) }, out && { backgroundColor: palette.rose500 }]} />
+              </View>
+            );
+          })}
         </View>
       </View>
       <View style={styles.barLabels}>
@@ -150,6 +161,7 @@ export function CycleChart({ data }: { data: { label: string; days: number }[] }
           </Text>
         ))}
       </View>
+      <Text style={styles.legendText}>▢ {t('cal.chart.band')}</Text>
     </View>
   );
 }
@@ -219,6 +231,7 @@ const styles = StyleSheet.create({
   plot: { flex: 1, flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-around', borderWidth: 1, borderColor: '#D9DCE3' },
   barCol: { flex: 1, alignItems: 'center', justifyContent: 'flex-end' },
   bar: { width: '72%', backgroundColor: '#E36C82', borderRadius: 4 },
+  barValue: { fontFamily: fonts.extrabold, fontSize: 12, color: palette.ink800, textAlign: 'center', marginBottom: 2 },
   barLabels: { flexDirection: 'row', justifyContent: 'space-around', marginLeft: 28 },
   barLabel: { flex: 1, textAlign: 'center', fontFamily: fonts.medium, fontSize: 12.5, color: palette.ink600 },
   scrim: { flex: 1, backgroundColor: 'rgba(27,31,50,0.45)', alignItems: 'center', justifyContent: 'center', padding: 30 },

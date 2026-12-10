@@ -107,6 +107,7 @@ function StepBody({ step, today, onDone }: { step: StepId; today: Date; onDone: 
 function NameStep() {
   const { t } = useTranslation();
   const name = useOnboarding((s) => s.answers.displayName ?? '');
+  const birthYear = useOnboarding((s) => s.answers.birthYear ?? null);
   const set = useOnboarding((s) => s.set);
   const [touched, setTouched] = useState(false);
   const check = validateName(name);
@@ -130,6 +131,21 @@ function NameStep() {
         accessibilityLabel={t('ob.ob3.title')}
       />
       {error && <Text style={styles.error}>{error}</Text>}
+      <TextInput
+        testID="birth-year-input"
+        value={birthYear ? String(birthYear) : ''}
+        onChangeText={(v) => {
+          const n = Number(v.replace(/\D/g, '').slice(0, 4));
+          set({ birthYear: n || null });
+        }}
+        placeholder={t('ob.ob3.birthYear')}
+        placeholderTextColor={palette.ink500}
+        keyboardType="number-pad"
+        maxLength={4}
+        style={styles.input}
+        accessibilityLabel={t('ob.ob3.birthYear')}
+      />
+      <Text style={styles.hintSmall}>{t('ob.ob3.birthYearHint')}</Text>
     </View>
   );
 }

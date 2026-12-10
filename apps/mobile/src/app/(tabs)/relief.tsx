@@ -9,6 +9,7 @@ import { Button } from '@/components/fc/Button';
 import { useArticles } from '@/features/content/api';
 import { useProfile } from '@/features/cycle/api';
 import { shadow } from '@/features/cycle/components';
+import { modeConfig } from '@/features/mode/config';
 import type { Mode } from '@/features/onboarding/model';
 import { fonts, palette } from '@/theme/tokens';
 
@@ -17,9 +18,31 @@ import { fonts, palette } from '@/theme/tokens';
 /**
  * Ağrı & Sakinleşme. ⚕️ Kramp ipuçları ve hekime başvuru metni jinekolog onayına tabidir.
  */
+/** Madde 1: Rahatla içeriği moda göre. ⚕️ Metinler bilgilendirme amaçlıdır. */
+const RELIEF_TIPS: Record<'cramp' | 'hotFlash' | 'pregnancy', { id: string; emoji: string; route?: string }[]> = {
+  cramp: [
+    { id: 'heat', emoji: '♨️' },
+    { id: 'move', emoji: '🚶‍♀️' },
+    { id: 'water', emoji: '💧' },
+  ],
+  hotFlash: [
+    { id: 'cooling', emoji: '❄️', route: '/tools/cooling' },
+    { id: 'layers', emoji: '🧥' },
+    { id: 'sleep', emoji: '🌙' },
+    { id: 'pelvic', emoji: '💪', route: '/tools/kegel' },
+  ],
+  pregnancy: [
+    { id: 'back', emoji: '🦴' },
+    { id: 'sleepPos', emoji: '🛏️' },
+    { id: 'breath', emoji: '🌬️', route: '/tools/breathe' },
+  ],
+};
+
 export default function Relief() {
   const { t, i18n } = useTranslation();
   const profile = useProfile();
+  const mode = (profile.data?.mode ?? 'cycle') as Mode;
+  const set = modeConfig(mode).relief;
   const articles = useArticles(i18n.language === 'tr' ? 'tr' : 'en', (profile.data?.mode ?? 'cycle') as Mode, 'relief');
 
   return (
@@ -27,22 +50,30 @@ export default function Relief() {
       <AppHeader />
       <ScrollView contentContainerStyle={styles.body}>
         <Text style={styles.title} accessibilityRole="header">
-          {t('relief.title')}
+          {t('tabs.relief')}
         </Text>
+        <Text style={styles.subtitle}>{t(`relief.sub.${set}`)}</Text>
         <Breathing />
 
         <View style={styles.card}>
-          <Text style={styles.cardTitle}>{t('relief.tipsTitle')}</Text>
-          {(['heat', 'move', 'water'] as const).map((k, i) => (
-            <View key={k} style={styles.tip}>
-              <Text style={styles.tipEmoji}>{['🔥', '🚶‍♀️', '💧'][i]}</Text>
+          <Text style={styles.cardTitle}>{t(`relief.sets.${set}.title`)}</Text>
+          {RELIEF_TIPS[set].map((k) => (
+            <Pressable
+              key={k.id}
+              disabled={!k.route}
+              accessibilityRole={k.route ? 'button' : undefined}
+              onPress={() => k.route && router.push(k.route as never)}
+              style={styles.tip}
+            >
+              <Text style={styles.tipEmoji}>{k.emoji}</Text>
               <View style={styles.flex}>
-                <Text style={styles.tipTitle}>{t(`relief.${k}`)}</Text>
-                <Text style={styles.tipSub}>{t(`relief.${k}Sub`)}</Text>
+                <Text style={styles.tipTitle}>{t(`relief.sets.${set}.${k.id}`)}</Text>
+                <Text style={styles.tipSub}>{t(`relief.sets.${set}.${k.id}Sub`)}</Text>
               </View>
-            </View>
+              {k.route ? <Text style={styles.tipSub}>›</Text> : null}
+            </Pressable>
           ))}
-          <Text style={styles.doctor}>⚕️ {t('relief.doctor')}</Text>
+          <Text style={styles.doctor}>⚕️ {t(`relief.sets.${set}.doctor`)}</Text>
         </View>
 
         <View style={styles.card}>
@@ -87,6 +118,7 @@ const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: palette.sand },
   body: { padding: 15, gap: 14, paddingBottom: 40 },
   flex: { flex: 1 },
+  subtitle: { fontFamily: fonts.medium, fontSize: 14.5, color: palette.ink700, marginTop: -8 },
   title: { fontFamily: fonts.extrabold, fontSize: 18, color: palette.ink800 },
   card: { backgroundColor: palette.white, borderRadius: 20, padding: 16, gap: 12, ...shadow },
   cardTitle: { fontFamily: fonts.extrabold, fontSize: 14, color: palette.ink800 },

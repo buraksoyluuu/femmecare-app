@@ -69,10 +69,14 @@ type Ev = { kind: string; at: string; intensity: number; trigger_tag: string | n
 export function periToday(events: Ev[], today = new Date()) {
   const iso = (d: Date) => toISODate(d);
   const localDay = (at: string) => iso(new Date(at));
-  const hot = events.filter((e) => e.kind === 'hot_flash');
+  // Madde 3: ana kart, analiz ve geçmiş aynı kaynaktan — vazomotor olaylar (sıcak basması + gece terlemesi).
+  const hot = events.filter((e) => VASO_KINDS.includes(e.kind as VasoKind));
   const todayIso = iso(today);
   const yIso = iso(addDays(today, -1));
-  const todayCount = hot.filter((e) => localDay(e.at) === todayIso).length;
+  const todayEv = hot.filter((e) => localDay(e.at) === todayIso);
+  const todayCount = todayEv.length;
+  const todayHot = todayEv.filter((e) => e.kind === 'hot_flash').length;
+  const todaySweat = todayEv.filter((e) => e.kind === 'night_sweat').length;
   const yesterdayCount = hot.filter((e) => localDay(e.at) === yIso).length;
   const last7 = hot.filter((e) => localDay(e.at) > iso(addDays(today, -7)) && localDay(e.at) <= todayIso);
   const avg7 = Math.round(last7.length / 7);
@@ -99,7 +103,7 @@ export function periToday(events: Ev[], today = new Date()) {
     return { date: d, sweat, quality: check?.quality ?? null };
   });
 
-  return { todayCount, yesterdayCount, diff: todayCount - yesterdayCount, avg7, afternoonPct, triggers, total30: last30.length, nights };
+  return { todayCount, todayHot, todaySweat, level: periLevel(todayCount), yesterdayCount, diff: todayCount - yesterdayCount, avg7, afternoonPct, triggers, total30: last30.length, nights };
 }
 
 /** PM5 saat dilimleri (yerel saat). */
@@ -117,7 +121,7 @@ const partOf = (h: number) => DAY_PARTS.find((p) => (p.from < p.to ? h >= p.from
  * gün içi dağılım ve tetikleyici yüzdeleri. Saatler cihazın yerel saatine göredir.
  */
 export function hotFlashStats(events: Ev[], days: number, today = new Date()) {
-  const hot = events.filter((e) => e.kind === 'hot_flash');
+  const hot = events.filter((e) => VASO_KINDS.includes(e.kind as VasoKind));
   const dayIso = (at: string) => toISODate(new Date(at));
   const start = toISODate(addDays(today, -(days - 1)));
   const prevStart = toISODate(addDays(today, -(2 * days - 1)));
@@ -137,6 +141,8 @@ export function hotFlashStats(events: Ev[], days: number, today = new Date()) {
     .slice(0, 5);
   return {
     total: cur.length,
+    hotTotal: cur.filter((e) => e.kind === 'hot_flash').length,
+    sweatTotal: cur.filter((e) => e.kind === 'night_sweat').length,
     avg: Math.round((cur.length / days) * 10) / 10,
     change: prev.length ? Math.round(((cur.length - prev.length) / prev.length) * 100) : null,
     daily,
@@ -144,4 +150,35 @@ export function hotFlashStats(events: Ev[], days: number, today = new Date()) {
     peak: [...parts].sort((a, b) => b.pct - a.pct)[0],
     triggers,
   };
+}
+
+// ------------------------------------------------------------------ madde 3–4, 18: tek kaynak, ikon, tekrar koruması
+
+export const VASO_KINDS = ['hot_flash', 'night_sweat'] as const;
+export type VasoKind = (typeof VASO_KINDS)[number];
+/** Madde 18: aynı semptom her ekranda aynı ikon. */
+export const PERI_ICON: Record<string, string> = { hot_flash: '🔥', night_sweat: '💦', sleep_check: '🌙' };
+
+/** Ana kart düzeyi: 0 sakin, 1–3 hafif, 4+ yoğun. */
+export function periLevel(n: number): 'calm' | 'light' | 'intense' {
+  return n <= 0 ? 'calm' : n <= 3 ? 'light' : 'intense';
+}
+
+/** Aynı tür için 60 sn içinde ikinci dokunuş → onay sor. */
+export const DUPLICATE_WINDOW_MS = 60_000;
+export function isQuickDuplicate(events: { kind: string; at: string }[], kind: string, now = new Date()): boolean {
+  return events.some((e) => e.kind === kind && now.getTime() - new Date(e.at).getTime() >= 0 && now.getTime() - new Date(e.at).getTime() < DUPLICATE_WINDOW_MS);
+}
+
+/** Bugün listesi: aynı tür, aynı dakika ve aynı şiddetteki ardışık kayıtlar tek satırda "×N". */
+export function groupEntries<T extends { id: string; kind: string; at: string; intensity: number }>(list: T[]): (T & { count: number; ids: string[] })[] {
+  const out: (T & { count: number; ids: string[] })[] = [];
+  for (const e of list) {
+    const prev = out[out.length - 1];
+    if (prev && prev.kind === e.kind && prev.intensity === e.intensity && Math.abs(new Date(e.at).getTime() - new Date(prev.at).getTime()) < DUPLICATE_WINDOW_MS) {
+      prev.count += 1;
+      prev.ids.push(e.id);
+    } else out.push({ ...e, count: 1, ids: [e.id] });
+  }
+  return out;
 }

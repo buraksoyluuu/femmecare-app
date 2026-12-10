@@ -32,7 +32,8 @@ export async function completeOnboarding(answers: Answers) {
   // Cihaz dili profile yazılır; aksi halde varsayılan 'tr' İngilizce kullanıcıya uygulanırdı.
   const { data: auth } = await supabase.auth.getUser();
   if (auth.user) {
-    await supabase.from('profiles').update({ language: i18n.language === 'tr' ? 'tr' : 'en' }).eq('id', auth.user.id);
+    const by = answers.birthYear && answers.birthYear >= 1940 && answers.birthYear <= new Date().getFullYear() - 13 ? answers.birthYear : null;
+    await supabase.from('profiles').update({ language: i18n.language === 'tr' ? 'tr' : 'en', ...(by ? { birth_year: by } : {}) } as never).eq('id', auth.user.id);
   }
 }
 

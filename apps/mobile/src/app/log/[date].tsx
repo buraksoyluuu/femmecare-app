@@ -9,6 +9,7 @@ import { track } from '@/features/analytics';
 
 import { Button } from '@/components/fc/Button';
 import { useLog, usePeriods, useProfile, useSaveLog, useSavePeriods } from '@/features/cycle/api';
+import { modeConfig } from '@/features/mode/config';
 import { cycleDayInfo, cycleStats, effectiveSettings } from '@/features/cycle/calendar';
 import { ALL_ITEMS, categoriesFor, entryCount, FLOW_ITEMS, MAX_SEVERITY, needsWarning, setSeverity, toggleEntry } from '@/features/log/catalog';
 import { favoriteItemIds } from '@/features/log/favorites';
@@ -18,7 +19,7 @@ import { useCheckBadges } from '@/features/rewards/api';
 import { shouldCelebrate } from '@/features/rewards/goals';
 import { StreakSheet } from '@/features/rewards/StreakSheet';
 import { useInterstitial } from '@/features/ads/useInterstitial';
-import { toISODate, type Mode } from '@/features/onboarding/model';
+import { daysBetween, parseISODate, toISODate, type Mode } from '@/features/onboarding/model';
 import { pregnancyInfo } from '@/features/tools/pregnancy';
 import { fonts, palette, radius, spacing } from '@/theme/tokens';
 import type { DailyLog, FlowLevel } from '@/types/database';
@@ -131,9 +132,16 @@ function LogForm({ date, initial }: { date: string; initial: DailyLog | null }) 
 
   const dateLabel = new Date(date + 'T12:00:00').toLocaleDateString(locale, { day: 'numeric', month: 'long', weekday: 'long' });
   const preg = mode === 'pregnancy' && profile.data?.pregnancy_lmp ? pregnancyInfo(profile.data.pregnancy_lmp, new Date(date + 'T12:00:00')) : null;
-  const sub = preg
-    ? [t('log.pregWeek', { w: preg.week }), t('tools.week.trimester', { n: preg.trimester })].join(' · ')
-    : [dateLabel, info ? t(`day.phase.${info.phase}`) : null, info ? t('day.cycleDay', { n: info.cycleDay }) : null].filter(Boolean).join(' · ');
+  // Madde 1: başlık mod config'inden — perimenopozda faz/döngü günü yerine "son regl: X gün önce".
+  const titleKind = modeConfig(mode).logTitle;
+  const lastStart = (periods.data ?? []).map((p) => p.start).filter((x) => x <= date).sort().pop();
+  const sinceLast = lastStart ? daysBetween(parseISODate(lastStart), parseISODate(date)) : null;
+  const sub =
+    titleKind === 'pregnancyWeek' && preg
+      ? [dateLabel, t('log.pregWeek', { w: preg.week }), t('tools.week.trimester', { n: preg.trimester })].join(' · ')
+      : titleKind === 'sinceLastPeriod'
+        ? [dateLabel, sinceLast == null ? t('log.noLastPeriod') : t('log.sinceLast', { n: sinceLast })].join(' · ')
+        : [dateLabel, info ? t(`day.phase.${info.phase}`) : null, info ? t('day.cycleDay', { n: info.cycleDay }) : null].filter(Boolean).join(' · ');
   const tiles = (ids: string[]) =>
     ids.filter(matches).map((id) => (
       <SymptomTile

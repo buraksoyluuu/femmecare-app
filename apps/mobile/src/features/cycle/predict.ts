@@ -34,13 +34,38 @@ export type CycleInput = {
  * En az 3 döngü yoksa null (kural tablosu kullanılır). Düzensizde aralık başlangıç değerinden
  * genişlemez, ama kayıtlar tutarlıysa daralır; düzenli/emin değilde değişkenlik yüksekse açılır.
  */
+/**
+ * Madde 5: döngü düzeni — ardışık fark >7 gün ya da 21–35 dışı döngü varsa "değişken";
+ * 2'den az tamamlanmış döngüde (ve hepsi normal aralıkta) "yeterli veri yok".
+ * ⚕️ Eşikler FIGO 2018 normal menstrüel parametrelerine dayanır; tanı değildir.
+ */
+export type CycleRegularity = 'regular' | 'variable' | 'insufficient';
+export function cycleRegularity(lengths: number[]): CycleRegularity {
+  const xs = lengths.filter((d) => d >= 10 && d <= 120);
+  const outOfRange = xs.some((d) => d < 21 || d > 35);
+  const jump = xs.slice(1).some((d, i) => Math.abs(d - xs[i]) > 7);
+  if (outOfRange || jump) return 'variable';
+  return xs.length >= 2 ? 'regular' : 'insufficient';
+}
+
 export function learnedRangeHalf(lengths: number[], regularity: Regularity): number | null {
   const xs = lengths.filter((d) => d >= 15 && d <= 90).slice(-6);
-  if (xs.length < 3) return null;
+  if (xs.length === 0) return null;
+  const base = PREDICTION_RULES.rangeHalfWidth[regularity];
+  // 3'ten az tamamlanmış döngü: tek tarih verme, aralık ver (değişkense daha geniş).
+  if (xs.length < 3) {
+    const spread = Math.max(...xs) - Math.min(...xs);
+    const variable = cycleRegularity(xs) === 'variable';
+    return Math.max(base, 3, variable ? Math.min(7, Math.ceil(spread / 2)) : 0);
+  }
+  if (cycleRegularity(xs) === 'variable') {
+    const mean0 = xs.reduce((a, b) => a + b, 0) / xs.length;
+    const sd0 = Math.sqrt(xs.reduce((a, b) => a + (b - mean0) ** 2, 0) / xs.length);
+    return Math.max(3, Math.min(7, Math.ceil(sd0)));
+  }
   const mean = xs.reduce((a, b) => a + b, 0) / xs.length;
   const sd = Math.sqrt(xs.reduce((a, b) => a + (b - mean) ** 2, 0) / xs.length);
   const learned = Math.min(7, Math.ceil(sd));
-  const base = PREDICTION_RULES.rangeHalfWidth[regularity];
   if (base > 0) return Math.max(1, Math.min(base, learned));
   return learned <= 2 ? 0 : Math.min(5, learned);
 }

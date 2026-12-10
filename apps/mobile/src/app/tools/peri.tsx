@@ -8,7 +8,7 @@ import { ScreenHeader } from "@/components/ScreenHeader";
 import { useIsPro } from "@/features/platform/api";
 import { openPaywall } from "@/features/pro/paywall";
 import { useToolList } from "@/features/tools/api";
-import { hotFlashStats, splitTags, TRIGGER_EMOJI } from "@/features/tools/peri";
+import { hotFlashStats, PERI_ICON, splitTags, TRIGGER_EMOJI } from "@/features/tools/peri";
 import { fonts, palette } from "@/theme/tokens";
 
 const RANGES = [14, 30, 90] as const;
@@ -60,7 +60,7 @@ export default function PeriAnalysis() {
         </View>
 
         <View style={styles.stats}>
-          <Stat value={String(s.total)} label={t("tools.peri.total")} />
+          <Stat value={String(s.total)} label={`${t("tools.peri.total")}\n${PERI_ICON.hot_flash} ${s.hotTotal} · ${PERI_ICON.night_sweat} ${s.sweatTotal}`} />
           <Stat
             value={String(s.avg).replace(
               ".",
@@ -193,7 +193,7 @@ export default function PeriAnalysis() {
             .map((e) => (
               <View key={e.id} style={styles.histRow}>
                 <Text style={styles.histText}>
-                  {e.kind === "hot_flash" ? "🔥" : "💦"}{" "}
+                  {PERI_ICON[e.kind] ?? "•"} {t(`periHome.kind.${e.kind}`)} ·{" "}
                   {new Date(e.at).toLocaleString(locale, {
                     dateStyle: "short",
                     timeStyle: "short",

@@ -3,6 +3,7 @@ import * as Print from 'expo-print';
 import * as Sharing from 'expo-sharing';
 import { useMemo, useState } from 'react';
 import type { TFunction } from 'i18next';
+import { daysBetween, parseISODate } from '@/features/onboarding/model';
 import { useTranslation } from 'react-i18next';
 import { Modal, Pressable, ScrollView, Share, StyleSheet, Switch, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -75,7 +76,7 @@ export default function ReportScreen() {
               <Tile label={t('report.avgCycle')} value={report.avgCycle ? t('report.days', { n: report.avgCycle }) : '—'} />
               <Tile label={t('report.avgPeriod')} value={report.avgPeriod ? t('report.days', { n: report.avgPeriod }) : '—'} />
               <Tile label={t('report.range')} value={report.minCycle ? `${report.minCycle}–${report.maxCycle}` : '—'} />
-              <Tile label={t('report.regularity')} value={report.regular == null ? '—' : report.regular ? t('report.regular') : t('report.irregular')} />
+              <Tile label={t('report.regularity')} value={t(`report.reg.${report.regularity}`)} />
             </View>
 
             {report.flags.length > 0 && (
@@ -97,10 +98,15 @@ export default function ReportScreen() {
                   <Text style={styles.cycleDate}>{date(c.start)}</Text>
                   <Text style={styles.cycleLen}>{c.cycleDays ? t('report.days', { n: c.cycleDays }) : t('report.ongoing')}</Text>
                 </View>
-                <View style={styles.barTrack}>
-                  <View style={[styles.barPeriod, { flex: c.periodDays }]} />
-                  <View style={{ flex: Math.max(1, (c.cycleDays ?? c.periodDays + 1) - c.periodDays) }} />
-                </View>
+                {c.cycleDays ? (
+                  <View style={styles.barTrack}>
+                    <View style={[styles.barPeriod, { flex: c.periodDays }]} />
+                    <View style={{ flex: Math.max(1, c.cycleDays - c.periodDays) }} />
+                  </View>
+                ) : (
+                  // Madde 5: devam eden döngü — gerçek gün / ortalama oranı.
+                  <OngoingBar start={c.start} periodDays={c.periodDays} avg={report.avgCycle ?? 28} />
+                )}
                 <Text style={styles.cycleMeta}>
                   {t('report.periodDays', { n: c.periodDays })}
                   {c.painDays ? ` · ${t('report.painDays', { n: c.painDays })}` : ''}
@@ -216,3 +222,16 @@ const styles = StyleSheet.create({
   symVal: { fontFamily: fonts.bold, fontSize: 14, color: palette.ink800 },
   disclaimer: { fontFamily: fonts.medium, fontSize: 12.5, color: palette.ink500, textAlign: 'center' },
 });
+
+function OngoingBar({ start, periodDays, avg }: { start: string; periodDays: number; avg: number }) {
+  const elapsed = Math.max(1, daysBetween(parseISODate(start), new Date()) + 1);
+  const total = Math.max(avg, elapsed);
+  const p = Math.min(periodDays, elapsed);
+  return (
+    <View style={styles.barTrack} accessibilityLabel={`${elapsed}/${total}`}>
+      <View style={[styles.barPeriod, { flex: p }]} />
+      {elapsed > p && <View style={{ flex: elapsed - p, backgroundColor: palette.violet100 }} />}
+      <View style={{ flex: Math.max(0.001, total - elapsed) }} />
+    </View>
+  );
+}

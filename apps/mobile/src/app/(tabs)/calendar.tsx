@@ -29,7 +29,8 @@ import {
 } from '@/features/cycle/calendar';
 import { Card, CycleChart, Dialog, Legend, MonthGrid, MonthHeader, StatTile, Weekdays, type Cell } from '@/features/cycle/components';
 import { daysOf } from '@/features/cycle/calendar';
-import { toISODate } from '@/features/onboarding/model';
+import { MENOPAUSE_THRESHOLD_DAYS, modeConfig, periStatus } from '@/features/mode/config';
+import { daysBetween, parseISODate, toISODate } from '@/features/onboarding/model';
 import { fonts, palette, spacing } from '@/theme/tokens';
 
 type Pending = { warnings: EditWarning[]; spotting: string[] };
@@ -63,11 +64,17 @@ export default function CalendarScreen() {
   const stats = useMemo(() => cycleStats(periods.data ?? []), [periods.data]);
   const settings = effectiveSettings(stats, settingsFromProfile);
   const prediction = useMemo(() => predictionFor(periods.data ?? [], settingsFromProfile, today), [periods.data, settingsFromProfile.cycleLength, settingsFromProfile.periodLength, settingsFromProfile.regularity]); // eslint-disable-line react-hooks/exhaustive-deps
-  const predicted = useMemo(() => predictedDays(prediction, settings.periodLength), [prediction, settings.periodLength]);
+  const predictedAll = useMemo(() => predictedDays(prediction, settings.periodLength), [prediction, settings.periodLength]);
   const logDays = useMemo(() => new Set((logs.data ?? []).filter((l) => Object.keys(l.entries ?? {}).length || l.note || l.flow).map((l) => l.log_date)), [logs.data]);
   const mode = profile.data?.mode ?? 'cycle';
-  const showFertility = mode === 'cycle' || mode === 'ttc';
+  // Madde 1: takvim katmanları mod config'inden.
+  const layers = modeConfig(mode).calendar;
+  const showFertility = layers.fertility;
+  const lastStart = (periods.data ?? []).map((p) => p.start).sort().pop() ?? null;
+  const sinceLast = lastStart ? daysBetween(parseISODate(lastStart), today) : null;
+  const peri = periStatus(sinceLast);
   const editing = draft !== null;
+  const predicted = layers.predictedPeriod ? predictedAll : { ...predictedAll, period: new Set<string>(), range: new Set<string>() };
 
   const fmtDay = (iso: string, opts: Intl.DateTimeFormatOptions) => new Date(iso + 'T12:00:00').toLocaleDateString(locale, opts);
 
@@ -174,7 +181,7 @@ export default function CalendarScreen() {
             <Text style={styles.title} accessibilityRole="header">
               {t('cal.title')}
             </Text>
-            {showFertility || mode === 'perimenopause' ? (
+            {layers.editPeriods ? (
               <Pressable accessibilityRole="button" testID="edit-period" onPress={() => setDraft(new Set(saved))} style={styles.editBtn}>
                 <Feather name="edit-2" size={12} color={palette.rose700} />
                 <Text style={styles.editText}>{t('cal.edit')}</Text>
@@ -186,25 +193,38 @@ export default function CalendarScreen() {
         <Card>
           <MonthHeader
             title={monthTitle}
-            subtitle={editing ? t('cal.editing') : t('cal.avgCycleSub', { n: settings.cycleLength })}
+            subtitle={editing ? t('cal.editing') : layers.sinceLastSummary ? (sinceLast == null ? t('log.noLastPeriod') : t('log.sinceLast', { n: sinceLast })) : stats.cycleLengths.length > 0 && stats.cycleLengths.length < 3 ? t('cal.avgCycleSubFew', { n: settings.cycleLength, c: stats.cycleLengths.length }) : t('cal.avgCycleSub', { n: settings.cycleLength })}
             onPrev={() => shift(-1)}
             onNext={() => shift(1)}
           />
           <Weekdays />
           <MonthGrid weeks={cells} onPress={onDay} />
-          <Legend edit={editing} />
+          <Legend edit={editing} predicted={layers.predictedPeriod} fertility={layers.fertility} />
         </Card>
 
         {!editing && (
           <>
+            {layers.sinceLastSummary ? (
+              <>
+                <View style={styles.stats}>
+                  <StatTile value={sinceLast == null ? '—' : t('cal.summary.days', { n: sinceLast })} label={t('cal.peri.sinceLast')} />
+                  <StatTile value={String((periods.data ?? []).filter((p) => daysBetween(parseISODate(p.start), today) <= 365).length)} label={t('cal.peri.periods12m')} />
+                </View>
+                <Card>
+                  <Text style={styles.cardTitle}>{t(`cal.peri.${peri.kind}.title`)}</Text>
+                  <Text style={styles.muted}>{t(`cal.peri.${peri.kind}.body`, { n: 'days' in peri ? peri.days : 0, left: 'days' in peri ? Math.max(0, MENOPAUSE_THRESHOLD_DAYS - peri.days) : 0 })}</Text>
+                </Card>
+              </>
+            ) : (
             <View style={styles.stats}>
-              <StatTile value={t('cal.summary.days', { n: settings.cycleLength })} label={t('cal.summary.avgCycle')} />
+              <StatTile value={t('cal.summary.days', { n: settings.cycleLength })} label={stats.cycleLengths.length > 0 && stats.cycleLengths.length < 3 ? t('cal.summary.basedOn', { c: stats.cycleLengths.length }) : t('cal.summary.avgCycle')} />
               <StatTile value={t('cal.summary.days', { n: settings.periodLength })} label={t('cal.summary.avgPeriod')} />
               <StatTile
                 value={prediction.kind === 'none' ? t('cal.summary.none') : prediction.kind === 'range' ? `${fmtDay(toISODate(prediction.nextPeriodFrom), { day: 'numeric' })}–${fmtDay(toISODate(prediction.nextPeriodTo), { day: 'numeric', month: 'short' })}` : fmtDay(toISODate(prediction.nextPeriod), { day: 'numeric', month: 'long' })}
                 label={t('cal.summary.nextPeriod')}
               />
             </View>
+            )}
             <Card>
               <Text style={styles.cardTitle}>{t('cal.chart.title', { n: CALENDAR_RULES.chartCycles })}</Text>
               {chartData.length ? <CycleChart data={chartData} /> : <Text style={styles.muted}>{t('cal.chart.empty')}</Text>}

@@ -18,6 +18,7 @@ import { useDeleteAccount, useUpdateProfile, type ProfilePatch } from '@/feature
 import { supabase } from '@/lib/supabase';
 import { inviteFriends } from '@/features/invite/share';
 import { UserAvatar } from '@/features/profile/UserAvatar';
+import { PrivacyCard } from '@/features/profile/PrivacyCard';
 import { profileStyles as styles, Row, Section } from '@/features/profile/ui';
 import { isAnonymous, signOut } from '@/lib/auth';
 import { useAuth } from '@/providers/AuthProvider';
@@ -152,6 +153,7 @@ export default function ProfileScreen() {
           <Row label={`💗 ${t('donate.title')}`} onPress={() => router.push('/donate')} />
         </Section>
 
+        <PrivacyCard />
         <Section title={t('profile.more')}>
           <Row label={`⚙️ ${t('profile.settings')}`} onPress={() => router.push('/settings')} />
           <Row label={`⚖️ ${t('profile.legalPrivacy')}`} onPress={() => router.push('/settings/legal')} />

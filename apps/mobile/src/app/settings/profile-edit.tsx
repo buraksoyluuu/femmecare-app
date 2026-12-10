@@ -31,11 +31,13 @@ export default function ProfileEditScreen() {
   const [avatar, setAvatar] = useState<string | null>(null);
   const [tab, setTab] = useState<Tab>('emoji');
   const [alias, setAlias] = useState('');
+  const [birth, setBirth] = useState('');
   const [msg, setMsg] = useState<string | null>(null);
 
   useEffect(() => {
     if (!p) return;
     setName(p.display_name ?? '');
+    setBirth(p.birth_year ? String(p.birth_year) : '');
     setAvatar(p.avatar ?? null);
     setTab(p.avatar === 'luna' ? 'luna' : p.avatar ? 'emoji' : 'initial');
   }, [p]);
@@ -51,7 +53,8 @@ export default function ProfileEditScreen() {
   const save = async () => {
     setMsg(null);
     try {
-      await update.mutateAsync({ display_name: name.trim() || null, avatar });
+      const by = Number(birth);
+      await update.mutateAsync({ display_name: name.trim() || null, avatar, birth_year: by >= 1940 && by <= new Date().getFullYear() - 13 ? by : null });
       if (aliasChanged) {
         const r = await updateAlias.mutateAsync(alias);
         if (!r.ok) {
@@ -105,6 +108,11 @@ export default function ProfileEditScreen() {
         <Section title={t('profileEdit.name')}>
           <TextInput value={name} onChangeText={setName} maxLength={40} placeholder={t('ob.ob3.placeholder')} placeholderTextColor={palette.ink500} style={s.input} />
           {!nameOk && <Text style={s.err}>{t('profileEdit.nameErr')}</Text>}
+        </Section>
+
+        <Section title={t('ob.ob3.birthYear')}>
+          <TextInput value={birth} onChangeText={(v) => setBirth(v.replace(/\D/g, '').slice(0, 4))} keyboardType="number-pad" maxLength={4} placeholder="1995" placeholderTextColor={palette.ink500} style={s.input} />
+          <Text style={s.hint}>{t('ob.ob3.birthYearHint')}</Text>
         </Section>
 
         <Section title={t('profileEdit.alias')}>

@@ -123,7 +123,24 @@
       "peri": "Give yourself a slower moment today. You can log hot flashes with one tap 🌿",
       "start": "Hi! Mark your last period and we’ll track your cycle together 🌙"
     },
-    "lunaAsk": "Ask Luna"
+    "lunaAsk": "Ask Luna",
+    "youngNote": "Cycles can be irregular in the first years; this is often normal.",
+    "ttc": {
+      "toWindow_one": "{{count}} day to fertile window",
+      "toWindow_other": "{{count}} days to fertile window",
+      "inWindow": "You’re in your fertile window",
+      "peak": "Fertile window · Highest chance: {{when}}",
+      "today": "today",
+      "tomorrow": "tomorrow",
+      "ovulation": "Estimated ovulation: {{date}}",
+      "chance": "Chance of conception: {{level}}"
+    },
+    "ttcQuick": {
+      "lh": "Ovulation test",
+      "cervical": "Cervical fluid",
+      "bbt": "Basal temp",
+      "intimacy": "Intimacy"
+    }
   },
   "legal": {
     "medicalDisclaimer": "FemmeCare does not provide medical diagnosis or treatment. Consult your doctor for health decisions.",
@@ -198,7 +215,9 @@
       "hint": "You can leave this empty.",
       "placeholder": "Your name or nickname",
       "errEmpty": "Type a name or tap Skip.",
-      "errLong": "Up to 30 characters."
+      "errLong": "Up to 30 characters.",
+      "birthYear": "Birth year (optional)",
+      "birthYearHint": "Helps us show information that suits you; never shared."
     },
     "ob4": {
       "title": "What will you use FemmeCare for?",
@@ -427,12 +446,14 @@
       "avgPeriod": "Average period",
       "nextPeriod": "Next period",
       "days": "{{n}} days",
-      "none": "—"
+      "none": "—",
+      "basedOn": "Based on {{c}} cycles"
     },
     "chart": {
       "title": "Last {{n}} Cycles",
       "empty": "Mark your second period and your cycle chart will appear here 📈",
-      "days": "{{n}} days"
+      "days": "{{n}} days",
+      "band": "Green band: 21–35 days (normal range)"
     },
     "editBanner": {
       "title": "Edit your period days",
@@ -468,7 +489,28 @@
     },
     "saved": "Saved 💜 Predictions updated",
     "savedOffline": "Saved · will sync when you’re online",
-    "saveError": "Couldn't save — try again?"
+    "saveError": "Couldn't save — try again?",
+    "peri": {
+      "sinceLast": "Last period",
+      "periods12m": "Periods in last 12 months",
+      "noData": {
+        "title": "Mark your last period",
+        "body": "Mark your last period on the calendar and I’ll count your period-free days."
+      },
+      "recent": {
+        "title": "Last period: {{n}} days ago",
+        "body": "In perimenopause, gaps between periods can lengthen or shorten. Logging irregularities helps when you talk to your doctor."
+      },
+      "gap": {
+        "title": "No period for {{n}} days",
+        "body": "Skipped periods are common in perimenopause. 12 months without a period is considered the menopause threshold; {{left}} days to go. This is not a diagnosis."
+      },
+      "threshold": {
+        "title": "No period for 12 months",
+        "body": "12 months without a period is considered the menopause threshold. Please talk to your doctor; any bleeding after this point should also be checked by a doctor."
+      }
+    },
+    "avgCycleSubFew": "~{{n}} days based on {{c}} cycles"
   },
   "day": {
     "phase": {
@@ -712,7 +754,9 @@
     "babyCard": "Baby & contractions",
     "countKicks": "Count baby movements",
     "openContractions": "Open contraction timer",
-    "pregWeek": "Week {{w}}"
+    "pregWeek": "Week {{w}}",
+    "sinceLast": "Last period: {{n}} days ago",
+    "noLastPeriod": "No period logged yet"
   },
   "profile": {
     "guest": "Guest user",
@@ -931,7 +975,46 @@
     "holdShort": "Hold",
     "exhaleShort": "Out",
     "hint": "Sit comfortably; you can close your eyes.",
-    "done": "Done"
+    "done": "Done",
+    "sub": {
+      "cramp": "Pain & calm",
+      "hotFlash": "Hot flashes & sleep",
+      "pregnancy": "Back pain, sleep & breath"
+    },
+    "sets": {
+      "cramp": {
+        "title": "For cramps",
+        "heat": "Apply heat",
+        "heatSub": "Place a warm pad on your belly",
+        "move": "Gentle movement",
+        "moveSub": "A short walk or stretch",
+        "water": "Drink water",
+        "waterSub": "Regularly through the day",
+        "doctor": "See a doctor if pain disrupts daily life, persists despite painkillers or worsens every month."
+      },
+      "hotFlash": {
+        "title": "For hot flashes",
+        "cooling": "Cooling breath",
+        "coolingSub": "3 minutes of slow, deep breathing",
+        "layers": "Dress in layers",
+        "layersSub": "Light removable layers, keep water nearby",
+        "sleep": "Sleep routine",
+        "sleepSub": "Cool room, steady bedtime, less caffeine and alcohol in the evening",
+        "pelvic": "Pelvic floor exercise",
+        "pelvicSub": "5 minutes a day; may help reduce leaks",
+        "doctor": "If hot flashes clearly affect your sleep or daily life, talk to your doctor about treatment options."
+      },
+      "pregnancy": {
+        "title": "To feel better",
+        "back": "Back pain",
+        "backSub": "Sit upright, wear flat shoes, gentle stretching",
+        "sleepPos": "Sleep position",
+        "sleepPosSub": "Lie on your left side with a pillow between your knees",
+        "breath": "Breathing",
+        "breathSub": "2 minutes of box breathing",
+        "doctor": "Seek care right away for severe abdominal pain, bleeding, fluid leakage or reduced baby movements."
+      }
+    }
   },
   "gate": {
     "default": "This feature needs an account. Your data moves to your account.",
@@ -1430,7 +1513,10 @@
     "successBody": "All PRO features are unlocked. If you have a partner, they get PRO too.",
     "viaPartner": "You have PRO through your partner's subscription.",
     "activeTitle": "PRO is active ✨",
-    "seeAll": "+{{n}} more benefits · See all"
+    "seeAll": "+{{n}} more benefits · See all",
+    "processing": "Processing…",
+    "timeout": "The store hasn’t responded for 30 seconds. Check your connection and try again.",
+    "retry": "Try again"
   },
   "partner": {
     "title": "Partner",
@@ -1537,6 +1623,11 @@
       "create": "Create PDF",
       "partner": "Share a summary with my partner",
       "partnerText": "My FemmeCare cycle summary:"
+    },
+    "reg": {
+      "regular": "Regular",
+      "variable": "Variable",
+      "insufficient": "Not enough data"
     }
   },
   "rewards": {
@@ -2354,7 +2445,8 @@
     "cardTitle": "Your {{month}} cycle is complete 🎉",
     "cardNormal": "{{n}} days · all values in the normal range. See your report!",
     "cardCheck": "{{n}} days · we suggest looking at a few values.",
-    "see": "See"
+    "see": "See",
+    "cardVariable": "{{n}} days · your cycle length looks variable. Check your Cycle Report."
   },
   "games": {
     "title": "Couple games",
@@ -2501,7 +2593,30 @@
     "widgetHot": "Hot flash",
     "widgetToday": "today",
     "today_zero": "A calm day so far 🌿",
-    "firstHint": "When a hot flash comes, tap +1 below — we’ll spot your patterns together."
+    "firstHint": "When a hot flash comes, tap +1 below — we’ll spot your patterns together.",
+    "level": {
+      "calm": "A calm day so far 🌿",
+      "light": "A light day today",
+      "intense": "An intense day today"
+    },
+    "countHot_one": "{{count}} hot flash",
+    "countHot_other": "{{count}} hot flashes",
+    "countSweat_one": "{{count}} sweat",
+    "countSweat_other": "{{count}} sweats",
+    "intenseTip": "Cooling breath and sleep tips in Relax",
+    "nightSweatPlus": "Night sweat +1",
+    "kind": {
+      "hot_flash": "Hot flash",
+      "night_sweat": "Night sweat"
+    },
+    "longPressHint": "Tap an entry to edit or delete it.",
+    "saved": "Saved",
+    "undo": "Undo",
+    "addDetail": "Add detail",
+    "dupTitle": "Add another one?",
+    "dupBody": "You already logged a {{kind}} in the last minute. Is this a new one?",
+    "dupYes": "Yes, add",
+    "delete": "Delete entry"
   },
   "labor": {
     "title": "Labor & exercise",
@@ -2689,5 +2804,26 @@
     "placeholder": "Write your answer (at least 20 characters)…",
     "send": "Send answer",
     "open": "Expert inbox"
+  },
+  "mode": {
+    "sub": {
+      "cycle": "Cycle Tracking",
+      "ttc": "Trying to Conceive",
+      "pregnancy": "Pregnancy · week {{w}}",
+      "perimenopause": "Perimenopause"
+    }
+  },
+  "privacyCard": {
+    "title": "Privacy"
+  },
+  "display": {
+    "section": "Display",
+    "chance": "“Chance of conception” indicator",
+    "chanceHint": "Show fertility chance on the main card. If off, fertile days still appear on the calendar."
+  },
+  "header": {
+    "goPro": "Go PRO",
+    "proActive": "PRO",
+    "lunaHint": "Long-press to open Luna’s wardrobe"
   }
 }

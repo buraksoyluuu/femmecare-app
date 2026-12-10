@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
+import { modeConfig } from '@/features/mode/config';
 import type { Mode } from '@/features/onboarding/model';
 import { supabase } from '@/lib/supabase';
 import type { Article, Story } from '@/types/database';
@@ -11,7 +12,16 @@ export const contentKeys = {
   article: (id: string) => ['article', id] as const,
 };
 
-const HIDDEN_TOPICS: Partial<Record<Mode, string[]>> = { pregnancy: ['pms', 'period101'] };
+/** Madde 1: hikâyeler mod config'ine göre — yanlış moda ait konu ve terim içeren hikâye gösterilmez. */
+export function storiesForMode(list: Story[], mode: Mode): Story[] {
+  const cfg = modeConfig(mode);
+  return list.filter((s) => {
+    if (!cfg.storyTopics.includes(s.topic) && s.topic !== 'forYou') return false;
+    if (!cfg.storyBlocklist) return true;
+    const text = [s.title, ...(s.slides ?? []).map((x) => JSON.stringify(x))].join(' ');
+    return !cfg.storyBlocklist.test(text);
+  });
+}
 
 export function useStories(locale: 'tr' | 'en', mode: Mode) {
   return useQuery({
@@ -26,9 +36,7 @@ export function useStories(locale: 'tr' | 'en', mode: Mode) {
         .order('sort')
         .order('published_at', { ascending: false });
       if (error) throw error;
-      // Yanlış etiketlenmiş içerik gebeye PMS/regl hikâyesi göstermesin.
-      const hidden = HIDDEN_TOPICS[mode] ?? [];
-      return (data ?? []).filter((s) => !hidden.includes(s.topic));
+      return storiesForMode(data ?? [], mode);
     },
     staleTime: 10 * 60_000,
   });

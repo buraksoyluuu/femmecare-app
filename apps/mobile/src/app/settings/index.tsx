@@ -1,6 +1,7 @@
 import * as Notifications from 'expo-notifications';
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
+import { showFertilityChance } from '@/features/onboarding/model';
 import { lockAvailable, setAppLock, useAppLock } from '@/features/security/lockStore';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Linking, Pressable, ScrollView, Switch, Text, View } from 'react-native';
@@ -126,6 +127,24 @@ export default function SettingsScreen() {
             </>
           )}
         </Section>
+
+        {isCycle && (
+          <Section title={t('display.section')}>
+            <View style={styles.switchRow}>
+              <View style={{ flex: 1 }}>
+                <Text style={styles.label}>{t('display.chance')}</Text>
+                <Text style={styles.hint}>{t('display.chanceHint')}</Text>
+              </View>
+              <Switch
+                value={showFertilityChance(p)}
+                onValueChange={(v) => patch({ show_fertility_chance: v })}
+                trackColor={{ true: palette.violet600, false: palette.ink200 }}
+                thumbColor={palette.white}
+                accessibilityLabel={t('display.chance')}
+              />
+            </View>
+          </Section>
+        )}
 
         {lockOk && (
           <Section title={t('appLock.section')}>

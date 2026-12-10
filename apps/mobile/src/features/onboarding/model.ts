@@ -21,6 +21,8 @@ export type StepId =
 
 export type Answers = {
   displayName?: string | null;
+  /** İsteğe bağlı; yaş uygun gösterim için (madde 9). */
+  birthYear?: number | null;
   mode?: Mode;
   // siklus / ttc
   lastPeriodStart?: string | null; // YYYY-MM-DD
@@ -108,6 +110,7 @@ export function changeMode(a: Answers, mode: Mode): Answers {
   if (cycleFamily(a.mode) && cycleFamily(mode)) return { ...a, mode };
   return {
     displayName: a.displayName,
+    birthYear: a.birthYear,
     favoriteSymptoms: undefined,
     notification: a.notification,
     mode,
@@ -278,4 +281,23 @@ export function finalize(a: Answers): Required<Pick<Answers, 'mode' | 'favoriteS
   }
   if (mode === 'perimenopause') return { ...base, lastPeriodRange: a.lastPeriodRange ?? '3to12m' };
   return base;
+}
+
+/** Madde 9: yaş (yıl bazında yaklaşık). */
+export function ageFrom(birthYear: number | null | undefined, today = new Date()): number | null {
+  if (!birthYear || birthYear < 1900) return null;
+  return today.getFullYear() - birthYear;
+}
+
+/** "Gebe kalma ihtimali" göstergesi: kullanıcı tercihi; yoksa 19 yaş ve altında gizli. */
+export function showFertilityChance(p: { show_fertility_chance?: boolean | null; birth_year?: number | null } | null | undefined, today = new Date()): boolean {
+  if (p?.show_fertility_chance != null) return p.show_fertility_chance;
+  const age = ageFrom(p?.birth_year, today);
+  return age == null || age > 19;
+}
+
+/** İlk yıllarda düzensizlik bilgisi: 21 yaş altı ve 6'dan az döngü. */
+export function youngCycleNote(birthYear: number | null | undefined, completedCycles: number, today = new Date()): boolean {
+  const age = ageFrom(birthYear, today);
+  return age != null && age < 21 && completedCycles < 6;
 }

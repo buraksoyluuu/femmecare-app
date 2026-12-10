@@ -1,19 +1,39 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/fc/Button';
 import { useToolMutations } from '@/features/tools/api';
-import { DURATIONS, TRIGGER_EMOJI, TRIGGERS } from '@/features/tools/peri';
+import { DURATIONS, PERI_ICON, TRIGGER_EMOJI, TRIGGERS } from '@/features/tools/peri';
 import { fonts, palette } from '@/theme/tokens';
 
-/** PM2: "+1" ile anında kaydedilen sıcak basmasına isteğe bağlı detay. */
-export function HotFlashDetailSheet({ eventId, at, onClose }: { eventId: string | null; at: string | null; onClose: () => void }) {
+/** PM2 + madde 4: kayda isteğe bağlı detay (şiddet, süre, tetikleyici); düzenleme ve silme. */
+export function HotFlashDetailSheet({
+  eventId,
+  at,
+  onClose,
+  kind = 'hot_flash',
+  initial,
+  onDelete,
+}: {
+  eventId: string | null;
+  at: string | null;
+  onClose: () => void;
+  kind?: string;
+  initial?: { intensity: number; tags: string[] };
+  onDelete?: () => void | Promise<void>;
+}) {
   const { t, i18n } = useTranslation();
   const { update } = useToolMutations('peri_events');
   const [intensity, setIntensity] = useState(2);
   const [dur, setDur] = useState<keyof typeof DURATIONS | null>(null);
   const [tags, setTags] = useState<string[]>([]);
+  useEffect(() => {
+    if (!eventId) return;
+    setIntensity(initial?.intensity ?? 2);
+    setTags(initial?.tags ?? []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [eventId]);
   const close = () => {
     setIntensity(2); setDur(null); setTags([]); onClose();
   };
@@ -29,7 +49,7 @@ export function HotFlashDetailSheet({ eventId, at, onClose }: { eventId: string 
       <Pressable style={styles.backdrop} onPress={close} accessibilityLabel={t('common.close')} />
       <View style={styles.sheet}>
         <View style={styles.banner}>
-          <Text style={{ fontSize: 20 }}>🔥</Text>
+          <Text style={{ fontSize: 20 }}>{PERI_ICON[kind] ?? '🔥'}</Text>
           <View style={{ flex: 1 }}>
             <Text style={styles.title}>{t('tools.peri.quick.saved', { time })}</Text>
             <Text style={styles.sub}>{t('tools.peri.quick.optional')}</Text>
@@ -54,7 +74,11 @@ export function HotFlashDetailSheet({ eventId, at, onClose }: { eventId: string 
           ))}
         </View>
         <Button label={t('common.save')} onPress={save} loading={update.isPending} />
-        <Button kind="ghost" label={t('tools.peri.quick.skip')} onPress={close} />
+        {onDelete ? (
+          <Button kind="danger" label={t('periHome.delete')} onPress={() => void onDelete()} />
+        ) : (
+          <Button kind="ghost" label={t('tools.peri.quick.skip')} onPress={close} />
+        )}
       </View>
     </Modal>
   );

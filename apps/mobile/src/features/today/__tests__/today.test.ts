@@ -30,8 +30,12 @@ describe('Bugün kahraman kartı', () => {
 
   it('yumurtlama günü yüksek, doğurgan pencere orta ihtimal', () => {
     const base = { mode: 'ttc' as const, periods: [P('2026-09-01', '2026-09-05')], profile, pregnancyLmp: null };
-    expect(heroFor({ ...base, today: new Date(2026, 8, 15) })).toMatchObject({ kind: 'countdown', fertility: 'high' });
-    expect(heroFor({ ...base, today: new Date(2026, 8, 11) })).toMatchObject({ kind: 'countdown', fertility: 'medium' });
+    expect(heroFor({ ...base, today: new Date(2026, 8, 15) })).toMatchObject({ kind: 'ttc', fertility: 'high', inWindow: true, peak: 'today' });
+    expect(heroFor({ ...base, today: new Date(2026, 8, 11) })).toMatchObject({ kind: 'ttc', fertility: 'medium', inWindow: true });
+    // Madde 2: pencereye kalan gün
+    expect(heroFor({ ...base, today: new Date(2026, 8, 7) })).toMatchObject({ kind: 'ttc', inWindow: false, daysToFertile: 3, ovulation: '2026-09-15' });
+    // Regl modunda geri sayım kalır
+    expect(heroFor({ ...base, mode: 'cycle', today: new Date(2026, 8, 15) })).toMatchObject({ kind: 'countdown', fertility: 'high' });
   });
 
   it('gebelik haftası ve doğuma kalan gün', () => {
@@ -48,7 +52,7 @@ describe('Bugün kahraman kartı', () => {
 describe('hızlı kayıt ve story', () => {
   const get = (o: unknown, p: string) => p.split('.').reduce<unknown>((x, k) => (x as Record<string, unknown>)?.[k], o);
   it('hızlı kayıt öğeleri katalogda var', () => {
-    for (const items of Object.values(QUICK_ITEMS)) for (const i of items) expect(ALL_ITEMS[i.id]).toBeDefined();
+    for (const items of Object.values(QUICK_ITEMS)) for (const i of items) if (!i.openLog) expect(ALL_ITEMS[i.id]).toBeDefined();
   });
   it('story başlıkları her iki dilde var', () => {
     for (const s of STORY_TOPICS) {

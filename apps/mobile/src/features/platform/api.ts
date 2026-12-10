@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 
 import { useAuth } from '@/providers/AuthProvider';
+import { storeHasPro } from '@/features/pro/purchases';
 import { supabase } from '@/lib/supabase';
 import type { Entitlements } from '@/types/database';
 
@@ -23,6 +24,8 @@ export function useEntitlements() {
     queryFn: async (): Promise<Entitlements> => {
       const { data, error } = await supabase.rpc('my_entitlements');
       if (error) throw error;
+      // Madde 6: sunucu henüz bilmiyorsa (webhook gecikmesi) mağaza kaydını esas al.
+      if (!data?.pro && (await storeHasPro())) return { ...(data ?? { expires_at: null, partner: false }), pro: true, own: true } as Entitlements;
       return data;
     },
   });

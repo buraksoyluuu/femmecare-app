@@ -21,6 +21,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { NotificationSync } from '@/features/notifications/scheduler';
 import { PurchasesSync } from '@/features/pro/PurchasesSync';
 import { VersionGate } from '@/features/update/VersionGate';
+import { EntitlementRefresher } from '@/features/pro/EntitlementRefresher';
 import { AppLock } from '@/features/security/AppLock';
 import { ScreenTracker } from '@/features/analytics/ScreenTracker';
 import { OutboxSync } from '@/features/sync/OutboxSync';
@@ -104,6 +105,7 @@ export default function RootLayout() {
             <Stack.Screen name="paywall" options={{ presentation: 'fullScreenModal', gestureEnabled: true }} />
           </Stack>
           <AppLock />
+          <EntitlementRefresher />
         </AuthProvider>
       </PersistQueryClientProvider>
     </SafeAreaProvider>

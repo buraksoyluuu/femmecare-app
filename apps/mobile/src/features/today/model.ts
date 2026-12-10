@@ -14,7 +14,21 @@ export type Hero =
   | { kind: 'countdown'; daysLeft: number; nextPeriod: string; cycleDay: number; phase: Phase; progress: number; fertility: Fertility; range: [string, string] | null }
   | { kind: 'late'; daysLate: number; cycleDay: number }
   | { kind: 'pregnancy'; week: number; day: number; daysToDue: number; dueDate: string }
-  | { kind: 'perimenopause'; daysSince: number | null };
+  | { kind: 'perimenopause'; daysSince: number | null }
+  | {
+      kind: 'ttc';
+      cycleDay: number;
+      phase: Phase;
+      progress: number;
+      fertility: Fertility;
+      /** Doğurgan pencereye kalan gün (pencere içindeyse 0). */
+      daysToFertile: number;
+      inWindow: boolean;
+      /** Yumurtlama bugün mü/yarın mı? */
+      peak: 'today' | 'tomorrow' | null;
+      ovulation: string;
+      nextPeriod: string;
+    };
 
 export const TODAY_RULES = { approved: false, lateAfterDays: 1 };
 
@@ -70,6 +84,34 @@ export function heroFor(args: {
   if (p.kind === 'none') return { kind: 'noData' };
   const fertility: Fertility =
     Math.abs(daysBetween(p.ovulation, today)) <= 1 ? 'high' : today >= p.fertileFrom && today <= p.fertileTo ? 'medium' : 'low';
+  if (mode === 'ttc') {
+    // Madde 2: gebelik planlamada en büyük bilgi doğurgan pencere ve olasılık. ⚕️ Tahmindir, doğum kontrol yöntemi değildir.
+    const t0 = parseISODate(todayIso);
+    let ovu = p.ovulation;
+    let from = p.fertileFrom;
+    let to = p.fertileTo;
+    // Bu döngünün penceresi geçtiyse bir sonrakini göster.
+    if (to < t0) {
+      const shift = s.cycleLength;
+      ovu = new Date(ovu.getFullYear(), ovu.getMonth(), ovu.getDate() + shift);
+      from = new Date(from.getFullYear(), from.getMonth(), from.getDate() + shift);
+      to = new Date(to.getFullYear(), to.getMonth(), to.getDate() + shift);
+    }
+    const inWindow = t0 >= from && t0 <= to;
+    const dOvu = daysBetween(t0, ovu);
+    return {
+      kind: 'ttc',
+      cycleDay: info.cycleDay,
+      phase: info.phase,
+      progress,
+      fertility,
+      daysToFertile: inWindow ? 0 : Math.max(0, daysBetween(t0, from)),
+      inWindow,
+      peak: dOvu === 0 ? 'today' : dOvu === 1 ? 'tomorrow' : null,
+      ovulation: toISODate(ovu),
+      nextPeriod: toISODate(p.nextPeriod),
+    };
+  }
   return {
     kind: 'countdown',
     daysLeft: daysBetween(today, p.nextPeriod),
@@ -83,18 +125,20 @@ export function heroFor(args: {
 }
 
 /** "Bugün Nasıl Hissediyorsun?" hızlı kayıt öğeleri (moda göre). */
-export const QUICK_ITEMS: Record<Mode, { id: string; emoji: string }[]> = {
+export type QuickItem = { id: string; emoji: string; /** i18n etiketi (yoksa log.item.<id>) */ label?: string; /** dokununca kayıt ekranına git (sayısal alanlar) */ openLog?: boolean };
+export const QUICK_ITEMS: Record<Mode, QuickItem[]> = {
   cycle: [
     { id: 'mood.energetic', emoji: '⚡' },
     { id: 'mood.sensitive', emoji: '🥺' },
     { id: 'cramp', emoji: '🩸' },
     { id: 'fatigue', emoji: '😴' },
   ],
+  // Madde 2: TTC hızlı kayıt — yumurtlama testi, servikal akıntı, bazal ısı, ilişki (gizli).
   ttc: [
-    { id: 'mood.energetic', emoji: '⚡' },
-    { id: 'ovulationPain', emoji: '🎯' },
-    { id: 'cramp', emoji: '🩸' },
-    { id: 'fatigue', emoji: '😴' },
+    { id: 'test.ovulation', emoji: '🧪', label: 'today.ttcQuick.lh' },
+    { id: 'discharge.eggWhite', emoji: '🥚', label: 'today.ttcQuick.cervical' },
+    { id: 'bbt', emoji: '🌡️', label: 'today.ttcQuick.bbt', openLog: true },
+    { id: 'sex.unprotected', emoji: '🔒', label: 'today.ttcQuick.intimacy' },
   ],
   pregnancy: [
     { id: 'preg.nausea', emoji: '🤢' },

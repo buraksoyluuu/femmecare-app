@@ -1,3 +1,4 @@
+import { cycleRegularity, type CycleRegularity } from '@/features/cycle/predict';
 import { CALENDAR_RULES, type Period } from '@/features/cycle/calendar';
 import { daysBetween, parseISODate } from '@/features/onboarding/model';
 import type { DailyLog } from '@/types/database';
@@ -23,6 +24,7 @@ export type Report = {
   maxCycle: number | null;
   variation: number | null; // en uzun - en kısa
   regular: boolean | null;
+  regularity: CycleRegularity;
   topSymptoms: { id: string; days: number }[];
   loggedDays: number;
   flags: ('shortCycles' | 'longCycles' | 'longPeriods' | 'irregular' | 'heavyFlow')[];
@@ -64,7 +66,8 @@ export function buildReport(periods: Period[], logs: DailyLog[], maxCycles: numb
   if (lengths.some((l) => l < r.cycleMin)) flags.push('shortCycles');
   if (lengths.some((l) => l > r.cycleMax)) flags.push('longCycles');
   if (cycles.some((c) => c.periodDays > r.periodMax)) flags.push('longPeriods');
-  if (variation != null && lengths.length >= 3 && variation > r.variationMax) flags.push('irregular');
+  const regularity = cycleRegularity([...lengths].reverse());
+  if (regularity === 'variable' && !flags.includes('irregular')) flags.push('irregular');
   if (cycles.some((c) => c.heavyDays >= 3)) flags.push('heavyFlow');
 
   return {
@@ -74,7 +77,8 @@ export function buildReport(periods: Period[], logs: DailyLog[], maxCycles: numb
     minCycle,
     maxCycle,
     variation,
-    regular: lengths.length >= 3 ? !flags.includes('irregular') : null,
+    regular: regularity === 'insufficient' ? null : regularity === 'regular',
+    regularity,
     topSymptoms: [...all.entries()].map(([id, days]) => ({ id, days })).sort((a, b) => b.days - a.days).slice(0, 6),
     loggedDays: logs.filter((l) => l.log_date >= windowStart).length,
     flags,
@@ -94,7 +98,7 @@ export function completedCycle(periods: Period[], logs: DailyLog[], today: Date,
   const last = sorted[sorted.length - 1];
   const since = daysBetween(parseISODate(last.start), today);
   if (since < 0 || since > withinDays) return null;
-  const r = buildReport(sorted, logs, 2);
+  const r = buildReport(sorted, logs, 6);
   const done = r.cycles.find((c) => c.cycleDays != null);
   if (!done || done.cycleDays == null) return null;
   const n = CALENDAR_RULES.normal;
@@ -107,7 +111,9 @@ export function completedCycle(periods: Period[], logs: DailyLog[], today: Date,
     periodDays: done.periodDays,
     cycleOk,
     periodOk,
-    allNormal: cycleOk && periodOk && done.heavyDays < 3,
+    // Madde 5: tek döngü normal olsa bile ardışık fark >7 gün ya da aralık dışı döngü varsa "normal" deme.
+    allNormal: cycleOk && periodOk && done.heavyDays < 3 && cycleRegularity(r.cycles.map((c) => c.cycleDays).filter((x): x is number => x != null).reverse()) !== 'variable',
+    variable: cycleRegularity(r.cycles.map((c) => c.cycleDays).filter((x): x is number => x != null).reverse()) === 'variable',
     topSymptom: done.topSymptoms[0]?.id ?? null,
     loggedDays: logs.filter((l) => l.log_date >= done.start && l.log_date < last.start).length,
   };

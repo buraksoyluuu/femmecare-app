@@ -13,7 +13,7 @@ import { Button } from '@/components/fc/Button';
 import { Luna } from '@/components/fc/Luna';
 import { pk, useEntitlements, useIsAccount, useSetting } from '@/features/platform/api';
 import { supabase } from '@/lib/supabase';
-import { buy, getOffering, purchasesAvailable, restore } from '@/features/pro/purchases';
+import { buy, getOffering, purchasesAvailable, restore, storeHasPro } from '@/features/pro/purchases';
 import { DEFAULT_CAPS, PRO_FEATURES, recordDismiss, type PaywallCaps } from '@/features/pro/rules';
 import { useProStore } from '@/features/pro/store';
 import { rewardedAvailable, showRewarded } from '@/features/ads/rewarded';
@@ -44,6 +44,13 @@ export default function Paywall() {
   const [showAll, setShowAll] = useState(false);
   const visibleFeatures = orderFeatures(PRO_FEATURES.filter((f) => f !== 'expert' || features.expert), trigger);
 
+  // Madde 6: zaten aboneyse satın almayı hiç başlatma — mağazadan doğrula, arayüzü güncelle.
+  useEffect(() => {
+    void storeHasPro().then((has) => {
+      if (has) qc.setQueriesData({ queryKey: pk.entitlements }, (old: object | undefined) => ({ ...(old ?? {}), pro: true, own: true }));
+    });
+  }, [qc]);
+
   useEffect(() => {
     if (!purchasesAvailable) return;
     getOffering()
@@ -68,6 +75,11 @@ export default function Paywall() {
     setBusy(true);
     setErr(null);
     try {
+      if (await storeHasPro()) {
+        qc.setQueriesData({ queryKey: pk.entitlements }, (old: object | undefined) => ({ ...(old ?? {}), pro: true, own: true }));
+        qc.invalidateQueries({ queryKey: pk.entitlements });
+        return;
+      }
       track('purchase_start', { plan: sel.packageType ?? 'unknown', trigger: trigger ?? 'none' });
       const r = await buy(sel);
       if (r === 'ok-active') {
@@ -93,8 +105,10 @@ export default function Paywall() {
         qc.invalidateQueries();
         setSuccess(true);
       }
-    } catch {
-      setErr(t('pro.purchaseError'));
+    } catch (e) {
+      setErr(t((e as Error)?.message === 'timeout' ? 'pro.timeout' : 'pro.purchaseError'));
+      // Zaman aşımında satın alma arka planda tamamlanmış olabilir: durumu yenile.
+      if (await storeHasPro()) qc.setQueriesData({ queryKey: pk.entitlements }, (old: object | undefined) => ({ ...(old ?? {}), pro: true, own: true }));
     } finally {
       setBusy(false);
     }
@@ -177,7 +191,9 @@ export default function Paywall() {
         </View>
       </ScrollView>
       <View style={styles.footer}>
-        {purchasesAvailable && <Button label={account ? t('pro.cta') : t('pro.ctaAccount')} onPress={purchase} loading={busy} disabled={!sel && account} />}
+        {purchasesAvailable && <Button label={busy ? t('pro.processing') : account ? t('pro.cta') : t('pro.ctaAccount')} onPress={purchase} loading={busy} disabled={!sel && account} />}
+        {busy && <Text style={styles.processing}>{t('pro.processing')}</Text>}
+        {err && !busy && purchasesAvailable && <Button kind="ghost" label={t('pro.retry')} onPress={purchase} />}
         {videoOk && (
           <Button
             label={t('pro.video')}
@@ -193,6 +209,7 @@ export default function Paywall() {
 }
 
 const styles = StyleSheet.create({
+  processing: { textAlign: 'center', fontFamily: fonts.semibold, fontSize: 14, color: palette.ink700 },
   trial: { fontFamily: fonts.bold, fontSize: 13, color: palette.violet600, marginTop: 2 },
   screen: { flex: 1, backgroundColor: palette.white },
   center: { alignItems: 'center', justifyContent: 'center', padding: 28, gap: 14 },

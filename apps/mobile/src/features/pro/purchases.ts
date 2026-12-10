@@ -29,10 +29,40 @@ export async function getOffering(): Promise<PurchasesOffering | null> {
   return o.current ?? null;
 }
 
+/** Madde 6: mağazada (RevenueCat customerInfo) etkin PRO var mı? Sunucu webhook'u gecikse de doğru durum. */
+export async function storeHasPro(): Promise<boolean> {
+  if (!purchasesAvailable || !configured) return false;
+  try {
+    const info = await Purchases.getCustomerInfo();
+    return !!info?.entitlements?.active?.pro;
+  } catch {
+    return false;
+  }
+}
+
+export const PURCHASE_TIMEOUT_MS = 30_000;
+
+/** Belirli sürede sonuçlanmayan sözü 'timeout' hatasıyla reddeder. */
+export function withTimeout<T>(p: Promise<T>, ms: number): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    const tm = setTimeout(() => reject(new Error('timeout')), ms);
+    p.then(
+      (v) => {
+        clearTimeout(tm);
+        resolve(v);
+      },
+      (e) => {
+        clearTimeout(tm);
+        reject(e);
+      },
+    );
+  });
+}
+
 /** 'ok-active': mağaza PRO yetkisini anında onayladı (sunucu webhook'unu beklemeye gerek yok). */
 export async function buy(pkg: PurchasesPackage): Promise<'ok' | 'ok-active' | 'cancelled'> {
   try {
-    const { customerInfo } = await Purchases.purchasePackage(pkg);
+    const { customerInfo } = await withTimeout(Purchases.purchasePackage(pkg), PURCHASE_TIMEOUT_MS);
     return customerInfo?.entitlements?.active?.pro ? 'ok-active' : 'ok';
   } catch (e) {
     if ((e as { userCancelled?: boolean }).userCancelled) return 'cancelled';

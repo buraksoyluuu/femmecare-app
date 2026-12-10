@@ -37,6 +37,8 @@ import { parseAvatar } from '@/features/rewards/api';
 import { shadow } from '@/features/cycle/components';
 import { toggleEntry } from '@/features/log/catalog';
 import { addDays, toISODate, type Mode } from '@/features/onboarding/model';
+import { modeConfig } from '@/features/mode/config';
+import { showFertilityChance, youngCycleNote } from '@/features/onboarding/model';
 import { heroFor, QUICK_ITEMS, storyTopicMeta, type Hero } from '@/features/today/model';
 import { isAnonymous } from '@/lib/auth';
 import { useAuth } from '@/providers/AuthProvider';
@@ -208,6 +210,8 @@ export default function Today() {
             onMarkPeriod={markPeriodToday}
             marking={savePeriods.isPending}
             onTest={() => setTestOpen(true)}
+            showChance={modeConfig(mode).fertilityChance && showFertilityChance(profile.data)}
+            youngNote={youngCycleNote(profile.data?.birth_year, cycleStats(periods.data ?? []).cycleLengths.length)}
           />
         )}
         <PregnancyTestSheet
@@ -237,13 +241,13 @@ export default function Today() {
                   key={q.id}
                   accessibilityRole="checkbox"
                   accessibilityState={{ checked: on }} aria-checked={on}
-                  onPress={() => toggleQuick(q.id)}
+                  onPress={() => (q.openLog ? router.push({ pathname: '/log/[date]', params: { date: todayIso } }) : toggleQuick(q.id))}
                   style={[styles.feelTile, on && styles.feelTileOn]}
                   testID={`quick-${q.id}`}
                 >
                   <Text style={styles.feelEmoji}>{q.emoji}</Text>
                   <Text style={[styles.feelLabel, on && styles.feelLabelOn]} numberOfLines={1}>
-                    {t(`log.item.${q.id}`)}
+                    {t(q.label ?? `log.item.${q.id}`)}
                   </Text>
                 </Pressable>
               );
@@ -283,7 +287,7 @@ export default function Today() {
                 {t('cycleSummary.cardTitle', { month: new Date(done.start + 'T12:00:00').toLocaleDateString(locale, { month: 'long' }) })}
               </Text>
               <Text style={styles.doneSub}>
-                {t(done.allNormal ? 'cycleSummary.cardNormal' : 'cycleSummary.cardCheck', { n: done.cycleDays })}
+                {t(done.variable ? 'cycleSummary.cardVariable' : done.allNormal ? 'cycleSummary.cardNormal' : 'cycleSummary.cardCheck', { n: done.cycleDays })}
               </Text>
             </View>
             <Text style={styles.doneCta}>{t('cycleSummary.see')} ›</Text>
@@ -380,7 +384,9 @@ function ToolLink({ emoji, label, to }: { emoji: string; label: string; to: '/to
   );
 }
 
-function HeroCard({ hero, fmt, onMarkPeriod, marking, onTest, luna, lunaSays }: { hero: Hero; fmt: (iso: string) => string; onMarkPeriod: () => void; marking: boolean; onTest: () => void; luna?: ReactNode; lunaSays?: string | null }) {
+const CHANCE_BG = { low: 'rgba(255,255,255,0.22)', medium: '#F6B04A', high: '#2FBF7A' } as const;
+
+function HeroCard({ hero, fmt, onMarkPeriod, marking, onTest, luna, lunaSays, showChance = true, youngNote = false }: { hero: Hero; fmt: (iso: string) => string; onMarkPeriod: () => void; marking: boolean; onTest: () => void; luna?: ReactNode; lunaSays?: string | null; showChance?: boolean; youngNote?: boolean }) {
   const { t } = useTranslation();
   let chip: string | null = null;
   let big: string;
@@ -395,7 +401,8 @@ function HeroCard({ hero, fmt, onMarkPeriod, marking, onTest, luna, lunaSays }: 
       big = hero.daysLeft === 0 ? t('today.today0') : t('today.daysLeft', { count: hero.daysLeft });
       sub = hero.range ? t('today.expectedRange', { from: fmt(hero.range[0]), to: fmt(hero.range[1]) }) : t('today.expected', { date: fmt(hero.nextPeriod) });
       progress = hero.progress;
-      right = t('today.fertility', { level: t(`today.fertilityLevel.${hero.fertility}`) });
+      right = showChance ? t('today.fertility', { level: t(`today.fertilityLevel.${hero.fertility}`) }) : null;
+      if (youngNote) sub = `${sub}\n${t('today.youngNote')}`;
       break;
     case 'period':
       chip = t('today.phaseDay', { phase: t(`day.phase.${hero.phase}`), n: hero.cycleDay });
@@ -412,6 +419,16 @@ function HeroCard({ hero, fmt, onMarkPeriod, marking, onTest, luna, lunaSays }: 
       big = t('today.pregWeek', { week: hero.week, day: hero.day });
       sub = t('today.pregDue', { date: fmt(hero.dueDate), n: hero.daysToDue });
       progress = Math.min(100, Math.round(((hero.week * 7 + hero.day) / 280) * 100));
+      break;
+    case 'ttc':
+      chip = t('today.phaseDay', { phase: t(`day.phase.${hero.phase}`), n: hero.cycleDay });
+      big = hero.inWindow
+        ? hero.peak
+          ? t('today.ttc.peak', { when: t(`today.ttc.${hero.peak}`) })
+          : t('today.ttc.inWindow')
+        : t('today.ttc.toWindow', { count: hero.daysToFertile });
+      sub = t('today.ttc.ovulation', { date: fmt(hero.ovulation) });
+      progress = hero.progress;
       break;
     case 'perimenopause':
       big = hero.daysSince == null ? t('today.periNone') : t('today.periSince', { n: hero.daysSince });
@@ -438,6 +455,12 @@ function HeroCard({ hero, fmt, onMarkPeriod, marking, onTest, luna, lunaSays }: 
             {big}
           </Text>
           {sub && <Text style={styles.heroSub}>{sub}</Text>}
+          {hero.kind === 'ttc' && showChance && (
+            <View style={[styles.chance, { backgroundColor: CHANCE_BG[hero.fertility] }]} accessibilityRole="text">
+              <Text style={styles.chanceText}>{t('today.ttc.chance', { level: t(`today.fertilityLevel.${hero.fertility}`) })}</Text>
+            </View>
+          )}
+          {hero.kind === 'ttc' && <Text style={styles.fertNote}>⚕️ {t('today.fertilityNote')}</Text>}
           {lunaSays && <Text style={styles.heroLuna}>🌙 {lunaSays}</Text>}
         </View>
         {luna ?? (
@@ -552,6 +575,8 @@ const styles = StyleSheet.create({
   heroChip: { alignSelf: 'flex-start', backgroundColor: 'rgba(255,255,255,0.22)', borderRadius: 12, paddingHorizontal: 12, paddingVertical: 5, marginBottom: 8 },
   heroChipText: { fontFamily: fonts.bold, fontSize: 12.5, color: palette.white },
   heroBig: { fontFamily: fonts.extrabold, fontSize: 28, color: palette.white },
+  chance: { alignSelf: 'flex-start', borderRadius: 14, paddingHorizontal: 12, paddingVertical: 6, marginTop: 8 },
+  chanceText: { fontFamily: fonts.extrabold, fontSize: 15, color: palette.white },
   heroSub: { fontFamily: fonts.medium, fontSize: 13.5, color: 'rgba(255,255,255,0.9)', marginTop: 2 },
   heroBadge: { width: 52, height: 52, borderRadius: 14, backgroundColor: 'rgba(255,255,255,0.22)', alignItems: 'center', justifyContent: 'center' },
   heroBadgeEmoji: { fontSize: 24 },

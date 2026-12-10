@@ -27,6 +27,8 @@ export type ProfilePatch = Partial<{
   avatar: string | null;
   luna_style: { color?: string; bg?: string; home?: boolean };
   notif_private: boolean;
+  show_fertility_chance: boolean | null;
+  birth_year: number | null;
   notif_muted: string[];
 }>;
 
