@@ -41,7 +41,14 @@ export default function Collection() {
                 style={styles.cell}
               >
                 <View style={[styles.circle, i.state === 'open' && styles.circleOpen, current && styles.circleNow, i.state === 'next' && styles.circleNext]}>
-                  {i.state === 'locked' ? <Text style={styles.emoji}>?</Text> : <FruitArt fruit={i.fruit} emoji={i.emoji} size={34} dim={i.state === 'next'} />}
+                  {i.state === 'locked' ? (
+                    // Madde 7: soru işareti yerine silik meyve silüeti
+                    <View style={{ opacity: 0.18 }}>
+                      <FruitArt fruit={i.fruit} emoji={i.emoji} size={34} dim />
+                    </View>
+                  ) : (
+                    <FruitArt fruit={i.fruit} emoji={i.emoji} size={34} dim={i.state === 'next'} />
+                  )}
                 </View>
                 <Text style={[styles.week, (current || i.state === 'next') && styles.weekNow]}>
                   {i.state === 'next' ? t('tools.collection.inDays', { n: i.daysLeft }) : t('tools.collection.week', { w: i.week })}

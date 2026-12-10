@@ -4,6 +4,8 @@ import * as Sharing from 'expo-sharing';
 import { useMemo, useState } from 'react';
 import type { TFunction } from 'i18next';
 import { daysBetween, parseISODate } from '@/features/onboarding/model';
+import { useToolList } from '@/features/tools/api';
+import { periReportSummary } from '@/features/tools/peri';
 import { useTranslation } from 'react-i18next';
 import { Modal, Pressable, ScrollView, Share, StyleSheet, Switch, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -39,6 +41,8 @@ export default function ReportScreen() {
   const today = new Date();
   const logs = useLogs(toISODate(addDays(today, -400)), toISODate(today));
   const [busy, setBusy] = useState(false);
+  const periEvents = useToolList('peri_events', { limit: 1000 });
+  const meds = useToolList('medications');
   const [shareOpen, setShareOpen] = useState(false);
   const [range, setRange] = useState<3 | 6 | 12>(3);
   const [withSymptoms, setWithSymptoms] = useState(true);
@@ -54,7 +58,16 @@ export default function ReportScreen() {
       const base = buildReport(periods.data ?? [], logs.data ?? [], range);
       const r = withSymptoms ? base : { ...base, topSymptoms: [], cycles: base.cycles.map((c) => ({ ...c, topSymptoms: [] })) };
       setShareOpen(false);
-      const { uri } = await Print.printToFileAsync({ html: reportHtml(r, { t, locale, name: profile.data?.display_name ?? null, birthYear: profile.data?.birth_year ?? null }) });
+      const isPeri = profile.data?.mode === 'perimenopause';
+      const lastStart = [...(periods.data ?? [])].map((p) => p.start).sort().pop();
+      const peri = isPeri
+        ? {
+            ...periReportSummary(periEvents.data ?? []),
+            meds: (meds.data ?? []).filter((m) => m.active).map((m) => ({ kind: m.kind, name: m.name, dose: m.dose, time_of_day: m.time_of_day })),
+            lastPeriodDays: lastStart ? daysBetween(parseISODate(lastStart), new Date()) : null,
+          }
+        : null;
+      const { uri } = await Print.printToFileAsync({ html: reportHtml(r, { t, locale, name: profile.data?.display_name ?? null, birthYear: profile.data?.birth_year ?? null, peri }) });
       const file = pdfFile(uri, i18n.language);
       await Sharing.shareAsync(file, { mimeType: 'application/pdf', UTI: 'com.adobe.pdf', dialogTitle: t('report.pdf') });
     } finally {

@@ -44,6 +44,8 @@ function Sync() {
   const p = profile.data;
   const periods = usePeriods(p?.avg_period_length ?? 5);
   const appts = useToolList('appointments', { ascending: true });
+  const meds = useToolList('medications');
+  const medRem = (meds.data ?? []).filter((m) => m.active && m.remind && m.time_of_day).slice(0, 4);
   const todayIso = toISODate(new Date());
   const todayLog = useLog(todayIso);
   const savePeriods = useSavePeriods();
@@ -90,7 +92,7 @@ function Sync() {
   const recent = useLogs(toISODate(addDays(new Date(), -14)), todayIso);
   const streakDays = streakOf(recent.data ?? [], new Date()) || streakOf(recent.data ?? [], addDays(new Date(), -1));
   const periRem = usePeriReminders();
-  const signature = JSON.stringify([todayIso, streakDays, periRem.morning, periRem.evening, periRem.water, periRem.weekly, loggedToday, p?.notif_private, p?.notif_muted, p?.notif_enabled, p?.notif_slot, p?.notif_lead_days, p?.mode, p?.pregnancy_lmp, p?.avg_cycle_length, p?.regularity, periods.data, appts.data?.map((a) => [a.id, a.starts_at, a.title, a.remind_min]), t('notif.lockPlaceholder')]);
+  const signature = JSON.stringify([todayIso, streakDays, periRem.morning, periRem.evening, periRem.water, periRem.weekly, loggedToday, p?.notif_private, p?.notif_muted, p?.notif_enabled, p?.notif_slot, p?.notif_lead_days, p?.mode, p?.pregnancy_lmp, p?.avg_cycle_length, p?.regularity, periods.data, appts.data?.map((a) => [a.id, a.starts_at, a.title, a.remind_min]), medRem.map((m) => [m.id, m.time_of_day, m.name, m.dose]), t('notif.lockPlaceholder')]);
 
   useEffect(() => {
     if (!p || !periods.data) return;
@@ -124,7 +126,21 @@ function Sync() {
       if (cancelled) return;
       // iOS en fazla 64 bekleyen yerel bildirim tutar; en yakın 60 tanesi planlanır (uygulama her açılışta yeniler).
       const planned: { notif_id: string; kind: string; variant: 'a' | 'b' | null; fire_at: string }[] = [];
-      for (const n of plan.slice(0, 60)) {
+      // Madde 8: ilaç/takviye hatırlatmaları (günlük, en çok 4) — iOS 64 sınırı için plan kısaltılır.
+      for (const m of medRem) {
+        const [hh, mm] = (m.time_of_day ?? '09:00').split(':').map(Number);
+        await Notifications.scheduleNotificationAsync({
+          identifier: `med-${m.id}`,
+          content: {
+            title: t('meds.notifTitle'),
+            body: p.notif_private ? t('notif.lockPlaceholder') : t('meds.notifBody', { name: m.name, dose: m.dose ?? '' }).trim(),
+            data: { deeplink: '/tools/medications', kind: 'medication' },
+            categoryIdentifier: CATEGORY,
+          },
+          trigger: { type: Notifications.SchedulableTriggerInputTypes.DAILY, hour: hh, minute: mm },
+        });
+      }
+      for (const n of plan.slice(0, 60 - medRem.length)) {
         const variant = variantFor(session?.user.id, n.key);
         const ck = copyKey(n.key, variant);
         planned.push({ notif_id: n.id.slice(0, 80), kind: n.key, variant, fire_at: n.at.toISOString() });

@@ -11,6 +11,7 @@ import { Button } from '@/components/fc/Button';
 import { useLog, usePeriods, useProfile, useSaveLog, useSavePeriods } from '@/features/cycle/api';
 import { modeConfig } from '@/features/mode/config';
 import { cycleDayInfo, cycleStats, effectiveSettings } from '@/features/cycle/calendar';
+import { withMeasures } from '@/features/log/measures';
 import { ALL_ITEMS, categoriesFor, entryCount, FLOW_ITEMS, MAX_SEVERITY, needsWarning, setSeverity, toggleEntry } from '@/features/log/catalog';
 import { favoriteItemIds } from '@/features/log/favorites';
 import { SymptomTile } from '@/features/log/SymptomTile';
@@ -58,6 +59,10 @@ function LogForm({ date, initial }: { date: string; initial: DailyLog | null }) 
   const [bbt, setBbt] = useState(initial?.bbt != null ? String(initial.bbt) : '');
   const [weight, setWeight] = useState(initial?.weight != null ? String(initial.weight) : '');
   const [water, setWater] = useState(initial?.water ?? 0);
+  // Madde 8: ölçümler entries içinde 'm.' önekiyle (partnerle paylaşılmaz).
+  const [bpSys, setBpSys] = useState(initial?.entries?.['m.bpSys'] != null ? String(initial.entries['m.bpSys']) : '');
+  const [bpDia, setBpDia] = useState(initial?.entries?.['m.bpDia'] != null ? String(initial.entries['m.bpDia']) : '');
+  const [sleepH, setSleepH] = useState(initial?.entries?.['m.sleepH'] != null ? String(initial.entries['m.sleepH']) : '');
   const [query, setQuery] = useState('');
   const [showHidden, setShowHidden] = useState(false);
   const [warn, setWarn] = useState<string | null>(null);
@@ -117,7 +122,7 @@ function LogForm({ date, initial }: { date: string; initial: DailyLog | null }) 
 
   const submit = () =>
     save.mutate(
-      { date, flow, entries, note: note || null, bbt: num(bbt), weight: num(weight), water: water || null },
+      { date, flow, entries: withMeasures(entries, { bpSys: num(bpSys), bpDia: num(bpDia), sleepH: num(sleepH) }), note: note || null, bbt: num(bbt), weight: num(weight), water: water || null },
       {
         onSuccess: (r) => {
           if (r.queued) return router.back();
@@ -261,6 +266,18 @@ function LogForm({ date, initial }: { date: string; initial: DailyLog | null }) 
                 <Text style={styles.measureText}>💧 {t('log.water', { n: water })}</Text>
               </Pressable>
             </View>
+            {(mode === 'perimenopause' || mode === 'pregnancy') && (
+              <View style={styles.measures}>
+                <TextInput value={bpSys} onChangeText={setBpSys} keyboardType="number-pad" maxLength={3} placeholder={`🩺 ${t('log.bpSys')}`} placeholderTextColor={palette.ink500} style={styles.measure} accessibilityLabel={t('log.bpSys')} />
+                <TextInput value={bpDia} onChangeText={setBpDia} keyboardType="number-pad" maxLength={3} placeholder={t('log.bpDia')} placeholderTextColor={palette.ink500} style={styles.measure} accessibilityLabel={t('log.bpDia')} />
+                <TextInput value={sleepH} onChangeText={setSleepH} keyboardType="decimal-pad" maxLength={4} placeholder={`😴 ${t('log.sleepHours')}`} placeholderTextColor={palette.ink500} style={styles.measure} accessibilityLabel={t('log.sleepHours')} />
+              </View>
+            )}
+            {mode === 'perimenopause' && (
+              <Pressable accessibilityRole="link" onPress={() => router.push('/tools/medications')} style={styles.medLink}>
+                <Text style={styles.medLinkText}>💊 {t('meds.link')} ›</Text>
+              </Pressable>
+            )}
           </Section>
         )}
 
@@ -455,6 +472,8 @@ function FavoritesEditor({ mode, initial, onClose }: { mode: Mode; initial: stri
 }
 
 const styles = StyleSheet.create({
+  medLink: { paddingVertical: 12 },
+  medLinkText: { fontFamily: fonts.bold, fontSize: 14.5, color: palette.violet600 },
   redSection: { backgroundColor: '#FFF3F4', borderWidth: 1, borderColor: '#F8D0D6', borderRadius: 22, padding: 15, gap: 10 },
   redTitle: { fontFamily: fonts.extrabold, fontSize: 14.5, color: '#B4233F' },
   redNote: { fontFamily: fonts.medium, fontSize: 12.5, color: '#8A2A3E' },

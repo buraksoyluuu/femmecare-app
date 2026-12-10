@@ -1,10 +1,10 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { supabase } from '@/lib/supabase';
-import type { Appointment, Contraction, KickSession, PeriEvent } from '@/types/database';
+import type { Appointment, Contraction, KickSession, Medication, PeriEvent } from '@/types/database';
 
-type Tables = { appointments: Appointment; kick_sessions: KickSession; contractions: Contraction; peri_events: PeriEvent };
-const ORDER: Record<keyof Tables, string> = { appointments: 'starts_at', kick_sessions: 'started_at', contractions: 'started_at', peri_events: 'at' };
+type Tables = { appointments: Appointment; kick_sessions: KickSession; contractions: Contraction; peri_events: PeriEvent; medications: Medication };
+const ORDER: Record<keyof Tables, string> = { appointments: 'starts_at', kick_sessions: 'started_at', contractions: 'started_at', peri_events: 'at', medications: 'created_at' };
 
 /** Sahibi-tek araç tabloları için ortak liste/ekle/güncelle/sil. */
 export function useToolList<T extends keyof Tables>(table: T, opts: { ascending?: boolean; limit?: number } = {}) {

@@ -8,7 +8,7 @@ import { ScreenHeader } from "@/components/ScreenHeader";
 import { useIsPro } from "@/features/platform/api";
 import { openPaywall } from "@/features/pro/paywall";
 import { useToolList } from "@/features/tools/api";
-import { hotFlashStats, PERI_ICON, splitTags, TRIGGER_EMOJI } from "@/features/tools/peri";
+import { hotFlashStats, PERI_ICON, periReportSummary, splitTags, TRIGGER_EMOJI } from "@/features/tools/peri";
 import { fonts, palette } from "@/theme/tokens";
 
 const RANGES = [14, 30, 90] as const;
@@ -22,6 +22,7 @@ export default function PeriAnalysis() {
   const [days, setDays] = useState<(typeof RANGES)[number]>(14);
   const [now] = useState(() => new Date());
   const s = hotFlashStats(events.data ?? [], days, now);
+  const sum = periReportSummary(events.data ?? [], now);
   const max = Math.max(1, ...s.daily.map((d) => d.count));
   const chart =
     days === 14
@@ -184,6 +185,15 @@ export default function PeriAnalysis() {
         >
           <Text style={styles.reportText}>{t("tools.peri.toReport")}</Text>
         </Pressable>
+
+        {sum.sleepAvg != null && (
+          <View style={styles.card}>
+            <Text style={styles.cardTitle}>😴 {t("tools.peri.sleepLink")}</Text>
+            <Text style={styles.histText}>
+              {t("report.peri.sleep", { avg: sum.sleepAvg, withSweat: sum.sleepWithSweat ?? "—", without: sum.sleepWithout ?? "—" })}
+            </Text>
+          </View>
+        )}
 
         <View style={styles.card}>
           <Text style={styles.cardTitle}>{t("tools.history")}</Text>

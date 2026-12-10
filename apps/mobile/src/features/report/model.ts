@@ -31,7 +31,7 @@ export type Report = {
 };
 
 const PAIN = new Set(['cramp', 'backPain', 'headache', 'migraine', 'jointPain', 'ovulationPain', 'painDuringSex']);
-const EXCLUDE = (id: string) => id.startsWith('sex.');
+const EXCLUDE = (id: string) => id.startsWith('sex.') || id.startsWith('m.');
 
 export function buildReport(periods: Period[], logs: DailyLog[], maxCycles: number): Report {
   const sorted = [...periods].sort((a, b) => a.start.localeCompare(b.start));

@@ -5,7 +5,15 @@ import type { Report } from './model';
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 
 /** Doktor için PDF (PRO). Cinsel sağlık kayıtları rapora girmez. */
-export function reportHtml(r: Report, o: { t: TFunction; locale: string; name: string | null; birthYear: number | null }): string {
+export type PeriPdf = {
+  d14: number; d30: number; d90: number; hot90: number; sweat90: number;
+  triggers: { tag: string; pct: number }[];
+  sleepAvg: number | null; sleepWithSweat: number | null; sleepWithout: number | null;
+  meds: { kind: string; name: string; dose: string | null; time_of_day: string | null }[];
+  lastPeriodDays: number | null;
+};
+
+export function reportHtml(r: Report, o: { t: TFunction; locale: string; name: string | null; birthYear: number | null; peri?: PeriPdf | null }): string {
   const { t, locale } = o;
   const d = (iso: string) => new Date(iso + 'T12:00:00').toLocaleDateString(locale, { day: '2-digit', month: '2-digit', year: 'numeric' });
   const rows = r.cycles
@@ -35,6 +43,22 @@ export function reportHtml(r: Report, o: { t: TFunction; locale: string; name: s
     <table><thead><tr><th>${esc(t('report.colStart'))}</th><th>${esc(t('report.colCycle'))}</th><th>${esc(t('report.colPeriod'))}</th>
       <th>${esc(t('report.colHeavy'))}</th><th>${esc(t('report.colPain'))}</th><th>${esc(t('report.colSymptoms'))}</th></tr></thead><tbody>${rows}</tbody></table>
     ${r.topSymptoms.length ? `<h2>${esc(t('report.topSymptoms'))}</h2><div>${r.topSymptoms.map((s) => `${esc(t(`log.item.${s.id}`))} (${s.days})`).join(' · ')}</div>` : ''}
+    ${o.peri ? periSection(o.peri, t) : ''}
     <p class="muted" style="margin-top:28px">${esc(t('report.disclaimer'))}</p>
   </body></html>`;
+}
+
+/** Madde 8: perimenopoz verileri doktor raporunda. */
+function periSection(p: PeriPdf, t: TFunction): string {
+  const n = (v: number | null) => (v == null ? '—' : String(v));
+  return `
+    <h2>${esc(t('report.peri.title'))}</h2>
+    <div class="grid">
+      <div class="tile"><b>${p.d14} / ${p.d30} / ${p.d90}</b>${esc(t('report.peri.counts'))}</div>
+      <div class="tile"><b>🔥 ${p.hot90} · 💦 ${p.sweat90}</b>${esc(t('report.peri.split'))}</div>
+      <div class="tile"><b>${n(p.lastPeriodDays)}</b>${esc(t('report.peri.lastPeriod'))}</div>
+    </div>
+    ${p.triggers.length ? `<p>${esc(t('report.peri.triggers'))}: ${p.triggers.map((g) => `${esc(t(`tools.peri.triggers.${g.tag}`))} %${g.pct}`).join(' · ')}</p>` : ''}
+    <p>${esc(t('report.peri.sleep', { avg: n(p.sleepAvg), withSweat: n(p.sleepWithSweat), without: n(p.sleepWithout) }))}</p>
+    ${p.meds.length ? `<h2>${esc(t('meds.title'))}</h2><table><tbody>${p.meds.map((m) => `<tr><td>${esc(t(`meds.kind.${m.kind}`))}</td><td>${esc(m.name)}</td><td>${esc(m.dose ?? '—')}</td><td>${esc(m.time_of_day ?? '—')}</td></tr>`).join('')}</tbody></table>` : ''}`;
 }

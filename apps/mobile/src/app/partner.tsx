@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { Alert, Modal, Pressable, ScrollView, Share, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { Dialog } from '@/features/cycle/components';
 import { Luna } from '@/components/fc/Luna';
 import { lookForPhase } from '@/components/fc/lunaSvg';
 import { Button } from '@/components/fc/Button';
@@ -33,6 +34,7 @@ export default function PartnerScreen() {
   const [invite, setInvite] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [preview, setPreview] = useState(false);
+  const [ageGate, setAgeGate] = useState(false);
   const me = useProfile();
   const myPeriods = usePeriods(me.data?.avg_period_length ?? 5);
   const myPhase = cycleDayInfo(toISODate(new Date()), myPeriods.data ?? [], me.data?.avg_cycle_length ?? 28)?.phase ?? null;
@@ -92,14 +94,21 @@ export default function PartnerScreen() {
                 </View>
               </View>
             </View>
-            <Pressable accessibilityRole="button" onPress={() => router.push('/partner-games')} style={styles.games}>
-              <Text style={{ fontSize: 24 }}>🎲</Text>
-              <View style={{ flex: 1 }}>
-                <Text style={styles.cardTitle}>{t('games.entry')}</Text>
-                <Text style={styles.muted}>{t('games.entrySub')}</Text>
-              </View>
-              <Text style={styles.cardTitle}>›</Text>
+            {/* Madde 7: +18 alan ikincil bağlantı; varsayılan gizli, yaş onayıyla açılır. */}
+            <Pressable accessibilityRole="link" onPress={() => setAgeGate(true)} style={styles.gamesLink}>
+              <Text style={styles.gamesLinkText}>🎲 {t('games.entry')} ›</Text>
             </Pressable>
+            <Dialog
+              visible={ageGate}
+              icon="🔞"
+              iconBg="#FDE9EC"
+              title={t('games.ageTitle')}
+              body={t('games.ageBody')}
+              actions={[
+                { label: t('games.ageYes'), kind: 'primary', onPress: () => { setAgeGate(false); router.push('/partner-games'); } },
+                { label: t('common.cancel'), kind: 'ghost', onPress: () => setAgeGate(false) },
+              ]}
+            />
             {ent.data?.pro && <Text style={styles.pro}>✨ {ent.data.own ? t('partner.proShared') : t('partner.proFromPartner')}</Text>}
             <View style={styles.card}>
               <Text style={styles.cardTitle}>{t('partner.whatIShare')}</Text>
@@ -197,6 +206,8 @@ const styles = StyleSheet.create({
   lunaRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 4 },
   lunaBubble: { flex: 1, backgroundColor: palette.violet50, borderRadius: 16, padding: 12, gap: 2 },
   lunaName: { fontFamily: fonts.extrabold, fontSize: 12.5, color: palette.violet600 },
+  gamesLink: { alignSelf: 'center', paddingVertical: 10 },
+  gamesLinkText: { fontFamily: fonts.semibold, fontSize: 13.5, color: palette.ink700, textDecorationLine: 'underline' },
   games: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: '#FDE9EC', borderRadius: 18, padding: 14 },
   backdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.35)' },
   sheet: { backgroundColor: palette.white, padding: 20, gap: 12, borderTopLeftRadius: 22, borderTopRightRadius: 22, paddingBottom: 34 },

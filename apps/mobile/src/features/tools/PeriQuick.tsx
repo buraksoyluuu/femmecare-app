@@ -117,8 +117,11 @@ export function MorningCheck({ onDone }: { onDone: () => void }) {
       <Text style={styles.label}>{t('tools.peri.morning.quality')}</Text>
       <View style={styles.row}>
         {['😫', '😕', '😐', '🙂', '😴'].map((e, i) => (
-          <Pressable key={e} accessibilityRole="radio" accessibilityLabel={`${i + 1}/5`} accessibilityState={{ selected: quality === i + 1 }} aria-selected={quality === i + 1} onPress={() => setQuality(i + 1)} style={[styles.face, quality === i + 1 && styles.faceOn]}>
-            <Text style={{ fontSize: 22 }}>{e}</Text>
+          <Pressable key={e} accessibilityRole="radio" accessibilityLabel={t(`tools.peri.morning.q${i + 1}`)} accessibilityState={{ selected: quality === i + 1 }} aria-selected={quality === i + 1} onPress={() => setQuality(i + 1)} style={styles.faceCol}>
+            <View style={[styles.face, quality === i + 1 && styles.faceOn]}>
+              <Text style={{ fontSize: 22 }}>{e}</Text>
+            </View>
+            <Text style={[styles.faceLabel, quality === i + 1 && { color: palette.violet600 }]} numberOfLines={2}>{t(`tools.peri.morning.q${i + 1}`)}</Text>
           </Pressable>
         ))}
       </View>
@@ -136,6 +139,8 @@ function Chip({ on, label, onPress }: { on: boolean; label: string; onPress: () 
 }
 
 const styles = StyleSheet.create({
+  faceCol: { flex: 1, alignItems: 'center', gap: 4 },
+  faceLabel: { fontFamily: fonts.semibold, fontSize: 12, color: palette.ink700, textAlign: 'center' },
   backdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.35)' },
   sheet: { backgroundColor: palette.white, padding: 20, gap: 10, borderTopLeftRadius: 22, borderTopRightRadius: 22, paddingBottom: 34 },
   card: { backgroundColor: palette.white, borderRadius: 18, padding: 14, gap: 8 },

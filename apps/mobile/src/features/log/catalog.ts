@@ -167,6 +167,10 @@ export const CATEGORIES: Category[] = [
       { id: 'irregularPeriod', emoji: '📆' },
       { id: 'vaginalDryness', emoji: '🌵' },
       { id: 'palpitations', emoji: '💓' },
+      // Madde 8
+      { id: 'peri.jointPain', emoji: '🦴' },
+      { id: 'peri.incontinence', emoji: '🚻' },
+      { id: 'peri.lowLibido', emoji: '🧊' },
     ],
   },
   {

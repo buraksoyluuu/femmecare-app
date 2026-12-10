@@ -17,6 +17,7 @@ import { manageSubscriptions } from '@/features/pro/purchases';
 import { useDeleteAccount, useUpdateProfile, type ProfilePatch } from '@/features/profile/api';
 import { supabase } from '@/lib/supabase';
 import { inviteFriends } from '@/features/invite/share';
+import { PregnancyDateForm } from '@/features/pregnancy/PregnancyDateForm';
 import { UserAvatar } from '@/features/profile/UserAvatar';
 import { PrivacyCard } from '@/features/profile/PrivacyCard';
 import { profileStyles as styles, Row, Section } from '@/features/profile/ui';
@@ -51,7 +52,7 @@ export default function ProfileScreen() {
 
   const [nameDraft, setNameDraft] = useState<string | null>(null);
   const [pendingMode, setPendingMode] = useState<Mode | null>(null);
-  const [lmp, setLmp] = useState<Date | null>(null);
+  const [lmp, setLmp] = useState<string | null>(null);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [confirmSignOut, setConfirmSignOut] = useState(false);
   const [modesOpen, setModesOpen] = useState(false);
@@ -71,7 +72,7 @@ export default function ProfileScreen() {
     if (!pendingMode) return;
     if (pendingMode === 'pregnancy') {
       if (!lmp) return;
-      patch({ mode: 'pregnancy', pregnancy_lmp: toISODate(lmp) });
+      patch({ mode: 'pregnancy', pregnancy_lmp: lmp });
     } else patch({ mode: pendingMode });
     setPendingMode(null);
     setLmp(null);
@@ -219,16 +220,7 @@ export default function ProfileScreen() {
           },
         ]}
       >
-        {pendingMode === 'pregnancy' && (
-          <DateField
-            value={lmp}
-            maximumDate={today}
-            minimumDate={addDays(today, -LIMITS.lmpMaxWeeksBack * 7)}
-            placeholder={t('profile.lmpTitle')}
-            onChange={setLmp}
-            compact
-          />
-        )}
+        {pendingMode === 'pregnancy' && <PregnancyDateForm onChange={setLmp} />}
       </Dialog>
 
       <Dialog

@@ -678,7 +678,12 @@
       "vaginalDryness": "Vajinal kuruluk",
       "palpitations": "Çarpıntı",
       "dizziness": "Baş dönmesi",
-      "fever": "Ateş"
+      "fever": "Ateş",
+      "peri": {
+        "jointPain": "Eklem ağrısı",
+        "incontinence": "İdrar kaçırma",
+        "lowLibido": "Düşük istek"
+      }
     },
     "warn": {
       "title": {
@@ -756,7 +761,10 @@
     "openContractions": "Kasılma sayacını aç",
     "pregWeek": "{{w}}. hafta",
     "sinceLast": "Son regl: {{n}} gün önce",
-    "noLastPeriod": "Son regl kaydı yok"
+    "noLastPeriod": "Son regl kaydı yok",
+    "bpSys": "Büyük tansiyon",
+    "bpDia": "Küçük tansiyon",
+    "sleepHours": "Uyku (saat)"
   },
   "profile": {
     "guest": "Misafir kullanıcı",
@@ -1628,6 +1636,14 @@
       "regular": "Düzenli",
       "variable": "Değişken",
       "insufficient": "Yeterli veri yok"
+    },
+    "peri": {
+      "title": "Perimenopoz özeti",
+      "counts": "Sıcak basması + terleme (son 14 / 30 / 90 gün)",
+      "split": "Son 90 gün dağılımı",
+      "lastPeriod": "Son reglden bu yana gün",
+      "triggers": "En sık tetikleyiciler",
+      "sleep": "Uyku kalitesi ort. (1–5): {{avg}} · terlemeli gecelerde {{withSweat}}, terlemesiz {{without}}"
     }
   },
   "rewards": {
@@ -1911,7 +1927,12 @@
         "wakeups": "Kaç kez uyandın?",
         "quality": "Uyku kalitesi",
         "summaryTitle": "Uyku · son 7 gece",
-        "summary": "{{nights}} gece kaydı · ortalama kalite {{q}}/5 · {{sweaty}} terlemeli gece"
+        "summary": "{{nights}} gece kaydı · ortalama kalite {{q}}/5 · {{sweaty}} terlemeli gece",
+        "q1": "Çok kötü",
+        "q2": "Kötü",
+        "q3": "Orta",
+        "q4": "İyi",
+        "q5": "Çok iyi"
       },
       "analysisTitle": "Sıcak basması analizi",
       "days": "{{n}} gün",
@@ -1956,7 +1977,8 @@
         "iconOnlySub": "Kilit ekranında “sıcak basması” yazısı görünmez.",
         "widgetHow": "Eklemek için: kilit ekranına uzun bas → Özelleştir → Widget ekle → FemmeCare. Kayıtlar uygulamayı açtığında listene işlenir.",
         "widgetSoon": "Yakında"
-      }
+      },
+      "sleepLink": "Uyku ile ilişki · son 30 gün"
     },
     "poster": {
       "title": "Gebelik posterim",
@@ -2157,7 +2179,7 @@
       "title": "Yolculuğumuz",
       "intro": "Her yeni haftada koleksiyonuna bir meyve eklenir. Doğumdan sonra tüm yolculuğu tek bir posterde saklayabilirsin.",
       "week": "{{w}}. hafta",
-      "inDays": "{{n}} gün",
+      "inDays": "{{n}} gün sonra açılır",
       "locked": "Henüz açılmadı",
       "next": "Sırada {{w}}. hafta: {{fruit}} · {{n}} gün sonra açılır",
       "posterTitle": "40 haftalık yolculuk posteri",
@@ -2525,7 +2547,10 @@
         "darePhoto": "Cesaret: Birlikte en saçma pozla bir fotoğraf çekin.",
         "dareNote": "Cesaret: Ona bugün beklemediği bir anda sesli mesaj bırak."
       }
-    }
+    },
+    "ageTitle": "18 yaş ve üstü",
+    "ageBody": "Bu alan yetişkinlere yönelik, yakınlık ve iletişim kartları içerir. 18 yaşından büyük olduğunu onaylıyor musun?",
+    "ageYes": "Evet, 18+"
   },
   "pregHome": {
     "appSub": "Gebelik Takibi & Anne Sağlığı",
@@ -2616,7 +2641,8 @@
     "dupTitle": "Bir tane daha mı eklensin?",
     "dupBody": "Son 1 dakika içinde zaten bir {{kind}} kaydettin. Yeni bir kayıt mı?",
     "dupYes": "Evet, ekle",
-    "delete": "Kaydı sil"
+    "delete": "Kaydı sil",
+    "bp": "Tansiyon & kilo"
   },
   "labor": {
     "title": "Sancı & Egzersiz",
@@ -2825,5 +2851,69 @@
     "goPro": "PRO’ya geç",
     "proActive": "PRO",
     "lunaHint": "Uzun basınca Luna’nın dolabı açılır"
+  },
+  "pregDate": {
+    "method": {
+      "lmp": "Son adet tarihi",
+      "edd": "Doktorun verdiği doğum tarihi",
+      "ultrasound": "Ultrason",
+      "ivf": "Tüp bebek transferi"
+    },
+    "dateLabel": {
+      "lmp": "Son adetinin ilk günü",
+      "edd": "Tahmini doğum tarihi",
+      "ultrasound": "Ultrason tarihi",
+      "ivf": "Embriyo transfer tarihi"
+    },
+    "weeks": "O günkü hafta",
+    "days": "+ gün",
+    "embryo": "{{n}}. gün embriyo",
+    "result": "Bugün {{w}}+{{d}} hafta · Tahmini doğum: {{due}}",
+    "err": {
+      "lmpFuture": "Bu tarih gelecekte görünüyor.",
+      "lmpTooOld": "Bu tarih 44 haftadan eski görünüyor; tarihi kontrol eder misin?",
+      "eddTooFar": "Doğum tarihi çok ileride görünüyor.",
+      "eddPast": "Bu doğum tarihi geçmiş görünüyor."
+    }
+  },
+  "meds": {
+    "title": "Hormon tedavisi, ilaç & takviyeler",
+    "link": "Hormon tedavisi, ilaç & takviyeler",
+    "note": "Hekiminin önerdiği tedaviyi kaydetmen ve unutmaman içindir. FemmeCare doz önermez; değişiklik için hekimine danış.",
+    "empty": "Henüz bir şey eklemedin.",
+    "add": "Yeni ekle",
+    "kind": {
+      "hrt": "Hormon tedavisi",
+      "med": "İlaç",
+      "supplement": "Takviye"
+    },
+    "name": "Adı",
+    "dose": "Doz (ör. 1 tablet)",
+    "time": "Saat",
+    "remind": "Her gün hatırlat",
+    "needTime": "Hatırlatma için saati SS:DD biçiminde yaz.",
+    "save": "Kaydet",
+    "remove": "Kaldır",
+    "notifTitle": "💊 Hatırlatma",
+    "notifBody": "{{name}} {{dose}} zamanı"
+  },
+  "pregTools": {
+    "kicks": "Tekme sayacı",
+    "kicksOn": "10 hareketi say",
+    "kicksLocked": "{{w}}. haftada açılır",
+    "kicksInfo": "Bebek hareketlerini düzenli saymak genellikle 28. haftadan itibaren önerilir. O zamana kadar hareketleri hissetmen ve değişikliği hekimine söylemen yeterli.",
+    "contractions": "Kasılma sayacı",
+    "contractionsSub": "Süre ve aralık",
+    "appointments": "Randevu & testler",
+    "weightBp": "Kilo & tansiyon",
+    "weightBpSub": "Bugün kaydet",
+    "test": {
+      "double": "Sıradaki: ikili tarama (11–14. hafta)",
+      "triple": "Sıradaki: üçlü/dörtlü tarama (15–18. hafta)",
+      "anatomy": "Sıradaki: detaylı ultrason (18–22. hafta)",
+      "ogtt": "Sıradaki: şeker yükleme testi (24–28. hafta)",
+      "gbs": "Sıradaki: GBS taraması (35–37. hafta)",
+      "visits": "Haftalık kontroller"
+    }
   }
 }

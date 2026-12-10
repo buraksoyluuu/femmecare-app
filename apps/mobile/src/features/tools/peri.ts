@@ -182,3 +182,30 @@ export function groupEntries<T extends { id: string; kind: string; at: string; i
   }
   return out;
 }
+
+/**
+ * Madde 8: doktor PDF'i ve analiz için perimenopoz özeti — 14/30/90 gün vazomotor sayıları,
+ * en sık tetikleyiciler, uyku kalitesi ile gece terlemesi ilişkisi.
+ */
+export function periReportSummary(events: { kind: string; at: string; intensity: number; trigger_tag: string | null; quality?: number | null }[], today = new Date()) {
+  const by = (d: number) => hotFlashStats(events, d, today);
+  const s90 = by(90);
+  const checks = events.filter((e) => e.kind === 'sleep_check' && e.quality != null && new Date(e.at) > addDays(today, -30));
+  const day = (at: string) => toISODate(new Date(at));
+  const sweatDays = new Set(events.filter((e) => e.kind === 'night_sweat').map((e) => day(e.at)));
+  const avg = (xs: number[]) => (xs.length ? Math.round((xs.reduce((a, b) => a + b, 0) / xs.length) * 10) / 10 : null);
+  const withSweat = checks.filter((c) => sweatDays.has(day(c.at)) || c.intensity >= 2).map((c) => c.quality as number);
+  const without = checks.filter((c) => !(sweatDays.has(day(c.at)) || c.intensity >= 2)).map((c) => c.quality as number);
+  return {
+    d14: by(14).total,
+    d30: by(30).total,
+    d90: s90.total,
+    hot90: s90.hotTotal,
+    sweat90: s90.sweatTotal,
+    triggers: s90.triggers,
+    parts: s90.parts,
+    sleepAvg: avg(checks.map((c) => c.quality as number)),
+    sleepWithSweat: avg(withSweat),
+    sleepWithout: avg(without),
+  };
+}

@@ -134,6 +134,12 @@ export function PeriHome({ lastPeriodStart, periRange }: { lastPeriodStart: stri
           <Quick emoji="😴" label={t('periHome.sleep')} onPress={() => setMorning(true)} />
           <Quick emoji="🎢" label={t('periHome.mood')} onPress={() => router.push({ pathname: '/log/[date]', params: { date: todayIso } })} />
         </View>
+        <View style={styles.quickRow}>
+          <Quick emoji="🦴" label={t('log.item.peri.jointPain')} onPress={() => router.push({ pathname: '/log/[date]', params: { date: todayIso } })} />
+          <Quick emoji="🌵" label={t('log.item.vaginalDryness')} onPress={() => router.push({ pathname: '/log/[date]', params: { date: todayIso } })} />
+          <Quick emoji="💊" label={t('meds.kind.hrt')} onPress={() => router.push('/tools/medications')} />
+          <Quick emoji="🩺" label={t('periHome.bp')} onPress={() => router.push({ pathname: '/log/[date]', params: { date: todayIso } })} />
+        </View>
       </View>
 
       {snack && (

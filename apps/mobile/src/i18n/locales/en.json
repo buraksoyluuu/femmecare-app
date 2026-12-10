@@ -678,7 +678,12 @@
       "vaginalDryness": "Vaginal dryness",
       "palpitations": "Palpitations",
       "dizziness": "Dizziness",
-      "fever": "Fever"
+      "fever": "Fever",
+      "peri": {
+        "jointPain": "Joint pain",
+        "incontinence": "Bladder leaks",
+        "lowLibido": "Low desire"
+      }
     },
     "warn": {
       "title": {
@@ -756,7 +761,10 @@
     "openContractions": "Open contraction timer",
     "pregWeek": "Week {{w}}",
     "sinceLast": "Last period: {{n}} days ago",
-    "noLastPeriod": "No period logged yet"
+    "noLastPeriod": "No period logged yet",
+    "bpSys": "Systolic BP",
+    "bpDia": "Diastolic BP",
+    "sleepHours": "Sleep (hours)"
   },
   "profile": {
     "guest": "Guest user",
@@ -1628,6 +1636,14 @@
       "regular": "Regular",
       "variable": "Variable",
       "insufficient": "Not enough data"
+    },
+    "peri": {
+      "title": "Perimenopause summary",
+      "counts": "Hot flashes + sweats (last 14 / 30 / 90 days)",
+      "split": "Last 90 days split",
+      "lastPeriod": "Days since last period",
+      "triggers": "Top triggers",
+      "sleep": "Avg sleep quality (1–5): {{avg}} · on sweaty nights {{withSweat}}, otherwise {{without}}"
     }
   },
   "rewards": {
@@ -1911,7 +1927,12 @@
         "wakeups": "How many times did you wake up?",
         "quality": "Sleep quality",
         "summaryTitle": "Sleep · last 7 nights",
-        "summary": "{{nights}} nights logged · avg quality {{q}}/5 · {{sweaty}} sweaty nights"
+        "summary": "{{nights}} nights logged · avg quality {{q}}/5 · {{sweaty}} sweaty nights",
+        "q1": "Very poor",
+        "q2": "Poor",
+        "q3": "Okay",
+        "q4": "Good",
+        "q5": "Very good"
       },
       "analysisTitle": "Hot flash analysis",
       "days": "{{n}} days",
@@ -1956,7 +1977,8 @@
         "iconOnlySub": "The words “hot flash” won’t appear on your Lock Screen.",
         "widgetHow": "To add: long-press the Lock Screen → Customize → Add widget → FemmeCare. Taps are added to your log when you open the app.",
         "widgetSoon": "Coming soon"
-      }
+      },
+      "sleepLink": "Link with sleep · last 30 days"
     },
     "poster": {
       "title": "My pregnancy poster",
@@ -2157,7 +2179,7 @@
       "title": "Our journey",
       "intro": "Each new week adds a fruit to your collection. After birth you can keep the whole journey in one poster.",
       "week": "Wk {{w}}",
-      "inDays": "{{n}} days",
+      "inDays": "Unlocks in {{n}} days",
       "locked": "Not unlocked yet",
       "next": "Next up week {{w}}: {{fruit}} · unlocks in {{n}} days",
       "posterTitle": "40-week journey poster",
@@ -2525,7 +2547,10 @@
         "darePhoto": "Dare: Take a photo together in your silliest pose.",
         "dareNote": "Dare: Leave them a voice message when they least expect it today."
       }
-    }
+    },
+    "ageTitle": "18 and over",
+    "ageBody": "This area is for adults and includes intimacy and communication cards. Do you confirm you are over 18?",
+    "ageYes": "Yes, 18+"
   },
   "pregHome": {
     "appSub": "Pregnancy & maternal health",
@@ -2616,7 +2641,8 @@
     "dupTitle": "Add another one?",
     "dupBody": "You already logged a {{kind}} in the last minute. Is this a new one?",
     "dupYes": "Yes, add",
-    "delete": "Delete entry"
+    "delete": "Delete entry",
+    "bp": "BP & weight"
   },
   "labor": {
     "title": "Labor & exercise",
@@ -2825,5 +2851,69 @@
     "goPro": "Go PRO",
     "proActive": "PRO",
     "lunaHint": "Long-press to open Luna’s wardrobe"
+  },
+  "pregDate": {
+    "method": {
+      "lmp": "Last period",
+      "edd": "Due date from doctor",
+      "ultrasound": "Ultrasound",
+      "ivf": "IVF transfer"
+    },
+    "dateLabel": {
+      "lmp": "First day of last period",
+      "edd": "Estimated due date",
+      "ultrasound": "Ultrasound date",
+      "ivf": "Embryo transfer date"
+    },
+    "weeks": "Weeks that day",
+    "days": "+ days",
+    "embryo": "Day-{{n}} embryo",
+    "result": "Today {{w}}+{{d}} weeks · Due date: {{due}}",
+    "err": {
+      "lmpFuture": "This date looks to be in the future.",
+      "lmpTooOld": "This date is more than 44 weeks ago; please check it.",
+      "eddTooFar": "The due date looks too far ahead.",
+      "eddPast": "This due date seems to have passed."
+    }
+  },
+  "meds": {
+    "title": "Hormone therapy, meds & supplements",
+    "link": "Hormone therapy, meds & supplements",
+    "note": "For logging and remembering what your doctor prescribed. FemmeCare never suggests doses; ask your doctor before changing anything.",
+    "empty": "Nothing added yet.",
+    "add": "Add new",
+    "kind": {
+      "hrt": "Hormone therapy",
+      "med": "Medication",
+      "supplement": "Supplement"
+    },
+    "name": "Name",
+    "dose": "Dose (e.g. 1 tablet)",
+    "time": "Time",
+    "remind": "Remind me daily",
+    "needTime": "Enter a time as HH:MM for the reminder.",
+    "save": "Save",
+    "remove": "Remove",
+    "notifTitle": "💊 Reminder",
+    "notifBody": "Time for {{name}} {{dose}}"
+  },
+  "pregTools": {
+    "kicks": "Kick counter",
+    "kicksOn": "Count 10 movements",
+    "kicksLocked": "Unlocks at week {{w}}",
+    "kicksInfo": "Regular kick counting is usually suggested from week 28. Until then, notice movements and tell your doctor about changes.",
+    "contractions": "Contraction timer",
+    "contractionsSub": "Length and interval",
+    "appointments": "Visits & tests",
+    "weightBp": "Weight & BP",
+    "weightBpSub": "Log today",
+    "test": {
+      "double": "Next: first-trimester screening (weeks 11–14)",
+      "triple": "Next: triple/quad screen (weeks 15–18)",
+      "anatomy": "Next: anatomy scan (weeks 18–22)",
+      "ogtt": "Next: glucose test (weeks 24–28)",
+      "gbs": "Next: GBS screening (weeks 35–37)",
+      "visits": "Weekly checkups"
+    }
   }
 }

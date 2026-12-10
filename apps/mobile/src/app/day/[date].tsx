@@ -38,7 +38,7 @@ export default function DaySheet() {
 
   const title = new Date(date + 'T12:00:00').toLocaleDateString(locale, { day: 'numeric', month: 'long', weekday: 'long' });
   const l = log.data;
-  const entries = Object.entries(l?.entries ?? {});
+  const entries = Object.entries(l?.entries ?? {}).filter(([k]) => !k.startsWith('m.'));
 
   const markStart = () => {
     const end = toISODate(addDays(parseISODate(date), settings.periodLength - 1));

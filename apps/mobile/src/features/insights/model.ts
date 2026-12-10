@@ -21,7 +21,7 @@ export type Insight =
 export const PRO_KINDS: Insight['kind'][] = ['pattern', 'cycleRange', 'topSymptom', 'moodBalance'];
 const GOOD_MOODS = ['mood.happy', 'mood.calm', 'mood.energetic'];
 const LOW_MOODS = ['mood.sad', 'mood.anxious', 'mood.irritable', 'mood.stressed', 'mood.unmotivated'];
-const NOT_SYMPTOM = (k: string) => /^(mood|sex|discharge|test|med)\./.test(k) || k.startsWith('flow') || k === 'sleptWell';
+const NOT_SYMPTOM = (k: string) => /^(mood|sex|discharge|test|med|m)\./.test(k) || k.startsWith('flow') || k === 'sleptWell';
 
 export const PATTERN_MIN_CYCLES = 2;
 
@@ -36,7 +36,7 @@ export function findPatterns(periods: Period[], logs: DailyLog[], todayCycleDay:
       const date = toISODate(addDays(parseISODate(s), d - 1));
       const log = logs.find((l) => l.log_date === date);
       Object.keys(log?.entries ?? {})
-        .filter((k) => !k.startsWith('sex.') && !k.startsWith('mood.calm') && !k.startsWith('mood.happy') && !k.startsWith('discharge.'))
+        .filter((k) => !k.startsWith('sex.') && !k.startsWith('m.') && !k.startsWith('mood.calm') && !k.startsWith('mood.happy') && !k.startsWith('discharge.'))
         .forEach((k) => {
           if (!hits.has(k)) hits.set(k, new Set());
           hits.get(k)!.add(s);

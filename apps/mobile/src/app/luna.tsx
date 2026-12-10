@@ -51,7 +51,7 @@ export default function LunaScreen() {
   const phase = 'phase' in hero ? hero.phase : null;
   const cycleDay = 'cycleDay' in hero ? hero.cycleDay : null;
   const suggestions = useMemo(() => {
-    const recent = [...(recentLogs.data ?? [])].sort((a, b) => b.log_date.localeCompare(a.log_date)).flatMap((l) => Object.keys(l.entries ?? {}).concat(l.flow ? [l.flow] : []));
+    const recent = [...(recentLogs.data ?? [])].sort((a, b) => b.log_date.localeCompare(a.log_date)).flatMap((l) => Object.keys(l.entries ?? {}).filter((k) => !k.startsWith('m.')).concat(l.flow ? [l.flow] : []));
     const own = personalSuggestions({
       mode: mode as SuggestInputMode,
       phase,

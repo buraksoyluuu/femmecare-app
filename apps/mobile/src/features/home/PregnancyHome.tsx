@@ -1,4 +1,4 @@
-import { Feather, MaterialCommunityIcons } from "@expo/vector-icons";
+import { Feather } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
 import { router } from "expo-router";
 import { useState } from "react";
@@ -14,6 +14,7 @@ import {
 import { clampWeek } from "@/features/tools/weeks";
 import { brandGradient, fonts, palette } from "@/theme/tokens";
 import { FruitArt } from "@/features/tools/FruitArt";
+import { toISODate } from '@/features/onboarding/model';
 
 const openWeek = (w: number, share?: boolean) =>
   router.push({
@@ -29,6 +30,7 @@ export function PregnancyHome({ lmp }: { lmp: string | null }) {
   const { t, i18n } = useTranslation();
   const locale = i18n.language === "tr" ? "tr-TR" : "en-GB";
   const [now] = useState(() => Date.now());
+  const [kickInfo, setKickInfo] = useState(false);
   if (!lmp) {
     return (
       <Pressable
@@ -200,37 +202,39 @@ export function PregnancyHome({ lmp }: { lmp: string | null }) {
         </View>
       </View>
 
+      {/* Madde 7: gebelik araçları satırı */}
+      <View style={styles.tools}>
+        <ToolTile
+          emoji="👶"
+          label={t("pregTools.kicks")}
+          sub={info.week >= 28 ? t("pregTools.kicksOn") : t("pregTools.kicksLocked", { w: 28 })}
+          locked={info.week < 28}
+          onPress={() => (info.week >= 28 ? router.push("/tools/kicks") : setKickInfo(true))}
+        />
+        <ToolTile emoji="⏱️" label={t("pregTools.contractions")} sub={t("pregTools.contractionsSub")} onPress={() => router.push("/tools/contractions")} />
+        <ToolTile emoji="📅" label={t("pregTools.appointments")} sub={t(`pregTools.test.${nextTest(info.week)}`)} onPress={() => router.push("/tools/appointments")} />
+        <ToolTile emoji="⚖️" label={t("pregTools.weightBp")} sub={t("pregTools.weightBpSub")} onPress={() => router.push({ pathname: "/log/[date]", params: { date: toISODate(new Date(now)) } })} />
+      </View>
+      {kickInfo && (
+        <Pressable accessibilityRole="button" onPress={() => setKickInfo(false)} style={styles.kickInfo}>
+          <Text style={styles.kickInfoText}>ℹ️ {t("pregTools.kicksInfo")}</Text>
+        </Pressable>
+      )}
+
+      {/* Madde 7: partner kartı açık temada; +18 oyunlar ana ekrandan kaldırıldı (Partner sayfasında, yaş onaylı). */}
       <View style={styles.partner}>
         <View style={styles.partnerHead}>
           <Text style={styles.partnerPill}>{t("pregHome.partnerKicker")}</Text>
-          <Pressable
-            accessibilityRole="link"
-            onPress={() => router.push("/partner")}
-          >
-            <Text style={styles.partnerLink}>{t("pregHome.partnerSees")}</Text>
-          </Pressable>
         </View>
         <Text style={styles.partnerTip}>“{t("pregHome.partnerTip")}”</Text>
         <View style={styles.actions}>
-          <Pressable
-            accessibilityRole="button"
-            onPress={() => router.push("/partner")}
-            style={styles.codeBtn}
-          >
-            <Feather name="share-2" size={12} color={palette.white} />
+          <Pressable accessibilityRole="button" onPress={() => router.push("/partner")} style={styles.codeBtn}>
+            <Feather name="share-2" size={13} color={palette.violet600} />
             <Text style={styles.codeText}>{t("pregHome.shareCode")}</Text>
           </Pressable>
-          <Pressable
-            accessibilityRole="button"
-            onPress={() => router.push("/partner-games")}
-            style={styles.gamesBtn}
-          >
-            <MaterialCommunityIcons
-              name="dice-multiple"
-              size={13}
-              color={palette.white}
-            />
-            <Text style={styles.gamesText}>{t("games.entry")}</Text>
+          <Pressable accessibilityRole="button" onPress={() => router.push("/partner")} style={styles.codeBtn}>
+            <Feather name="eye" size={13} color={palette.violet600} />
+            <Text style={styles.codeText}>{t("pregHome.partnerSees")}</Text>
           </Pressable>
         </View>
       </View>
@@ -238,7 +242,36 @@ export function PregnancyHome({ lmp }: { lmp: string | null }) {
   );
 }
 
+/** ⚕️ Haftaya göre sıradaki rutin test (genel takvim; hekimin planı esastır). */
+export function nextTest(week: number): "double" | "triple" | "anatomy" | "ogtt" | "gbs" | "visits" {
+  if (week < 11) return "double";
+  if (week <= 14) return "double";
+  if (week <= 18) return "triple";
+  if (week <= 22) return "anatomy";
+  if (week <= 28) return "ogtt";
+  if (week <= 37) return "gbs";
+  return "visits";
+}
+
+function ToolTile({ emoji, label, sub, onPress, locked }: { emoji: string; label: string; sub: string; onPress: () => void; locked?: boolean }) {
+  return (
+    <Pressable accessibilityRole="button" accessibilityLabel={`${label}. ${sub}`} onPress={onPress} style={[styles.tool, locked && styles.toolLocked]}>
+      <Text style={styles.toolEmoji}>{locked ? "🔒" : emoji}</Text>
+      <Text style={styles.toolLabel} numberOfLines={2}>{label}</Text>
+      <Text style={styles.toolSub} numberOfLines={2}>{sub}</Text>
+    </Pressable>
+  );
+}
+
 const styles = StyleSheet.create({
+  tools: { flexDirection: "row", flexWrap: "wrap", gap: 8 },
+  tool: { width: "48.5%", backgroundColor: palette.white, borderRadius: 18, padding: 12, gap: 3 },
+  toolLocked: { backgroundColor: "#F4F2F8" },
+  toolEmoji: { fontSize: 22 },
+  toolLabel: { fontFamily: fonts.extrabold, fontSize: 14.5, color: palette.ink800 },
+  toolSub: { fontFamily: fonts.medium, fontSize: 13, color: palette.ink700, lineHeight: 17 },
+  kickInfo: { backgroundColor: palette.violet50, borderRadius: 14, padding: 12 },
+  kickInfoText: { fontFamily: fonts.medium, fontSize: 13.5, lineHeight: 19, color: palette.ink800 },
   wrap: { marginHorizontal: 15, gap: 12 },
   card: {
     backgroundColor: palette.white,
@@ -367,7 +400,7 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
   partner: {
-    backgroundColor: "#0D1221",
+    backgroundColor: palette.white,
     borderRadius: 22,
     padding: 15,
     gap: 10,
@@ -381,8 +414,8 @@ const styles = StyleSheet.create({
     fontFamily: fonts.extrabold,
     fontSize: 12,
     letterSpacing: 0.4,
-    color: "#F0506B",
-    backgroundColor: "rgba(225,29,72,0.18)",
+    color: palette.violet600,
+    backgroundColor: palette.violet50,
     borderRadius: 4,
     paddingHorizontal: 10,
     paddingVertical: 3,
@@ -397,9 +430,9 @@ const styles = StyleSheet.create({
   },
   partnerTip: {
     fontFamily: fonts.medium,
-    fontSize: 12.5,
-    lineHeight: 17,
-    color: palette.white,
+    fontSize: 14,
+    lineHeight: 20,
+    color: palette.ink800,
   },
   codeBtn: {
     flex: 1,
@@ -407,13 +440,11 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     gap: 6,
     borderRadius: 12,
-    backgroundColor: "#1B2233",
-    borderWidth: 1,
-    borderColor: "#2C3448",
+    backgroundColor: palette.violet50,
     alignItems: "center",
     justifyContent: "center",
   },
-  codeText: { fontFamily: fonts.bold, fontSize: 12.5, color: palette.white },
+  codeText: { fontFamily: fonts.bold, fontSize: 13.5, color: palette.violet600 },
   gamesBtn: {
     flex: 1,
     height: 44,

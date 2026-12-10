@@ -78,6 +78,17 @@ export type Article = {
 };
 
 export type StorySlide = { text: string; emoji?: string; bg?: string };
+export type Medication = {
+  id: string;
+  user_id: string;
+  kind: 'hrt' | 'med' | 'supplement';
+  name: string;
+  dose: string | null;
+  time_of_day: string | null;
+  remind: boolean;
+  active: boolean;
+  created_at: string;
+};
 export type Story = {
   status?: ContentStatus;
   id: string;

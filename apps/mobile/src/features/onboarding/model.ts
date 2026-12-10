@@ -301,3 +301,24 @@ export function youngCycleNote(birthYear: number | null | undefined, completedCy
   const age = ageFrom(birthYear, today);
   return age != null && age < 21 && completedCycles < 6;
 }
+
+/**
+ * Madde 7: gebelik tarih yöntemi → SAT (son adet tarihi) eşdeğeri.
+ * ⚕️ Doğum tarihi: SAT+280 (Naegele). Ultrason: SAT = tarih − ölçülen gebelik yaşı.
+ * Tüp bebek: tahmini doğum = transfer + 266 − embriyo yaşı → SAT = transfer − 14 − embriyo yaşı (3. gün: −17, 5. gün: −19).
+ */
+export type PregDateMethod = 'lmp' | 'edd' | 'ultrasound' | 'ivf';
+export function lmpFromMethod(
+  m: { method: 'lmp'; date: Date } | { method: 'edd'; date: Date } | { method: 'ultrasound'; date: Date; weeks: number; days: number } | { method: 'ivf'; date: Date; embryoDay: 3 | 5 },
+): Date {
+  switch (m.method) {
+    case 'lmp':
+      return m.date;
+    case 'edd':
+      return addDays(m.date, -PREGNANCY_DAYS);
+    case 'ultrasound':
+      return addDays(m.date, -(clamp(Math.floor(m.weeks), 0, 42) * 7 + clamp(Math.floor(m.days), 0, 6)));
+    case 'ivf':
+      return addDays(m.date, -(14 + m.embryoDay));
+  }
+}
