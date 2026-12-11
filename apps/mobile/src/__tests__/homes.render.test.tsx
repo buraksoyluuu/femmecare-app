@@ -21,6 +21,9 @@ afterAll(() => qc.clear());
 const render = (ui: ReactElement) => rtlRender(<QueryClientProvider client={qc}>{ui}</QueryClientProvider>);
 
 /** Gebelik/perimenopoz ana kartları çökmeden çizilir (sim e2e'de boş ekran araştırması). */
+// macOS CI yavaş: ilk render modül yüklemesiyle 5 sn'yi aşabiliyor.
+jest.setTimeout(30000);
+
 describe('mod ana ekranları', () => {
   it('gebelik 12. hafta', async () => {
     const { PregnancyHome } = require('@/features/home/PregnancyHome');
