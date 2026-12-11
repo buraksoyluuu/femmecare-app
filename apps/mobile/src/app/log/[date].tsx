@@ -187,14 +187,15 @@ function LogForm({ date, initial }: { date: string; initial: DailyLog | null }) 
 
         <View style={styles.search}>
           <Feather name="search" size={14} color={palette.ink500} />
-          <TextInput
-            value={query}
-            onChangeText={setQuery}
-            placeholder={t('log.search')}
-            placeholderTextColor={palette.ink500}
-            style={styles.searchInput}
-            accessibilityLabel={t('log.search')}
-          />
+          {/* Madde 13: iOS'ta uzun yer tutucu harf aralığı açılarak çiziliyordu → kendi yer tutucumuz. */}
+          <View style={{ flex: 1, justifyContent: 'center' }}>
+            {!query && (
+              <Text style={styles.searchPlaceholder} numberOfLines={1} pointerEvents="none">
+                {t('log.search')}
+              </Text>
+            )}
+            <TextInput value={query} onChangeText={setQuery} style={styles.searchInput} accessibilityLabel={t('log.search')} />
+          </View>
         </View>
 
         {!q && <Text style={styles.tipBanner}>💡 {t('log.longPressHint')}</Text>}
@@ -493,7 +494,8 @@ const styles = StyleSheet.create({
   closeBtn: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center', marginLeft: -12 },
   tiles: { flexDirection: 'row', flexWrap: 'wrap', rowGap: 14, justifyContent: 'flex-start' },
   search: { flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: palette.white, borderRadius: 14, paddingHorizontal: 12 },
-  searchInput: { flex: 1, height: 42, fontFamily: fonts.medium, fontSize: 13.5, color: palette.ink800 },
+  searchPlaceholder: { position: 'absolute', left: 0, right: 0, fontFamily: fonts.medium, fontSize: 14, color: palette.ink500 },
+  searchInput: { height: 44, fontFamily: fonts.medium, fontSize: 14, color: palette.ink800 },
   muted: { fontFamily: fonts.medium, fontSize: 12.5, color: palette.ink500 },
   measures: { flexDirection: 'row', gap: spacing.sm },
   measure: { flex: 1, height: 40, borderRadius: 20, borderWidth: 1, borderColor: palette.line, paddingHorizontal: 10, justifyContent: 'center', fontFamily: fonts.semibold, fontSize: 12.5, color: palette.ink800 },

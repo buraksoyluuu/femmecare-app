@@ -43,7 +43,7 @@
       "partner": "Partner",
       "sleep": "Uyku",
       "thisWeek": "Bu hafta",
-      "peri101": "Perimenopoz 101",
+      "peri101": "Peri 101",
       "hotFlash": "Sıcak basması"
     },
     "phaseDay": "{{phase}} • {{n}}. Gün",
@@ -140,7 +140,9 @@
       "cervical": "Servikal akıntı",
       "bbt": "Bazal ısı",
       "intimacy": "İlişki"
-    }
+    },
+    "logEdit_one": "Kaydı düzenle · {{count}} kayıt",
+    "logEdit_other": "Kaydı düzenle · {{count}} kayıt"
   },
   "legal": {
     "medicalDisclaimer": "FemmeCare tıbbi tanı veya tedavi sunmaz. Sağlığınla ilgili kararlar için doktoruna danış.",
@@ -2725,7 +2727,7 @@
     },
     "luna": {
       "title": "Luna'ya her şeyi sor",
-      "body": "Döngün, belirtilerin ya da merak ettiklerin… Luna bilgi verir; tıbbi tavsiye yerine geçmez."
+      "body": "Sağ üstteki Luna’ya dokun, merak ettiğini sor; bilgi verir, tıbbi tavsiye yerine geçmez. Uzun basarsan dolabı açılır 🌙"
     },
     "wardrobe": {
       "title": "Luna'nın dolabı",
@@ -2915,5 +2917,10 @@
       "gbs": "Sıradaki: GBS taraması (35–37. hafta)",
       "visits": "Haftalık kontroller"
     }
+  },
+  "support": {
+    "title": "Destek",
+    "body": "Zor duygular yaşıyorsan yalnız değilsin. Güvendiğin biriyle konuşmak ya da bir ruh sağlığı uzmanına başvurmak iyi gelebilir. Kendine zarar verme düşüncen varsa hemen 112’yi ara.",
+    "call": "112’yi ara"
   }
 }

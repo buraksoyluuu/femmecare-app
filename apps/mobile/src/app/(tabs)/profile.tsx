@@ -57,6 +57,16 @@ export default function ProfileScreen() {
   const [confirmSignOut, setConfirmSignOut] = useState(false);
   const [modesOpen, setModesOpen] = useState(false);
 
+  // B-24: uzman/admin için gelen kutusu girişi (rol sunucuda doğrulanır).
+  const staffRole = useQuery({
+    queryKey: ['my-staff-role', session?.user.id],
+    enabled: !!session && !guest,
+    queryFn: async () => {
+      const { data } = await supabase.rpc('my_staff_role' as never);
+      return (data as string | null) ?? null;
+    },
+  });
+
   const p = profile.data;
   if (profile.isLoading || !p) {
     return (
@@ -80,15 +90,6 @@ export default function ProfileScreen() {
   };
 
   const version = Constants.expoConfig?.version ?? '';
-  // B-24: uzman/admin için gelen kutusu girişi (rol sunucuda doğrulanır).
-  const staffRole = useQuery({
-    queryKey: ['my-staff-role', session?.user.id],
-    enabled: !!session && !guest,
-    queryFn: async () => {
-      const { data } = await supabase.rpc('my_staff_role' as never);
-      return (data as string | null) ?? null;
-    },
-  });
 
   return (
     <SafeAreaView style={styles.screen} edges={['top']}>

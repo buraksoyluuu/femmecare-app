@@ -4,6 +4,7 @@
  */
 import { cycleDayInfo, cycleStats, effectiveSettings, type CycleSettings, type Period, type Phase } from '@/features/cycle/calendar';
 import { predictNext } from '@/features/cycle/predict';
+import { ALL_ITEMS } from '@/features/log/catalog';
 import { daysBetween, parseISODate, PREGNANCY_DAYS, toISODate, type Mode } from '@/features/onboarding/model';
 
 export type Fertility = 'low' | 'medium' | 'high';
@@ -126,7 +127,7 @@ export function heroFor(args: {
 
 /** "Bugün Nasıl Hissediyorsun?" hızlı kayıt öğeleri (moda göre). */
 export type QuickItem = { id: string; emoji: string; /** i18n etiketi (yoksa log.item.<id>) */ label?: string; /** dokununca kayıt ekranına git (sayısal alanlar) */ openLog?: boolean };
-export const QUICK_ITEMS: Record<Mode, QuickItem[]> = {
+const QUICK_RAW: Record<Mode, QuickItem[]> = {
   cycle: [
     { id: 'mood.energetic', emoji: '⚡' },
     { id: 'mood.sensitive', emoji: '🥺' },
@@ -153,6 +154,11 @@ export const QUICK_ITEMS: Record<Mode, QuickItem[]> = {
     { id: 'mood.irritable', emoji: '😠' },
   ],
 };
+
+/** Madde 18: hızlı kayıt ikonları katalogdan — aynı semptom her yerde aynı ikon. */
+export const QUICK_ITEMS: Record<Mode, QuickItem[]> = Object.fromEntries(
+  Object.entries(QUICK_RAW).map(([m, items]) => [m, items.map((q) => (q.label ? q : { ...q, emoji: ALL_ITEMS[q.id]?.emoji ?? q.emoji }))]),
+) as Record<Mode, QuickItem[]>;
 
 /** Story şeridi kategorileri (S1). İçerik sistemi (S2–S10) sonraki aşamada. */
 export const STORY_TOPICS = [

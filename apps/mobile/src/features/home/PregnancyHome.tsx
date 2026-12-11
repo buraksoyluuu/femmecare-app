@@ -26,7 +26,7 @@ const openWeek = (w: number, share?: boolean) =>
  * Bebeğim (Figma FR1 "Bebeğin bu hafta" hero + doğuma kalan; 05 partner & çift alanı).
  * ⚕️ Ölçüler ortalama değerlerdir; jinekolog onayı gerekir.
  */
-export function PregnancyHome({ lmp }: { lmp: string | null }) {
+export function PregnancyHome({ lmp, lunaSays }: { lmp: string | null; lunaSays?: string | null }) {
   const { t, i18n } = useTranslation();
   const locale = i18n.language === "tr" ? "tr-TR" : "en-GB";
   const [now] = useState(() => Date.now());
@@ -181,6 +181,13 @@ export function PregnancyHome({ lmp }: { lmp: string | null }) {
             </Pressable>
           )}
         </View>
+        {lunaSays ? (
+          <Pressable accessibilityRole="button" onPress={() => router.push("/luna")} hitSlop={6}>
+            <Text style={{ fontFamily: fonts.semibold, fontSize: 14, lineHeight: 19, color: palette.white, marginTop: 8 }} numberOfLines={2}>
+              🌙 {lunaSays} <Text style={{ fontFamily: fonts.extrabold, textDecorationLine: 'underline' }}>{t('today.lunaAsk')} ›</Text>
+            </Text>
+          </Pressable>
+        ) : null}
       </LinearGradient>
 
       <View style={styles.countdown}>

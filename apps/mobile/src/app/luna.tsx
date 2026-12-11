@@ -213,21 +213,22 @@ export default function LunaScreen() {
                   }}
                 >
                   <View style={{ flex: 1 }}>
-                    <Text style={styles.cardWhy}>{p.reason}</Text>
-                    <Text style={styles.cardQ}>{p.text}</Text>
+                    <Text style={styles.cardWhy} numberOfLines={1}>{p.reason}</Text>
+                    <Text style={styles.cardQ} numberOfLines={2}>{p.text}</Text>
                   </View>
                   <Feather name="chevron-right" size={18} color={palette.violet600} />
                 </Pressable>
               ))}
             </View>
           ) : (
-            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.prompts}>
+            // Madde 16: cevap sonrası 2–3 takip sorusu, içerik yüksekliğinde çipler (önceden dikey uzayıp boş kutu oluyordu).
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ flexGrow: 0 }} contentContainerStyle={styles.prompts}>
               {suggestions
                 .filter((p) => !data.some((m) => m.role === 'user' && m.content === p.text))
                 .slice(0, 3)
                 .map((p) => (
                   <Pressable key={p.key} accessibilityRole="button" style={styles.prompt} onPress={() => send(p.text)}>
-                    <Text style={styles.promptText}>{p.text}</Text>
+                    <Text style={styles.promptText} numberOfLines={2}>{p.text}</Text>
                   </Pressable>
                 ))}
             </ScrollView>
@@ -364,7 +365,7 @@ const styles = StyleSheet.create({
   bubbleText: { fontFamily: fonts.medium, fontSize: 15, lineHeight: 22, color: palette.ink800 },
   mineText: { color: palette.white },
   typing: { fontFamily: fonts.medium, fontSize: 13.5, color: palette.ink500, marginTop: 4 },
-  prompts: { flexDirection: 'row', gap: 8, paddingHorizontal: 15, paddingBottom: 8 },
+  prompts: { flexDirection: 'row', alignItems: 'flex-start', gap: 8, paddingHorizontal: 15, paddingBottom: 8 },
   headerSub: { fontFamily: fonts.medium, fontSize: 12.5, color: palette.ink600, maxWidth: 220 },
   suggestWrap: { paddingHorizontal: 15, paddingBottom: 8, gap: 8 },
   cats: { gap: 8, paddingBottom: 2 },
@@ -372,10 +373,10 @@ const styles = StyleSheet.create({
   catOn: { backgroundColor: palette.rose500, borderColor: palette.rose500 },
   catText: { fontFamily: fonts.bold, fontSize: 14, color: palette.ink700 },
   catTextOn: { color: palette.white },
-  card: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: palette.white, borderRadius: 16, padding: 14, borderWidth: 1, borderColor: palette.line },
+  card: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: palette.white, borderRadius: 16, paddingHorizontal: 14, paddingVertical: 10, borderWidth: 1, borderColor: palette.line },
   cardWhy: { fontFamily: fonts.bold, fontSize: 12.5, color: palette.violet600, marginBottom: 2 },
   cardQ: { fontFamily: fonts.bold, fontSize: 15, lineHeight: 20, color: palette.ink800 },
-  prompt: { backgroundColor: palette.white, borderRadius: 16, borderWidth: 1, borderColor: palette.violet100, paddingHorizontal: 12, paddingVertical: 8 },
+  prompt: { maxWidth: 260, alignSelf: 'flex-start', backgroundColor: palette.white, borderRadius: 16, borderWidth: 1, borderColor: palette.violet100, paddingHorizontal: 12, paddingVertical: 8 },
   promptText: { fontFamily: fonts.semibold, fontSize: 13.5, color: palette.violet600 },
   composer: { backgroundColor: palette.white, padding: 10, gap: 6, borderTopWidth: 1, borderTopColor: palette.line },
   quotaRow: { flexDirection: 'row', justifyContent: 'space-between' },

@@ -3,7 +3,7 @@ import { Feather, MaterialCommunityIcons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useWindowDimensions, ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
 
@@ -16,8 +16,7 @@ import { AdSlot } from '@/features/ads/AdSlot';
 import { Coachmark } from '@/features/today/Coachmark';
 import { TourTarget } from '@/features/tour/TourTarget';
 import { LunaDressed } from '@/components/fc/LunaDressed';
-import { lookForPhase } from '@/components/fc/lunaSvg';
-import { LunaBubble } from '@/features/today/LunaBubble';
+import { useMyLuna } from '@/features/rewards/useLunaLook';
 import { useLog, useLogs, usePeriods, useProfile, useSaveLog, useSavePeriods } from '@/features/cycle/api';
 import { useUpdateProfile } from '@/features/profile/api';
 import * as Notifications from 'expo-notifications';
@@ -80,6 +79,9 @@ export default function Today() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ent.isSuccess, caps.isSuccess]);
 
+  const myLunaPrefs = useMyLuna();
+  const { width } = useWindowDimensions();
+
   if (profile.isLoading || periods.isLoading || (!profile.data && profile.isFetching)) {
     return (
       <View style={styles.center}>
@@ -114,6 +116,16 @@ export default function Today() {
   const streakDays = streakOf(recentLogs.data ?? [], today) || streakOf(recentLogs.data ?? [], addDays(today, -1));
   const loggedToday = (recentLogs.data ?? []).some((l) => l.log_date === todayIso);
   const streakGoal = nextStreakGoal(streakDays);
+  // Madde 10: ayrı Luna balonu yerine hero içinde tek satır (dokununca Luna sohbeti).
+  const lunaLine = !myLunaPrefs.home
+    ? null
+    : mode === 'pregnancy'
+      ? t('today.lunaSays.pregnancy')
+      : mode === 'perimenopause'
+        ? t('today.lunaSays.peri')
+        : 'phase' in hero
+          ? t(`today.lunaSays.${hero.phase}`)
+          : t('today.lunaSays.start');
   const done = mode === 'cycle' || mode === 'ttc' ? completedCycle(periods.data ?? [], recentLogs.data ?? [], today) : null;
 
   const toggleQuick = (id: string) => {
@@ -175,7 +187,7 @@ export default function Today() {
                       </View>
                     </View>
                   </LinearGradient>
-                  <Text style={[styles.storyLabel, !g.unread && styles.storyLabelRead]}>
+                  <Text style={[styles.storyLabel, !g.unread && styles.storyLabelRead]} numberOfLines={2} textBreakStrategy="simple" lineBreakStrategyIOS="standard">
                     {t(`today.story.${meta?.id ?? g.topic}`, { defaultValue: g.stories[0].title })}
                   </Text>
                 </Pressable>
@@ -186,23 +198,10 @@ export default function Today() {
         )}
 
         {/* B-30: önce tek ana kart (bugünün durumu) + tek kayıt eylemi; ikincil kartlar altta. */}
-        {/* Luna her modda aynı yerde: ana kartın üstünde konuşma balonuyla. */}
-        <LunaBubble
-          look={mode === 'pregnancy' ? 'pregnancy' : mode === 'perimenopause' ? 'plain' : lookForPhase('phase' in hero ? hero.phase : null)}
-          message={
-            mode === 'pregnancy'
-              ? t('today.lunaSays.pregnancy')
-              : mode === 'perimenopause'
-                ? t('today.lunaSays.peri')
-                : 'phase' in hero
-                  ? t(`today.lunaSays.${hero.phase}`)
-                  : t('today.lunaSays.start')
-          }
-        />
         {mode === 'pregnancy' ? (
-          <PregnancyHome lmp={profile.data?.pregnancy_lmp ?? null} />
+          <PregnancyHome lmp={profile.data?.pregnancy_lmp ?? null} lunaSays={lunaLine} />
         ) : mode === 'perimenopause' ? (
-          <PeriHome lastPeriodStart={[...(periods.data ?? [])].map((p) => p.start).sort().pop() ?? null} periRange={profile.data?.peri_last_period ?? null} />
+          <PeriHome lastPeriodStart={[...(periods.data ?? [])].map((p) => p.start).sort().pop() ?? null} periRange={profile.data?.peri_last_period ?? null} lunaSays={lunaLine} />
         ) : (
           <HeroCard
             hero={hero}
@@ -212,6 +211,7 @@ export default function Today() {
             onTest={() => setTestOpen(true)}
             showChance={modeConfig(mode).fertilityChance && showFertilityChance(profile.data)}
             youngNote={youngCycleNote(profile.data?.birth_year, cycleStats(periods.data ?? []).cycleLengths.length)}
+            lunaSays={lunaLine}
           />
         )}
         <PregnancyTestSheet
@@ -253,7 +253,7 @@ export default function Today() {
               );
             })}
           </View>
-          <Button label={t(Object.keys(entries).length ? 'today.logMore' : 'today.logCta')} onPress={() => router.push({ pathname: '/log/[date]', params: { date: todayIso } })} />
+          <Button label={Object.keys(entries).length ? t('today.logEdit', { count: Object.keys(entries).length }) : t('today.logCta')} onPress={() => router.push({ pathname: '/log/[date]', params: { date: todayIso } })} />
         </View>
         </TourTarget>
         )}
@@ -278,9 +278,14 @@ export default function Today() {
           </Pressable>
         )}
 
-        {/* D2 döngün tamamlandı */}
+
+
+
+
+        {/* Madde 10 (3): moda özel tek içgörü alanı — "döngün tamamlandı" + Luna içgörüsü tek karuselde */}
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} snapToInterval={width - 30 + 10} decelerationRate="fast" contentContainerStyle={{ paddingHorizontal: 15, gap: 10 }}>
         {done && (
-          <Pressable accessibilityRole="button" onPress={() => router.push('/cycle-summary')} style={styles.doneCard}>
+          <Pressable accessibilityRole="button" onPress={() => router.push('/cycle-summary')} style={[styles.doneCard, { width: width - 30, marginHorizontal: 0 }]}>
             <Text style={{ fontSize: 22 }}>🎉</Text>
             <View style={styles.flex}>
               <Text style={styles.doneTitle}>
@@ -293,34 +298,10 @@ export default function Today() {
             <Text style={styles.doneCta}>{t('cycleSummary.see')} ›</Text>
           </Pressable>
         )}
-
-        {/* LW1 seri bandı */}
-        {streakDays > 0 && streakGoal && (
-          <Pressable accessibilityRole="button" onPress={() => router.push('/rewards')} style={styles.streakBand}>
-            <Text style={styles.streakText}>
-              🔥 {t('today.streak.days', { count: streakDays })} ·{' '}
-              {t(loggedToday ? 'today.streak.nextTomorrow' : 'today.streak.nextToday', {
-                count: streakGoal.days - streakDays,
-                item: t(`avatar.items.${streakGoal.item}`),
-              })}
-            </Text>
-            <Text style={styles.streakCount}>{streakDays}/{streakGoal.days}</Text>
-          </Pressable>
-        )}
-
-        <View style={{ marginHorizontal: 15 }}>
-          <InsightCard insights={insights} pro={pro} />
-        </View>
-
-        {/* Luna'nın dolabı: avatar + dolaba kısayol (B-11) */}
-        <Pressable accessibilityRole="button" onPress={() => router.push('/avatar')} style={styles.wardrobeCard}>
-          <LunaDressed items={parseAvatar(profile.data?.avatar).items} size={34} bg={palette.violet50} />
-          <View style={styles.flex}>
-            <Text style={styles.wardrobeTitle}>{t('today.wardrobe.title')}</Text>
-            <Text style={styles.wardrobeSub}>{t(pro ? 'today.wardrobe.subPro' : parseAvatar(profile.data?.avatar).items.length === 0 ? 'today.wardrobe.subGift' : 'today.wardrobe.sub')}</Text>
+          <View style={{ width: width - 30 }}>
+            <InsightCard insights={insights} pro={pro} />
           </View>
-          <Text style={styles.wardrobeCta}>{t('today.wardrobe.cta')}</Text>
-        </Pressable>
+        </ScrollView>
 
         {/* Doktora / Ebeye danış (E5) */}
         {features.expert && (
@@ -351,6 +332,8 @@ export default function Today() {
           </Pressable>
         )}
 
+
+        {/* Madde 10 (4): kısayollar */}
         <View style={styles.tools}>
           {mode === 'pregnancy' && <ToolLink emoji="🤰" label={t('pregHome.allTools')} to="/tools/pregnancy" />}
           {mode === 'perimenopause' && <ToolLink emoji="🔥" label={t('tools.peri.title')} to="/tools/peri" />}
@@ -359,6 +342,18 @@ export default function Today() {
           <ToolLink emoji="🌙" label={t('today.luna')} to="/luna" />
         </View>
 
+        {/* Madde 10 (5): oyunlaştırma — seri + dolap tek kompakt satır */}
+        <Pressable accessibilityRole="button" onPress={() => router.push(streakDays > 0 ? '/rewards' : '/avatar')} style={styles.gamRow}>
+          <LunaDressed items={parseAvatar(profile.data?.avatar).items} size={30} bg={palette.violet50} />
+          <Text style={styles.gamText} numberOfLines={2}>
+            {streakDays > 0 && streakGoal
+              ? `🔥 ${t('today.streak.days', { count: streakDays })} · ${t(loggedToday ? 'today.streak.nextTomorrow' : 'today.streak.nextToday', { count: streakGoal.days - streakDays, item: t(`avatar.items.${streakGoal.item}`) })}`
+              : t('today.wardrobe.title')}
+          </Text>
+          <Text style={styles.wardrobeCta}>{t('today.wardrobe.cta')}</Text>
+        </Pressable>
+
+        {/* Madde 10 (6): sponsorlu en sonda */}
         <AdSlot placement="today" />
 
         {isAnonymous(session) && (
@@ -461,7 +456,11 @@ function HeroCard({ hero, fmt, onMarkPeriod, marking, onTest, luna, lunaSays, sh
             </View>
           )}
           {hero.kind === 'ttc' && <Text style={styles.fertNote}>⚕️ {t('today.fertilityNote')}</Text>}
-          {lunaSays && <Text style={styles.heroLuna}>🌙 {lunaSays}</Text>}
+          {lunaSays && (
+            <Pressable accessibilityRole="button" accessibilityHint={t('today.lunaAsk')} onPress={() => router.push('/luna')} hitSlop={6}>
+              <Text style={styles.heroLuna} numberOfLines={2}>🌙 {lunaSays} <Text style={styles.heroLunaCta}>{t('today.lunaAsk')} ›</Text></Text>
+            </Pressable>
+          )}
         </View>
         {luna ?? (
           <View style={styles.heroBadge}>
@@ -512,6 +511,8 @@ function HeroCard({ hero, fmt, onMarkPeriod, marking, onTest, luna, lunaSays, sh
 }
 
 const styles = StyleSheet.create({
+  gamRow: { marginHorizontal: 15, flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: '#FFF7E6', borderRadius: 16, paddingHorizontal: 12, paddingVertical: 10 },
+  gamText: { flex: 1, fontFamily: fonts.semibold, fontSize: 14, color: palette.ink800 },
   doctor: { marginHorizontal: 15, flexDirection: 'row', alignItems: 'center', gap: 11, backgroundColor: '#E8FAF1', borderRadius: 18, padding: 15, borderWidth: 1, borderColor: '#CDEFE0' },
   doctorTile: { width: 41, height: 41, borderRadius: 12, backgroundColor: '#10AE71', alignItems: 'center', justifyContent: 'center' },
   doctorTitle: { fontFamily: fonts.extrabold, fontSize: 13.5, color: palette.ink800 },
@@ -580,6 +581,7 @@ const styles = StyleSheet.create({
   heroSub: { fontFamily: fonts.medium, fontSize: 13.5, color: 'rgba(255,255,255,0.9)', marginTop: 2 },
   heroBadge: { width: 52, height: 52, borderRadius: 14, backgroundColor: 'rgba(255,255,255,0.22)', alignItems: 'center', justifyContent: 'center' },
   heroBadgeEmoji: { fontSize: 24 },
+  heroLunaCta: { fontFamily: fonts.extrabold, textDecorationLine: 'underline' },
   heroLuna: { fontFamily: fonts.semibold, fontSize: 14, lineHeight: 19, color: palette.white, marginTop: 8, opacity: 0.95 },
   progressWrap: { gap: 6 },
   progressLabels: { flexDirection: 'row', justifyContent: 'space-between' },

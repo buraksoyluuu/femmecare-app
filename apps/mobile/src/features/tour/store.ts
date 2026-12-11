@@ -2,8 +2,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 
 export const TOUR_KEY = 'fc.tour.v1';
-export const TOUR_STEPS = ['log', 'stories', 'luna', 'wardrobe'] as const;
-export type TourStep = (typeof TOUR_STEPS)[number];
+export const TOUR_STEPS = ['log', 'stories', 'luna'] as const;
+export type TourStep = (typeof TOUR_STEPS)[number] | 'wardrobe';
 export type Rect = { x: number; y: number; w: number; h: number };
 
 type TourState = {

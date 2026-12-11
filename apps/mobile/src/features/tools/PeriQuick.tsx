@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 
@@ -25,15 +25,10 @@ export function HotFlashDetailSheet({
 }) {
   const { t, i18n } = useTranslation();
   const { update } = useToolMutations('peri_events');
-  const [intensity, setIntensity] = useState(2);
+  // Üst bileşen her kayıt için key={eventId} ile yeniden kurar; başlangıç değerleri buradan.
+  const [intensity, setIntensity] = useState(initial?.intensity ?? 2);
   const [dur, setDur] = useState<keyof typeof DURATIONS | null>(null);
-  const [tags, setTags] = useState<string[]>([]);
-  useEffect(() => {
-    if (!eventId) return;
-    setIntensity(initial?.intensity ?? 2);
-    setTags(initial?.tags ?? []);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [eventId]);
+  const [tags, setTags] = useState<string[]>(initial?.tags ?? []);
   const close = () => {
     setIntensity(2); setDur(null); setTags([]); onClose();
   };
@@ -140,18 +135,18 @@ function Chip({ on, label, onPress }: { on: boolean; label: string; onPress: () 
 
 const styles = StyleSheet.create({
   faceCol: { flex: 1, alignItems: 'center', gap: 4 },
-  faceLabel: { fontFamily: fonts.semibold, fontSize: 12, color: palette.ink700, textAlign: 'center' },
+  faceLabel: { fontFamily: fonts.semibold, fontSize: 13.5, color: palette.ink700, textAlign: 'center' },
   backdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.35)' },
   sheet: { backgroundColor: palette.white, padding: 20, gap: 10, borderTopLeftRadius: 22, borderTopRightRadius: 22, paddingBottom: 34 },
   card: { backgroundColor: palette.white, borderRadius: 18, padding: 14, gap: 8 },
   banner: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: '#FFF1E3', borderRadius: 16, padding: 13 },
-  title: { fontFamily: fonts.extrabold, fontSize: 14, color: '#B4500E' },
-  sub: { fontFamily: fonts.medium, fontSize: 12.5, color: palette.ink700, marginTop: 2 },
-  label: { fontFamily: fonts.extrabold, fontSize: 12.5, color: palette.ink800, marginTop: 6 },
+  title: { fontFamily: fonts.extrabold, fontSize: 15.5, color: '#B4500E' },
+  sub: { fontFamily: fonts.medium, fontSize: 14, color: palette.ink700, marginTop: 2 },
+  label: { fontFamily: fonts.extrabold, fontSize: 14, color: palette.ink800, marginTop: 6 },
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   chip: { paddingHorizontal: 14, height: 36, justifyContent: 'center', borderRadius: 18, backgroundColor: '#EEF0F4' },
   chipOn: { backgroundColor: '#E1566E' },
-  chipText: { fontFamily: fonts.semibold, fontSize: 13.5, color: palette.ink700 },
+  chipText: { fontFamily: fonts.semibold, fontSize: 15, color: palette.ink700 },
   chipTextOn: { color: palette.white },
   face: { width: 44, height: 44, borderRadius: 22, backgroundColor: palette.ink50, alignItems: 'center', justifyContent: 'center' },
   faceOn: { backgroundColor: palette.rose100, borderWidth: 2, borderColor: palette.rose500 },

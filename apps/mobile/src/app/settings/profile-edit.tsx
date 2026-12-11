@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/fc/Button';
@@ -20,34 +20,33 @@ const ALIAS_RE = /^[\p{L}\p{N}_.]{3,20}$/u;
 
 /** B-52: Profili düzenle — ad, avatar (Emoji · Luna · Baş harf), topluluk takma adı. */
 export default function ProfileEditScreen() {
-  const { t } = useTranslation();
   const profile = useProfile();
-  const p = profile.data;
-  const update = useUpdateProfile();
   const status = useCommunityStatus();
+  if (!profile.data || status.isLoading) {
+    return (
+      <SafeAreaView style={ps.screen}>
+        <ActivityIndicator style={{ marginTop: 40 }} color={palette.violet600} />
+      </SafeAreaView>
+    );
+  }
+  return <ProfileEditForm p={profile.data} alias0={status.data?.alias ?? ''} member={!!status.data?.rules_accepted && !!status.data?.alias} />;
+}
+
+function ProfileEditForm({ p, alias0, member }: { p: NonNullable<ReturnType<typeof useProfile>['data']>; alias0: string; member: boolean }) {
+  const { t } = useTranslation();
+  const update = useUpdateProfile();
   const updateAlias = useUpdateAlias();
 
-  const [name, setName] = useState('');
-  const [avatar, setAvatar] = useState<string | null>(null);
-  const [tab, setTab] = useState<Tab>('emoji');
-  const [alias, setAlias] = useState('');
-  const [birth, setBirth] = useState('');
+  const [name, setName] = useState(p.display_name ?? '');
+  const [avatar, setAvatar] = useState<string | null>(p.avatar ?? null);
+  const [tab, setTab] = useState<Tab>(p.avatar === 'luna' ? 'luna' : p.avatar ? 'emoji' : 'initial');
+  const [alias, setAlias] = useState(alias0);
+  const [birth, setBirth] = useState(p.birth_year ? String(p.birth_year) : '');
   const [msg, setMsg] = useState<string | null>(null);
 
-  useEffect(() => {
-    if (!p) return;
-    setName(p.display_name ?? '');
-    setBirth(p.birth_year ? String(p.birth_year) : '');
-    setAvatar(p.avatar ?? null);
-    setTab(p.avatar === 'luna' ? 'luna' : p.avatar ? 'emoji' : 'initial');
-  }, [p]);
-  useEffect(() => {
-    if (status.data?.alias) setAlias(status.data.alias);
-  }, [status.data?.alias]);
 
   const nameOk = name.trim() === '' || validateName(name).ok;
-  const member = !!status.data?.rules_accepted && !!status.data?.alias;
-  const aliasChanged = member && alias.trim() !== status.data?.alias;
+  const aliasChanged = member && alias.trim() !== alias0;
   const aliasOk = !aliasChanged || ALIAS_RE.test(alias.trim());
 
   const save = async () => {
@@ -74,7 +73,7 @@ export default function ProfileEditScreen() {
       <ScreenHeader title={t('profileEdit.title')} />
       <ScrollView contentContainerStyle={ps.body} keyboardShouldPersistTaps="handled">
         <View style={s.preview}>
-          <UserAvatar avatar={avatar} name={name || p?.display_name} size={88} />
+          <UserAvatar avatar={avatar} name={name || p.display_name} size={88} />
         </View>
         <View style={s.tabs} accessibilityRole="tablist">
           {(['emoji', 'luna', 'initial'] as Tab[]).map((k) => (

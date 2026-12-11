@@ -43,7 +43,7 @@
       "partner": "Partner",
       "sleep": "Sleep",
       "thisWeek": "This week",
-      "peri101": "Perimenopause 101",
+      "peri101": "Peri 101",
       "hotFlash": "Hot flashes"
     },
     "phaseDay": "{{phase}} • Day {{n}}",
@@ -140,7 +140,9 @@
       "cervical": "Cervical fluid",
       "bbt": "Basal temp",
       "intimacy": "Intimacy"
-    }
+    },
+    "logEdit_one": "Edit log · {{count}} entry",
+    "logEdit_other": "Edit log · {{count}} entries"
   },
   "legal": {
     "medicalDisclaimer": "FemmeCare does not provide medical diagnosis or treatment. Consult your doctor for health decisions.",
@@ -2725,7 +2727,7 @@
     },
     "luna": {
       "title": "Ask Luna anything",
-      "body": "Your cycle, symptoms or anything you wonder… Luna informs; it is not medical advice."
+      "body": "Tap Luna at the top right to ask anything; she informs, it’s not medical advice. Long-press to open her wardrobe 🌙"
     },
     "wardrobe": {
       "title": "Luna's wardrobe",
@@ -2915,5 +2917,10 @@
       "gbs": "Next: GBS screening (weeks 35–37)",
       "visits": "Weekly checkups"
     }
+  },
+  "support": {
+    "title": "Support",
+    "body": "If you’re going through difficult feelings, you’re not alone. Talking to someone you trust or a mental health professional can help. If you have thoughts of harming yourself, call your local emergency number now.",
+    "call": "Call 112"
   }
 }

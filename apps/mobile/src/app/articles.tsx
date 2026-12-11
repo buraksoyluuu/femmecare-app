@@ -1,5 +1,6 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
+import { AdSlot } from '@/features/ads/AdSlot';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, FlatList, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -58,7 +59,9 @@ export default function Articles() {
         keyExtractor={(a) => a.id}
         contentContainerStyle={styles.list}
         ListEmptyComponent={loading ? <ActivityIndicator color={palette.violet600} /> : <Text style={styles.empty}>{tab === 'discover' ? t('content.empty') : t(`articles.empty.${tab}`)}</Text>}
-        renderItem={({ item }) => (
+        renderItem={({ item, index }) => (
+          <>
+          {index === 3 && tab === 'discover' && <AdSlot placement="article" />}
           <Pressable accessibilityRole="link" style={styles.row} onPress={() => router.push({ pathname: '/article/[id]', params: { id: item.id } })}>
             <Text style={styles.emoji}>{item.cover_emoji ?? '📖'}</Text>
             <View style={{ flex: 1 }}>
@@ -72,6 +75,7 @@ export default function Articles() {
               </Text>
             </View>
           </Pressable>
+          </>
         )}
       />
     </SafeAreaView>
