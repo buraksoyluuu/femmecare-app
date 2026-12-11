@@ -12,6 +12,8 @@ jest.mock('expo-router', () => ({
   Link: () => null,
 }));
 jest.mock('@/lib/supabase', () => ({ supabase: { from: () => ({ select: () => ({ order: () => ({ limit: async () => ({ data: [], error: null }) }) }) }), auth: { getSession: async () => ({ data: { session: null } }) } } }));
+jest.mock('@/features/tools/FruitArt', () => ({ FruitArt: () => null }));
+jest.mock('@expo/vector-icons', () => ({ Feather: () => null, MaterialCommunityIcons: () => null }));
 jest.mock('@/widgets/sync', () => ({ syncHotFlashWidget: jest.fn() }));
 
 const qc = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 } } });
