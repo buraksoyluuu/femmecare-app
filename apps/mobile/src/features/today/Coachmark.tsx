@@ -6,7 +6,7 @@ import { Modal, Pressable, StyleSheet, Text, useWindowDimensions, View } from 'r
 
 import { Button } from '@/components/fc/Button';
 import { Luna } from '@/components/fc/Luna';
-import { cardPlacement, TOUR_KEY, TOUR_STEPS, useTour } from '@/features/tour/store';
+import { cardPlacement, onScreen, TOUR_KEY, TOUR_STEPS, useTour } from '@/features/tour/store';
 import { fonts, palette } from '@/theme/tokens';
 
 export { TOUR_KEY, TOUR_STEPS };
@@ -42,7 +42,8 @@ export function Coachmark() {
 
   const step = TOUR_STEPS[i];
   const last = i === TOUR_STEPS.length - 1;
-  const r = rects[step];
+  // Hedef ekran dışındaysa (ör. gebelikte kayıt kartı aşağıda) spot yerine ortadaki kart — kart asla ekran dışına düşmez.
+  const r = onScreen(rects[step], H) ? rects[step] : undefined;
   const place = cardPlacement(r, H);
   const hole = r ? { x: Math.max(0, r.x - PAD), y: Math.max(0, r.y - PAD), w: r.w + PAD * 2, h: r.h + PAD * 2 } : null;
   const next = () => {
@@ -72,7 +73,7 @@ export function Coachmark() {
         <View
           style={[
             styles.cardWrap,
-            place === 'below' && hole ? { top: hole.y + hole.h + 12 } : place === 'above' && hole ? { bottom: H - hole.y + 12 } : { bottom: 16 },
+            place === 'below' && hole ? { top: Math.min(hole.y + hole.h + 12, H - 320) } : place === 'above' && hole ? { bottom: H - hole.y + 12 } : { bottom: 16 },
           ]}
         >
           <View style={styles.card} accessibilityViewIsModal>

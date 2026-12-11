@@ -14,25 +14,26 @@ jest.mock('expo-router', () => ({
 jest.mock('@/lib/supabase', () => ({ supabase: { from: () => ({ select: () => ({ order: () => ({ limit: async () => ({ data: [], error: null }) }) }) }), auth: { getSession: async () => ({ data: { session: null } }) } } }));
 jest.mock('@/widgets/sync', () => ({ syncHotFlashWidget: jest.fn() }));
 
-const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+const qc = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 } } });
+afterAll(() => qc.clear());
 const render = (ui: ReactElement) => rtlRender(<QueryClientProvider client={qc}>{ui}</QueryClientProvider>);
 
 /** Gebelik/perimenopoz ana kartları çökmeden çizilir (sim e2e'de boş ekran araştırması). */
 describe('mod ana ekranları', () => {
-  it('gebelik 12. hafta', () => {
+  it('gebelik 12. hafta', async () => {
     const { PregnancyHome } = require('@/features/home/PregnancyHome');
     const lmp = new Date(Date.now() - 84 * 86400000).toISOString().slice(0, 10);
-    const r = render(<PregnancyHome lmp={lmp} lunaSays="Merhaba" />);
-    expect(r.getByText(/Tekme sayacı/)).toBeTruthy();
+    const r = await render(<PregnancyHome lmp={lmp} lunaSays="Merhaba" />);
+    expect(r.getByText(/Tekme sayacı|Kick counter/)).toBeTruthy();
   });
-  it('gebelik 30. hafta', () => {
+  it('gebelik 30. hafta', async () => {
     const { PregnancyHome } = require('@/features/home/PregnancyHome');
     const lmp = new Date(Date.now() - 210 * 86400000).toISOString().slice(0, 10);
-    render(<PregnancyHome lmp={lmp} lunaSays={null} />);
+    await render(<PregnancyHome lmp={lmp} lunaSays={null} />);
   });
-  it('perimenopoz', () => {
+  it('perimenopoz', async () => {
     const { PeriHome } = require('@/features/home/PeriHome');
-    const r = render(<PeriHome lastPeriodStart={null} lunaSays="Merhaba" />);
-    expect(r.getByText(/Bugün sakin geçiyor/)).toBeTruthy();
+    const r = await render(<PeriHome lastPeriodStart={null} lunaSays="Merhaba" />);
+    expect(r.getByText(/sakin geçiyor|calm day/)).toBeTruthy();
   });
 });

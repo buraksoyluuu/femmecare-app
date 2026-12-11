@@ -50,6 +50,11 @@ export async function replayTour() {
 
 /** Spot kartı hedefin altına mı üstüne mi? Hedef ekranın alt yarısındaysa üstüne. */
 export function cardPlacement(r: Rect | undefined, screenH: number): 'above' | 'below' | 'bottom' {
-  if (!r || r.h <= 0) return 'bottom';
+  if (!r || r.h <= 0 || !onScreen(r, screenH)) return 'bottom';
   return r.y + r.h / 2 > screenH / 2 ? 'above' : 'below';
+}
+
+/** Hedef ekranda görünür mü? (Gebelikte kayıt kartı kaydırma alanının altında kalabiliyor.) */
+export function onScreen(r: Rect | undefined, screenH: number): r is Rect {
+  return !!r && r.h > 0 && r.y >= 0 && r.y + Math.min(r.h, 80) <= screenH - 24;
 }

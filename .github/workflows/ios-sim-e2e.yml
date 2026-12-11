@@ -91,6 +91,8 @@ jobs:
               if [ "$st" = 0 ]; then ok=1; echo "✅ $flow geçti"; break; fi
               echo "❌ $flow deneme $i başarısız — ekrandaki metinler:"
               xcrun simctl io "$UDID" screenshot "fail-$flow-$i.png" || true
+              echo "--- JS günlüğü (son 4 dk) ---"
+              xcrun simctl spawn "$UDID" log show --last 4m --style compact --predicate 'process == "FemmeCare" AND (category == "javascript" OR subsystem CONTAINS "react" OR eventMessage CONTAINS "Error" OR eventMessage CONTAINS "Warning")' 2>/dev/null | grep -v WebProcessProxy | tail -60 || true
               maestro --device "$UDID" hierarchy 2>/dev/null | python3 -c "import json,sys,re;t=sys.stdin.read();print(sorted(set(x for x in re.findall(r'\"(?:accessibilityText|text|title)\"\s*:\s*\"([^\"]{2,60})\"',t)))[:80])" || true
             done
             if [ "$ok" != 1 ]; then
