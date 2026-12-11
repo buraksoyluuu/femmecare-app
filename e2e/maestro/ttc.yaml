@@ -1,0 +1,31 @@
+# Gebelik planlama (TTC) uçtan uca: onboarding → başlık "Gebelik Planlama" → TTC hızlı kayıt → takvim → Rahatla
+appId: app.femmecare.pair
+---
+- launchApp:
+    clearState: true
+    permissions: { all: deny }
+- extendedWaitUntil: { visible: ".*Başlayalım.*", timeout: 90000 }
+- tapOn: ".*Başlayalım.*"
+- tapOn: { id: "name-input" }
+- inputText: "Plan"
+- hideKeyboard
+- tapOn: ".*Devam.*"
+- extendedWaitUntil: { visible: ".*Hamile kalmak istiyorum.*", timeout: 10000 }
+- tapOn: ".*Hamile kalmak istiyorum.*"
+- tapOn: ".*Devam.*"
+- extendedWaitUntil: { visible: ".*Hatırlamıyorum.*", timeout: 10000 }
+- tapOn: ".*Hatırlamıyorum.*"
+- runFlow: sub/finish-onboarding.yaml
+- extendedWaitUntil: { visible: ".*Gebelik Planlama.*", timeout: 30000 }
+- assertVisible: ".*Yumurtlama testi.*"
+- assertVisible: ".*Servikal akıntı.*"
+- assertNotVisible: ".*(Sıcak basması|Trimester|TRİMESTER).*"
+- takeScreenshot: ttc-home
+- tapOn: ".*Yumurtlama testi.*"
+- tapOn: "Takvim(,.*)?"
+- extendedWaitUntil: { visible: ".*Takvim.*", timeout: 10000 }
+- assertNotVisible: ".*(Son 12 ayda regl|Menopoz).*"
+- tapOn: "Rahatla(,.*)?"
+- extendedWaitUntil: { visible: ".*Kramp için.*", timeout: 10000 }
+- tapOn: "Bugün(,.*)?"
+- extendedWaitUntil: { visible: ".*Gebelik Planlama.*", timeout: 15000 }

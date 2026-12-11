@@ -18,14 +18,32 @@ appId: app.femmecare.pair
 - runFlow: sub/finish-onboarding.yaml
 - extendedWaitUntil: { visible: ".*Sıcak basma.*", timeout: 30000 }
 - assertVisible: "Luna(,.*|\\s.*)?"
+- assertVisible: ".*Perimenopoz.*"
+# Madde 1: yanlış modun terimleri görünmez
+- assertNotVisible: ".*(Foliküler|Luteal|Doğurgan|Gebe kalma ihtimali|Trimester).*"
 - takeScreenshot: peri-home
+# Madde 3–4: +1 → Kaydedildi/Geri al; 60 sn içinde ikinci dokunuş → onay; sayaç tek kaynaktan
 - tapOn: ".*Sıcak basması \\+1.*"
-- runFlow:
-    when: { visible: "Kaydet(,.*)?" }
-    commands: [ { tapOn: "Kaydet(,.*)?" } ]
-- runFlow:
-    when: { visible: "(Devam|Tamam|Bitti|Kapat)" }
-    commands: [ { tapOn: "(Devam|Tamam|Bitti|Kapat)" } ]
+- extendedWaitUntil: { visible: ".*Geri al.*", timeout: 8000 }
+- tapOn: ".*Sıcak basması \\+1.*"
+- extendedWaitUntil: { visible: ".*Bir tane daha mı eklensin.*", timeout: 8000 }
+- tapOn: ".*Evet, ekle.*"
+- extendedWaitUntil: { visible: ".*hafif bir gün.*", timeout: 10000 }
+- assertVisible: ".*2 sıcak basması.*"
+- tapOn: ".*Gece terlemesi \\+1.*"
+- extendedWaitUntil: { visible: ".*Geri al.*", timeout: 8000 }
+- tapOn: ".*Geri al.*"
+- assertVisible: ".*hafif bir gün.*"
+- tapOn: ".*Analizim.*"
+- extendedWaitUntil: { visible: ".*Toplam.*", timeout: 10000 }
+- assertVisible: ".*🔥 2 · 💦 0.*"
+- tapOn: { text: "Geri", index: 0 }
+- tapOn: "Takvim(,.*)?"
+- extendedWaitUntil: { visible: ".*Son 12 ayda regl.*", timeout: 10000 }
+- assertNotVisible: ".*(Doğurgan|Yumurtlama).*"
+- tapOn: "Rahatla(,.*)?"
+- extendedWaitUntil: { visible: ".*Sıcak basması için.*", timeout: 10000 }
+- assertNotVisible: ".*Kramp için.*"
 - tapOn: "Profil(,.*)?"
 - extendedWaitUntil: { visible: ".*Perimenopoz.*", timeout: 10000 }
 - scrollUntilVisible: { element: { text: ".*Yardım & SSS.*" }, direction: DOWN, timeout: 15000 }
