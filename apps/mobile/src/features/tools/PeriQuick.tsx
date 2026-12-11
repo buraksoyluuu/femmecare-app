@@ -95,7 +95,8 @@ export function MorningCheck({ onDone }: { onDone: () => void }) {
   };
   return (
     <View style={styles.card}>
-      <Text style={styles.title}>☀️ {t('tools.peri.morning.title')}</Text>
+      {/* Saate göre selamlama: kart gün içinde de açılabildiği için akşam "Günaydın" denmez. */}
+      <Text style={styles.title}>{new Date().getHours() >= 5 && new Date().getHours() < 12 ? `☀️ ${t('tools.peri.morning.title')}` : `🌙 ${t('tools.peri.morning.titleLater')}`}</Text>
       <Text style={styles.sub}>{t('tools.peri.morning.sub')}</Text>
       <Text style={styles.label}>{t('tools.peri.nightSweat')}</Text>
       <View style={styles.row}>
@@ -121,6 +122,15 @@ export function MorningCheck({ onDone }: { onDone: () => void }) {
         ))}
       </View>
       <Button label={t('common.save')} disabled={!ready} loading={insert.isPending} onPress={save} />
+      {!ready && (
+        <Text style={styles.sub} accessibilityLiveRegion="polite">
+          {t('tools.peri.morning.missing', {
+            items: [sweat == null && t('tools.peri.nightSweat'), wake == null && t('tools.peri.morning.wakeupsShort'), quality == null && t('tools.peri.morning.quality')]
+              .filter(Boolean)
+              .join(', '),
+          })}
+        </Text>
+      )}
     </View>
   );
 }

@@ -1,8 +1,7 @@
 import * as Notifications from 'expo-notifications';
 import { router } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { showFertilityChance } from '@/features/onboarding/model';
-import { lockAvailable, setAppLock, useAppLock } from '@/features/security/lockStore';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Linking, Pressable, ScrollView, Switch, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -23,11 +22,6 @@ export default function SettingsScreen() {
   const profile = useProfile();
   const update = useUpdateProfile();
   const [permDenied, setPermDenied] = useState(false);
-  const lockOn = useAppLock((x) => x.enabled);
-  const [lockOk, setLockOk] = useState(false);
-  useEffect(() => {
-    void lockAvailable().then(setLockOk);
-  }, []);
   const p = profile.data;
   if (!p) {
     return (
@@ -146,23 +140,7 @@ export default function SettingsScreen() {
           </Section>
         )}
 
-        {lockOk && (
-          <Section title={t('appLock.section')}>
-            <View style={styles.switchRow}>
-              <View style={{ flex: 1 }}>
-                <Text style={styles.label}>{t('appLock.toggle')}</Text>
-                <Text style={styles.hint}>{t('appLock.hint')}</Text>
-              </View>
-              <Switch
-                value={lockOn}
-                onValueChange={(v) => void setAppLock(v, t('appLock.prompt'), t('common.cancel'))}
-                trackColor={{ true: palette.violet600, false: palette.ink200 }}
-                thumbColor={palette.white}
-                accessibilityLabel={t('appLock.toggle')}
-              />
-            </View>
-          </Section>
-        )}
+        {/* Uygulama kilidi Profil > Gizlilik kartında (tek yer). */}
 
         <Section title={t('profile.language')}>
           <View style={styles.chips}>

@@ -130,7 +130,8 @@ export default function PostScreen() {
                 ) : (
                   <>
                     <Text style={styles.link} onPress={() => setReport({ type: 'post', id: p.id })}>{t('community.report')}</Text>
-                    <Text style={styles.link} onPress={() => confirmBlock('post', p.id)}>{t('community.block')}</Text>
+                    {/* Ekip örnek gönderilerinde engelleme anlamsız: yalnızca şikâyet. */}
+                    {!(p.author && !p.author.anonymous && p.author.sample) && <Text style={styles.link} onPress={() => confirmBlock('post', p.id)}>{t('community.block')}</Text>}
                   </>
                 ))}
               </View>
@@ -145,7 +146,7 @@ export default function PostScreen() {
                   <Text style={styles.linkSmall} onPress={() => (r.mine ? confirmDelete('reply', r.id) : setReport({ type: 'reply', id: r.id }))}>
                     {r.mine ? t('community.delete') : t('community.report')}
                   </Text>
-                  {!r.mine && (
+                  {!r.mine && !(r.author && !r.author.anonymous && r.author.sample) && (
                     <Text style={styles.linkSmall} onPress={() => confirmBlock('reply', r.id)}>
                       {t('community.block')}
                     </Text>

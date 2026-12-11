@@ -199,7 +199,7 @@ export default function Today() {
 
         {/* B-30: önce tek ana kart (bugünün durumu) + tek kayıt eylemi; ikincil kartlar altta. */}
         {mode === 'pregnancy' ? (
-          <PregnancyHome lmp={profile.data?.pregnancy_lmp ?? null} lunaSays={lunaLine} />
+          <PregnancyHome lmp={profile.data?.pregnancy_lmp ?? null} lunaSays={lunaLine} section="hero" />
         ) : mode === 'perimenopause' ? (
           <PeriHome lastPeriodStart={[...(periods.data ?? [])].map((p) => p.start).sort().pop() ?? null} periRange={profile.data?.peri_last_period ?? null} lunaSays={lunaLine} />
         ) : (
@@ -257,6 +257,8 @@ export default function Today() {
         </View>
         </TourTarget>
         )}
+
+        {mode === 'pregnancy' && <PregnancyHome lmp={profile.data?.pregnancy_lmp ?? null} section="tools" />}
 
         {/* Bildirimler kapalıysa: tek dokunuşla aç (izin ister). */}
         {profile.data && !profile.data.notif_enabled && (

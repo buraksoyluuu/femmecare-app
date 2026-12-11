@@ -81,9 +81,17 @@ export function personalSuggestions(i: SuggestInput): Suggestion[] {
   }
 
   // 3) Herkese açık sabitler (her kategoride en az bir öneri olsun)
-  add('forYou', 'whenDoctor', 'general');
-  add('pain', 'painRelief', 'general');
-  add('mood', 'stressCycle', 'general');
-  add('nutrition', 'magnesium', 'general');
+  // Gebelikte genel kramp/takviye önerileri verilmez; yerine "ne zaman acil?" sorusu (⚕️ kırmızı bayrak).
+  if (i.mode === 'pregnancy') {
+    add('pain', 'pregPain', 'pregnancy');
+    add('forYou', 'pregDoctor', 'pregnancy');
+    add('mood', 'pregMood', 'pregnancy');
+    add('nutrition', 'pregSupplements', 'pregnancy');
+  } else {
+    add('forYou', 'whenDoctor', 'general');
+    add('pain', 'painRelief', 'general');
+    add('mood', i.mode === 'perimenopause' ? 'periMood' : 'stressCycle', 'general');
+    add('nutrition', 'magnesium', 'general');
+  }
   return out;
 }

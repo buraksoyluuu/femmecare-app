@@ -13,6 +13,8 @@ export const CALENDAR_RULES = {
   longPeriodDays: 10,
   /** T11: iki regl başlangıcı arası bundan kısaysa uyarı. */
   shortCycleDays: 21,
+  /** Bu aralığın dışındaki "döngüler" veri hatası sayılır; ortalama, tahmin ve grafiğe girmez. */
+  validCycle: { min: 15, max: 60 },
   /** Ortalama için kullanılan son döngü sayısı. */
   averageOver: 6,
   /** Analiz grafiğindeki döngü sayısı (T1 "Son 4 Döngü"). */
@@ -93,7 +95,10 @@ export function periodsToSave(after: Set<string>, from: string, to: string): { f
 // ------------------------------------------------------------------ istatistik
 
 export type Stats = {
+  /** Yalnızca geçerli döngüler (validCycle aralığında). */
   cycleLengths: { start: string; days: number }[];
+  /** Veri hatası şüphesi: aralık dışı döngüler (kullanıcıya düzeltme önerilir). */
+  suspect: { start: string; days: number }[];
   avgCycle: number | null;
   avgPeriod: number | null;
   lastStart: string | null;
@@ -101,14 +106,18 @@ export type Stats = {
 
 export function cycleStats(periods: Period[]): Stats {
   const sorted = [...periods].sort((a, b) => a.start.localeCompare(b.start));
-  const cycleLengths = sorted.slice(1).map((p, i) => ({
+  const all = sorted.slice(1).map((p, i) => ({
     start: sorted[i].start,
     days: daysBetween(parseISODate(sorted[i].start), parseISODate(p.start)),
   }));
+  const { min, max } = CALENDAR_RULES.validCycle;
+  const cycleLengths = all.filter((c) => c.days >= min && c.days <= max);
+  const suspect = all.filter((c) => c.days < min || c.days > max);
   const recent = cycleLengths.slice(-CALENDAR_RULES.averageOver);
   const avg = (xs: number[]) => (xs.length ? Math.round(xs.reduce((a, b) => a + b, 0) / xs.length) : null);
   return {
     cycleLengths,
+    suspect,
     avgCycle: avg(recent.map((c) => c.days)),
     avgPeriod: avg(sorted.slice(-CALENDAR_RULES.averageOver).map(periodLength)),
     lastStart: sorted.length ? sorted[sorted.length - 1].start : null,
@@ -198,7 +207,8 @@ export function cycleDayInfo(date: string, periods: Period[], cycleLength: numbe
   if (!start) return null;
   const period = periods.find((p) => p.start === start)!;
   const cycleDay = daysBetween(parseISODate(start), parseISODate(date)) + 1;
-  const ovuDay = cycleLength - 14;
+  // predictNext ile aynı: yumurtlama = sonraki regl − 14 gün → döngünün (cycleLength − 13). günü.
+  const ovuDay = cycleLength - 13;
   let phase: Phase;
   if (date <= period.end) phase = 'menstrual';
   else if (Math.abs(cycleDay - ovuDay) <= 1) phase = 'ovulation';

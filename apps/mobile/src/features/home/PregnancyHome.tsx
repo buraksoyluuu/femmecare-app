@@ -26,12 +26,13 @@ const openWeek = (w: number, share?: boolean) =>
  * Bebeğim (Figma FR1 "Bebeğin bu hafta" hero + doğuma kalan; 05 partner & çift alanı).
  * ⚕️ Ölçüler ortalama değerlerdir; jinekolog onayı gerekir.
  */
-export function PregnancyHome({ lmp, lunaSays }: { lmp: string | null; lunaSays?: string | null }) {
+export function PregnancyHome({ lmp, lunaSays, section = 'all' }: { lmp: string | null; lunaSays?: string | null; /** Ana sayfa hiyerarşisi: hero → bugünkü kayıt → araçlar/partner. */ section?: 'all' | 'hero' | 'tools' }) {
   const { t, i18n } = useTranslation();
   const locale = i18n.language === "tr" ? "tr-TR" : "en-GB";
   const [now] = useState(() => Date.now());
   const [kickInfo, setKickInfo] = useState(false);
   if (!lmp) {
+    if (section === 'tools') return null;
     return (
       <Pressable
         accessibilityRole="button"
@@ -59,8 +60,11 @@ export function PregnancyHome({ lmp, lunaSays }: { lmp: string | null; lunaSays?
   const next = week < 40 ? chip(week + 1) : null;
   const cap = (s: string) => s.charAt(0).toLocaleUpperCase(locale) + s.slice(1);
 
+  const showHero = section !== 'tools';
+  const showTools = section !== 'hero';
   return (
     <View style={styles.wrap}>
+      {showHero && (<>
       <LinearGradient
         colors={brandGradient}
         start={{ x: 0, y: 0 }}
@@ -209,6 +213,8 @@ export function PregnancyHome({ lmp, lunaSays }: { lmp: string | null; lunaSays?
         </View>
       </View>
 
+      </>)}
+      {showTools && (<>
       {/* Madde 7: gebelik araçları satırı */}
       <View style={styles.tools}>
         <ToolTile
@@ -218,7 +224,13 @@ export function PregnancyHome({ lmp, lunaSays }: { lmp: string | null; lunaSays?
           locked={info.week < 28}
           onPress={() => (info.week >= 28 ? router.push("/tools/kicks") : setKickInfo(true))}
         />
-        <ToolTile emoji="⏱️" label={t("pregTools.contractions")} sub={t("pregTools.contractionsSub")} onPress={() => router.push("/tools/contractions")} />
+        <ToolTile
+          emoji="⏱️"
+          label={t("pregTools.contractions")}
+          sub={info.week >= 28 ? t("pregTools.contractionsSub") : t("labor.contractionsLater")}
+          locked={info.week < 28}
+          onPress={() => router.push("/tools/contractions")}
+        />
         <ToolTile emoji="📅" label={t("pregTools.appointments")} sub={t(`pregTools.test.${nextTest(info.week)}`)} onPress={() => router.push("/tools/appointments")} />
         <ToolTile emoji="⚖️" label={t("pregTools.weightBp")} sub={t("pregTools.weightBpSub")} onPress={() => router.push({ pathname: "/log/[date]", params: { date: toISODate(new Date(now)) } })} />
       </View>
@@ -245,6 +257,7 @@ export function PregnancyHome({ lmp, lunaSays }: { lmp: string | null; lunaSays?
           </Pressable>
         </View>
       </View>
+      </>)}
     </View>
   );
 }

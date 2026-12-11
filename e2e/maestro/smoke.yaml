@@ -52,6 +52,14 @@ appId: app.femmecare.pair
 - runFlow:
     when: { visible: "(Devam|Tamam|Bitti|Kapat)" }
     commands: [ { tapOn: "(Devam|Tamam|Bitti|Kapat)" } ]
+# Seri kutlaması artık kayıt ekranı kapandıktan sonra sekmelerde açılır.
+- repeat:
+    times: 3
+    commands:
+      - waitForAnimationToEnd: { timeout: 2000 }
+      - runFlow:
+          when: { visible: ".*Seri:.*" }
+          commands: [ { tapOn: "Tamam" } ]
 - extendedWaitUntil: { visible: ".*(Bugünü kaydet|Kaydı düzenle).*", timeout: 15000 }
 # Dolap: aksesuar + renk + arka plan + kaydet (iOS çökmesinin olduğu yer)
 # Dolaba giriş: üstteki Luna'ya uzun bas (madde 12)

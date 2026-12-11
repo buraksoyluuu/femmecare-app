@@ -11,6 +11,8 @@ export type CycleRow = {
   start: string;
   periodDays: number;
   cycleDays: number | null; // son (süren) döngüde null
+  /** 15 günden kısa: veri hatası şüphesi, ortalamaya katılmaz. */
+  suspect: boolean;
   heavyDays: number;
   painDays: number;
   topSymptoms: { id: string; days: number }[];
@@ -45,13 +47,15 @@ export function buildReport(periods: Period[], logs: DailyLog[], maxCycles: numb
       start: p.start,
       periodDays: daysBetween(parseISODate(p.start), parseISODate(p.end)) + 1,
       cycleDays: next ? daysBetween(parseISODate(p.start), parseISODate(next.start)) : null,
+      suspect: next ? daysBetween(parseISODate(p.start), parseISODate(next.start)) < CALENDAR_RULES.validCycle.min : false,
       heavyDays: inCycle.filter((l) => l.flow === 'heavy' || l.flow === 'very_heavy').length,
       painDays: inCycle.filter((l) => Object.keys(l.entries ?? {}).some((k) => PAIN.has(k))).length,
       topSymptoms: [...counts.entries()].map(([id, days]) => ({ id, days })).sort((a, b) => b.days - a.days).slice(0, 3),
     };
   });
   const cycles = rows.slice(-maxCycles).reverse();
-  const lengths = cycles.map((c) => c.cycleDays).filter((x): x is number => x != null);
+  const vc = CALENDAR_RULES.validCycle;
+  const lengths = cycles.map((c) => c.cycleDays).filter((x): x is number => x != null && x >= vc.min && x <= vc.max);
   const avg = (a: number[]) => (a.length ? Math.round(a.reduce((x, y) => x + y, 0) / a.length) : null);
   const minCycle = lengths.length ? Math.min(...lengths) : null;
   const maxCycle = lengths.length ? Math.max(...lengths) : null;

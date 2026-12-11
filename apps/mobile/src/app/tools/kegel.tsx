@@ -23,6 +23,8 @@ export default function Kegel() {
   const { autostart } = useLocalSearchParams<{ autostart?: string }>();
   const [s, setS] = useState<KegelState | null>(() => (autostart === '1' ? kegelStart() : null));
   const [paused, setPaused] = useState(false);
+  /** Erken bitirildiyse tamamlanan tekrar sayısı (tam set kutlaması yerine nötr özet). */
+  const [early, setEarly] = useState<number | null>(null);
 
   useEffect(() => {
     if (!s || paused || s.phase === 'done') return;
@@ -35,6 +37,10 @@ export default function Kegel() {
   useEffect(() => {
     if (!s || paused) return;
     if (s.phase === 'done') {
+      if (early != null) {
+        track('exercise_partial', { kind: 'kegel', reps: early });
+        return;
+      }
       coach.say('done');
       interstitial('exercise_done');
       track('exercise_done', { kind: 'kegel' });
@@ -65,9 +71,17 @@ export default function Kegel() {
           </>
         ) : s.phase === 'done' ? (
           <>
-            <Text style={styles.big}>🎉</Text>
-            <Text style={styles.lead}>{t('tools.kegel.done', { time: mmss(s.elapsed) })}</Text>
-            <Button label={t('tools.kegel.again')} onPress={() => setS(kegelStart())} />
+            <Text style={styles.big}>{early != null ? '🌸' : '🎉'}</Text>
+            <Text style={styles.lead}>
+              {early != null ? t('tools.kegel.partial', { count: early, total: KEGEL.sets * KEGEL.reps }) : t('tools.kegel.done', { time: mmss(s.elapsed) })}
+            </Text>
+            <Button
+              label={t('tools.kegel.again')}
+              onPress={() => {
+                setEarly(null);
+                setS(kegelStart());
+              }}
+            />
           </>
         ) : (
           <>
@@ -76,7 +90,7 @@ export default function Kegel() {
               <Ring size={208} stroke={8} progress={progress} color="#7C3AED" track="#E4D8FB">
                 <View style={[styles.circle, s.phase !== 'squeeze' && styles.circleSoft]}>
                   <Text style={[styles.phase, s.phase !== 'squeeze' && styles.phaseSoft]}>{t(`tools.kegel.${s.phase}`).toLocaleUpperCase(locale)}</Text>
-                  <Text style={[styles.left, s.phase !== 'squeeze' && styles.phaseSoft]} accessibilityLiveRegion="polite">{showCount(s.left, total) ? s.left : '·'}</Text>
+                  <Text style={[styles.left, s.phase !== 'squeeze' && styles.phaseSoft]} accessibilityLiveRegion="polite">{showCount(s.left, total) ? s.left : ''}</Text>
                 </View>
               </Ring>
             </View>
@@ -100,7 +114,10 @@ export default function Kegel() {
               <Pressable accessibilityRole="button" onPress={() => setPaused((p) => !p)} style={styles.pauseBtn}>
                 <Text style={styles.pauseText}>{paused ? t('tools.kegel.resume') : t('tools.kegel.pause')}</Text>
               </Pressable>
-              <Pressable accessibilityRole="button" onPress={() => setS({ ...s, phase: 'done' })} style={styles.finishBtn}>
+              <Pressable accessibilityRole="button" onPress={() => {
+                  setEarly((s.set - 1) * KEGEL.reps + (s.phase === 'release' || s.phase === 'rest' ? s.rep : s.rep - 1));
+                  setS({ ...s, phase: 'done' });
+                }} style={styles.finishBtn}>
                 <Text style={styles.finishText}>{t('tools.kegel.finish')}</Text>
               </Pressable>
             </View>

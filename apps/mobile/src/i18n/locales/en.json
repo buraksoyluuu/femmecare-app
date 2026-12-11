@@ -12,7 +12,10 @@
     "close": "Close",
     "done": "Done",
     "offline": "You're offline. Your entries are kept on this device and will sync when you reconnect.",
-    "pending": "{{n}} entries waiting to sync"
+    "pending": "{{n}} entries waiting to sync",
+    "pickDate": "Pick a date",
+    "pickHint": "Choose a day on the calendar",
+    "today": "Today"
   },
   "welcome": {
     "title": "Welcome to FemmeCare",
@@ -210,7 +213,8 @@
       "health": "I explicitly consent to the processing of my health data (required)",
       "age": "I am 18 or older (required)",
       "read": "Read ›",
-      "guestNote": "If you don’t create an account, your data is kept in an anonymous profile tied to this device, over an encrypted connection."
+      "guestNote": "If you don’t create an account, your data is kept in an anonymous profile tied to this device, over an encrypted connection.",
+      "minor": "FemmeCare is designed for people aged 18 and over. If you entered your birth year by mistake, go back and fix it."
     },
     "ob3": {
       "title": "What should I call you?",
@@ -290,7 +294,7 @@
     },
     "ob9": {
       "title": "When should I let you know?",
-      "preview": "FemmeCare · now",
+      "preview": "Sample notification · FemmeCare",
       "previewCycle": "Your period may start in 2 days 🌸",
       "previewTtc": "Your fertile days start tomorrow 💜",
       "previewPregnancy": "A new week has started! This week your baby…",
@@ -401,15 +405,16 @@
     },
     "merge": {
       "title": "This account knows you 👋",
-      "body": "This Google/Apple account already has a profile: {{saved}}. Your new answers: {{fresh}}. Your logs were merged — which profile should we continue with?",
+      "body": "This account already has a profile: {{saved}}. Your answers just now: {{fresh}}. Which one should we continue with? Your other entries (symptoms, notes) are kept.",
       "keepSaved": "Keep my saved profile",
-      "useNew": "Use my new answers"
+      "useNew": "Use my new answers",
+      "period": "Your last-period dates conflict: {{saved}} on your account, {{fresh}} just now. The date of the profile you choose is kept."
     }
   },
   "tabs": {
     "today": "Today",
     "calendar": "Calendar",
-    "community": "Community",
+    "community": "Forum",
     "relief": "Relief",
     "profile": "Profile",
     "soon": "This section is coming soon.",
@@ -455,7 +460,8 @@
       "title": "Last {{n}} Cycles",
       "empty": "Mark your second period and your cycle chart will appear here 📈",
       "days": "{{n}} days",
-      "band": "Green band: 21–35 days (normal range)"
+      "band": "Green band: 21–35 days (normal range)",
+      "periTitle": "Days between periods"
     },
     "editBanner": {
       "title": "Edit your period days",
@@ -512,7 +518,14 @@
         "body": "12 months without a period is considered the menopause threshold. Please talk to your doctor; any bleeding after this point should also be checked by a doctor."
       }
     },
-    "avgCycleSubFew": "~{{n}} days based on {{c}} cycles"
+    "avgCycleSubFew": "~{{n}} days based on {{c}} cycles",
+    "savedPlain": "Saved 💜",
+    "suspect": {
+      "title_one": "One entry looks off",
+      "title_other": "{{count}} entries look off",
+      "body": "There are only {{n}} days between {{date}} and the next period. I left it out of your average and predictions — was it spotting or a mis-tap?",
+      "cta": "Edit periods"
+    }
   },
   "day": {
     "phase": {
@@ -1048,7 +1061,7 @@
     "postAnonymously": "Post anonymously",
     "sensitiveHint": "This is a sensitive group: posts are shared anonymously.",
     "rulesShort": "Don't share personal info (phone, email, address), doctor/hospital names or ads. Share experience rather than medical advice.",
-    "shieldHint": "This space is protected: personal info is blocked and reports are reviewed around the clock.",
+    "shieldHint": "This space is protected: personal info is blocked automatically and reports are reviewed by moderators.",
     "empty": "It's quiet here. Be the first to post and start the conversation 💬",
     "loadError": "Couldn't load posts. Pull down to refresh?",
     "error": "Something went wrong. Try again.",
@@ -1386,7 +1399,9 @@
     "cycleRange": "Your last {{n}} cycles lasted {{min}}–{{max}} days; average {{avg}}.",
     "topSymptom": "Your most logged symptom in the last 30 days: {{symptom}} ({{n}} days). Handy to mention to your doctor.",
     "moodGood": "In the last 2 weeks you felt good on {{good}} days and low on {{low}}. Nice going 💜",
-    "moodLow": "You felt low on {{low}} days in the last 2 weeks. Be kind to yourself; if it lasts, talking to a professional can help."
+    "moodLow": "You felt low on {{low}} days in the last 2 weeks. Be kind to yourself; if it lasts, talking to a professional can help.",
+    "pregnancyWeekFact": "You're in week {{n}}. {{fact}}",
+    "pregnancyEarly": "You're in week {{n}}. Pregnancy weeks are counted from your last period, so the baby is only just forming — keep taking folic acid."
   },
   "luna": {
     "consent": {
@@ -1473,7 +1488,10 @@
         "whenDoctor": "When should I see a gynaecologist?",
         "painRelief": "Besides painkillers, what helps cramps?",
         "stressCycle": "Does stress affect my cycle?",
-        "magnesium": "Does magnesium help?"
+        "magnesium": "Does magnesium help?",
+        "pregDoctor": "Which weeks should my prenatal check-ups be?",
+        "pregMood": "How can I manage anxiety during pregnancy?",
+        "pregSupplements": "Why do folic acid and iron matter in pregnancy?"
       }
     }
   },
@@ -1646,7 +1664,8 @@
       "lastPeriod": "Days since last period",
       "triggers": "Top triggers",
       "sleep": "Avg sleep quality (1–5): {{avg}} · on sweaty nights {{withSweat}}, otherwise {{without}}"
-    }
+    },
+    "suspect": "{{n}} days · entry error?"
   },
   "rewards": {
     "title": "My rewards",
@@ -1846,7 +1865,8 @@
       "resetTitle": "Delete all contraction records?",
       "resetBody": "This can’t be undone.",
       "reportHead": "Contraction summary (last hour): {{n}} contractions",
-      "preterm": "Regular contractions before 37 weeks can be a sign of preterm labour. Call your maternity unit now, whatever the timing."
+      "preterm": "Regular contractions before 37 weeks can be a sign of preterm labour. Call your maternity unit now, whatever the timing.",
+      "rowShort": "{{s}} s · too short, not counted"
     },
     "appointments": {
       "title": "My appointments",
@@ -1862,7 +1882,10 @@
       "r0": "None",
       "r60": "1 hour before",
       "r180": "3 hours before",
-      "r1440": "1 day before"
+      "r1440": "1 day before",
+      "upcoming": "Upcoming",
+      "past": "Past",
+      "noUpcoming": "No upcoming appointments. Tap to add ＋"
     },
     "peri": {
       "title": "Perimenopause tools",
@@ -1934,7 +1957,10 @@
         "q2": "Poor",
         "q3": "Okay",
         "q4": "Good",
-        "q5": "Very good"
+        "q5": "Very good",
+        "titleLater": "How did you sleep last night?",
+        "wakeupsShort": "wake-ups",
+        "missing": "To save, choose: {{items}}"
       },
       "analysisTitle": "Hot flash analysis",
       "days": "{{n}} days",
@@ -2153,7 +2179,47 @@
       "saved": "Card saved to your photos.",
       "saveDenied": "Photo permission is needed to save. You can allow it in Settings.",
       "chlNote": "From this week we measure from head to heel, which is why the length jumps.",
-      "trimesterKicker": "TRIMESTER {{n}}"
+      "trimesterKicker": "TRIMESTER {{n}}",
+      "w": {
+        "4": "The embryo is implanting in the uterine wall; a pregnancy test may turn positive.",
+        "5": "The heart tube forms and starts to beat.",
+        "6": "Foundations of the brain, spinal cord and face are taking shape.",
+        "7": "Arm and leg buds become visible.",
+        "8": "Fingers begin to form; the embryo makes tiny movements.",
+        "9": "Muscles develop; the embryonic period is nearly over.",
+        "10": "Most vital organs are in place; it's now called a \"fetus\".",
+        "11": "Bones begin to harden and nail beds start to form.",
+        "12": "Reflexes develop; your baby can open and close their fingers.",
+        "13": "Vocal cords form; this is the last week of the first trimester.",
+        "14": "Facial muscles work; your baby can make expressions.",
+        "15": "The skeleton ossifies quickly; sensitivity to light begins.",
+        "16": "Your baby holds their head more upright; muscle–nerve links strengthen.",
+        "17": "Fat starts building up under the skin.",
+        "18": "The ears settle into place; your baby may start to hear sounds.",
+        "19": "Vernix, the protective skin coating, forms.",
+        "20": "Halfway there — you may start to feel the first movements.",
+        "21": "Your baby swallows amniotic fluid; the gut gets ready to work.",
+        "22": "Eyebrows and lashes appear; the sense of touch develops.",
+        "23": "Blood vessels develop in the lungs.",
+        "24": "The lungs start producing surfactant.",
+        "25": "Your baby may respond to your voice; the grasp reflex strengthens.",
+        "26": "The eyes begin to open and close.",
+        "27": "Sleep–wake cycles become clearer.",
+        "28": "The third trimester begins — time to track movements regularly.",
+        "29": "Bones are formed but still soft; calcium needs rise.",
+        "30": "The brain grows fast and its folds increase.",
+        "31": "Your baby can turn their head; all five senses work.",
+        "32": "Nails reach the fingertips; your baby may start turning head-down.",
+        "33": "The immune system develops; skull bones are not yet fused.",
+        "34": "The lungs keep maturing.",
+        "35": "The kidneys are fully developed; the liver can process waste.",
+        "36": "Your baby keeps gaining weight; most are head-down now.",
+        "37": "Early term begins — a good time to learn the signs of labour.",
+        "38": "Organs are ready for birth; your baby keeps storing fat.",
+        "39": "Full term — labour could start any time.",
+        "40": "Due week — most babies arrive within 2 weeks either side."
+      },
+      "thisWeek": "This week"
     },
     "months": {
       "title": "Month by month",
@@ -2208,7 +2274,9 @@
       "done": "Great job! Done in {{time}} 💪",
       "again": "Start again",
       "disclaimer": "If you have pain, bleeding or a risk of preterm birth, ask your doctor first.",
-      "sec": "s"
+      "sec": "s",
+      "partial_one": "You did {{count}} rep today (goal {{total}}). Every rep counts — pick it up again tomorrow 🌸",
+      "partial_other": "You did {{count}} reps today (goal {{total}}). Every rep counts — pick it up again tomorrow 🌸"
     },
     "end": {
       "entry": "End pregnancy tracking",
@@ -2666,7 +2734,9 @@
     "kegelStart": "Start Kegel exercise",
     "urgentTitle": "Contraction Timer",
     "urgentSub": "Log your contractions with one tap on big buttons.",
-    "urgentOpen": "Open full-screen timer"
+    "urgentOpen": "Open full-screen timer",
+    "contractionsLater": "Useful from the third trimester (week 28)",
+    "kicksLocked": "Unlocks at week {{n}}"
   },
   "startPreg": {
     "title": "Start pregnancy tracking",

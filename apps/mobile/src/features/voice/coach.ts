@@ -107,7 +107,7 @@ export function useVoiceCoach() {
 
 /**
  * Ekranla birebir: fazın ilk saniyesinde faz adı ("Nefes al"), sonraki her saniyede ekrandaki sayı (3, 2, 1).
- * Ekran da ilk saniyede sayı yerine faz adını gösterir (showCount). Klipler <1 sn olduğu için birbirini kesmez.
+ * Ekran her saniye kalan süreyi gösterir (showCount). Klipler <1 sn olduğu için birbirini kesmez.
  */
 export function cueFor(phaseKey: ClipKey, left: number, total: number): ClipKey | null {
   if (left === total) return phaseKey;
@@ -115,5 +115,5 @@ export function cueFor(phaseKey: ClipKey, left: number, total: number): ClipKey 
   return `n${left}` as ClipKey;
 }
 
-/** Ekranda sayı gösterilsin mi: fazın ilk saniyesinde faz adı okunur, sayı gösterilmez. */
-export const showCount = (left: number, total: number) => left < total;
+/** Ekranda sayı gösterilsin mi: faz adı zaten başlıkta yazdığı için sayı her saniye görünür (boş "·" yok). */
+export const showCount = (left: number, total: number) => left > 0 && left <= total;

@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Linking, Platform, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { useProfile } from '@/features/cycle/api';
+import { usePeriods, useProfile } from '@/features/cycle/api';
 import { Dialog } from '@/features/cycle/components';
 import { DateField } from '@/features/onboarding/DateField';
 import { addDays, LIMITS, toISODate, type Mode } from '@/features/onboarding/model';
@@ -56,6 +56,8 @@ export default function ProfileScreen() {
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [confirmSignOut, setConfirmSignOut] = useState(false);
   const [modesOpen, setModesOpen] = useState(false);
+  const periods = usePeriods();
+  const lastPeriod = [...(periods.data ?? [])].map((x) => x.start).sort().pop() ?? null;
 
   // B-24: uzman/admin için gelen kutusu girişi (rol sunucuda doğrulanır).
   const staffRole = useQuery({
@@ -148,7 +150,7 @@ export default function ProfileScreen() {
           <Row label={t('invite.title')} onPress={() => inviteFriends(t, 'profile')} />
           <Row label={`🏅 ${t('rewards.title')}`} onPress={() => router.push('/rewards')} />
           {birth.data && <Row label={`🖼️ ${t('tools.journeyPoster.title')}`} onPress={() => router.push('/tools/poster')} />}
-          <Row label={`📊 ${t(p.mode === 'perimenopause' ? 'report.titlePeri' : 'report.title')}`} onPress={() => router.push('/report')} />
+          {p.mode !== 'pregnancy' && <Row label={`📊 ${t(p.mode === 'perimenopause' ? 'report.titlePeri' : 'report.title')}`} onPress={() => router.push('/report')} />}
           {features.expert && <Row label={`👩‍⚕️ ${t('expert.title')}`} onPress={() => router.push('/expert')} />}
           {staffRole.data === 'expert' || staffRole.data === 'admin' ? <Row label={`🩺 ${t('expertInbox.open')}`} onPress={() => router.push('/expert-inbox')} /> : null}
           <Row label={`🛡️ ${t('community.status')}`} onPress={() => router.push('/community/status')} />
@@ -221,7 +223,7 @@ export default function ProfileScreen() {
           },
         ]}
       >
-        {pendingMode === 'pregnancy' && <PregnancyDateForm onChange={setLmp} />}
+        {pendingMode === 'pregnancy' && <PregnancyDateForm onChange={setLmp} defaultLmp={lastPeriod} />}
       </Dialog>
 
       <Dialog

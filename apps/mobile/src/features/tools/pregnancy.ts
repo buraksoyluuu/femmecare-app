@@ -61,9 +61,14 @@ export function pregnancyInfo(lmp: string, today: Date) {
   return { days, week, day, due, trimester, daysLeft: Math.max(0, PREGNANCY_DAYS - days), card };
 }
 
+/** 20 sn'den kısa kayıtlar yanlış dokunma sayılır; istatistiğe girmez (gerçek kasılmalar genellikle 30–90 sn). ⚕️ */
+export const MIN_CONTRACTION_SEC = 20;
+export const contractionSec = (c: { started_at: string; ended_at: string | null }) =>
+  c.ended_at ? (new Date(c.ended_at).getTime() - new Date(c.started_at).getTime()) / 1000 : 0;
+
 /** ⚕️ Kasılmalarda 5-1-1 kuralı (5 dk arayla, 1 dk süren, 1 saattir). Hekim önerisi her zaman önceliklidir. */
 export function contractionStats(list: { started_at: string; ended_at: string | null }[], now = Date.now()) {
-  const done = list.filter((c) => c.ended_at).sort((a, b) => a.started_at.localeCompare(b.started_at));
+  const done = list.filter((c) => c.ended_at && contractionSec(c) >= MIN_CONTRACTION_SEC).sort((a, b) => a.started_at.localeCompare(b.started_at));
   const lastHour = done.filter((c) => now - new Date(c.started_at).getTime() <= 3_600_000);
   const durations = lastHour.map((c) => (new Date(c.ended_at!).getTime() - new Date(c.started_at).getTime()) / 1000);
   const intervals = lastHour.slice(1).map((c, i) => (new Date(c.started_at).getTime() - new Date(lastHour[i].started_at).getTime()) / 1000);

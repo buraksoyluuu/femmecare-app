@@ -32,6 +32,14 @@ appId: app.femmecare.pair
 - runFlow:
     when: { visible: "(Devam|Tamam|Bitti|Kapat)" }
     commands: [ { tapOn: "(Devam|Tamam|Bitti|Kapat)" } ]
+# Seri kutlaması artık kayıt ekranı kapandıktan sonra sekmelerde açılır.
+- repeat:
+    times: 3
+    commands:
+      - waitForAnimationToEnd: { timeout: 2000 }
+      - runFlow:
+          when: { visible: ".*Seri:.*" }
+          commands: [ { tapOn: "Tamam" } ]
 - tapOn: "Doğum(,.*)?"
 - tapOn: "Bugün(,.*)?"
 - scrollUntilVisible: { element: { text: ".*(Bebeğin bu hafta|BEBEĞİN BU HAFTA).*" }, direction: UP, timeout: 15000 }

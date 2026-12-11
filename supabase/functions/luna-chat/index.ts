@@ -4,7 +4,7 @@
 // ⚖️ Mesajlar yurt dışındaki model sağlayıcısına gider: KVKK açık rıza / aydınlatma metninde yer almalı.
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
-import { isCrisis, SAFETY_REPLY } from '../_shared/safety.ts';
+import { isCrisis, isPregRedFlag, PREG_RED_NOTE, SAFETY_REPLY } from '../_shared/safety.ts';
 
 type Provider = 'anthropic' | 'openai';
 const ANTHROPIC_KEY = Deno.env.get('ANTHROPIC_API_KEY');
@@ -157,7 +157,9 @@ Deno.serve(async (req) => {
   ].join(' ');
 
   const messages = [...(history ?? []).reverse(), { role: 'user', content: message }];
-  const reply = await complete(systemPrompt(locale, mode, extra), messages);
+  const raw = await complete(systemPrompt(locale, mode, extra), messages);
+  // Gebelikte kırmızı bayrak: modelin ne yazdığından bağımsız, sabit uyarı başa eklenir.
+  const reply = raw && mode === 'pregnancy' && isPregRedFlag(message) ? `${PREG_RED_NOTE[locale]}\n\n${raw}` : raw;
   if (!reply) {
     // Hak iade edilir: model hatası kullanıcının sorusunu yemesin.
     await admin.rpc('luna_refund', { p_uid: uid });

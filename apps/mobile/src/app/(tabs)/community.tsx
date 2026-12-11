@@ -91,7 +91,7 @@ export default function Community() {
         refreshControl={<RefreshControl refreshing={feed.isRefetching} onRefresh={() => void feed.refetch()} />}
         ListEmptyComponent={
           feed.isLoading ? (
-            <ActivityIndicator color={palette.violet600} style={{ marginTop: 40 }} />
+            <FeedSkeleton />
           ) : (
             <Text style={styles.empty}>{feed.isError ? t('community.loadError') : t('community.empty')}</Text>
           )
@@ -170,4 +170,29 @@ const styles = StyleSheet.create({
     position: 'absolute', right: 15, bottom: 16, height: 44, paddingHorizontal: 18, flexDirection: 'row', gap: 6, borderRadius: 22, backgroundColor: '#E1566E',
     alignItems: 'center', justifyContent: 'center', shadowColor: '#000', shadowOpacity: 0.18, shadowRadius: 8, shadowOffset: { width: 0, height: 4 }, elevation: 5,
   },
+});
+
+/** Akış yüklenirken boş alan + spinner yerine gönderi biçiminde iskelet. */
+function FeedSkeleton() {
+  return (
+    <View accessibilityLabel="…" style={{ gap: 10, paddingTop: 6 }}>
+      {[0, 1, 2].map((i) => (
+        <View key={i} style={sk.card}>
+          <View style={sk.row}>
+            <View style={sk.avatar} />
+            <View style={[sk.line, { width: 120 }]} />
+          </View>
+          <View style={[sk.line, { width: '90%' }]} />
+          <View style={[sk.line, { width: '70%' }]} />
+        </View>
+      ))}
+    </View>
+  );
+}
+
+const sk = StyleSheet.create({
+  card: { backgroundColor: palette.white, borderRadius: 18, padding: 14, gap: 10, marginHorizontal: 15 },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  avatar: { width: 24, height: 24, borderRadius: 12, backgroundColor: '#EEEAF3' },
+  line: { height: 12, borderRadius: 6, backgroundColor: '#EEEAF3' },
 });

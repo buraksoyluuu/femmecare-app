@@ -106,10 +106,10 @@ export default function ReportScreen() {
 
             <Text style={styles.h}>{t('report.cycles', { n: report.cycles.length })}</Text>
             {report.cycles.map((c) => (
-              <View key={c.start} style={styles.cycle}>
+              <View key={c.start} style={[styles.cycle, c.suspect && { opacity: 0.55 }]}>
                 <View style={styles.cycleHead}>
                   <Text style={styles.cycleDate}>{date(c.start)}</Text>
-                  <Text style={styles.cycleLen}>{c.cycleDays ? t('report.days', { n: c.cycleDays }) : t('report.ongoing')}</Text>
+                  <Text style={[styles.cycleLen, c.suspect && { color: '#8A4B00' }]}>{c.suspect ? t('report.suspect', { n: c.cycleDays }) : c.cycleDays ? t('report.days', { n: c.cycleDays }) : t('report.ongoing')}</Text>
                 </View>
                 {c.cycleDays ? (
                   <View style={styles.barTrack}>

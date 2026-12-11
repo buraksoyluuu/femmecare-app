@@ -18,3 +18,19 @@ export const SAFETY_REPLY: Record<'tr' | 'en', string> = {
     'If you are thinking about harming yourself or don’t feel safe, please call your local emergency number right now (112 in Türkiye, 911 in the US, 999 in the UK). ' +
     'Reaching out to someone you trust or a mental health professional can help too. I am an AI, and you deserve support from a real person.',
 };
+
+/**
+ * Gebelikte ağrı/kanama/sıvı/hareket azalması: model yanıtından ÖNCE sabit kırmızı bayrak notu eklenir.
+ * ⚕️ Metin jinekolog onayına tabidir (FemmeCare hekim onayı kaydı).
+ */
+const PREG_RED =
+  /(kanama|lekelenme|kan geldi|kramp|sancı|sanci|kasılma|kasilma|karın ağrı|karin agri|kasık|kasik|ağrı|agri|su geldi|sıvı|sivi|su kesesi|hareket azal|kıpırdamıyor|kipirdamiyor|bleed|spotting|cramp|pain|contraction|fluid|leak|less movement|not moving)/i;
+
+export const isPregRedFlag = (text: string) => PREG_RED.test(text.toLocaleLowerCase('tr'));
+
+export const PREG_RED_NOTE: Record<'tr' | 'en', string> = {
+  tr:
+    '⚠️ Gebelikte kanama, kramp ya da karın ağrısı, sıvı gelmesi, şiddetli baş ağrısı veya bebek hareketlerinde azalma olursa beklemeden hekimini, doğumhaneyi ya da 112\'yi ara. Aşağıdaki bilgiler genel bilgidir, muayenenin yerini tutmaz.',
+  en:
+    '⚠️ In pregnancy, bleeding, cramping or abdominal pain, leaking fluid, a severe headache or fewer baby movements mean contacting your doctor, maternity unit or emergency services right away. The information below is general and does not replace an exam.',
+};

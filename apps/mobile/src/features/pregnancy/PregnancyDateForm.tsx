@@ -10,11 +10,12 @@ import { fonts, palette } from '@/theme/tokens';
  * Madde 7: gebeliğe geçişte tarih yöntemi — Son adet tarihi / Doktorun verdiği doğum tarihi /
  * Ultrason tarihi + o günkü hafta / Tüp bebek transfer tarihi (3. veya 5. gün). Sonuç SAT olarak döner.
  */
-export function PregnancyDateForm({ onChange }: { onChange: (lmpIso: string | null) => void }) {
+export function PregnancyDateForm({ onChange, defaultLmp }: { onChange: (lmpIso: string | null) => void; /** Son kaydedilen regl başlangıcı: "Son adet tarihi" bununla dolu gelir. */ defaultLmp?: string | null }) {
   const { t, i18n } = useTranslation();
   const today = new Date();
   const [method, setMethod] = useState<PregDateMethod>('lmp');
-  const [date, setDate] = useState<Date | null>(null);
+  const initial = defaultLmp ? new Date(`${defaultLmp}T12:00:00`) : null;
+  const [date, setDate] = useState<Date | null>(initial && initial <= today ? initial : null);
   const [weeks, setWeeks] = useState(12);
   const [days, setDays] = useState(0);
   const [embryo, setEmbryo] = useState<3 | 5>(5);
@@ -48,7 +49,7 @@ export function PregnancyDateForm({ onChange }: { onChange: (lmpIso: string | nu
             accessibilityState={{ selected: method === m }}
             onPress={() => {
               setMethod(m);
-              setDate(null);
+              setDate(m === 'lmp' && initial && initial <= today ? initial : null);
             }}
             style={[s.chip, method === m && s.chipOn]}
           >

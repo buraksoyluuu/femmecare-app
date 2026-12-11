@@ -3,6 +3,7 @@ import { Tabs } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 
 import { useProfile } from '@/features/cycle/api';
+import { CelebrateHost } from '@/features/rewards/CelebrateHost';
 
 import { fonts, palette } from '@/theme/tokens';
 
@@ -14,6 +15,8 @@ export default function TabsLayout() {
   const { t } = useTranslation();
   const preg = useProfile().data?.mode === 'pregnancy';
   return (
+    <>
+    <CelebrateHost />
     <Tabs
       screenOptions={{
         headerShown: false,
@@ -52,5 +55,6 @@ export default function TabsLayout() {
       />
       <Tabs.Screen name="profile" options={{ title: t('tabs.profile'), tabBarIcon: ({ color }) => <Feather name="user" size={18} color={color as string} /> }} />
     </Tabs>
+    </>
   );
 }

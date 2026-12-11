@@ -120,11 +120,11 @@ export function StatTile({ value, label }: { value: string; label: string }) {
 
 /** "Son 4 Döngü Analizi" çubuk grafiği (T1). Ölçek 20–35 gün, değer dışındaysa genişler. */
 /** Madde 5: değer etiketli barlar, 0'dan başlayan eksen, 21–35 gün normal bandı. */
-export function CycleChart({ data }: { data: { label: string; days: number }[] }) {
+export function CycleChart({ data, band = true }: { data: { label: string; days: number }[]; /** Perimenopozda 21–35 normal bandı anlamsız. */ band?: boolean }) {
   const { t } = useTranslation();
   const min = 0;
   const max = Math.max(40, ...data.map((d) => d.days + 4));
-  const ticks = [max, 35, 21, 0];
+  const ticks = band ? [max, 35, 21, 0] : [max, Math.round(max / 2), 0];
   const H = 120;
   const y = (v: number) => ((v - min) / (max - min)) * H;
   return (
@@ -138,15 +138,15 @@ export function CycleChart({ data }: { data: { label: string; days: number }[] }
           ))}
         </View>
         <View style={[styles.plot, { height: H }]}>
-          <View
+          {band && <View
             pointerEvents="none"
             accessibilityLabel={t('cal.chart.band')}
             style={{ position: 'absolute', left: 0, right: 0, bottom: y(21), height: y(35) - y(21), backgroundColor: 'rgba(34,160,107,0.10)', borderRadius: 6 }}
-          />
-          {data.map((d) => {
-            const out = d.days < 21 || d.days > 35;
+          />}
+          {data.map((d, i) => {
+            const out = band && (d.days < 21 || d.days > 35);
             return (
-              <View key={d.label} style={styles.barCol} accessibilityLabel={`${d.label}: ${t('cal.chart.days', { n: d.days })}`}>
+              <View key={`${d.label}-${i}`} style={styles.barCol} accessibilityLabel={`${d.label}: ${t('cal.chart.days', { n: d.days })}`}>
                 <Text style={[styles.barValue, out && { color: palette.rose700 }]}>{d.days}</Text>
                 <View style={[styles.bar, { height: y(d.days) }, out && { backgroundColor: palette.rose500 }]} />
               </View>
@@ -155,13 +155,13 @@ export function CycleChart({ data }: { data: { label: string; days: number }[] }
         </View>
       </View>
       <View style={styles.barLabels}>
-        {data.map((d) => (
-          <Text key={d.label} style={styles.barLabel}>
+        {data.map((d, i) => (
+          <Text key={`${d.label}-${i}`} style={styles.barLabel}>
             {d.label}
           </Text>
         ))}
       </View>
-      <Text style={styles.legendText}>▢ {t('cal.chart.band')}</Text>
+      {band && <Text style={styles.legendText}>▢ {t('cal.chart.band')}</Text>}
     </View>
   );
 }

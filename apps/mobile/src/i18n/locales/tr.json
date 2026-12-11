@@ -12,7 +12,10 @@
     "close": "Kapat",
     "done": "Tamam",
     "offline": "Çevrimdışısın. Kayıtların cihazda tutuluyor, bağlantı gelince eşitlenecek.",
-    "pending": "{{n}} kayıt eşitlenmeyi bekliyor"
+    "pending": "{{n}} kayıt eşitlenmeyi bekliyor",
+    "pickDate": "Tarih seç",
+    "pickHint": "Takvimden bir gün seç",
+    "today": "Bugün"
   },
   "welcome": {
     "title": "FemmeCare'e hoş geldin",
@@ -210,7 +213,8 @@
       "health": "Sağlık verilerimin işlenmesine açık rıza veriyorum (zorunlu)",
       "age": "18 yaşından büyüğüm (zorunlu)",
       "read": "Oku ›",
-      "guestNote": "Hesap açmazsan verilerin bu cihaza bağlı anonim bir profilde, şifreli bağlantıyla saklanır."
+      "guestNote": "Hesap açmazsan verilerin bu cihaza bağlı anonim bir profilde, şifreli bağlantıyla saklanır.",
+      "minor": "FemmeCare 18 yaş ve üzeri için tasarlandı. Doğum yılını yanlış girdiysen geri dönüp düzeltebilirsin."
     },
     "ob3": {
       "title": "Sana nasıl hitap edeyim?",
@@ -290,7 +294,7 @@
     },
     "ob9": {
       "title": "Sana ne zaman haber vereyim?",
-      "preview": "FemmeCare · şimdi",
+      "preview": "Örnek bildirim · FemmeCare",
       "previewCycle": "Reglin 2 gün sonra başlayabilir 🌸",
       "previewTtc": "Doğurgan günlerin yarın başlıyor 💜",
       "previewPregnancy": "Yeni haftan başladı! Bebeğin bu hafta…",
@@ -401,9 +405,10 @@
     },
     "merge": {
       "title": "Bu hesap seni tanıyor 👋",
-      "body": "Bu Google/Apple hesabında kayıtlı bir profilin var: {{saved}}. Az önce verdiğin cevaplar: {{fresh}}. Kayıtların birleştirildi; hangi profille devam edelim?",
+      "body": "Bu hesapta kayıtlı bir profilin var: {{saved}}. Az önce verdiğin cevaplar: {{fresh}}. Hangisiyle devam edelim? Diğer kayıtların (belirtiler, notlar) korunur.",
       "keepSaved": "Kayıtlı profilimle devam et",
-      "useNew": "Yeni cevaplarımı kullan"
+      "useNew": "Yeni cevaplarımı kullan",
+      "period": "Son regl tarihleri çakışıyor: hesabında {{saved}}, az önce {{fresh}} dedin. Seçtiğin profilin tarihi kalır."
     }
   },
   "tabs": {
@@ -455,7 +460,8 @@
       "title": "Son {{n}} Döngü Analizi",
       "empty": "İkinci reglini işaretlediğinde döngü grafiğin burada çizilecek 📈",
       "days": "{{n}} gün",
-      "band": "Yeşil bant: 21–35 gün (normal aralık)"
+      "band": "Yeşil bant: 21–35 gün (normal aralık)",
+      "periTitle": "Regller arası süre (gün)"
     },
     "editBanner": {
       "title": "Regl günlerini düzenle",
@@ -512,7 +518,14 @@
         "body": "12 ay kesintisiz regl olmaması menopoz eşiği olarak kabul edilir. Bunu hekiminle konuşmanı öneririz; bu sonrasında olabilecek kanamalar da hekime danışılmalıdır."
       }
     },
-    "avgCycleSubFew": "{{c}} döngüye göre ~{{n}} gün"
+    "avgCycleSubFew": "{{c}} döngüye göre ~{{n}} gün",
+    "savedPlain": "Kaydedildi 💜",
+    "suspect": {
+      "title_one": "Bir kayıt hatalı görünüyor",
+      "title_other": "{{count}} kayıt hatalı görünüyor",
+      "body": "{{date}} ile sonraki regl arasında yalnızca {{n}} gün var. Bunu ortalamaya ve tahmine katmadım; ara kanama mıydı, yoksa yanlış işaretleme mi?",
+      "cta": "Regli düzenle"
+    }
   },
   "day": {
     "phase": {
@@ -1048,7 +1061,7 @@
     "postAnonymously": "Anonim paylaş",
     "sensitiveHint": "Bu hassas bir grup: gönderiler anonim paylaşılır.",
     "rulesShort": "Kişisel bilgi (telefon, e-posta, adres), doktor/hastane adı ve reklam paylaşma. Tıbbi tavsiye yerine deneyim paylaş.",
-    "shieldHint": "Bu alan güvenlik kalkanıyla korunur: kişisel bilgiler engellenir, şikâyetler 7/24 incelenir.",
+    "shieldHint": "Bu alan güvenlik kalkanıyla korunur: kişisel bilgiler otomatik engellenir, şikâyetler moderatörlerce incelenir.",
     "empty": "Burası henüz sessiz. İlk paylaşımı sen yap, sohbeti başlat 💬",
     "loadError": "Gönderileri getiremedik. Aşağı çekip yenilemeyi dener misin?",
     "error": "Bir şeyler ters gitti. Tekrar dene.",
@@ -1386,7 +1399,9 @@
     "cycleRange": "Son {{n}} döngün {{min}}–{{max}} gün sürdü; ortalaman {{avg}} gün.",
     "topSymptom": "Son 30 günde en sık {{symptom}} kaydettin ({{n}} gün). Hekiminle konuşurken bu bilgi işine yarayabilir.",
     "moodGood": "Son 2 haftada {{good}} gün iyi, {{low}} gün zor hissettin. Güzel gidiyorsun 💜",
-    "moodLow": "Son 2 haftada {{low}} gün zor hissettin. Kendine zaman ayırmayı unutma; uzun sürerse bir uzmanla konuşmak iyi gelebilir."
+    "moodLow": "Son 2 haftada {{low}} gün zor hissettin. Kendine zaman ayırmayı unutma; uzun sürerse bir uzmanla konuşmak iyi gelebilir.",
+    "pregnancyWeekFact": "{{n}}. haftadasın. {{fact}}",
+    "pregnancyEarly": "{{n}}. haftadasın. Gebelik haftası son adet tarihinden sayıldığı için bu haftalarda bebek henüz oluşum aşamasında; folik asit kullanmayı sürdür."
   },
   "luna": {
     "consent": {
@@ -1473,7 +1488,10 @@
         "whenDoctor": "Ne zaman jinekoloğa gitmeliyim?",
         "painRelief": "Ağrı kesici dışında krampa ne iyi gelir?",
         "stressCycle": "Stres döngümü etkiler mi?",
-        "magnesium": "Magnezyum işe yarar mı?"
+        "magnesium": "Magnezyum işe yarar mı?",
+        "pregDoctor": "Gebelik kontrollerim hangi haftalarda olmalı?",
+        "pregMood": "Gebelikte kaygımı nasıl yönetebilirim?",
+        "pregSupplements": "Gebelikte folik asit ve demir neden önemli?"
       }
     }
   },
@@ -1646,7 +1664,8 @@
       "lastPeriod": "Son reglden bu yana gün",
       "triggers": "En sık tetikleyiciler",
       "sleep": "Uyku kalitesi ort. (1–5): {{avg}} · terlemeli gecelerde {{withSweat}}, terlemesiz {{without}}"
-    }
+    },
+    "suspect": "{{n}} gün · hatalı kayıt?"
   },
   "rewards": {
     "title": "Ödüllerim",
@@ -1846,7 +1865,8 @@
       "resetTitle": "Tüm sancı kayıtları silinsin mi?",
       "resetBody": "Bu işlem geri alınamaz.",
       "reportHead": "Sancı özeti (son 1 saat): {{n}} kasılma",
-      "preterm": "37. haftadan önce düzenli kasılmalar erken doğum belirtisi olabilir. Süreye bakmadan hemen doğum yapacağın kurumu ara."
+      "preterm": "37. haftadan önce düzenli kasılmalar erken doğum belirtisi olabilir. Süreye bakmadan hemen doğum yapacağın kurumu ara.",
+      "rowShort": "{{s}} sn · çok kısa, sayılmadı"
     },
     "appointments": {
       "title": "Randevularım",
@@ -1862,7 +1882,10 @@
       "r0": "Yok",
       "r60": "1 saat önce",
       "r180": "3 saat önce",
-      "r1440": "1 gün önce"
+      "r1440": "1 gün önce",
+      "upcoming": "Yaklaşan",
+      "past": "Geçmiş",
+      "noUpcoming": "Yaklaşan randevun yok. Eklemek için dokun ＋"
     },
     "peri": {
       "title": "Perimenopoz araçları",
@@ -1934,7 +1957,10 @@
         "q2": "Kötü",
         "q3": "Orta",
         "q4": "İyi",
-        "q5": "Çok iyi"
+        "q5": "Çok iyi",
+        "titleLater": "Dün gece nasıl uyudun?",
+        "wakeupsShort": "uyanma sayısı",
+        "missing": "Kaydetmek için seç: {{items}}"
       },
       "analysisTitle": "Sıcak basması analizi",
       "days": "{{n}} gün",
@@ -2153,7 +2179,47 @@
       "saved": "Kart galerine kaydedildi.",
       "saveDenied": "Kaydetmek için fotoğraf izni gerekiyor. Ayarlar’dan izin verebilirsin.",
       "chlNote": "Bu haftadan itibaren boyu baştan topuğa ölçüyoruz; bu yüzden ölçü birden büyüdü.",
-      "trimesterKicker": "{{n}}. TRİMESTER"
+      "trimesterKicker": "{{n}}. TRİMESTER",
+      "w": {
+        "4": "Embriyo rahim duvarına yerleşiyor; gebelik testi pozitifleşebilir.",
+        "5": "Kalp tüpü oluşuyor ve atmaya başlıyor.",
+        "6": "Beyin, omurilik ve yüz hatlarının temelleri şekilleniyor.",
+        "7": "Kol ve bacak tomurcukları belirginleşiyor.",
+        "8": "Parmaklar oluşmaya başlıyor; embriyo küçük hareketler yapıyor.",
+        "9": "Kaslar gelişiyor; embriyo dönemi sona yaklaşıyor.",
+        "10": "Hayati organların çoğu yerinde; artık \"fetüs\" deniyor.",
+        "11": "Kemikler sertleşmeye, tırnak yatakları oluşmaya başlıyor.",
+        "12": "Refleksler gelişiyor; bebek parmaklarını açıp kapayabiliyor.",
+        "13": "Ses telleri oluşuyor; ilk trimesterin son haftası.",
+        "14": "Yüz kasları çalışıyor; bebek yüz ifadeleri yapabiliyor.",
+        "15": "İskelet hızla kemikleşiyor; ışığa duyarlılık başlıyor.",
+        "16": "Bebek başını daha dik tutuyor; kas ve sinir bağlantıları güçleniyor.",
+        "17": "Deri altında yağ dokusu birikmeye başlıyor.",
+        "18": "Kulaklar yerine yerleşiyor; bebek sesleri duymaya başlayabilir.",
+        "19": "Deriyi koruyan verniks tabakası oluşuyor.",
+        "20": "Gebeliğin yarısı; ilk hareketleri hissetmeye başlayabilirsin.",
+        "21": "Bebek amniyon sıvısını yutuyor; sindirim sistemi çalışmaya hazırlanıyor.",
+        "22": "Kaşlar ve kirpikler belirginleşiyor; dokunma duyusu gelişiyor.",
+        "23": "Akciğerlerde damar ağı gelişiyor.",
+        "24": "Akciğerler sürfaktan üretmeye başlıyor.",
+        "25": "Bebek sesine tepki verebiliyor; kavrama refleksi güçleniyor.",
+        "26": "Gözler açılıp kapanmaya başlıyor.",
+        "27": "Uyku–uyanıklık döngüleri belirginleşiyor.",
+        "28": "Üçüncü trimester başlıyor; hareketleri düzenli takip etme zamanı.",
+        "29": "Kemikler gelişti ama hâlâ yumuşak; kalsiyum ihtiyacı artıyor.",
+        "30": "Beyin hızla büyüyor; yüzeyindeki kıvrımlar artıyor.",
+        "31": "Bebek başını çevirebiliyor; beş duyu da çalışıyor.",
+        "32": "Tırnaklar parmak uçlarına ulaşıyor; bebek baş aşağı dönmeye başlayabilir.",
+        "33": "Bağışıklık sistemi gelişiyor; kafatası kemikleri henüz kaynaşmadı.",
+        "34": "Akciğerler olgunlaşmaya devam ediyor.",
+        "35": "Böbrekler gelişimini tamamladı; karaciğer atıkları işleyebiliyor.",
+        "36": "Bebek kilo almayı sürdürüyor; çoğu bebek baş aşağı pozisyonda.",
+        "37": "Erken term başlıyor; doğum belirtilerini öğrenme zamanı.",
+        "38": "Organlar doğuma hazır; bebek yağ depolamaya devam ediyor.",
+        "39": "Bebek tam term; doğum her an başlayabilir.",
+        "40": "Tahmini doğum haftası; bebeklerin çoğu bu tarihin ±2 hafta içinde doğar."
+      },
+      "thisWeek": "Bu hafta"
     },
     "months": {
       "title": "Ay Ay Gelişim",
@@ -2208,7 +2274,9 @@
       "done": "Harika iş çıkardın! {{time}} sürede tamamladın 💪",
       "again": "Tekrar başla",
       "disclaimer": "Ağrı, kanama ya da erken doğum riskin varsa önce hekimine danış.",
-      "sec": "sn"
+      "sec": "sn",
+      "partial_one": "Bugün {{count}} tekrar yaptın (hedef {{total}}). Her tekrar sayılır; yarın kaldığın yerden devam edebilirsin 🌸",
+      "partial_other": "Bugün {{count}} tekrar yaptın (hedef {{total}}). Her tekrar sayılır; yarın kaldığın yerden devam edebilirsin 🌸"
     },
     "end": {
       "entry": "Gebelik takibini sonlandır",
@@ -2666,7 +2734,9 @@
     "kegelStart": "Kegel Egzersizini Başlat",
     "urgentTitle": "Acil Sancı & Kasılma Sayacı",
     "urgentSub": "Büyük butonla sancılarını tek dokunuşla kaydet.",
-    "urgentOpen": "Tam Ekran Sayacı Aç"
+    "urgentOpen": "Tam Ekran Sayacı Aç",
+    "contractionsLater": "3. trimesterde (28. haftadan itibaren) işine yarayacak",
+    "kicksLocked": "{{n}}. haftada açılır"
   },
   "startPreg": {
     "title": "Gebelik takibini başlat",

@@ -121,16 +121,25 @@ export default function WeekDetail() {
           ))}
         </View>
 
+        <View style={styles.weekFact}>
+          <Text style={styles.weekFactLabel}>{t('tools.week.thisWeek')} · {t('tools.week.chip', { w: week })}</Text>
+          <Text style={styles.weekFactText}>{t(`tools.week.w.${week}`)}</Text>
+        </View>
         <Section icon="👶" title={t('tools.week.babyTitle')} lines={[t(`tools.week.stage.${stage.id}.baby1`), t(`tools.week.stage.${stage.id}.baby2`)]} />
         <Section icon="🤰" title={t('tools.week.bodyTitle')} lines={[t(`tools.week.stage.${stage.id}.body1`), t(`tools.week.stage.${stage.id}.body2`)]} />
 
         <View style={styles.todoCard}>
           <Text style={styles.cardTitle}>{t('tools.week.todoTitle')}</Text>
           {Array.from({ length: TODO_COUNT }, (_, i) => {
-            const key = `${week}:${i}`;
-            const on = !!done[key];
+            // Yapılacaklar evreye (birkaç hafta) aittir: bir haftada işaretlenen, aynı evrenin diğer haftalarında da işaretli görünür.
+            const key = `${stage.id}:${i}`;
+            const legacy = Array.from({ length: stage.to - stage.from + 1 }, (_, k) => `${stage.from + k}:${i}`);
+            const on = !!done[key] || legacy.some((k) => done[k]);
             return (
-              <Pressable key={key} accessibilityRole="checkbox" accessibilityState={{ checked: on }} aria-checked={on} onPress={() => toggle(key)} style={styles.todo}>
+              <Pressable key={key} accessibilityRole="checkbox" accessibilityState={{ checked: on }} aria-checked={on} onPress={() => {
+                  if (on) [key, ...legacy].filter((k) => done[k]).forEach(toggle);
+                  else toggle(key);
+                }} style={styles.todo}>
                 <View style={[styles.box, on && styles.boxOn]}>{on && <Feather name="check" size={12} color={palette.white} />}</View>
                 <Text style={styles.todoText}>{t(`tools.week.todo.${stage.id}.${i}`)}</Text>
               </Pressable>
@@ -226,6 +235,9 @@ function Section({ icon, title, lines }: { icon: string; title: string; lines: s
 }
 
 const styles = StyleSheet.create({
+  weekFact: { backgroundColor: palette.violet50, borderRadius: 18, padding: 14, gap: 4 },
+  weekFactLabel: { fontFamily: fonts.extrabold, fontSize: 12.5, color: palette.violet600 },
+  weekFactText: { fontFamily: fonts.semibold, fontSize: 15, lineHeight: 21, color: palette.ink800 },
   screen: { flex: 1, backgroundColor: palette.white },
   flex: { flex: 1 },
   body: { padding: 19, gap: 12, paddingBottom: 40 },

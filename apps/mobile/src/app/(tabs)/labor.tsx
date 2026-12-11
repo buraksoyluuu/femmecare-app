@@ -12,7 +12,7 @@ import { contractionStats, pregnancyInfo } from '@/features/tools/pregnancy';
 import { fonts, palette } from '@/theme/tokens';
 import { useProfile } from '@/features/cycle/api';
 
-type To = '/tools/kicks' | '/tools/breathe' | '/tools/appointments';
+type To = '/tools/kicks' | '/tools/breathe' | '/tools/appointments' | '/tools/contractions';
 
 /** 08 Gebelik · Sancı & Egzersiz sekmesi: Kegel kartı + acil sancı sayacı; altta tekme sayacı, nefes, randevular. ⚕️ */
 export default function LaborTab() {
@@ -25,11 +25,28 @@ export default function LaborTab() {
   const lmp = useProfile().data?.pregnancy_lmp;
   const week = lmp ? pregnancyInfo(lmp, new Date(now)).week : null;
   const preterm = week != null && week < 37 && s.count >= 4;
+  // Haftaya duyarlı düzen: tekme sayacı 28. haftada açılır; acil sancı kartı 37. haftadan itibaren (ya da kayıt/uyarı varsa) en üstte.
+  const kicksOpen = week == null || week >= 28;
+  const urgentTop = (week != null && week >= 37) || s.count > 0 || s.frequent || preterm;
+  const thirdTri = week == null || week >= 28;
 
   return (
     <SafeAreaView style={styles.screen} edges={['top']}>
       <AppHeader />
       <ScrollView contentContainerStyle={styles.body}>
+        {urgentTop && (
+          <LinearGradient colors={['#EE5A74', '#D81B43']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.urgent}>
+            <View style={styles.urgentHead}>
+              <Text style={styles.urgentTitle}>{t('labor.urgentTitle')}</Text>
+              <MaterialCommunityIcons name="timer-outline" size={18} color={palette.white} />
+            </View>
+            <Text style={styles.urgentSub}>{s.count > 0 ? t('labor.lastHour', { count: s.count }) : t('labor.urgentSub')}</Text>
+            <Pressable accessibilityRole="button" onPress={() => router.push('/tools/contractions')} style={styles.urgentBtn}>
+              <Text style={styles.urgentBtnText}>{t('labor.urgentOpen')}</Text>
+            </Pressable>
+          </LinearGradient>
+        )}
+
         <View style={styles.kegel}>
           <View style={styles.kegelHead}>
             <View style={{ flex: 1 }}>
@@ -53,16 +70,6 @@ export default function LaborTab() {
           </View>
         </View>
 
-        <LinearGradient colors={['#EE5A74', '#D81B43']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.urgent}>
-          <View style={styles.urgentHead}>
-            <Text style={styles.urgentTitle}>{t('labor.urgentTitle')}</Text>
-            <MaterialCommunityIcons name="timer-outline" size={18} color={palette.white} />
-          </View>
-          <Text style={styles.urgentSub}>{s.count > 0 ? t('labor.lastHour', { count: s.count }) : t('labor.urgentSub')}</Text>
-          <Pressable accessibilityRole="button" onPress={() => router.push('/tools/contractions')} style={styles.urgentBtn}>
-            <Text style={styles.urgentBtnText}>{t('labor.urgentOpen')}</Text>
-          </Pressable>
-        </LinearGradient>
 
         {(s.frequent || preterm) && (
           <Pressable accessibilityRole="button" onPress={() => router.push('/tools/contraction-summary')} style={styles.alert}>
@@ -71,7 +78,22 @@ export default function LaborTab() {
           </Pressable>
         )}
 
-        <Card emoji="👣" title={t('tools.kicks.title')} sub={lastKick ? t('labor.lastKicks', { n: lastKick.kicks }) : t('tools.kicks.sub')} to="/tools/kicks" />
+        {!urgentTop && (
+          <Card
+            emoji="⏱️"
+            title={t('tools.contractions.title')}
+            sub={thirdTri ? t('labor.urgentSub') : t('labor.contractionsLater')}
+            to="/tools/contractions"
+            muted={!thirdTri}
+          />
+        )}
+        <Card
+          emoji={kicksOpen ? '👣' : '🔒'}
+          title={t('tools.kicks.title')}
+          sub={!kicksOpen ? t('labor.kicksLocked', { n: 28 }) : lastKick ? t('labor.lastKicks', { n: lastKick.kicks }) : t('tools.kicks.sub')}
+          to="/tools/kicks"
+          muted={!kicksOpen}
+        />
         <Card emoji="🧘‍♀️" title={t('labor.breathTitle')} sub={t('labor.breathSub')} to="/tools/breathe" />
         <Card emoji="🗓️" title={t('tools.appointments.title')} sub={t('tools.appointments.sub')} to="/tools/appointments" />
 
@@ -85,9 +107,9 @@ export default function LaborTab() {
   );
 }
 
-function Card({ emoji, title, sub, to }: { emoji: string; title: string; sub: string; to: To }) {
+function Card({ emoji, title, sub, to, muted }: { emoji: string; title: string; sub: string; to: To; muted?: boolean }) {
   return (
-    <Pressable accessibilityRole="button" onPress={() => router.push(to)} style={styles.card}>
+    <Pressable accessibilityRole="button" onPress={() => router.push(to)} style={[styles.card, muted && { opacity: 0.6 }]}>
       <Text style={{ fontSize: 22 }}>{emoji}</Text>
       <View style={{ flex: 1 }}>
         <Text style={styles.cardTitle}>{title}</Text>

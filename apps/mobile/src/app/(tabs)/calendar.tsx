@@ -142,7 +142,7 @@ export default function CalendarScreen() {
       {
         onSuccess: () => {
           setDraft(null);
-          flash(t('cal.saved')); // T13
+          flash(layers.predictedPeriod ? t('cal.saved') : t('cal.savedPlain')); // T13
         },
         onError: () => flash(t('cal.saveError')),
       },
@@ -153,7 +153,11 @@ export default function CalendarScreen() {
 
   const monthTitle = new Date(cursor.y, cursor.m, 1).toLocaleDateString(locale, { month: 'long', year: 'numeric' });
   const head = pending?.warnings[0];
-  const chartData = stats.cycleLengths.slice(-CALENDAR_RULES.chartCycles).map((c) => ({ label: fmtDay(c.start, { month: 'long' }), days: c.days }));
+  // Perimenopozda regl aralıkları uzun olabilir: 60 gün üst sınırı uygulanmaz, yalnızca hatalı kısa aralıklar atılır.
+  const periIntervals = [...stats.cycleLengths, ...stats.suspect.filter((c) => c.days > CALENDAR_RULES.validCycle.max)].sort((a, b) => a.start.localeCompare(b.start));
+  const chartSrc = layers.sinceLastSummary ? periIntervals : stats.cycleLengths;
+  const chartData = chartSrc.slice(-CALENDAR_RULES.chartCycles).map((c) => ({ label: fmtDay(c.start, { month: 'short' }), days: c.days }));
+  const shortSuspects = stats.suspect.filter((c) => c.days < CALENDAR_RULES.validCycle.min);
 
   if (profile.isLoading || periods.isLoading) {
     return (
@@ -211,7 +215,7 @@ export default function CalendarScreen() {
                   <StatTile value={String((periods.data ?? []).filter((p) => daysBetween(parseISODate(p.start), today) <= 365).length)} label={t('cal.peri.periods12m')} />
                 </View>
                 <Card>
-                  <Text style={styles.cardTitle}>{t(`cal.peri.${peri.kind}.title`)}</Text>
+                  <Text style={styles.cardTitle}>{t(`cal.peri.${peri.kind}.title`, { n: 'days' in peri ? peri.days : 0 })}</Text>
                   <Text style={styles.muted}>{t(`cal.peri.${peri.kind}.body`, { n: 'days' in peri ? peri.days : 0, left: 'days' in peri ? Math.max(0, MENOPAUSE_THRESHOLD_DAYS - peri.days) : 0 })}</Text>
                 </Card>
               </>
@@ -225,9 +229,16 @@ export default function CalendarScreen() {
               />
             </View>
             )}
+            {shortSuspects.length > 0 && (
+              <Pressable accessibilityRole="button" testID="suspect-cycle" onPress={() => setDraft(new Set(saved))} style={styles.suspect}>
+                <Text style={styles.suspectTitle}>{t('cal.suspect.title', { count: shortSuspects.length })}</Text>
+                <Text style={styles.muted}>{t('cal.suspect.body', { date: fmtDay(shortSuspects[shortSuspects.length - 1].start, { day: 'numeric', month: 'long' }), n: shortSuspects[shortSuspects.length - 1].days })}</Text>
+                <Text style={styles.editText}>{t('cal.suspect.cta')} →</Text>
+              </Pressable>
+            )}
             <Card>
-              <Text style={styles.cardTitle}>{t('cal.chart.title', { n: CALENDAR_RULES.chartCycles })}</Text>
-              {chartData.length ? <CycleChart data={chartData} /> : <Text style={styles.muted}>{t('cal.chart.empty')}</Text>}
+              <Text style={styles.cardTitle}>{layers.sinceLastSummary ? t('cal.chart.periTitle') : t('cal.chart.title', { n: CALENDAR_RULES.chartCycles })}</Text>
+              {chartData.length ? <CycleChart data={chartData} band={!layers.sinceLastSummary} /> : <Text style={styles.muted}>{t('cal.chart.empty')}</Text>}
             </Card>
           </>
         )}
@@ -319,6 +330,8 @@ const styles = StyleSheet.create({
   bannerTitle: { fontFamily: fonts.extrabold, fontSize: 14, color: palette.rose700 },
   bannerBody: { fontFamily: fonts.medium, fontSize: 12.5, color: palette.ink600 },
   stats: { flexDirection: 'row', gap: spacing.sm },
+  suspect: { backgroundColor: '#FFF4E5', borderRadius: 16, padding: spacing.md, gap: 4, borderWidth: 1, borderColor: '#F5C98A' },
+  suspectTitle: { fontFamily: fonts.extrabold, fontSize: 14, color: '#8A4B00' },
   cardTitle: { fontFamily: fonts.extrabold, fontSize: 13, color: palette.ink800 },
   muted: { fontFamily: fonts.medium, fontSize: 13, color: palette.ink500 },
   footer: { flexDirection: 'row', gap: 10, padding: 15, backgroundColor: palette.white, borderTopWidth: 1, borderTopColor: '#ECEEF3' },

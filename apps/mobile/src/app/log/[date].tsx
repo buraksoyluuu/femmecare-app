@@ -18,7 +18,7 @@ import { SymptomTile } from '@/features/log/SymptomTile';
 import { MAX_FAVORITES, useUpdateProfile } from '@/features/profile/api';
 import { useCheckBadges } from '@/features/rewards/api';
 import { shouldCelebrate } from '@/features/rewards/goals';
-import { StreakSheet } from '@/features/rewards/StreakSheet';
+import { useCelebrate } from '@/features/rewards/celebrate';
 import { useInterstitial } from '@/features/ads/useInterstitial';
 import { daysBetween, parseISODate, toISODate, type Mode } from '@/features/onboarding/model';
 import { pregnancyInfo } from '@/features/tools/pregnancy';
@@ -50,7 +50,7 @@ function LogForm({ date, initial }: { date: string; initial: DailyLog | null }) 
   const periods = usePeriods(base.periodLength);
   const save = useSaveLog();
   const badges = useCheckBadges();
-  const [streakInfo, setStreakInfo] = useState<{ streak: number; badges: string[] } | null>(null);
+  const showCelebrate = useCelebrate((st) => st.show);
   const mode = (profile.data?.mode ?? 'cycle') as Mode;
 
   const [flow, setFlow] = useState<FlowLevel | null>(initial?.flow ?? null);
@@ -104,7 +104,12 @@ function LogForm({ date, initial }: { date: string; initial: DailyLog | null }) 
     track('log_saved');
     badges.mutate(undefined, {
       onSuccess: (b) => {
-        if (shouldCelebrate(b.streak, b.new)) return setStreakInfo({ streak: b.streak, badges: b.new });
+        if (shouldCelebrate(b.streak, b.new)) {
+          // Kutlama kayıt ekranı kapandıktan sonra sekmelerde açılır (üst üste binme yok).
+          showCelebrate({ streak: b.streak, badges: b.new });
+          router.back();
+          return;
+        }
         // B-41: ara günlerde sessizce dön; yorucu tekrar yok.
         router.back();
         if (!sawWarning) interstitial('log_saved');
@@ -317,17 +322,6 @@ function LogForm({ date, initial }: { date: string; initial: DailyLog | null }) 
       )}
       <SeveritySheet id={sevFor} value={sevFor ? entries[sevFor] ?? 0 : 0} onPick={pickSeverity} onClose={() => setSevFor(null)} />
       {editFavs && <FavoritesEditor mode={mode} initial={favorites} onClose={() => setEditFavs(false)} />}
-      {streakInfo && !warn && (
-        <StreakSheet
-          streak={streakInfo.streak}
-          newBadges={streakInfo.badges}
-          onClose={() => {
-            setStreakInfo(null);
-            router.back();
-            if (!sawWarning) interstitial('log_saved');
-          }}
-        />
-      )}
     </SafeAreaView>
   );
 }

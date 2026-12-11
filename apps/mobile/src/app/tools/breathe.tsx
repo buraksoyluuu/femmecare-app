@@ -85,7 +85,7 @@ export default function Breathe() {
         <Ring size={236} stroke={12} progress={done ? 1 : (phase.sec - left + 1) / phase.sec} color="#EB5A73" track="#3A1E2E">
           <View style={styles.inner}>
             <Text style={styles.phase}>{done ? t('relief.done') : t(`relief.${phase.id}`)}</Text>
-            {!done && <Text style={styles.count} accessibilityLiveRegion="polite">{showCount(left, phase.sec) ? left : '·'}</Text>}
+            {!done && <Text style={styles.count} accessibilityLiveRegion="polite">{showCount(left, phase.sec) ? left : ''}</Text>}
             {!done && <Text style={styles.unit}>{showCount(left, phase.sec) ? t('tools.kegel.sec') : ' '}</Text>}
           </View>
         </Ring>
@@ -94,7 +94,8 @@ export default function Breathe() {
       <View style={styles.chips}>
         {PHASES.map((p, i) => (
           <View key={p.key} style={[styles.chip, i === idx && !done && styles.chipOn]}>
-            <Text style={[styles.chipText, i === idx && !done && styles.chipTextOn]}>{t(`relief.${p.id}Short`)} · {p.sec} {t('tools.kegel.sec')}</Text>
+            <Text numberOfLines={1} adjustsFontSizeToFit style={[styles.chipText, i === idx && !done && styles.chipTextOn]}>{t(`relief.${p.id}Short`)}</Text>
+            <Text style={[styles.chipSec, i === idx && !done && styles.chipTextOn]}>{p.sec} {t('tools.kegel.sec')}</Text>
           </View>
         ))}
       </View>
@@ -129,8 +130,9 @@ const styles = StyleSheet.create({
   phase: { fontFamily: fonts.extrabold, fontSize: 19, color: '#F8C9D3' },
   count: { fontFamily: fonts.extrabold, fontSize: 48, color: '#FFFFFF', lineHeight: 56 },
   unit: { fontFamily: fonts.medium, fontSize: 13.5, color: '#A9AEC0' },
-  chips: { flexDirection: 'row', gap: 8, paddingHorizontal: 24, flexWrap: 'wrap' },
-  chip: { height: 36, paddingHorizontal: 14, borderRadius: 18, backgroundColor: '#252B3D', justifyContent: 'center' },
+  chips: { flexDirection: 'row', gap: 6, paddingHorizontal: 20 },
+  chip: { flex: 1, minHeight: 44, paddingHorizontal: 6, paddingVertical: 4, borderRadius: 14, backgroundColor: '#252B3D', justifyContent: 'center', alignItems: 'center' },
+  chipSec: { fontFamily: fonts.medium, fontSize: 11.5, color: '#9AA0B4' },
   chipOn: { backgroundColor: '#EB5A73' },
   chipText: { fontFamily: fonts.bold, fontSize: 13.5, color: '#D5D9E4' },
   chipTextOn: { color: '#FFFFFF' },

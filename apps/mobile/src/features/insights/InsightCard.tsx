@@ -49,7 +49,8 @@ function textFor(i: Insight, t: TFunction): string {
     case 'logNudge':
       return t(i.mode === 'perimenopause' ? 'insight.logNudgePeri' : i.mode === 'pregnancy' ? 'insight.logNudgePreg' : 'insight.logNudge');
     case 'pregnancyWeek':
-      return t('insight.pregnancyWeek', { n: i.week });
+      // Haftaya özel tek cümle (genel "araçlara bak" yerine).
+      return i.week >= 4 ? t('insight.pregnancyWeekFact', { n: i.week, fact: t(`tools.week.w.${Math.min(40, i.week)}`) }) : t('insight.pregnancyEarly', { n: Math.max(1, i.week) });
     case 'periTrend':
       return t('insight.periTrend', { n: i.count });
     case 'cycleRange':

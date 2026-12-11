@@ -8,6 +8,7 @@ import * as WebBrowser from 'expo-web-browser';
 
 import { isAnonymous } from './auth';
 import { supabase } from './supabase';
+import i18n from '@/i18n';
 
 type Provider = 'apple' | 'google';
 export type SocialResult =
@@ -170,6 +171,8 @@ async function iosGoogleIdToken(): Promise<NativeGoogle> {
     nonce: hashed,
     state,
     prompt: 'select_account',
+    // Google sayfaları uygulama dilinde açılsın (İngilizce "Processing your request" + çeviri uyarısı yerine).
+    hl: (i18n.language || 'tr').slice(0, 2),
   });
   const res = await WebBrowser.openAuthSessionAsync(`https://accounts.google.com/o/oauth2/v2/auth?${q}`, redirectUri);
   if (res.type !== 'success') return { ok: false, cancelled: true, fallback: false };

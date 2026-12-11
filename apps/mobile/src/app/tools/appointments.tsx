@@ -59,7 +59,20 @@ export default function Appointments() {
             <Text style={styles.empty}>{t('tools.appointments.empty')}</Text>
           )
         }
+        ListHeaderComponent={
+          (list.data ?? []).length > 0 ? (
+            upcoming.length ? (
+              <Text style={styles.sectionHead}>{t('tools.appointments.upcoming')}</Text>
+            ) : (
+              <Pressable accessibilityRole="button" onPress={() => setEdit({ starts_at: nextHour(), remind_min: 60 })} style={styles.noUpcoming}>
+                <Text style={styles.sub}>{t('tools.appointments.noUpcoming')}</Text>
+              </Pressable>
+            )
+          ) : undefined
+        }
         renderItem={({ item }) => (
+          <>
+          {past.length > 0 && item.id === past[0].id && <Text style={styles.sectionHead}>{t('tools.appointments.past')}</Text>}
           <Pressable
             style={[styles.row, item.starts_at < now && { opacity: 0.55 }]}
             onPress={() => setEdit(item)}
@@ -82,6 +95,7 @@ export default function Appointments() {
               </Text>
             </View>
           </Pressable>
+          </>
         )}
       />
       {edit && <Editor initial={edit} onClose={() => setEdit(null)} />}
@@ -154,6 +168,8 @@ const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: palette.sand },
   add: { fontFamily: fonts.extrabold, fontSize: 22, color: palette.rose500 },
   list: { padding: 15, gap: 8 },
+  sectionHead: { fontFamily: fonts.extrabold, fontSize: 13, color: palette.ink600, marginTop: 6 },
+  noUpcoming: { backgroundColor: palette.violet50, borderRadius: 14, padding: 12 },
   empty: { fontFamily: fonts.medium, fontSize: 14.5, color: palette.ink500, textAlign: 'center', marginTop: 40 },
   suggest: { backgroundColor: '#fff', borderRadius: 18, padding: 16, gap: 10, marginTop: 8 },
   suggestTitle: { fontFamily: fonts.bold, fontSize: 15, color: palette.ink800 },

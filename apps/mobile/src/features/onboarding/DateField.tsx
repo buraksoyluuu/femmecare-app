@@ -24,7 +24,7 @@ export function DateField({
   /** Dar diyaloglarda iOS satır içi takvim düzeni bozuluyor (ör. Kasım ayı kayması) → kompakt seçici. */
   compact?: boolean;
 }) {
-  const { i18n } = useTranslation();
+  const { i18n, t } = useTranslation();
   const [open, setOpen] = useState(Platform.OS === 'ios');
   const label = value
     ? value.toLocaleDateString(i18n.language === 'tr' ? 'tr-TR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
@@ -39,6 +39,17 @@ export function DateField({
     return (
       <View style={[styles.wrap, styles.compactRow]}>
         <Text style={[styles.text, { flex: 1 }]}>{placeholder}</Text>
+        {/* Değer yokken sistem seçicisi bir tarih gösterip seçilmiş sanılıyordu: açıkça "Seç" düğmesi. */}
+        {!value ? (
+          <Pressable
+            testID={testID}
+            accessibilityRole="button"
+            onPress={() => onChange(maximumDate && maximumDate < new Date() ? maximumDate : minimumDate && minimumDate > new Date() ? minimumDate : new Date())}
+            style={styles.pick}
+          >
+            <Text style={styles.pickText}>{t('common.pickDate')}</Text>
+          </Pressable>
+        ) : (
         <DateTimePicker
           value={value ?? maximumDate ?? new Date()}
           mode="date"
@@ -49,12 +60,26 @@ export function DateField({
           accentColor={palette.violet600}
           onChange={handle}
         />
+        )}
       </View>
     );
   }
 
+  const now = new Date();
+  const todayAllowed = (!maximumDate || maximumDate >= new Date(now.getFullYear(), now.getMonth(), now.getDate())) && (!minimumDate || minimumDate <= now);
   return (
     <View style={styles.wrap}>
+      {/* iOS satır içi takvim değer yokken bugünü seçili gösterir ve bugüne dokunmak olay üretmez: açık ipucu + "Bugün" kısayolu. */}
+      {Platform.OS === 'ios' && !value && (
+        <View style={styles.hintRow}>
+          <Text style={[styles.hint, { flex: 1 }]}>{t('common.pickHint')}</Text>
+          {todayAllowed && (
+            <Pressable accessibilityRole="button" testID={testID ? `${testID}-today` : undefined} onPress={() => onChange(new Date())} style={styles.pick}>
+              <Text style={styles.pickText}>{t('common.today')}</Text>
+            </Pressable>
+          )}
+        </View>
+      )}
       {Platform.OS !== 'ios' && (
         <Pressable testID={testID} accessibilityRole="button" onPress={() => setOpen(true)} style={styles.field}>
           <Text style={[styles.text, !value && styles.placeholder]}>{label}</Text>
@@ -77,6 +102,10 @@ export function DateField({
 }
 
 const styles = StyleSheet.create({
+  hintRow: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 14, paddingTop: 10 },
+  hint: { fontFamily: fonts.semibold, fontSize: 13, color: palette.ink600 },
+  pick: { backgroundColor: palette.violet50, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 7 },
+  pickText: { fontFamily: fonts.extrabold, fontSize: 14, color: palette.violet600 },
   wrap: { backgroundColor: palette.white, borderRadius: radius.md, overflow: 'hidden' },
   field: { paddingHorizontal: 14, paddingVertical: 14 },
   compactRow: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 14, paddingVertical: 10, gap: 8 },

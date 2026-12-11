@@ -6,7 +6,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useToolList, useToolMutations } from '@/features/tools/api';
-import { contractionStats, pregnancyInfo } from '@/features/tools/pregnancy';
+import { contractionStats, MIN_CONTRACTION_SEC, pregnancyInfo } from '@/features/tools/pregnancy';
 import { fonts } from '@/theme/tokens';
 import { useProfile } from '@/features/cycle/api';
 
@@ -51,7 +51,7 @@ export default function Contractions() {
     // Aralık: önceki kasılmanın başlangıcından bu kasılmanın başlangıcına. 2 saatten uzunsa ayrı oturumdur, gösterilmez.
     const gapSec = prev ? (new Date(c.started_at).getTime() - new Date(prev.started_at).getTime()) / 1000 : null;
     const gap = gapSec == null || gapSec > 7200 ? null : gapSec < 60 ? `${Math.round(gapSec)} ${t('tools.kegel.sec')}` : `${Math.floor(gapSec / 60)} ${t('tools.contractions.min')} ${Math.round(gapSec % 60)} ${t('tools.kegel.sec')}`;
-    return { id: c.id, n: done.length - i, dur: Math.round(dur), gap };
+    return { id: c.id, n: done.length - i, dur: Math.round(dur), gap, short: dur < MIN_CONTRACTION_SEC };
   });
 
   return (
@@ -102,9 +102,9 @@ export default function Contractions() {
             <Text style={styles.empty}>{t('tools.contractions.empty')}</Text>
           ) : (
             rows.map((r) => (
-              <View key={r.id} style={styles.row}>
-                <Text style={styles.rowText}>{t('tools.contractions.rowDur', { n: r.n, s: r.dur })}</Text>
-                {r.gap != null && <Text style={styles.rowGap}>{t('tools.contractions.rowGap', { m: r.gap })}</Text>}
+              <View key={r.id} style={[styles.row, r.short && { opacity: 0.5 }]}>
+                <Text style={styles.rowText}>{r.short ? t('tools.contractions.rowShort', { s: r.dur }) : t('tools.contractions.rowDur', { n: r.n, s: r.dur })}</Text>
+                {r.gap != null && !r.short && <Text style={styles.rowGap}>{t('tools.contractions.rowGap', { m: r.gap })}</Text>}
               </View>
             ))
           )}
