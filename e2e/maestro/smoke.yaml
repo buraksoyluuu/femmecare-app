@@ -43,7 +43,8 @@ appId: app.femmecare.pair
     commands: [ { tapOn: ".*Başlayalım.*" } ]
 - extendedWaitUntil: { visible: ".*Bugünü kaydet.*", timeout: 20000 }
 - takeScreenshot: today
-# Kayıt kaydet
+# Kayıt kaydet (büyük yazıda düğme sekme çubuğunun altında kalabilir → ortala)
+- scrollUntilVisible: { element: { text: ".*Bugünü kaydet.*" }, direction: DOWN, centerElement: true, timeout: 15000 }
 - tapOn: ".*Bugünü kaydet.*"
 - scrollUntilVisible: { element: { text: ".*Kramp.*" }, direction: DOWN, timeout: 15000 }
 - tapOn: ".*Kramp.*"
