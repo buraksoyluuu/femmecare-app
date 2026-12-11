@@ -24,11 +24,11 @@ appId: app.femmecare.pair
 - tapOn: ".*Bu haftayı keşfet.*"
 - extendedWaitUntil: { visible: ".*TRİMESTER.*", timeout: 15000 }
 - tapOn: { text: "Geri", index: 0 }
-- scrollUntilVisible: { element: { text: ".*(Bugünü kaydet|Kaydı tamamla).*" }, direction: DOWN, timeout: 15000 }
-- tapOn: ".*(Bugünü kaydet|Kaydı tamamla).*"
+- scrollUntilVisible: { element: { text: ".*(Bugünü kaydet|Kaydı düzenle).*" }, direction: DOWN, timeout: 15000 }
+- tapOn: ".*(Bugünü kaydet|Kaydı düzenle).*"
 - runFlow:
-    when: { visible: "Kaydet(,.*)?" }
-    commands: [ { tapOn: "Kaydet(,.*)?" } ]
+    when: { visible: "Kaydet.*" }
+    commands: [ { tapOn: "Kaydet.*" } ]
 - runFlow:
     when: { visible: "(Devam|Tamam|Bitti|Kapat)" }
     commands: [ { tapOn: "(Devam|Tamam|Bitti|Kapat)" } ]

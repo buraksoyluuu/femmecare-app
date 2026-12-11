@@ -48,14 +48,14 @@ appId: app.femmecare.pair
 - runFlow:
     when: { visible: ".*Kramp.*" }
     commands: [ { tapOn: ".*Kramp.*" } ]
-- tapOn: "Kaydet(,.*)?"
+- tapOn: "Kaydet.*"
 - runFlow:
     when: { visible: "(Devam|Tamam|Bitti|Kapat)" }
     commands: [ { tapOn: "(Devam|Tamam|Bitti|Kapat)" } ]
-- extendedWaitUntil: { visible: ".*(Bugünü kaydet|Kaydı tamamla).*", timeout: 15000 }
+- extendedWaitUntil: { visible: ".*(Bugünü kaydet|Kaydı düzenle).*", timeout: 15000 }
 # Dolap: aksesuar + renk + arka plan + kaydet (iOS çökmesinin olduğu yer)
-- scrollUntilVisible: { element: ".*Luna.nın dolabı.*", direction: DOWN, timeout: 20000 }
-- tapOn: ".*Luna.nın dolabı.*"
+# Dolaba giriş: üstteki Luna'ya uzun bas (madde 12)
+- longPressOn: "Luna"
 - extendedWaitUntil: { visible: "Aksesuar(,.*|\\s.*)?", timeout: 15000 }
 - tapOn: "Kahve(,.*|\\s.*)?"
 - tapOn: "Renk(,.*|\\s.*)?"
@@ -64,7 +64,7 @@ appId: app.femmecare.pair
 - tapOn: "Lavanta(,.*|\\s.*)?"
 - tapOn: "Kaydet"
 - extendedWaitUntil: { visible: ".*görünümü kaydedildi", timeout: 15000 }
-- extendedWaitUntil: { visible: ".*Bugünü kaydet.*", timeout: 15000 }
+- extendedWaitUntil: { visible: ".*(Bugünü kaydet|Kaydı düzenle).*", timeout: 15000 }
 - takeScreenshot: after-wardrobe
 # Sekmeler ve kritik ekranlar
 - tapOn: "Takvim(,.*)?"
@@ -77,6 +77,6 @@ appId: app.femmecare.pair
 # iOS'ta Maestro `back` yok → ekrandaki geri düğmesi
 - tapOn: { text: "Geri", index: 0 }
 - tapOn: "Bugün(,.*)?"
-- assertVisible: ".*Bugünü kaydet.*"
+- assertVisible: ".*(Bugünü kaydet|Kaydı düzenle).*"
 # Luna köşesi her modda ana kartın üstünde
 - assertVisible: "Luna(,.*|\\s.*)?"
