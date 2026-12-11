@@ -34,4 +34,4 @@ appId: app.femmecare.pair
     commands: [ { tapOn: "(Devam|Tamam|Bitti|Kapat)" } ]
 - tapOn: "Doğum(,.*)?"
 - tapOn: "Bugün(,.*)?"
-- extendedWaitUntil: { visible: ".*(Bebeğin bu hafta|BEBEĞİN BU HAFTA).*", timeout: 15000 }
+- scrollUntilVisible: { element: { text: ".*(Bebeğin bu hafta|BEBEĞİN BU HAFTA).*" }, direction: UP, timeout: 15000 }

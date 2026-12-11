@@ -45,9 +45,8 @@ appId: app.femmecare.pair
 - takeScreenshot: today
 # Kayıt kaydet
 - tapOn: ".*Bugünü kaydet.*"
-- runFlow:
-    when: { visible: ".*Kramp.*" }
-    commands: [ { tapOn: ".*Kramp.*" } ]
+- scrollUntilVisible: { element: { text: ".*Kramp.*" }, direction: DOWN, timeout: 15000 }
+- tapOn: ".*Kramp.*"
 - tapOn: "Kaydet.*"
 - runFlow:
     when: { visible: "(Devam|Tamam|Bitti|Kapat)" }
