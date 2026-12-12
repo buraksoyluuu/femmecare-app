@@ -1263,7 +1263,8 @@
     "blocksTitle": "Engellediklerim",
     "blocksBody": "{{n}} kişiyi engelledin.",
     "unblockAll": "Tüm engelleri kaldır",
-    "sample": "Örnek paylaşım · FemmeCare ekibi"
+    "sample": "Başlangıç sohbeti",
+    "sampleA11y": "FemmeCare'in topluluğu başlatmak için hazırladığı sohbet"
   },
   "ads": {
     "label": "SPONSORLU",

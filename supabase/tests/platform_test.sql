@@ -94,7 +94,7 @@ select pg_temp.ok((public.toggle_like(:'regl')->>'liked')::boolean, 'beğeni');
 
 -- Moderatör (admin)
 select pg_temp.as_user('a0000000-0000-0000-0000-000000000001');
-select public.mod_decide('reply', (select id from public.replies limit 1), 'approve');
+select public.mod_decide('reply', (select id from public.replies where status = 'pending' order by created_at desc limit 1), 'approve');
 reset role;
 select pg_temp.ok((select reply_count = 1 from public.posts where body like 'Regl ağrısı%'), 'onay sonrası sayaç');
 set role authenticated;
@@ -155,7 +155,7 @@ select pg_temp.ok(public.check_badges()->'new' ? 'first_log', 'ilk kayıt rozeti
 reset role;
 insert into public.stories (id, topic, locale, title, slides)
 select gen_random_uuid(), 'forYou', 'tr', 'h' || g, '[{"text":"x"}]'::jsonb from generate_series(1, 5) g;
-insert into public.story_views (user_id, story_id) select 'a0000000-0000-0000-0000-000000000003', id from public.stories;
+insert into public.story_views (user_id, story_id) select 'a0000000-0000-0000-0000-000000000003', id from public.stories where title ~ '^h[0-9]$';
 select pg_temp.as_user('a0000000-0000-0000-0000-000000000003');
 select pg_temp.ok((select (r->'new' ? 'stories_5') and not (r->'new' ? 'stories_20') and (r->>'stories')::int >= 5 from (select public.check_badges() r) x), '5 hikâye rozeti');
 insert into public.notification_opens (kind, deeplink, source, cold_start) values ('exerciseKegel', '/tools/kegel', 'local', true);
@@ -168,7 +168,7 @@ select pg_temp.ok((select count(*) = 0 from public.notification_open_stats()), '
 select pg_temp.as_user('a0000000-0000-0000-0000-000000000003');
 select public.delete_my_account();
 reset role;
-select pg_temp.ok((select count(*) = 1 and bool_and(deleted_at is not null and author_id is null and body = '') from public.posts where reply_count > 0), 'yanıtlı gönderi iz bırakır');
+select pg_temp.ok((select count(*) = 1 and bool_and(deleted_at is not null and author_id is null and body = '') from public.posts p where reply_count > 0 and not exists (select 1 from auth.users u where u.id = p.author_id and (u.raw_app_meta_data->>'demo')::boolean)), 'yanıtlı gönderi iz bırakır');
 select pg_temp.ok((select count(*) = 0 from public.posts where author_id = 'a0000000-0000-0000-0000-000000000003'), 'diğer gönderiler silinir');
 select pg_temp.ok((select count(*) = 0 from public.entitlements), 'haklar silinir');
 

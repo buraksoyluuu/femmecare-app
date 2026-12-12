@@ -29,14 +29,13 @@ export function AuthorLine({ author, createdAt }: { author: Author | null; creat
           <Text style={styles.staffText}>{author.role === 'expert' ? `✓ ${author.title ?? t('community.expert')}` : t('community.moderator')}</Text>
         </View>
       )}
+      <Text style={styles.time}>· {t(`community.ago.${ago.key}`, { n: ago.n })}</Text>
       {author && !author.anonymous && author.sample ? (
-        // B-35: örnek gönderi — gerçek kullanıcı gibi görünmesin, tarih yerine şeffaf etiket.
-        <View style={styles.sampleBadge}>
-          <Text style={styles.sampleText}>{t('community.sample')}</Text>
+        // Başlangıç sohbeti: FemmeCare'in hazırladığı içerik — gerçek kullanıcı deneyimi gibi sunulmaz (küçük, şeffaf etiket).
+        <View style={styles.sampleBadge} accessibilityLabel={t('community.sampleA11y')}>
+          <Text style={styles.sampleText}>✨ {t('community.sample')}</Text>
         </View>
-      ) : (
-        <Text style={styles.time}>· {t(`community.ago.${ago.key}`, { n: ago.n })}</Text>
-      )}
+      ) : null}
     </View>
   );
 }
@@ -131,8 +130,8 @@ export function EmergencySheet({ visible, onClose }: { visible: boolean; onClose
 }
 
 export const styles = StyleSheet.create({
-  sampleBadge: { backgroundColor: palette.ink100, borderRadius: 8, paddingHorizontal: 7, paddingVertical: 2 },
-  sampleText: { fontFamily: fonts.bold, fontSize: 13, color: palette.ink600 },
+  sampleBadge: { backgroundColor: palette.violet50, borderRadius: 8, paddingHorizontal: 6, paddingVertical: 1 },
+  sampleText: { fontFamily: fonts.semibold, fontSize: 11.5, color: palette.violet600 },
   card: { backgroundColor: palette.white, borderRadius: 18, padding: 14, gap: 8 },
   authorRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   avatar: { width: 26, height: 26, borderRadius: 13, backgroundColor: palette.violet50, alignItems: 'center', justifyContent: 'center' },

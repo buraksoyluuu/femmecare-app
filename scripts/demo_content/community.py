@@ -64,17 +64,21 @@ POSTS = [
 ]
 
 
-def sql():
-    out = ['-- Topluluk demo içeriği', 'begin;']
-    for u in USERS:
+def sql(tx: bool = True):
+    from community_more import POSTS_MORE, USERS_MORE  # noqa: E402
+    users = USERS + USERS_MORE
+    posts = POSTS + [(g, a, h, b, r, l) for (g, a, h, b, r, l) in POSTS_MORE]
+    out = ['-- Topluluk başlangıç sohbetleri'] + (['begin;'] if tx else [])
+    for u in users:
         i = uid(u)
         out.append(
             "insert into auth.users (instance_id, id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at, raw_app_meta_data, raw_user_meta_data) "
             f"values ('00000000-0000-0000-0000-000000000000', '{i}', 'authenticated', 'authenticated', {q(u.replace('.', '_') + '@demo.femmecare.invalid')}, '', now(), now(), now(), "
             "'{\"provider\":\"email\",\"providers\":[\"email\"],\"demo\":true}'::jsonb, '{}'::jsonb) on conflict (id) do nothing;")
         out.append(f"insert into public.community_members (user_id, alias, approved_count) values ('{i}', {q(u)}, 5) on conflict do nothing;")
-    for n, (slug, author, hours, body, replies, likes) in enumerate(POSTS):
-        pid = uid(f'post-{n}')
+    for n, (slug, author, hours, body, replies, likes) in enumerate(posts):
+        # İlk paket eski kimliklerle (post-0..), ikinci paket ayrı ad alanıyla.
+        pid = uid(f'post-{n}') if n < len(POSTS) else uid(f'post2-{n - len(POSTS)}')
         out.append(
             "insert into public.posts (id, group_id, author_id, body, status, reply_count, like_count, created_at) "
             f"select '{pid}', g.id, '{uid(author)}', {q(body)}, 'published', {len(replies)}, {likes}, now() - interval '{hours} hours' "
@@ -82,13 +86,15 @@ def sql():
         for m, (who, text) in enumerate(replies):
             out.append(
                 "insert into public.replies (id, post_id, author_id, body, status, created_at) "
-                f"select '{uid(f'reply-{n}-{m}')}', '{pid}', '{uid(who)}', {q(text)}, 'published', now() - interval '{max(1, hours - 2 * (m + 1))} hours' "
+                f"select '{uid(f'reply-{n}-{m}') if n < len(POSTS) else uid(f'reply2-{n - len(POSTS)}-{m}')}', '{pid}', '{uid(who)}', {q(text)}, 'published', now() - interval '{max(1, hours - 2 * (m + 1))} hours' "
                 f"where exists (select 1 from public.posts where id = '{pid}') on conflict (id) do nothing;")
-        likers = [x for x in USERS if x != author][: min(len(USERS) - 1, max(1, likes // 3))]
+        likers = [x for x in users if x != author][: min(len(users) - 1, max(1, likes // 3))]
         for who in likers:
             out.append(f"insert into public.post_likes (post_id, user_id) select '{pid}', '{uid(who)}' where exists (select 1 from public.posts where id = '{pid}') on conflict do nothing;")
-    out.append("select count(*) as demo_posts from public.posts p join auth.users u on u.id = p.author_id where (u.raw_app_meta_data->>'demo')::boolean;")
-    out.append('commit;')
+    if tx:
+        out.append("select count(*) as demo_posts from public.posts p join auth.users u on u.id = p.author_id where (u.raw_app_meta_data->>'demo')::boolean;")
+    if tx:
+        out.append('commit;')
     return '\n'.join(out)
 
 

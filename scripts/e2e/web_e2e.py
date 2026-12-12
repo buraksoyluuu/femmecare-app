@@ -173,9 +173,13 @@ def run() -> int:
 
         # ── Topluluk ──
         go(page, '/community')
-        # Demo ("Örnek paylaşım · FemmeCare ekibi") içerik 12 Aralık'ta kaldırıldı: akış yüklenir, örnek etiketi görünmez.
-        step(page, 'Topluluk: akış yüklenir', lambda: visible(page, 'Topluluk', 8000))
-        step(page, 'Topluluk: demo içerik yok', lambda: not visible(page, 'Örnek paylaşım', 3000))
+        # Başlangıç sohbetleri: eski "Örnek paylaşım · FemmeCare ekibi" etiketi yok, küçük "Başlangıç sohbeti" rozeti var.
+        step(page, 'Topluluk: başlangıç sohbetleri', lambda: visible(page, 'Başlangıç sohbeti', 8000) and not visible(page, 'Örnek paylaşım', 1500))
+        def open_post():
+            page.get_by_text('Başlangıç sohbeti').locator('visible=true').first.click()
+            page.wait_for_timeout(2000)
+            return visible(page, 'Şikâyet et', 5000) or visible(page, 'Bildir', 3000)
+        step(page, 'Gönderi detayı: yanıtlar + Şikâyet', open_post)
 
         # ── Profil, Ayarlar, Yasal (B-40) ──
         go(page, '/profile')

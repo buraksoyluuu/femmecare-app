@@ -1263,7 +1263,8 @@
     "blocksTitle": "Blocked people",
     "blocksBody": "You have blocked {{n}} people.",
     "unblockAll": "Unblock everyone",
-    "sample": "Sample post · FemmeCare team"
+    "sample": "Starter chat",
+    "sampleA11y": "A conversation prepared by FemmeCare to start the community"
   },
   "ads": {
     "label": "SPONSORED",
