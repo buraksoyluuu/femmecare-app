@@ -76,6 +76,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   },
   web: { favicon: './assets/favicon.png' },
   plugins: [
+    './plugins/withGradleMemory',
     'expo-router',
     'expo-localization',
     'expo-secure-store',
