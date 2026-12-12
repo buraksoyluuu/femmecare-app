@@ -3,6 +3,7 @@ import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, Text, View } from 'react-native';
 
+import { track } from '@/features/analytics';
 import { Luna } from '@/components/fc/Luna';
 import { planInsights } from '@/features/onboarding/plan';
 import { useOnboarding } from '@/features/onboarding/store';
@@ -28,7 +29,10 @@ export default function OB11() {
   return (
     <StepScaffold
       title={t('ob.ob11.title', { nameSuffix: name ? `, ${name}` : '' })}
-      primary={{ label: t('ob.ob11.cta'), onPress: () => router.replace('/onboarding/account') }}
+      primary={{ label: t('ob.ob11.cta'), onPress: () => {
+        track('onboarding_step', { screen: 'OB12' });
+        router.replace('/onboarding/account');
+      } }}
     >
       <Luna size={72} />
       {insights.map((r, i) => (

@@ -2,6 +2,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import Constants from 'expo-constants';
 import { Platform } from 'react-native';
 
+import { recordCrash } from '@/features/analytics';
+
 import { supabase } from './supabase';
 
 const KEY = 'fc.pendingErrors';
@@ -28,6 +30,7 @@ async function send(r: Report) {
 export async function reportError(e: unknown, fatal = false) {
   const err = e instanceof Error ? e : new Error(String(e));
   const r: Report = { message: `${err.name}: ${err.message}`, stack: err.stack ?? null, screen: current, fatal };
+  recordCrash(err, current);
   try {
     const prev = JSON.parse((await AsyncStorage.getItem(KEY)) ?? '[]') as Report[];
     await AsyncStorage.setItem(KEY, JSON.stringify([...prev, r].slice(-10)));

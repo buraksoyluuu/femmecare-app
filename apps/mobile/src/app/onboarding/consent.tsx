@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, Text } from 'react-native';
 
 import { Luna } from '@/components/fc/Luna';
+import { track } from '@/features/analytics';
 import { consentComplete, useOnboarding } from '@/features/onboarding/store';
 import { CheckRow, StepScaffold } from '@/features/onboarding/ui';
 import { fonts, palette } from '@/theme/tokens';
@@ -35,7 +36,10 @@ export default function OB2() {
       title={t('ob.ob2.title')}
       hint={t('ob.ob2.body')}
       onBack={() => router.back()}
-      primary={{ label: t('ob.continue'), disabled: minor || !consentComplete(consent), onPress: () => router.replace('/onboarding/preparing') }}
+      primary={{ label: t('ob.continue'), disabled: minor || !consentComplete(consent), onPress: () => {
+        track('onboarding_consent');
+        router.replace('/onboarding/preparing');
+      } }}
     >
       <Luna size={56} />
       <CheckRow

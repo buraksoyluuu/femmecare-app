@@ -2,7 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useSegments } from 'expo-router';
 import { useEffect } from 'react';
 
-import { screenName, setAnalyticsEnabled, trackScreen } from './index';
+import { crashLog, screenName, setAnalyticsEnabled, trackScreen } from './index';
 
 export const ANALYTICS_OFF_KEY = 'fc.analytics.off';
 
@@ -17,6 +17,7 @@ export function ScreenTracker() {
   const name = screenName(segments);
   useEffect(() => {
     trackScreen(name);
+    crashLog(`screen ${name}`);
   }, [name]);
   return null;
 }

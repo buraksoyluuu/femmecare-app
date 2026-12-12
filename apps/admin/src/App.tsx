@@ -6,6 +6,7 @@ import { can, supabase, type Role } from './lib/supabase';
 import { ArticleEdit } from './pages/ArticleEdit';
 import { Articles } from './pages/Articles';
 import { Dashboard } from './pages/Dashboard';
+import { Errors } from './pages/Errors';
 import { Expert } from './pages/Expert';
 import { Groups } from './pages/Groups';
 import { Login } from './pages/Login';
@@ -38,6 +39,7 @@ const NAV: { to: string; label: string; roles: Role[]; badge?: 'queue' | 'awaiti
   { to: '/prompts', label: 'Luna önerileri', roles: ['editor'] },
   { to: '/push', label: 'Bildirim gönder', roles: ['admin'] },
   { to: '/users', label: 'Kullanıcılar & PRO', roles: ['admin'] },
+  { to: '/errors', label: 'Hatalar', roles: ['admin'] },
   { to: '/staff', label: 'Ekip & roller', roles: ['admin'] },
   { to: '/settings', label: 'Uygulama ayarları', roles: ['admin'] },
 ];
@@ -79,6 +81,7 @@ function Shell() {
           <Route path="/prompts" element={<Prompts />} />
           <Route path="/push" element={<Push />} />
           <Route path="/users" element={<Users />} />
+          <Route path="/errors" element={<Errors />} />
           <Route path="/staff" element={<Staff />} />
           <Route path="/settings" element={<Settings />} />
           <Route path="*" element={<Navigate to="/" />} />

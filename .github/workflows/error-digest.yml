@@ -1,0 +1,36 @@
+# Günlük hata özeti: son 24 saatte uygulama hatası varsa GitHub issue açar/günceller (GitHub e-postayla bildirir).
+# Yerel çökmeler Firebase Crashlytics'te (Crashlytics kendi e-posta uyarılarını gönderir).
+name: Günlük hata özeti
+on:
+  schedule:
+    - cron: '17 6 * * *' # 09:17 İstanbul
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency: error-digest
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      PROJECT_REF: ${{ secrets.SUPABASE_PROD_PROJECT_REF || secrets.SUPABASE_DEV_PROJECT_REF }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with: { version: latest }
+      - name: Hataları topla
+        run: |
+          SERVICE_KEY=$(supabase projects api-keys --project-ref "$PROJECT_REF" -o json | jq -r '.[] | select(.name=="service_role") | .api_key')
+          echo "::add-mask::$SERVICE_KEY"
+          curl -sf "https://$PROJECT_REF.supabase.co/rest/v1/rpc/error_groups" \
+            -H "apikey: $SERVICE_KEY" -H "Authorization: Bearer $SERVICE_KEY" -H "Content-Type: application/json" \
+            -d '{"p_hours":24}' > groups.json
+          python3 -I scripts/error_digest.py groups.json > body.md
+      - name: Issue aç / güncelle
+        run: |
+          [ -s body.md ] || { echo "Hata yok"; exit 0; }
+          gh label create app-errors --color D73A4A --description "Günlük uygulama hata özeti" 2>/dev/null || true
+          N=$(gh issue list --label app-errors --state open --json number -q '.[0].number')
+          if [ -n "$N" ]; then gh issue comment "$N" --body-file body.md; else gh issue create --title "Uygulama hataları (günlük özet)" --label app-errors --body-file body.md; fi

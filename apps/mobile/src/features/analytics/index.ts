@@ -61,9 +61,55 @@ export function trackScreen(screen: string) {
 
 export function setAnalyticsEnabled(on: boolean) {
   const m = sdk();
-  if (!m) return;
+  if (m) {
+    try {
+      void m.setAnalyticsCollectionEnabled(m.getAnalytics(), on);
+    } catch {
+      /* yok say */
+    }
+  }
+  const c = crash();
+  if (c) {
+    try {
+      void c.setCrashlyticsCollectionEnabled(c.getCrashlytics(), on);
+    } catch {
+      /* yok say */
+    }
+  }
+}
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+let fc: any | null | undefined;
+function crash() {
+  if (fc !== undefined) return fc;
   try {
-    void m.setAnalyticsCollectionEnabled(m.getAnalytics(), on);
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    fc = isProd ? require('@react-native-firebase/crashlytics') : null;
+  } catch {
+    fc = null;
+  }
+  return fc;
+}
+
+/** Yakalanan JS hatasını Crashlytics'e de yazar (yalnızca prod). Mesaj sağlık verisi içermemeli. */
+export function recordCrash(err: Error, screen: string | null) {
+  const c = crash();
+  if (!c) return;
+  try {
+    const k = c.getCrashlytics();
+    if (screen) void c.setAttribute(k, 'screen', screen.slice(0, 60));
+    c.recordError(k, err);
+  } catch {
+    /* yok say */
+  }
+}
+
+/** Akış izi: çökme raporunda son adımlar görünür (yalnızca ekran/eylem adı). */
+export function crashLog(line: string) {
+  const c = crash();
+  if (!c) return;
+  try {
+    c.log(c.getCrashlytics(), line.slice(0, 120));
   } catch {
     /* yok say */
   }

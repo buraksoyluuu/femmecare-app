@@ -87,6 +87,8 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     ...(IS_PROD
       ? ([
           '@react-native-firebase/app',
+          // Crashlytics: yerel (native) çökmeler + JS hataları. ⚖️ Sağlık verisi eklenmez; Gizlilik anahtarına bağlı.
+          '@react-native-firebase/crashlytics',
           // RNFB 27: Firebase iOS SDK 13+ yalnızca SPM; SPM + statik bağlama desteklenmiyor → dinamik framework.
           ['expo-build-properties', { ios: { useFrameworks: 'dynamic' } }],
         ] as (string | [string, Record<string, unknown>])[])

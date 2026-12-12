@@ -2,6 +2,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
+import { track } from '@/features/analytics';
+
 import { applySkip, changeMode, type Answers, type Mode, type StepId } from './model';
 
 /** Taslak cihazda 7 gün saklanır; açılışta kaldığı adımdan devam eder (OB-KURAL). */
@@ -37,7 +39,11 @@ export const useOnboarding = create<State>()(
       setMode: (mode) => set((s) => ({ answers: changeMode(s.answers, mode), updatedAt: Date.now() })),
       skip: (step) => set((s) => ({ answers: applySkip(step, s.answers), updatedAt: Date.now() })),
       setConsent: (patch) => set((s) => ({ consent: { ...s.consent, ...patch }, updatedAt: Date.now() })),
-      visit: (lastStep) => set({ lastStep, updatedAt: Date.now() }),
+      visit: (lastStep) => {
+        // Dönüşüm hunisi: yalnızca adım adı (cevap/sağlık verisi yok).
+        if (lastStep) track('onboarding_step', { screen: String(lastStep) });
+        set({ lastStep, updatedAt: Date.now() });
+      },
       reset: () => set({ ...initial }),
     }),
     {

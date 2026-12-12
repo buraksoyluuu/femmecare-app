@@ -1,3 +1,4 @@
+import { track } from '@/features/analytics';
 import { useQueryClient } from '@tanstack/react-query';
 import { router } from 'expo-router';
 import { useState } from 'react';
@@ -28,7 +29,8 @@ export default function OB12() {
   const [choice, setChoice] = useState<{ saved: Saved; conflict: string | null } | null>(null);
   const [busy, setBusy] = useState(false);
 
-  const finish = () => {
+  const finish = (method: 'guest' | 'social' | 'merge' = 'guest') => {
+    track('onboarding_account', { method });
     reset(); // taslak temizlenir
     router.replace('/today');
   };
@@ -36,14 +38,14 @@ export default function OB12() {
   const lmp = answers.lastPeriodStart ?? null;
 
   const afterSocial = async ({ linked }: { linked: boolean }) => {
-    if (linked) return finish();
+    if (linked) return finish('social');
     const [{ data }, { data: cycles }] = await Promise.all([
       supabase.from('profiles').select('display_name, mode').maybeSingle(),
       supabase.from('cycles').select('start_date'),
     ]);
     const conflict = periodConflict((cycles ?? []).map((c) => c.start_date as string), lmp);
     if (data && (conflict || profileDiffers(data as Saved, answers))) setChoice({ saved: data as Saved, conflict });
-    else finish();
+    else finish('social');
   };
 
   /** Çakışmada seçilmeyen regl kaydı silinir (kullanıcının açık seçimi). */
@@ -57,7 +59,7 @@ export default function OB12() {
     if (choice?.conflict) await dropPeriod(lmp);
     await qc.invalidateQueries();
     setBusy(false);
-    finish();
+    finish('merge');
   };
 
   const applyNew = async () => {
@@ -75,7 +77,7 @@ export default function OB12() {
     if (auth.user) await supabase.from('profiles').update(patch).eq('id', auth.user.id);
     await qc.invalidateQueries();
     setBusy(false);
-    finish();
+    finish('merge');
   };
 
   const fmtD = (iso: string | null) =>
@@ -88,8 +90,11 @@ export default function OB12() {
     <StepScaffold title={t('ob.ob12.title')} hint={t('ob.ob12.body')}>
       <View style={{ gap: 12 }}>
         <SocialButtons mode="signup" onDone={(r) => void afterSocial(r)} />
-        <Button label={t('auth.signupCta')} kind="outline" onPress={() => router.push({ pathname: '/auth', params: { mode: 'signup' } })} />
-        <Button label={t('ob.ob12.guest')} kind="ghost" onPress={finish} />
+        <Button label={t('auth.signupCta')} kind="outline" onPress={() => {
+          track('onboarding_account', { method: 'email' });
+          router.push({ pathname: '/auth', params: { mode: 'signup' } });
+        }} />
+        <Button label={t('ob.ob12.guest')} kind="ghost" onPress={() => finish('guest')} />
       </View>
       <Dialog
         visible={choice !== null}

@@ -63,6 +63,7 @@ export default function Paywall() {
 
   const close = () => {
     if (!success) {
+      track('paywall_close', { trigger: trigger ?? 'none' });
       const s = useProStore.getState();
       s.set(recordDismiss(s, Date.now(), { ...DEFAULT_CAPS, ...(caps.data ?? {}) }));
     }
@@ -119,7 +120,10 @@ export default function Paywall() {
       if (await storeHasPro()) {
         qc.setQueriesData({ queryKey: pk.entitlements }, (old: object | undefined) => ({ ...(old ?? {}), pro: true, own: true }));
         setSuccess(true);
-      } else setErr(t('pro.purchaseError'));
+      } else {
+        track('purchase_fail', { plan: sel?.packageType ?? 'unknown', reason: e instanceof Error ? e.name.slice(0, 40) : 'unknown' });
+        setErr(t('pro.purchaseError'));
+      }
     } finally {
       setBusy(false);
     }
