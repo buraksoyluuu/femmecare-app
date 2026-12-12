@@ -146,7 +146,7 @@ export default function ProfileScreen() {
         <Section title={t('profile.me')}>
           <Row label={`✨ ${pro ? t('profile.proActive') : t('profile.getPro')}`} onPress={() => (pro ? manage() : router.push({ pathname: '/paywall', params: { trigger: 'profile' } }))} />
           <Row label={`🙂 ${t('avatar.title')}`} onPress={() => router.push('/avatar')} />
-          <Row label={`💞 ${t('partner.title')}`} onPress={() => router.push('/partner')} />
+          {features.partner && <Row label={`💞 ${t('partner.title')}`} onPress={() => router.push('/partner')} />}
           <Row label={t('invite.title')} onPress={() => inviteFriends(t, 'profile')} />
           <Row label={`🏅 ${t('rewards.title')}`} onPress={() => router.push('/rewards')} />
           {birth.data && <Row label={`🖼️ ${t('tools.journeyPoster.title')}`} onPress={() => router.push('/tools/poster')} />}

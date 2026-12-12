@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { features } from '@/config/features';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { useProfile } from '@/features/cycle/api';
 import { DAILY_CAP, NOTIF_TYPES, type NotifType } from '@/features/notifications/plan';
@@ -15,7 +16,7 @@ const GROUPS: { id: string; types: NotifType[] }[] = [
   { id: 'streak', types: ['streak', 'exercise', 'tips'] },
 ];
 /** Sunucu push türleri (NT8): kapatılınca push gitmez, Bildirim Merkezi'nde yine görünür. */
-const REMOTE = ['expert', 'community', 'moderation', 'partner', 'announcement'] as const;
+const REMOTE = (['expert', 'community', 'moderation', 'partner', 'announcement'] as const).filter((k) => k !== 'partner' || features.partner);
 
 /** NT5 Profil › Bildirimler: tür bazlı aç/kapat + NT3 kilit ekranında içeriği gizle. */
 export default function NotificationSettings() {

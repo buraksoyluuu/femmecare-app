@@ -1,9 +1,10 @@
-import { router } from 'expo-router';
+import { router, Redirect } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { features } from '@/config/features';
 import { Button } from '@/components/fc/Button';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import {
@@ -14,7 +15,13 @@ import { useIsAccount } from '@/features/platform/api';
 import { fonts, palette } from '@/theme/tokens';
 
 /** 13a–c +18 çift oyunları, C1 katılım onayı, C2 kart gönderildi, C3 ruh halimi tahmin et. ⚖️ */
-export default function PartnerGames() {
+/** Partner özelliği kapalıyken (varsayılan) derin bağlantı/bildirimle gelinse de ana sayfaya döner. */
+export default function PartnerGamesGate() {
+  if (!features.partner) return <Redirect href="/" />;
+  return <PartnerGames />;
+}
+
+function PartnerGames() {
   const { t } = useTranslation();
   const account = useIsAccount();
   const status = useGamesStatus(account);

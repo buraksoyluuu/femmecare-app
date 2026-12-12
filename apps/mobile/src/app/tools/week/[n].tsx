@@ -9,6 +9,7 @@ import { Alert, Modal, Pressable, ScrollView, StyleSheet, Switch, Text, View, Pl
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { captureRef } from 'react-native-view-shot';
 
+import { features } from '@/config/features';
 import { Luna } from '@/components/fc/Luna';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { useProfile } from '@/features/cycle/api';
@@ -198,7 +199,7 @@ export default function WeekDetail() {
             <View style={styles.targets}>
               <Target emoji="📸" label="Instagram" onPress={shareImage} />
               <Target emoji="💬" label="WhatsApp" onPress={shareImage} />
-              <Target emoji="💞" label={t('tools.week.toPartner')} onPress={() => { setShare(false); router.push('/partner'); }} />
+              {features.partner && <Target emoji="💞" label={t('tools.week.toPartner')} onPress={() => { setShare(false); router.push('/partner'); }} />}
               <Target emoji="⬇️" label={t('tools.week.save')} onPress={save} />
             </View>
             <View style={styles.toggle}>

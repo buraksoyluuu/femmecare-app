@@ -1,11 +1,12 @@
 import { Feather } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
-import { router } from 'expo-router';
+import { router, Redirect } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, Modal, Pressable, ScrollView, Share, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { features } from '@/config/features';
 import { Dialog } from '@/features/cycle/components';
 import { Luna } from '@/components/fc/Luna';
 import { lookForPhase } from '@/components/fc/lunaSvg';
@@ -21,7 +22,13 @@ import { fonts, palette } from '@/theme/tokens';
 import { FruitArt } from '@/features/tools/FruitArt';
 
 /** Partner bağlantısı: davet kodu, paylaşım ayarları, tek abonelik iki kişi. Cinsel sağlık kayıtları asla paylaşılmaz. */
-export default function PartnerScreen() {
+/** Partner özelliği kapalıyken (varsayılan) derin bağlantı/bildirimle gelinse de ana sayfaya döner. */
+export default function PartnerScreenGate() {
+  if (!features.partner) return <Redirect href="/" />;
+  return <PartnerScreen />;
+}
+
+function PartnerScreen() {
   const { t } = useTranslation();
   const account = useIsAccount();
   const partner = usePartner(account);

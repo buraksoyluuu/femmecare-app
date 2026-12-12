@@ -42,7 +42,7 @@ export default function Paywall() {
   const [err, setErr] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
   const [showAll, setShowAll] = useState(false);
-  const visibleFeatures = orderFeatures(PRO_FEATURES.filter((f) => f !== 'expert' || features.expert), trigger);
+  const visibleFeatures = orderFeatures(PRO_FEATURES.filter((f) => (f !== 'expert' || features.expert) && (f !== 'partner' || features.partner)), trigger);
 
   // Madde 6: zaten aboneyse satın almayı hiç başlatma — mağazadan doğrula, arayüzü güncelle.
   useEffect(() => {

@@ -1,6 +1,7 @@
 import { Feather } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
 
+import { features } from "@/config/features";
 import { MyLuna } from "@/features/rewards/MyLuna";
 import { router } from "expo-router";
 import { useState } from "react";
@@ -247,7 +248,7 @@ export function PregnancyHome({ lmp, lunaSays, section = 'all' }: { lmp: string 
       )}
 
       {/* Madde 7: partner kartı açık temada; +18 oyunlar ana ekrandan kaldırıldı (Partner sayfasında, yaş onaylı). */}
-      <View style={styles.partner}>
+      {features.partner && <View style={styles.partner}>
         <View style={styles.partnerHead}>
           <Text style={styles.partnerPill}>{t("pregHome.partnerKicker")}</Text>
         </View>
@@ -262,7 +263,7 @@ export function PregnancyHome({ lmp, lunaSays, section = 'all' }: { lmp: string 
             <Text style={styles.codeText}>{t("pregHome.partnerSees")}</Text>
           </Pressable>
         </View>
-      </View>
+      </View>}
       </>)}
     </View>
   );

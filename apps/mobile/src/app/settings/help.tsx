@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { features } from '@/config/features';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { track } from '@/features/analytics';
 import { CONTROLLER } from '@/features/legal/docs';
@@ -12,6 +13,8 @@ import { replayTour } from '@/features/tour/store';
 import { fonts, palette } from '@/theme/tokens';
 
 export const FAQ_KEYS = ['predict', 'irregular', 'privacy', 'partner', 'pregnancy', 'peri', 'luna', 'pro', 'delete'] as const;
+/** Partner kapalıyken SSS'de partner sorusu gösterilmez. */
+export const visibleFaqKeys = () => FAQ_KEYS.filter((k) => k !== 'partner' || features.partner);
 
 /** B-53: Yardım & SSS + "İpuçlarını yeniden göster" + bize yaz. */
 export default function HelpScreen() {
@@ -22,7 +25,7 @@ export default function HelpScreen() {
       <ScreenHeader title={t('help.title')} />
       <ScrollView contentContainerStyle={styles.body}>
         <Section title={t('help.faq')}>
-          {FAQ_KEYS.map((k) => {
+          {visibleFaqKeys().map((k) => {
             const on = open === k;
             return (
               <Pressable

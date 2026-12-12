@@ -5,11 +5,14 @@ import { useTranslation } from 'react-i18next';
 import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { features } from '@/config/features';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { type InboxItem, useInbox, useMarkRead } from '@/features/notifications/inbox';
 import { fonts, palette } from '@/theme/tokens';
 
-const TABS = ['all', 'health', 'community', 'partner', 'news'] as const;
+const ALL_TABS = ['all', 'health', 'community', 'partner', 'news'] as const;
+/** Partner kapalıyken partner sekmesi yok. */
+const TABS = ALL_TABS.filter((x) => x !== 'partner' || features.partner);
 type Tab = (typeof TABS)[number];
 const TAB_TYPES: Record<Tab, InboxItem['type'][] | null> = {
   all: null,

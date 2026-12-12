@@ -10,4 +10,6 @@ export const features = {
   expert: on(process.env.EXPO_PUBLIC_FEATURE_EXPERT),
   /** Uzmana sorarken tahlil/ultrason belgesi yükleme. */
   expertDocs: on(process.env.EXPO_PUBLIC_FEATURE_EXPERT) && on(process.env.EXPO_PUBLIC_FEATURE_EXPERT_DOCS),
+  /** Partner eşleşmesi (kod, partner ekranı, ana sayfa kartları, partner oyunları). Varsayılan KAPALI; "1" ile açılır. */
+  partner: process.env.EXPO_PUBLIC_FEATURE_PARTNER === '1',
 } as const;

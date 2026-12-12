@@ -326,7 +326,7 @@ export default function Today() {
         </Pressable>
         )}
 
-        {pSum && partner.data && (
+        {features.partner && pSum && partner.data && (
           <Pressable accessibilityRole="button" style={styles.partner} onPress={() => router.push('/partner')}>
             <Text style={styles.partnerTitle}>💞 {partner.data.name ?? t('partner.yourPartner')}</Text>
             <Text style={styles.partnerText}>
