@@ -1,0 +1,31 @@
+{
+  "_note": "Mağaza metinleri (ASO). Karakter sınırları: App Store ad 30, alt başlık 30, anahtar kelime 100, tanıtım 170; Play başlık 30, kısa açıklama 80. ⚕️ Tıbbi iddia yok; doğum kontrolü iddiası yok. Yükleme: store-push.yml (onaydan sonra).",
+  "tr": {
+    "appstore": {
+      "name": "FemmeCare: Regl & Gebelik",
+      "subtitle": "Döngü, gebelik, perimenopoz",
+      "keywords": "regl takvimi,adet,ovulasyon,yumurtlama,hamilelik,gebelik haftası,menopoz,pcos,pms,kadın sağlığı",
+      "promotional_text": "Regl, gebe kalma, gebelik ve perimenopoz tek uygulamada. Hekim onaylı içerikler, Luna'ya soru sor, verilerin sende kalsın.",
+      "description": "FemmeCare, kadın sağlığının her evresinde yanında olan sakin ve güvenilir bir takip uygulamasıdır. Regl döngünü, gebe kalma sürecini, gebeliğini ya da perimenopozu tek yerden takip et.\n\nDÖNGÜ TAKİBİ\n• Regl ve doğurgan gün tahminleri (düzensiz döngü ve PKOS için tahmin aralığı)\n• Belirti, ruh hali, akıntı, ağrı ve uyku kaydı\n• Döngü özeti ve doktoruna götürebileceğin rapor\n\nGEBE KALMAK İSTEYENLER İÇİN\n• Doğurgan pencere ve ovulasyon testi kaydı\n• Gebe kalmaya hazırlık, folik asit ve erken gebelik rehberi\n\nGEBELİK\n• Hafta hafta bebeğinin gelişimi ve senin için ipuçları\n• Tekme sayacı, kasılma zamanlayıcı, randevular, doğum çantası\n\nPERİMENOPOZ\n• Sıcak basması zamanlayıcı, tetikleyiciler ve uyku takibi\n• 8 haftalık eğilim ve hekim görüşmesine hazırlık özeti\n\nLUNA\n• Aklındaki soruyu sor; Luna genel bilgi verir, kayıtlarına göre öneri sunar\n• Kırmızı bayrak durumlarında seni hekime yönlendirir\n\nHEKİM ONAYLI İÇERİK\n• Kadın doğum uzmanı tarafından gözden geçirilen makaleler ve kısa hikâyeler\n\nTOPLULUK\n• Benzer yoldaki kadınlarla güvenli, moderasyonlu sohbetler\n\nGİZLİLİK\n• Sağlık verilerin satılmaz, reklam hedeflemesinde kullanılmaz\n• Face ID / parmak izi ile uygulama kilidi\n• Verilerini dilediğin an indir ya da tamamen sil\n\nPRO\n• Sınırsız Luna, örüntüler, 12 döngülük rapor, gebelik ve perimenopoz analizleri, reklamsız deneyim.\n\nÖnemli: FemmeCare bilgilendirme amaçlıdır; tıbbi tanı veya tedavi yerine geçmez ve bir doğum kontrol yöntemi değildir. Sağlığınla ilgili kararlar için hekimine danış."
+    },
+    "play": {
+      "title": "FemmeCare: Regl & Gebelik",
+      "short_description": "Regl, ovulasyon, gebelik ve perimenopoz takibi. Hekim onaylı içerik, Luna.",
+      "full_description": "@appstore.description"
+    }
+  },
+  "en": {
+    "appstore": {
+      "name": "FemmeCare: Period & Pregnancy",
+      "subtitle": "Cycle, pregnancy, menopause",
+      "keywords": "period tracker,cycle,ovulation,fertility,pregnancy week,perimenopause,pcos,pms,women's health",
+      "promotional_text": "Periods, trying to conceive, pregnancy and perimenopause in one calm app. Doctor-reviewed content, ask Luna, and your data stays yours.",
+      "description": "FemmeCare is a calm, trustworthy tracker for every stage of women's health. Follow your cycle, your journey to conceive, your pregnancy or perimenopause in one place.\n\nCYCLE TRACKING\n• Period and fertile-day predictions (with a range for irregular cycles and PCOS)\n• Log symptoms, mood, discharge, pain and sleep\n• Cycle summary and a report you can take to your doctor\n\nTRYING TO CONCEIVE\n• Fertile window and ovulation test logs\n• Guides on preparing for pregnancy, folic acid and early signs\n\nPREGNANCY\n• Your baby's growth week by week, plus tips for you\n• Kick counter, contraction timer, appointments, hospital bag\n\nPERIMENOPAUSE\n• Hot flush timer, triggers and sleep tracking\n• 8-week trends and a summary to prepare for your doctor visit\n\nLUNA\n• Ask what's on your mind; Luna gives general information and suggestions based on your logs\n• Points you to a doctor when something needs care\n\nDOCTOR-REVIEWED CONTENT\n• Articles and short stories reviewed by an OB-GYN\n\nCOMMUNITY\n• Safe, moderated conversations with people on a similar path\n\nPRIVACY\n• Your health data is never sold or used for ad targeting\n• App lock with Face ID / fingerprint\n• Export or fully delete your data anytime\n\nPRO\n• Unlimited Luna, patterns, 12-cycle report, pregnancy and perimenopause insights, ad-free.\n\nImportant: FemmeCare is for information only; it does not replace medical diagnosis or treatment and is not a method of contraception. Talk to your doctor about decisions on your health."
+    },
+    "play": {
+      "title": "FemmeCare: Period & Pregnancy",
+      "short_description": "Period, ovulation, pregnancy & perimenopause tracker. Doctor-reviewed, Luna.",
+      "full_description": "@appstore.description"
+    }
+  }
+}
