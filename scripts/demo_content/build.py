@@ -153,5 +153,4 @@ def main():
 
 if __name__ == '__main__':
     main()
-    import community  # noqa: E402  (aynı klasör)
-    print(community.sql())
+    # Topluluk demo gönderileri 12 Aralık'ta kaldırıldı (Burak): yeniden eklenmez. community.py yalnız yerel/dev içindir.

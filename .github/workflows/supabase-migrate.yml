@@ -69,6 +69,11 @@ jobs:
           supabase functions deploy luna-chat --project-ref "$PROJECT_REF" --yes
           supabase functions deploy revenuecat-webhook --project-ref "$PROJECT_REF" --no-verify-jwt --yes
           supabase functions deploy push-dispatch --project-ref "$PROJECT_REF" --no-verify-jwt --yes
+      - name: Luna hazır yanıt önbelleği (eksikleri bir kez üret)
+        run: |
+          SERVICE_KEY=$(supabase projects api-keys --project-ref "$PROJECT_REF" -o json | jq -r '.[] | select(.name=="service_role") | .api_key')
+          echo "::add-mask::$SERVICE_KEY"
+          SERVICE_KEY="$SERVICE_KEY" python3 -I scripts/luna_prewarm.py apps/mobile/src/i18n/locales
       - name: Demo içerik
         if: ${{ inputs.demo_content }}
         run: |

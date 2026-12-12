@@ -71,9 +71,10 @@ export function cycleContext(mode: string, lastStart: string | null, cycleLen: n
 }
 
 /** Önbellek sürümü: istem kuralları değişirse artırılır, eski yanıtlar kullanılmaz. */
-const CACHE_VERSION = 'v1';
-async function cacheKey(locale: string, mode: string, question: string) {
-  const data = new TextEncoder().encode([CACHE_VERSION, locale, mode, question.trim().toLocaleLowerCase('tr')].join('|'));
+const CACHE_VERSION = 'v2';
+/** Anahtar dil + soru metni: hazır sorular moda özgü olduğundan (preg*, peri*, ttc*) mod anahtara girmez. */
+async function cacheKey(locale: string, question: string) {
+  const data = new TextEncoder().encode([CACHE_VERSION, locale, question.trim().toLocaleLowerCase('tr')].join('|'));
   const hash = await crypto.subtle.digest('SHA-256', data);
   return Array.from(new Uint8Array(hash)).map((b) => b.toString(16).padStart(2, '0')).join('');
 }
@@ -99,11 +100,58 @@ function systemPrompt(locale: 'tr' | 'en', mode: string, extra: string) {
   ].join('\n');
 }
 
+type PrewarmItem = { locale: 'tr' | 'en'; mode: string; template: string; question: string };
+
+async function prewarm(req: Request) {
+  const admin = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
+  let items: PrewarmItem[] = [];
+  let withPrompts = false;
+  try {
+    const b = await req.json();
+    items = Array.isArray(b.items) ? b.items.slice(0, 30) : [];
+    withPrompts = !!b.prompts;
+  } catch {
+    return json(400, { code: 'body' });
+  }
+  if (withPrompts) {
+    const { data } = await admin.from('luna_prompts').select('id, locale, text, modes').eq('active', true);
+    items = (data ?? []).map((p) => ({ locale: p.locale, mode: (p.modes as string[])?.[0] ?? 'cycle', template: `srv-${p.id}`, question: p.text }));
+  }
+  let created = 0;
+  let skipped = 0;
+  const failed: string[] = [];
+  for (const it of items) {
+    if (!['tr', 'en'].includes(it.locale) || !it.question || it.question.length > 160) continue;
+    const key = await cacheKey(it.locale, it.question);
+    const { data: hit } = await admin.from('luna_answer_cache').select('cache_key').eq('cache_key', key).maybeSingle();
+    if (hit) {
+      skipped++;
+      continue;
+    }
+    const raw = await complete(systemPrompt(it.locale, it.mode, ''), [{ role: 'user', content: it.question }]);
+    if (!raw) {
+      failed.push(it.template);
+      continue;
+    }
+    const { error } = await admin
+      .from('luna_answer_cache')
+      .upsert({ cache_key: key, locale: it.locale, mode: it.mode, template: it.template, question: it.question, answer: raw }, { onConflict: 'cache_key', ignoreDuplicates: true });
+    if (error) failed.push(it.template);
+    else created++;
+  }
+  return json(200, { created, skipped, failed });
+}
+
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });
   if (req.method !== 'POST') return json(405, { code: 'method' });
 
   const auth = req.headers.get('Authorization') ?? '';
+  // Toplu önbellek doldurma (yalnız service role): hazır soruların yanıtları bir kez üretilip saklanır.
+  if (req.headers.get('x-luna-prewarm') === '1') {
+    if (auth !== `Bearer ${Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')}`) return json(403, { code: 'forbidden' });
+    return prewarm(req);
+  }
   const userClient = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_ANON_KEY')!, {
     global: { headers: { Authorization: auth } },
   });
@@ -142,7 +190,7 @@ Deno.serve(async (req) => {
   // Hazır soru önbellekteyse: yapay zekâya gidilmez, kota düşülmez.
   const { data: modeRow } = await admin.from('profiles').select('mode').eq('id', uid).maybeSingle();
   const cMode = modeRow?.mode ?? 'cycle';
-  const key = template ? await cacheKey(locale, cMode, message) : null;
+  const key = template ? await cacheKey(locale, message) : null;
   if (key) {
     const { data: hit } = await admin.from('luna_answer_cache').select('answer').eq('cache_key', key).eq('disabled', false).maybeSingle();
     if (hit?.answer) {
