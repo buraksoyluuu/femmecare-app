@@ -1,3 +1,5 @@
 {
-  "prod": "yhwxozwuxebvrkshvinu"
+  "prod": "yhwxozwuxebvrkshvinu",
+  "apps_use_prod": false,
+  "_note": "prod şeması/içeriği her migration'da güncel tutulur. apps_use_prod=true olunca mağaza build'leri ve günlük hata özeti prod'a bağlanır (önce RevenueCat webhook sırrı prod'a eklenmeli)."
 }

@@ -23,7 +23,7 @@ jobs:
         with: { version: latest }
       - name: Hataları topla
         run: |
-          [ -n "$PROD_REF" ] || PROD_REF=$(jq -r '.prod // empty' supabase/projects.json 2>/dev/null || true)
+          [ -n "$PROD_REF" ] || PROD_REF=$(jq -r 'select(.apps_use_prod == true) | .prod // empty' supabase/projects.json 2>/dev/null || true)
           PROJECT_REF=${PROD_REF:-$DEV_REF}
           SERVICE_KEY=$(supabase projects api-keys --project-ref "$PROJECT_REF" -o json | jq -r '.[] | select(.name=="service_role") | .api_key')
           echo "::add-mask::$SERVICE_KEY"

@@ -30,7 +30,7 @@ jobs:
           PROD_REF: ${{ secrets.SUPABASE_PROD_PROJECT_REF }}
         run: |
           # Ayrı prod veritabanı (B-23) tanımlıysa mağaza derlemesi ona bağlanır; yoksa mevcut proje kullanılır.
-          [ -n "$PROD_REF" ] || PROD_REF=$(jq -r '.prod // empty' supabase/projects.json 2>/dev/null || true)
+          [ -n "$PROD_REF" ] || PROD_REF=$(jq -r 'select(.apps_use_prod == true) | .prod // empty' supabase/projects.json 2>/dev/null || true)
           [ -n "$PROD_REF" ] || { echo "Prod projesi yok; mevcut proje kullanılıyor"; exit 0; }
           KEY=$(curl -sf "https://api.supabase.com/v1/projects/$PROD_REF/api-keys?reveal=false" -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" \
             | jq -r '[.[] | select(.type=="publishable") | .api_key][0] // ([.[] | select(.name=="anon") | .api_key][0])')
