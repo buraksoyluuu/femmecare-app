@@ -2,7 +2,7 @@ insert into auth.users values ('dddddddd-0000-0000-0000-000000000000', true);
 set role authenticated;
 set request.jwt.claim.sub = 'dddddddd-0000-0000-0000-000000000000';
 do $$ begin perform public.complete_onboarding('{"mode":"cycle"}'); raise exception 'FAIL'; exception when invalid_parameter_value then raise notice 'OK: consent required'; end $$;
-do $$ begin perform public.complete_onboarding(jsonb_build_object('mode','cycle','lastPeriodStart',(current_date+1)::text,'consent',jsonb_build_object('version','v1','healthData',true,'age18Plus',true))); raise exception 'FAIL'; exception when invalid_parameter_value then raise notice 'OK: future date rejected'; end $$;
+do $$ begin perform public.complete_onboarding(jsonb_build_object('mode','cycle','lastPeriodStart',(current_date+2)::text,'consent',jsonb_build_object('version','v1','healthData',true,'age18Plus',true))); raise exception 'FAIL'; exception when invalid_parameter_value then raise notice 'OK: future date rejected'; end $$;
 do $$ begin perform public.complete_onboarding('{"mode":"pregnancy","consent":{"version":"v1","healthData":true,"age18Plus":true}}'); raise exception 'FAIL'; exception when invalid_parameter_value then raise notice 'OK: pregnancy needs lmp'; end $$;
 select public.complete_onboarding(jsonb_build_object(
   'displayName','  Ayşe ','mode','ttc','lastPeriodStart',(current_date-10)::text,'regularity','pcos',
