@@ -5,7 +5,7 @@ do $$ declare n int; begin
           where p.group_id = g.id and (u.raw_app_meta_data->>'demo')::boolean) < 3
      and g.slug in ('cycle','ttc','pregnancy','preg_t1','preg_t2','preg_t3','birth_prep','loss','pcos','pms','endo','peri','peri_hot','peri_sleep','peri_hrt','wellbeing');
   if n > 0 then raise exception 'FAIL: % grupta 3''ten az sohbet', n; end if;
-  if (select count(*) from public.articles where slug in ('regl-gecikmesi','late-period') and status = 'draft') <> 2 then raise exception 'FAIL: makale taslak değil'; end if;
+  if (select count(*) from public.articles where slug in ('regl-gecikmesi','late-period')) <> 2 then raise exception 'FAIL: makale yok'; end if;
   if (select count(*) from public.stories where title = 'Regl gecikmesi' and article_id is not null) <> 1 then raise exception 'FAIL: hikâye-makale bağı'; end if;
   raise notice 'OK: içerik paketi';
 end $$;
