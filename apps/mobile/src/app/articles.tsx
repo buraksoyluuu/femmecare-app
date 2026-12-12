@@ -22,7 +22,12 @@ export default function Articles() {
   const profile = useProfile();
   const [cat, setCat] = useState<string | null>(null);
   const [tab, setTab] = useState<Tab>('discover');
-  const list = useArticles(i18n.language === 'tr' ? 'tr' : 'en', (profile.data?.mode ?? 'cycle') as Mode, cat);
+  const locale = i18n.language === 'tr' ? 'tr' : 'en';
+  const mode = (profile.data?.mode ?? 'cycle') as Mode;
+  const list = useArticles(locale, mode, cat);
+  // Yalnızca bu modda içeriği olan kategoriler gösterilir; boş "yakında" ekranı çıkmaz.
+  const all = useArticles(locale, mode, null);
+  const cats = all.data ? CATS.filter((c) => c === cat || all.data.some((a) => a.category === c)) : CATS;
   const saved = useSavedArticles();
   const read = useReadArticles();
   const ids = [...((tab === 'saved' ? saved.data : read.data) ?? new Set<string>())];
@@ -46,7 +51,7 @@ export default function Articles() {
       {tab === 'discover' && (
       <View>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
-          {[null, ...CATS].map((c) => (
+          {[null, ...cats].map((c) => (
             <Pressable key={c ?? 'all'} accessibilityRole="tab" accessibilityState={{ selected: cat === c }} aria-selected={cat === c} onPress={() => setCat(c)} style={[styles.chip, cat === c && styles.chipOn]}>
               <Text style={[styles.chipText, cat === c && styles.chipTextOn]}>{c ? t(`articles.cat.${c}`) : t('community.all')}</Text>
             </Pressable>
