@@ -61,9 +61,17 @@ appId: app.femmecare.pair
           when: { visible: ".*Seri:.*" }
           commands: [ { tapOn: "Tamam" } ]
 - extendedWaitUntil: { visible: ".*(Bugünü kaydet|Kaydı düzenle).*", timeout: 15000 }
+# Luna ana kartta (yalnız başlıktaki küçük ikon değil) — build 22'de görünmüyordu
+- assertVisible: { id: "hero-luna" }
+# Seri kartı "Aç" → dolapta hedef ödül Luna'nın üzerinde kilitli önizleme (build 22: ödül listesi açılıyordu)
+- scrollUntilVisible: { element: { text: ".*Kapüşonlu mont.*" }, direction: DOWN, timeout: 15000, centerElement: true }
+- tapOn: ".*Kapüşonlu mont.*"
+- extendedWaitUntil: { visible: ".*🔒 Kapüşonlu mont · 3 günlük kayıt serisiyle açılır.*", timeout: 15000 }
+- tapOn: { text: "Geri", index: 0 }
+- scrollUntilVisible: { element: { id: "hero-luna" }, direction: UP, timeout: 15000 }
 # Dolap: aksesuar + renk + arka plan + kaydet (iOS çökmesinin olduğu yer)
 # Dolaba giriş: üstteki Luna'ya uzun bas (madde 12)
-- longPressOn: "Luna"
+- longPressOn: { id: "hero-luna" }
 - extendedWaitUntil: { visible: "Aksesuar(,.*|\\s.*)?", timeout: 15000 }
 - tapOn: "Kahve(,.*|\\s.*)?"
 - tapOn: "Renk(,.*|\\s.*)?"

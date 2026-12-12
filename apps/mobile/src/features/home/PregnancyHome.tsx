@@ -1,5 +1,7 @@
 import { Feather } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
+
+import { MyLuna } from "@/features/rewards/MyLuna";
 import { router } from "expo-router";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -185,13 +187,17 @@ export function PregnancyHome({ lmp, lunaSays, section = 'all' }: { lmp: string 
             </Pressable>
           )}
         </View>
-        {lunaSays ? (
-          <Pressable accessibilityRole="button" onPress={() => router.push("/luna")} hitSlop={6}>
-            <Text style={{ fontFamily: fonts.semibold, fontSize: 14, lineHeight: 19, color: palette.white, marginTop: 8 }} numberOfLines={2}>
-              🌙 {lunaSays} <Text style={{ fontFamily: fonts.extrabold, textDecorationLine: 'underline' }}>{t('today.lunaAsk')} ›</Text>
-            </Text>
-          </Pressable>
-        ) : null}
+        {/* Luna her modda: gebelik halinde, kartın altında tek satırla. */}
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+          <MyLuna size={44} look="pregnancy" />
+          {lunaSays ? (
+            <Pressable accessibilityRole="button" onPress={() => router.push("/luna")} hitSlop={6} style={{ flex: 1 }}>
+              <Text style={{ fontFamily: fonts.semibold, fontSize: 14, lineHeight: 19, color: palette.white }} numberOfLines={2}>
+                {lunaSays} <Text style={{ fontFamily: fonts.extrabold, textDecorationLine: 'underline' }}>{t('today.lunaAsk')} ›</Text>
+              </Text>
+            </Pressable>
+          ) : null}
+        </View>
       </LinearGradient>
 
       <View style={styles.countdown}>

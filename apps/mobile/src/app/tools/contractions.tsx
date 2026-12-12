@@ -109,7 +109,7 @@ export default function Contractions() {
             ))
           )}
         </View>
-        <Text style={styles.note}>⚕️ {t('tools.contractions.note')}</Text>
+        <Text style={styles.note}>⚕️ {t(week != null && week < 20 ? 'labor.whenBodyEarly' : 'tools.contractions.note')}</Text>
       </ScrollView>
     </SafeAreaView>
   );

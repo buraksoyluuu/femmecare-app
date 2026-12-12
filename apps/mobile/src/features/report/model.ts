@@ -33,7 +33,8 @@ export type Report = {
 };
 
 const PAIN = new Set(['cramp', 'backPain', 'headache', 'migraine', 'jointPain', 'ovulationPain', 'painDuringSex']);
-const EXCLUDE = (id: string) => id.startsWith('sex.') || id.startsWith('m.');
+// Testler, ilaçlar, akıntı ve ölçümler belirti değildir (build 22: "En sık belirtiler"de "Ovulasyon testi" çıkıyordu).
+const EXCLUDE = (id: string) => /^(sex|m|test|med|discharge)\./.test(id);
 
 export function buildReport(periods: Period[], logs: DailyLog[], maxCycles: number): Report {
   const sorted = [...periods].sort((a, b) => a.start.localeCompare(b.start));

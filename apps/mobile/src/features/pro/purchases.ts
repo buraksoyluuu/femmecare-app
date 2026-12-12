@@ -59,13 +59,24 @@ export function withTimeout<T>(p: Promise<T>, ms: number): Promise<T> {
   });
 }
 
-/** 'ok-active': mağaza PRO yetkisini anında onayladı (sunucu webhook'unu beklemeye gerek yok). */
+/**
+ * 'ok-active': mağaza PRO yetkisini anında onayladı (sunucu webhook'unu beklemeye gerek yok).
+ * Satın alma zaman aşımına UĞRATILMAZ: Apple/Google onayı (Face ID, şifre) uzun sürebilir; erken
+ * "ödeme alınmadı" demek gerçek ödemede yanlış bilgi verir (build 22 videosu). Hata durumunda önce
+ * "zaten sahip / makbuz başka hesapta" ihtimali için geri yükleme denenir.
+ */
 export async function buy(pkg: PurchasesPackage): Promise<'ok' | 'ok-active' | 'cancelled'> {
   try {
-    const { customerInfo } = await withTimeout(Purchases.purchasePackage(pkg), PURCHASE_TIMEOUT_MS);
+    const { customerInfo } = await Purchases.purchasePackage(pkg);
     return customerInfo?.entitlements?.active?.pro ? 'ok-active' : 'ok';
   } catch (e) {
     if ((e as { userCancelled?: boolean }).userCancelled) return 'cancelled';
+    try {
+      const info = await Purchases.restorePurchases();
+      if (info?.entitlements?.active?.pro) return 'ok-active';
+    } catch {
+      // geri yükleme de başarısızsa asıl hatayı ilet
+    }
     throw e;
   }
 }

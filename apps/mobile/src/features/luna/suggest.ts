@@ -49,6 +49,12 @@ const PHASE_Q: Record<string, [SuggestCat, string][]> = {
   luteal: [['nutrition', 'cravings'], ['mood', 'pmsMood'], ['forYou', 'pmsSleep']],
 };
 
+/** Moda göre aynı belirtinin sorusu (perimenopozda "regl öncesi…" soruları anlamsız; TTC'de gecikme/test öne çıkar). */
+const MODE_Q: Partial<Record<SuggestInput['mode'], Record<string, string>>> = {
+  perimenopause: { cramp: 'periPain', headache: 'periHeadache', bloating: 'periBloating', cravings: 'periWeight', fatigue: 'periFatigue', acne: 'periSkin', moodSwings: 'periMood', low: 'periMood', anxious: 'periMood' },
+  ttc: { cramp: 'ttcCramp', nausea: 'ttcEarlySigns' },
+};
+
 export function personalSuggestions(i: SuggestInput): Suggestion[] {
   const out: Suggestion[] = [];
   const seen = new Set<string>();
@@ -62,7 +68,7 @@ export function personalSuggestions(i: SuggestInput): Suggestion[] {
   for (const [id, cat, q] of FROM_LOG) {
     if (!i.recent.includes(id)) continue;
     if (i.mode === 'pregnancy' && (q === 'heavyFlow' || q === 'cramp')) add('pain', 'pregPain', 'logged', { item: id });
-    else add(cat, q, 'logged', { item: id });
+    else add(cat, MODE_Q[i.mode]?.[q] ?? q, 'logged', { item: id });
   }
 
   // 2) Duruma dayalı
@@ -77,6 +83,7 @@ export function personalSuggestions(i: SuggestInput): Suggestion[] {
   } else {
     if (i.lateDays && i.lateDays > 0) add('forYou', 'late', 'late', { n: i.lateDays });
     if (i.phase) for (const [cat, q] of PHASE_Q[i.phase] ?? []) add(cat, q, `phase.${i.phase}`, { n: i.cycleDay ?? '' });
+    if (i.mode === 'ttc' && i.phase === 'luteal') add('forYou', 'ttcTest', 'ttc');
     if (i.mode === 'ttc') add('forYou', 'ttcTiming', 'ttc');
   }
 
@@ -89,7 +96,7 @@ export function personalSuggestions(i: SuggestInput): Suggestion[] {
     add('nutrition', 'pregSupplements', 'pregnancy');
   } else {
     add('forYou', 'whenDoctor', 'general');
-    add('pain', 'painRelief', 'general');
+    add('pain', i.mode === 'perimenopause' ? 'periPain' : 'painRelief', 'general');
     add('mood', i.mode === 'perimenopause' ? 'periMood' : 'stressCycle', 'general');
     add('nutrition', 'magnesium', 'general');
   }

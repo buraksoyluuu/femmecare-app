@@ -79,7 +79,9 @@ function LogForm({ date, initial }: { date: string; initial: DailyLog | null }) 
   const count = entryCount({ flow, entries, note, bbt: num(bbt), weight: num(weight), water });
 
   const q = query.trim().toLocaleLowerCase(locale);
-  const matches = (id: string) => !q || t(`log.item.${id}`).toLocaleLowerCase(locale).includes(q);
+  // Perimenopozda yumurtlama testi anlamsız (kayıtlıysa düzenlenebilsin diye yine gösterilir).
+  const hiddenForMode = (id: string) => mode === 'perimenopause' && id === 'test.ovulation' && !entries[id];
+  const matches = (id: string) => !hiddenForMode(id) && (!q || t(`log.item.${id}`).toLocaleLowerCase(locale).includes(q));
 
   const tap = (id: string) => {
     const adding = !entries[id];
@@ -220,7 +222,8 @@ function LogForm({ date, initial }: { date: string; initial: DailyLog | null }) 
           .filter((c) => c.id !== 'flowExtra')
           .map((c) => {
             if (c.id === 'pregRed') {
-              const shown = tiles(c.items.map((i) => i.id));
+              // ⚕️ Hareketler ~18–22. haftada hissedilmeye başlar: öncesinde "hareket azaldı" anlamsız.
+              const shown = tiles(c.items.map((i) => i.id).filter((id) => id !== 'preg.lessMovement' || (preg?.week ?? 40) >= 20));
               if (!shown.length) return null;
               return (
                 <View key={c.id} style={styles.redSection}>
@@ -246,7 +249,8 @@ function LogForm({ date, initial }: { date: string; initial: DailyLog | null }) 
                 <View style={styles.tiles}>{shown}</View>
               </Section>
             );
-            if (c.id !== 'pregnancy' || q) return section;
+            // Sayaçlar 28. haftadan (Doğum sekmesindeki kilitle aynı); öncesinde kısa yol gösterilmez.
+            if (c.id !== 'pregnancy' || q || (preg?.week ?? 40) < 28) return section;
             // K4 "Bebek & kasılmalar": sayaçlara kısa yol
             return (
               <View key={c.id} style={{ gap: 12 }}>
@@ -266,7 +270,7 @@ function LogForm({ date, initial }: { date: string; initial: DailyLog | null }) 
         {!q && (
           <Section title={`📏 ${t('log.measure')}`}>
             <View style={styles.measures}>
-              <TextInput value={bbt} onChangeText={setBbt} keyboardType="decimal-pad" placeholder={`🌡️ ${t('log.bbt')}`} placeholderTextColor={palette.ink500} style={styles.measure} accessibilityLabel={t('log.bbt')} />
+              {(mode !== 'perimenopause' || bbt !== '') && <TextInput value={bbt} onChangeText={setBbt} keyboardType="decimal-pad" placeholder={`🌡️ ${t('log.bbt')}`} placeholderTextColor={palette.ink500} style={styles.measure} accessibilityLabel={t('log.bbt')} />}
               <TextInput value={weight} onChangeText={setWeight} keyboardType="decimal-pad" placeholder={`⚖️ ${t('log.weight')}`} placeholderTextColor={palette.ink500} style={styles.measure} accessibilityLabel={t('log.weight')} />
               <Pressable accessibilityRole="button" onPress={() => setWater((w) => (w >= 8 ? 0 : w + 1))} style={styles.measure}>
                 <Text style={styles.measureText}>💧 {t('log.water', { n: water })}</Text>
@@ -355,7 +359,7 @@ function WarningSheet({ id, onClose }: { id: string | null; onClose: () => void 
           <Text style={styles.sheetTitle} accessibilityRole="header">
             ⚠️ {t(`log.warn.title.${id}`)}
           </Text>
-          <Text style={styles.sheetIntro}>{t('log.warn.intro')}</Text>
+          <Text style={styles.sheetIntro}>{t(id.startsWith('preg.') ? 'log.warn.introPreg' : 'log.warn.intro')}</Text>
           {items.map((s) => (
             <Text key={s} style={styles.bullet}>
               • {s}

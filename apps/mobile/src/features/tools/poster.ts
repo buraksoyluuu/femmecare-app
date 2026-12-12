@@ -55,9 +55,14 @@ export const APPOINTMENT_PACK = [
 ] as const;
 
 export function packDates(lmp: string, now: Date) {
+  const firstVisitEnd = addDays(parseISODate(lmp), 14 * 7);
   return APPOINTMENT_PACK.map((a) => {
-    const d = addDays(parseISODate(lmp), a.week * 7);
+    let d = addDays(parseISODate(lmp), a.week * 7);
+    // ⚕️ İlk kontrol 14. haftaya kadar yapılabilir: 8. hafta geçtiyse ve hâlâ ≤14 ise kaybolmasın, en yakın güne öner.
+    if (a.key === 'firstVisit' && d <= now && now < firstVisitEnd) d = addDays(now, 1);
     d.setHours(10, 0, 0, 0);
     return { ...a, at: d };
-  }).filter((a) => a.at > now);
+  })
+    .filter((a) => a.at > now)
+    .sort((x, y) => x.at.getTime() - y.at.getTime());
 }

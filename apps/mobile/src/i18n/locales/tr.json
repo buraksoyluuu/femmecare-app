@@ -15,7 +15,9 @@
     "pending": "{{n}} kayıt eşitlenmeyi bekliyor",
     "pickDate": "Tarih seç",
     "pickHint": "Takvimden bir gün seç",
-    "today": "Bugün"
+    "today": "Bugün",
+    "pickOnCalendar": "Takvimden seç",
+    "selected": "Seçili"
   },
   "welcome": {
     "title": "FemmeCare'e hoş geldin",
@@ -124,7 +126,8 @@
       "luteal": "Kendine nazik ol; akşam sıcak bir bitki çayı iyi gelebilir.",
       "pregnancy": "Bebeğinle birlikte büyüyoruz! Bu haftanın yapılacaklarına göz attın mı? 🌱",
       "peri": "Bugün kendine biraz yavaşlık tanı. Sıcak basmalarını tek dokunuşla kaydedebilirsin 🌿",
-      "start": "Merhaba! Son reglini işaretlersen döngünü birlikte takip edelim 🌙"
+      "start": "Merhaba! Son reglini işaretlersen döngünü birlikte takip edelim 🌙",
+      "ttcLuteal": "Bekleme dönemindesin, kendine nazik ol. Reglin gecikirse gebelik testi yapabilirsin; bu sırada kafeinsiz içecekleri tercih et."
     },
     "lunaAsk": "Luna’ya sor",
     "youngNote": "İlk yıllarda döngüler düzensiz olabilir; bu çoğu zaman normaldir.",
@@ -421,7 +424,8 @@
     "baby": "Bebeğim",
     "months": "Aylar",
     "momsClub": "Kulüp",
-    "labor": "Doğum"
+    "labor": "Doğum",
+    "weeks": "Haftalar"
   },
   "cal": {
     "title": "Döngü Takvimi",
@@ -454,7 +458,8 @@
       "nextPeriod": "Sonraki regl",
       "days": "{{n}} gün",
       "none": "—",
-      "basedOn": "{{c}} döngüye göre"
+      "basedOn": "{{c}} döngüye göre",
+      "yourInput": "Senin girdiğin döngü"
     },
     "chart": {
       "title": "Son {{n}} Döngü Analizi",
@@ -525,7 +530,8 @@
       "title_other": "{{count}} kayıt hatalı görünüyor",
       "body": "{{date}} ile sonraki regl arasında yalnızca {{n}} gün var. Bunu ortalamaya ve tahmine katmadım; ara kanama mıydı, yoksa yanlış işaretleme mi?",
       "cta": "Regli düzenle"
-    }
+    },
+    "avgCycleSubInput": "Senin girdiğin döngü: {{n}} gün"
   },
   "day": {
     "phase": {
@@ -727,27 +733,27 @@
         ],
         "preg.bleeding": [
           "Gebelikte her kanama hekime danışılmalıdır",
-          "Kanamaya ağrı ya da kramp eşlik ediyorsa beklemeden başvur"
+          "İlk haftalarda kanamaya kramp ya da tek taraflı ağrı eşlik ediyorsa beklemeden başvur"
         ],
         "preg.severePain": [
-          "Ağrı geçmiyor ya da artıyorsa",
-          "Kanama, ateş ya da baş dönmesi eşlik ediyorsa",
-          "Erken gebelikte tek taraflı şiddetli karın ağrısı, omuz ağrısı ya da bayılma hissi varsa beklemeden 112’yi ara"
+          "Ağrı geçmiyor ya da artıyorsa hekimine başvur",
+          "Kanama, ateş ya da baş dönmesi eşlik ediyorsa beklemeden başvur",
+          "İlk haftalarda tek taraflı şiddetli karın ağrısı, omuz ağrısı ya da bayılma hissi dış gebelik belirtisi olabilir: beklemeden 112’yi ara"
         ],
         "preg.fluid": [
           "Suyun gelmiş olabilir; renk ve miktarı not et",
           "Beklemeden doğum yapacağın kuruma başvur"
         ],
         "preg.headache": [
-          "Geçmeyen şiddetli baş ağrısı gebelik tansiyonunun belirtisi olabilir",
-          "Tansiyonunu ölçtür ve hekimine hemen ulaş"
+          "Geçmeyen şiddetli baş ağrısı gebeliğin her döneminde hekime danışılmalıdır",
+          "20. haftadan sonra gebelik tansiyonunun (preeklampsi) belirtisi olabilir: tansiyonunu ölçtür, hekimine hemen ulaş"
         ],
         "preg.vision": [
-          "Görme bozukluğu gebelik tansiyonuyla ilişkili olabilir",
-          "Beklemeden hekimine ya da acile başvur"
+          "Görme bulanıklığı ya da ışık çakmaları gebeliğin her döneminde beklemeden değerlendirilmelidir",
+          "20. haftadan sonra gebelik tansiyonuyla ilişkili olabilir: hekimine ya da acile başvur"
         ],
         "preg.faceSwelling": [
-          "Ani başlayan yüz ve el şişliği preeklampsi belirtisi olabilir",
+          "Yüzde ve ellerde ani şişlik, özellikle 20. haftadan sonra preeklampsi belirtisi olabilir",
           "Tansiyonunu ölçtür, hekimine hemen ulaş"
         ],
         "preg.lessMovement": [
@@ -758,7 +764,8 @@
       "emergency": "Bayılma hissi ya da çok hızlı kanama varsa beklemeden 112’yi ara.",
       "ask": "Doktora / Ebeye sor",
       "call": "112’yi ara",
-      "ok": "Anladım"
+      "ok": "Anladım",
+      "introPreg": "Gebelikte bu belirti önemlidir:"
     },
     "editList": "Listeni düzenle",
     "favoritesEmpty": "Sık kullandığın belirtileri seç, burada hızlıca işaretle.",
@@ -833,7 +840,8 @@
     "settings": "Ayarlar",
     "legalPrivacy": "Yasal ve gizlilik",
     "change": "Değiştir",
-    "help": "Yardım & SSS"
+    "help": "Yardım & SSS",
+    "leavePregnancy": "Gebelik modundan çıkıyorsun. Bebeğin doğduysa tebrikler 💜 Gebeliğin beklenmedik şekilde sona erdiyse çok üzgünüz; kendine zaman tanı, hekiminle ve sevdiklerinle konuşmaktan çekinme. Gebelik kayıtların silinmez."
   },
   "notif": {
     "lockPlaceholder": "FemmeCare'den yeni bir hatırlatma",
@@ -972,7 +980,8 @@
       "title": "Bugünlük hepsi bu!",
       "body": "Tüm hikayeleri gördün. Kaçırdıklarını ve daha fazlasını Makaleler'de bulabilirsin.",
       "all": "Tüm makaleler"
-    }
+    },
+    "approvedByOn": "İnceleme: {{name}} · {{date}}"
   },
   "relief": {
     "title": "Ağrı & Sakinleşme",
@@ -1491,7 +1500,16 @@
         "magnesium": "Magnezyum işe yarar mı?",
         "pregDoctor": "Gebelik kontrollerim hangi haftalarda olmalı?",
         "pregMood": "Gebelikte kaygımı nasıl yönetebilirim?",
-        "pregSupplements": "Gebelikte folik asit ve demir neden önemli?"
+        "pregSupplements": "Gebelikte folik asit ve demir neden önemli?",
+        "periPain": "Perimenopozda eklem ve kas ağrıları neden artar?",
+        "periHeadache": "Perimenopozda baş ağrıları neden değişir?",
+        "periBloating": "Perimenopozda şişkinlik neden olur, ne iyi gelir?",
+        "periWeight": "Perimenopozda iştah ve kilo değişimi nasıl yönetilir?",
+        "periFatigue": "Perimenopozda yorgunluk ve uyku nasıl iyileşir?",
+        "periSkin": "Perimenopozda cilt neden değişir?",
+        "ttcCramp": "Regl beklerken kramp oluyor; bu gebelik belirtisi olabilir mi?",
+        "ttcEarlySigns": "Erken gebelik belirtileri nelerdir?",
+        "ttcTest": "Gebelik testini ne zaman yapmalıyım?"
       }
     }
   },
@@ -1536,7 +1554,7 @@
     "legal": "Abonelik, dönem bitiminden en az 24 saat önce iptal edilmezse otomatik yenilenir. Ödeme mağaza hesabından alınır; yönetim ve iptal mağaza ayarlarından yapılır.",
     "unavailable": "Satın alma şu an kullanılamıyor.",
     "loadError": "Paketleri getiremedik. Birazdan tekrar dener misin?",
-    "purchaseError": "Satın alma tamamlanamadı. Ödeme alınmadıysa tekrar deneyebilirsin.",
+    "purchaseError": "Satın alma mağaza tarafından tamamlanmadı. Ücret çekildiyse PRO birkaç dakika içinde açılır; açılmazsa “Geri yükle”ye dokun.",
     "successTitle": "PRO'ya hoş geldin! ✨",
     "successBody": "Tüm PRO özellikler açıldı. Partnerin varsa o da PRO'dan yararlanır.",
     "viaPartner": "Partnerinin aboneliği sayesinde PRO'sun.",
@@ -1544,7 +1562,8 @@
     "seeAll": "+{{n}} avantaj daha · Tümünü gör",
     "processing": "İşleniyor…",
     "timeout": "Mağazadan 30 saniyedir yanıt gelmedi. Bağlantını kontrol edip tekrar dener misin?",
-    "retry": "Tekrar dene"
+    "retry": "Tekrar dene",
+    "processingSlow": "Mağaza onayı bekleniyor… Bu ekranı kapatma; onay gelince PRO otomatik açılır."
   },
   "partner": {
     "title": "Partner",
@@ -1818,7 +1837,9 @@
       "info": "Bebeğinin her günkü hareket düzenini tanı. Sayaç hareketleri not etmene yardım eder; önemli olan sabit bir sayı değil, bebeğinin olağan düzenidir. ⚕️",
       "goal": "10 harekete {{time}} içinde ulaştın.",
       "lowWarn": "Hareketler her zamankinden az ya da farklıysa beklemeden doğum yapacağın kurumu ara; ertesi güne bırakma.",
-      "early": "{{week}}. haftadasın. Düzenli hareket takibi genelde 28. haftadan sonra önerilir; şimdilik hareketleri tanımak için kullanabilirsin. ⚕️"
+      "early": "{{week}}. haftadasın. Düzenli hareket takibi genelde 28. haftadan sonra önerilir; şimdilik hareketleri tanımak için kullanabilirsin. ⚕️",
+      "lockedEarly": "{{week}}. haftadasın. Bebek hareketleri genelde 18–22. haftalarda hissedilmeye başlar; düzenli sayım {{n}}. haftada açılır.",
+      "lockedMid": "{{week}}. haftadasın. Hareketleri tanımaya başlayabilirsin; düzenli sayım {{n}}. haftada açılır. Hareketlerde belirgin azalma fark edersen beklemeden hekimine başvur."
     },
     "contractions": {
       "title": "Kasılma zamanlayıcı",
@@ -1960,7 +1981,8 @@
         "q5": "Çok iyi",
         "titleLater": "Dün gece nasıl uyudun?",
         "wakeupsShort": "uyanma sayısı",
-        "missing": "Kaydetmek için seç: {{items}}"
+        "missing": "Kaydetmek için seç: {{items}}",
+        "titleNight": "Bu gece nasıl geçiyor?"
       },
       "analysisTitle": "Sıcak basması analizi",
       "days": "{{n}} gün",
@@ -2275,8 +2297,9 @@
       "again": "Tekrar başla",
       "disclaimer": "Ağrı, kanama ya da erken doğum riskin varsa önce hekimine danış.",
       "sec": "sn",
-      "partial_one": "Bugün {{count}} tekrar yaptın (hedef {{total}}). Her tekrar sayılır; yarın kaldığın yerden devam edebilirsin 🌸",
-      "partial_other": "Bugün {{count}} tekrar yaptın (hedef {{total}}). Her tekrar sayılır; yarın kaldığın yerden devam edebilirsin 🌸"
+      "partial_one": "Bugün {{count}} tekrar yaptın (hedef {{total}}). Her tekrar sayılır 🌸",
+      "partial_other": "Bugün {{count}} tekrar yaptın (hedef {{total}}). Her tekrar sayılır 🌸",
+      "none": "Bu sefer tekrar tamamlanmadı. Hazır olduğunda yeniden başlayabilirsin; birkaç tekrar bile işe yarar."
     },
     "end": {
       "entry": "Gebelik takibini sonlandır",
@@ -2494,7 +2517,7 @@
       },
       "tools": {
         "title": "Gebelik & perimenopoz araçları",
-        "sub": "Randevular, tekme/kasılma ve sıcak basması kayıtları"
+        "sub": "Randevular, tekme/kasılma, sıcak basması ve ilaç hatırlatma kayıtları"
       },
       "luna": {
         "title": "Luna sohbet geçmişi",
@@ -2736,7 +2759,9 @@
     "urgentSub": "Büyük butonla sancılarını tek dokunuşla kaydet.",
     "urgentOpen": "Tam Ekran Sayacı Aç",
     "contractionsLater": "3. trimesterde (28. haftadan itibaren) işine yarayacak",
-    "kicksLocked": "{{n}}. haftada açılır"
+    "kicksLocked": "{{n}}. haftada açılır",
+    "whenBodyEarly": "Kanama, kramp tarzı ya da tek taraflı şiddetli karın ağrısı, omuz ağrısı, bayılma hissi, ateş ya da geçmeyen kusma olursa beklemeden hekimine başvur; çok şiddetliyse 112’yi ara.",
+    "whenBodyMid": "Kanama, su gelmesi, düzenli ağrılı kasılmalar, şiddetli baş ağrısı ya da görme bozukluğu, ateş ya da (hissetmeye başladıysan) bebek hareketlerinde belirgin azalma olursa beklemeden başvur."
   },
   "startPreg": {
     "title": "Gebelik takibini başlat",
@@ -2946,7 +2971,8 @@
       "lmpTooOld": "Bu tarih 44 haftadan eski görünüyor; tarihi kontrol eder misin?",
       "eddTooFar": "Doğum tarihi çok ileride görünüyor.",
       "eddPast": "Bu doğum tarihi geçmiş görünüyor."
-    }
+    },
+    "conflict": "{{date}} tarihinde bir regl kaydın var; seçtiğin tarihle çelişiyor. Doğru tarihten emin değilsen doktorunun verdiği doğum tarihini kullan."
   },
   "meds": {
     "title": "Hormon tedavisi, ilaç & takviyeler",

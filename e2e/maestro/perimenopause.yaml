@@ -17,7 +17,7 @@ appId: app.femmecare.pair
 - tapOn: ".*1–3 ay önce.*"
 - runFlow: sub/finish-onboarding.yaml
 - extendedWaitUntil: { visible: ".*Sıcak basma.*", timeout: 30000 }
-- assertVisible: "Luna(,.*|\\s.*)?"
+- assertVisible: { id: "hero-luna" }
 - assertVisible: ".*Perimenopoz.*"
 # Madde 1: yanlış modun terimleri görünmez
 - assertNotVisible: ".*(Foliküler|Luteal|Doğurgan|Gebe kalma ihtimali|Trimester).*"

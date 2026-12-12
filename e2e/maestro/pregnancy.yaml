@@ -19,7 +19,7 @@ appId: app.femmecare.pair
 - runFlow: sub/finish-onboarding.yaml
 - extendedWaitUntil: { visible: ".*(Bebeğin bu hafta|BEBEĞİN BU HAFTA).*", timeout: 30000 }
 - assertVisible: ".*12\\. hafta.*"
-- assertVisible: "Luna(,.*|\\s.*)?"
+- assertVisible: { id: "hero-luna" }
 - takeScreenshot: pregnancy-home
 - tapOn: ".*Bu haftayı keşfet.*"
 - extendedWaitUntil: { visible: ".*TRİMESTER.*", timeout: 15000 }

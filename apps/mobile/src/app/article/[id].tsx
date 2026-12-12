@@ -16,7 +16,7 @@ import { fonts, palette } from '@/theme/tokens';
 /** Makale okuyucu (S6–S9). Yalnızca uzman onaylı, yayınlanmış içerik gelir (RLS). */
 export default function ArticleScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const a = useArticle(id);
   const saved = useSavedArticles();
   const toggle = useToggleSave();
@@ -79,7 +79,7 @@ export default function ArticleScreen() {
             {a.data.title}
           </Text>
           <Text style={styles.meta}>
-            {[a.data.read_minutes ? t('content.minutes', { n: a.data.read_minutes }) : null, a.data.approved_by ? t('content.approvedBy', { name: a.data.approved_by }) : null]
+            {[a.data.read_minutes ? t('content.minutes', { n: a.data.read_minutes }) : null, a.data.approved_by ? t(a.data.approved_at ? 'content.approvedByOn' : 'content.approvedBy', { name: a.data.approved_by, date: a.data.approved_at ? new Date(a.data.approved_at).toLocaleDateString(i18n.language === 'tr' ? 'tr-TR' : 'en-GB', { month: 'long', year: 'numeric' }) : '' }) : null]
               .filter(Boolean)
               .join(' · ')}
           </Text>

@@ -126,7 +126,7 @@ export default function StoryScreen() {
           <Text style={styles.moreText}>{t('content.readMore')} ›</Text>
         </Pressable>
       )}
-      {story.approved_by ? <Text style={[styles.approved, light && { color: palette.ink600 }]}>{t('content.approvedBy', { name: story.approved_by })}</Text> : null}
+      {story.approved_by ? <Text style={[styles.approved, light && { color: palette.ink600 }]}>{t(story.approved_at ? 'content.approvedByOn' : 'content.approvedBy', { name: story.approved_by, date: story.approved_at ? new Date(story.approved_at).toLocaleDateString(i18n.language === 'tr' ? 'tr-TR' : 'en-GB', { month: 'long', year: 'numeric' }) : '' })}</Text> : null}
     </SafeAreaView>
   );
 }

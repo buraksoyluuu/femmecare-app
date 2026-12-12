@@ -74,6 +74,7 @@ export type Article = {
   read_minutes: number | null;
   cover_emoji: string | null;
   approved_by: string | null;
+  approved_at?: string | null;
   published_at: string | null;
 };
 
@@ -100,6 +101,7 @@ export type Story = {
   article_id: string | null;
   sort: number;
   approved_by: string | null;
+  approved_at?: string | null;
   published_at: string | null;
 };
 export type StoryView = { user_id: string; story_id: string; viewed_at: string };

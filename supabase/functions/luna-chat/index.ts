@@ -70,6 +70,14 @@ export function cycleContext(mode: string, lastStart: string | null, cycleLen: n
     : `Today is cycle day ${cycleDay}; the period is ${-left} days later than the typical cycle length.`;
 }
 
+/** Önbellek sürümü: istem kuralları değişirse artırılır, eski yanıtlar kullanılmaz. */
+const CACHE_VERSION = 'v1';
+async function cacheKey(locale: string, mode: string, question: string) {
+  const data = new TextEncoder().encode([CACHE_VERSION, locale, mode, question.trim().toLocaleLowerCase('tr')].join('|'));
+  const hash = await crypto.subtle.digest('SHA-256', data);
+  return Array.from(new Uint8Array(hash)).map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
 function systemPrompt(locale: 'tr' | 'en', mode: string, extra: string) {
   const lang = locale === 'tr' ? 'Türkçe' : 'English';
   return [
@@ -104,7 +112,7 @@ Deno.serve(async (req) => {
   if (!u.user) return json(401, { code: 'auth' });
   const uid = u.user.id;
 
-  let body: { message?: string; locale?: string; thread_id?: string };
+  let body: { message?: string; locale?: string; thread_id?: string; template?: string };
   try {
     body = await req.json();
   } catch {
@@ -115,6 +123,8 @@ Deno.serve(async (req) => {
   if (!message) return json(422, { code: 'empty' });
   // L7: sohbet kimliği (istemci üretir). Geçersizse null = eski tek sohbet.
   const thread = /^[0-9a-f-]{36}$/i.test(body.thread_id ?? '') ? body.thread_id! : null;
+  // Hazır öneri sorusu mu? (istemci şablon kimliği gönderir; anahtar soru metninin kendisinden türetilir)
+  const template = /^[a-zA-Z0-9_:-]{2,40}$/.test(body.template ?? '') && message.length <= 160 ? body.template! : null;
 
   // Güvenlik yanıtı limitten bağımsızdır (PO Kararı 2).
   if (isCrisis(message)) {
@@ -128,6 +138,23 @@ Deno.serve(async (req) => {
   // ⚖️ Luna için ayrı açık rıza yoksa sağlayıcıya hiçbir şey gönderilmez.
   const { data: consent } = await admin.from('profiles').select('luna_consent_at').eq('id', uid).maybeSingle();
   if (!consent?.luna_consent_at) return json(403, { code: 'consent' });
+
+  // Hazır soru önbellekteyse: yapay zekâya gidilmez, kota düşülmez.
+  const { data: modeRow } = await admin.from('profiles').select('mode').eq('id', uid).maybeSingle();
+  const cMode = modeRow?.mode ?? 'cycle';
+  const key = template ? await cacheKey(locale, cMode, message) : null;
+  if (key) {
+    const { data: hit } = await admin.from('luna_answer_cache').select('answer').eq('cache_key', key).eq('disabled', false).maybeSingle();
+    if (hit?.answer) {
+      const reply = cMode === 'pregnancy' && isPregRedFlag(message) ? `${PREG_RED_NOTE[locale]}\n\n${hit.answer}` : hit.answer;
+      await admin.rpc('luna_cache_hit', { p_key: key });
+      const { error: saveErr } = await admin.from('luna_messages').insert([
+        { user_id: uid, role: 'user', content: message, thread_id: thread },
+        { user_id: uid, role: 'assistant', content: reply, thread_id: thread },
+      ]);
+      return json(200, { reply, cached: true, saved: !saveErr });
+    }
+  }
 
   const { data: quota } = await userClient.rpc('luna_quota');
   const maxChars = (quota as { max_chars?: number } | null)?.max_chars ?? 300;
@@ -156,8 +183,16 @@ Deno.serve(async (req) => {
     cycleContext(mode, lastCycles?.[0]?.start_date ?? null, profile?.avg_cycle_length ?? null, profile?.pregnancy_lmp ?? null),
   ].join(' ');
 
-  const messages = [...(history ?? []).reverse(), { role: 'user', content: message }];
-  const raw = await complete(systemPrompt(locale, mode, extra), messages);
+  // Hazır soru: kişisel bağlam ve geçmiş OLMADAN genel yanıt üretilir ki herkes için saklanabilsin.
+  const messages = key ? [{ role: 'user', content: message }] : [...(history ?? []).reverse(), { role: 'user', content: message }];
+  const raw = await complete(systemPrompt(locale, mode, key ? '' : extra), messages);
+  if (raw && key) {
+    const { error: cErr } = await admin.from('luna_answer_cache').upsert(
+      { cache_key: key, locale, mode, template: template!, question: message, answer: raw },
+      { onConflict: 'cache_key', ignoreDuplicates: true },
+    );
+    if (cErr) console.error('luna cache save failed', cErr.message);
+  }
   // Gebelikte kırmızı bayrak: modelin ne yazdığından bağımsız, sabit uyarı başa eklenir.
   const reply = raw && mode === 'pregnancy' && isPregRedFlag(message) ? `${PREG_RED_NOTE[locale]}\n\n${raw}` : raw;
   if (!reply) {

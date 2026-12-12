@@ -71,9 +71,9 @@ export default function Kegel() {
           </>
         ) : s.phase === 'done' ? (
           <>
-            <Text style={styles.big}>{early != null ? '🌸' : '🎉'}</Text>
+            <Text style={styles.big}>{early === 0 ? '🌙' : early != null ? '🌸' : '🎉'}</Text>
             <Text style={styles.lead}>
-              {early != null ? t('tools.kegel.partial', { count: early, total: KEGEL.sets * KEGEL.reps }) : t('tools.kegel.done', { time: mmss(s.elapsed) })}
+              {early === 0 ? t('tools.kegel.none') : early != null ? t('tools.kegel.partial', { count: early, total: KEGEL.sets * KEGEL.reps }) : t('tools.kegel.done', { time: mmss(s.elapsed) })}
             </Text>
             <Button
               label={t('tools.kegel.again')}

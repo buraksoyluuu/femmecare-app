@@ -21,6 +21,7 @@ appId: app.femmecare.pair
 - assertVisible: ".*Servikal akıntı.*"
 - assertNotVisible: ".*(Sıcak basması|Trimester|TRİMESTER).*"
 - takeScreenshot: ttc-home
+- assertVisible: { id: "hero-luna" }
 - tapOn: ".*Yumurtlama testi.*"
 - tapOn: "Takvim(,.*)?"
 - extendedWaitUntil: { visible: ".*Takvim.*", timeout: 10000 }

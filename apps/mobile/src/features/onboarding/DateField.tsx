@@ -25,7 +25,8 @@ export function DateField({
   compact?: boolean;
 }) {
   const { i18n, t } = useTranslation();
-  const [open, setOpen] = useState(Platform.OS === 'ios');
+  // iOS satır içi takvim değer yokken bugünü seçili GÖSTERİR (build 22): takvim ancak bir değer seçilince açılır.
+  const [open, setOpen] = useState(Platform.OS === 'ios' && !!value);
   const label = value
     ? value.toLocaleDateString(i18n.language === 'tr' ? 'tr-TR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
     : placeholder;
@@ -69,15 +70,30 @@ export function DateField({
   const todayAllowed = (!maximumDate || maximumDate >= new Date(now.getFullYear(), now.getMonth(), now.getDate())) && (!minimumDate || minimumDate <= now);
   return (
     <View style={styles.wrap}>
-      {/* iOS satır içi takvim değer yokken bugünü seçili gösterir ve bugüne dokunmak olay üretmez: açık ipucu + "Bugün" kısayolu. */}
       {Platform.OS === 'ios' && !value && (
         <View style={styles.hintRow}>
-          <Text style={[styles.hint, { flex: 1 }]}>{t('common.pickHint')}</Text>
           {todayAllowed && (
-            <Pressable accessibilityRole="button" testID={testID ? `${testID}-today` : undefined} onPress={() => onChange(new Date())} style={styles.pick}>
+            <Pressable accessibilityRole="button" testID={testID ? `${testID}-today` : undefined} onPress={() => onChange(new Date())} style={[styles.pick, styles.pickBig]}>
               <Text style={styles.pickText}>{t('common.today')}</Text>
             </Pressable>
           )}
+          <Pressable
+            accessibilityRole="button"
+            testID={testID}
+            onPress={() => {
+              onChange(maximumDate && maximumDate < new Date() ? maximumDate : new Date());
+              setOpen(true);
+            }}
+            style={[styles.pick, styles.pickBig]}
+          >
+            <Text style={styles.pickText}>📅 {t('common.pickOnCalendar')}</Text>
+          </Pressable>
+        </View>
+      )}
+      {Platform.OS === 'ios' && value && (
+        <View style={styles.hintRow}>
+          <Text style={styles.hint}>{t('common.selected')}: </Text>
+          <Text style={styles.text}>{label}</Text>
         </View>
       )}
       {Platform.OS !== 'ios' && (
@@ -85,7 +101,7 @@ export function DateField({
           <Text style={[styles.text, !value && styles.placeholder]}>{label}</Text>
         </Pressable>
       )}
-      {open && (
+      {(open || (Platform.OS === 'ios' && !!value)) && (
         <DateTimePicker
           value={value ?? maximumDate ?? new Date()}
           mode="date"
@@ -102,8 +118,9 @@ export function DateField({
 }
 
 const styles = StyleSheet.create({
-  hintRow: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 14, paddingTop: 10 },
+  hintRow: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 14, paddingVertical: 10 },
   hint: { fontFamily: fonts.semibold, fontSize: 13, color: palette.ink600 },
+  pickBig: { flex: 1, alignItems: 'center', paddingVertical: 12 },
   pick: { backgroundColor: palette.violet50, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 7 },
   pickText: { fontFamily: fonts.extrabold, fontSize: 14, color: palette.violet600 },
   wrap: { backgroundColor: palette.white, borderRadius: radius.md, overflow: 'hidden' },

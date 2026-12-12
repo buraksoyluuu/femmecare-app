@@ -96,7 +96,7 @@ export function MorningCheck({ onDone }: { onDone: () => void }) {
   return (
     <View style={styles.card}>
       {/* Saate göre selamlama: kart gün içinde de açılabildiği için akşam "Günaydın" denmez. */}
-      <Text style={styles.title}>{new Date().getHours() >= 5 && new Date().getHours() < 12 ? `☀️ ${t('tools.peri.morning.title')}` : `🌙 ${t('tools.peri.morning.titleLater')}`}</Text>
+      <Text style={styles.title}>{sleepGreeting(new Date().getHours(), t)}</Text>
       <Text style={styles.sub}>{t('tools.peri.morning.sub')}</Text>
       <Text style={styles.label}>{t('tools.peri.nightSweat')}</Text>
       <View style={styles.row}>
@@ -161,3 +161,10 @@ const styles = StyleSheet.create({
   face: { width: 44, height: 44, borderRadius: 22, backgroundColor: palette.ink50, alignItems: 'center', justifyContent: 'center' },
   faceOn: { backgroundColor: palette.rose100, borderWidth: 2, borderColor: palette.rose500 },
 });
+
+/** Saate göre uyku kartı başlığı: 05–12 sabah, 12–24 "dün gece", 00–05 "bu gece" (henüz bitmedi). */
+export function sleepGreeting(h: number, t: (k: string) => string) {
+  if (h >= 5 && h < 12) return `☀️ ${t('tools.peri.morning.title')}`;
+  if (h < 5) return `🌙 ${t('tools.peri.morning.titleNight')}`;
+  return `🌙 ${t('tools.peri.morning.titleLater')}`;
+}

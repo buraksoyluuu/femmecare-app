@@ -210,7 +210,7 @@ export default function ProfileScreen() {
         icon="🔄"
         iconBg={palette.violet50}
         title={t('profile.modeChangeTitle')}
-        body={pendingMode === 'pregnancy' ? t('profile.lmpBody') : t('profile.modeChangeBody')}
+        body={pendingMode === 'pregnancy' ? t('profile.lmpBody') : p.mode === 'pregnancy' ? t('profile.leavePregnancy') : t('profile.modeChangeBody')}
         actions={[
           { label: t('profile.modeChangeOk'), kind: pendingMode === 'pregnancy' && !lmp ? 'light' : 'primary', onPress: confirmMode },
           {
@@ -223,7 +223,7 @@ export default function ProfileScreen() {
           },
         ]}
       >
-        {pendingMode === 'pregnancy' && <PregnancyDateForm onChange={setLmp} defaultLmp={lastPeriod} />}
+        {pendingMode === 'pregnancy' && <PregnancyDateForm onChange={setLmp} defaultLmp={lastPeriod} periodStarts={(periods.data ?? []).map((x) => x.start)} />}
       </Dialog>
 
       <Dialog

@@ -1,6 +1,8 @@
 import { Redirect } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+
+import { Luna } from '@/components/fc/Luna';
 
 import { resumeRoute } from '@/features/onboarding/flow';
 import { isOnboarded } from '@/features/onboarding/service';
@@ -31,7 +33,8 @@ export default function Gate() {
   if (!target) {
     return (
       <View style={styles.center}>
-        <ActivityIndicator color={palette.violet600} />
+        {/* Açılışta boş ekran + küçük spinner yerine Luna (splash'tan yumuşak geçiş). */}
+        <Luna size={120} />
       </View>
     );
   }

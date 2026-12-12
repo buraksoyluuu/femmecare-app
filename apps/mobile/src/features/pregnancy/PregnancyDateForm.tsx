@@ -10,7 +10,7 @@ import { fonts, palette } from '@/theme/tokens';
  * Madde 7: gebeliğe geçişte tarih yöntemi — Son adet tarihi / Doktorun verdiği doğum tarihi /
  * Ultrason tarihi + o günkü hafta / Tüp bebek transfer tarihi (3. veya 5. gün). Sonuç SAT olarak döner.
  */
-export function PregnancyDateForm({ onChange, defaultLmp }: { onChange: (lmpIso: string | null) => void; /** Son kaydedilen regl başlangıcı: "Son adet tarihi" bununla dolu gelir. */ defaultLmp?: string | null }) {
+export function PregnancyDateForm({ onChange, defaultLmp, periodStarts = [] }: { onChange: (lmpIso: string | null) => void; /** Son kaydedilen regl başlangıcı: "Son adet tarihi" bununla dolu gelir. */ defaultLmp?: string | null; /** Kayıtlı regl başlangıçları: hesaplanan SAT'tan sonra regl varsa uyarılır. */ periodStarts?: string[] }) {
   const { t, i18n } = useTranslation();
   const today = new Date();
   const [method, setMethod] = useState<PregDateMethod>('lmp');
@@ -85,6 +85,9 @@ export function PregnancyDateForm({ onChange, defaultLmp }: { onChange: (lmpIso:
           {t('pregDate.result', { w: valid.weeks, d: valid.days, due: fmt(due) })}
         </Text>
       )}
+      {valid && laterPeriod(periodStarts, toISODate(valid.lmp)) && (
+        <Text style={s.err}>{t('pregDate.conflict', { date: fmt(new Date(`${laterPeriod(periodStarts, toISODate(valid.lmp))}T12:00:00`)) })}</Text>
+      )}
       {check && !check.ok && <Text style={s.err}>{t(`pregDate.err.${check.reason}`)}</Text>}
     </View>
   );
@@ -124,3 +127,11 @@ const s = StyleSheet.create({
   result: { fontFamily: fonts.bold, fontSize: 14, color: palette.ink800, lineHeight: 20 },
   err: { fontFamily: fonts.semibold, fontSize: 13, color: '#C0392B' },
 });
+
+/** Hesaplanan son adet tarihinden 10+ gün sonra kayıtlı bir regl başlangıcı: tarih ile kayıt çelişiyor. */
+export function laterPeriod(starts: string[], lmpIso: string): string | null {
+  const limit = new Date(`${lmpIso}T12:00:00`);
+  limit.setDate(limit.getDate() + 10);
+  const lim = toISODate(limit);
+  return [...starts].sort().reverse().find((s) => s > lim) ?? null;
+}

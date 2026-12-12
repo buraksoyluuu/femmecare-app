@@ -35,7 +35,7 @@ export default function TabsLayout() {
       />
       <Tabs.Screen
         name="months"
-        options={{ href: preg ? undefined : null, title: t('tabs.calendar'), tabBarIcon: ({ color }) => <Feather name="calendar" size={18} color={color as string} /> }}
+        options={{ href: preg ? undefined : null, title: t('tabs.weeks'), tabBarIcon: ({ color }) => <Feather name="book-open" size={18} color={color as string} /> }}
       />
       <Tabs.Screen
         name="calendar"

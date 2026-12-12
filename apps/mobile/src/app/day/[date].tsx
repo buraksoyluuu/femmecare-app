@@ -32,7 +32,9 @@ export default function DaySheet() {
 
   const list = periods.data ?? [];
   const settings = effectiveSettings(cycleStats(list), base);
-  const info = cycleDayInfo(date, list, settings.cycleLength);
+  // Faz / döngü günü yalnızca döngü modlarında anlamlı (perimenopoz ve gebelikte gösterilmez).
+  const cycleMode = !profile.data?.mode || profile.data.mode === 'cycle' || profile.data.mode === 'ttc';
+  const info = cycleMode ? cycleDayInfo(date, list, settings.cycleLength) : null;
   const predicted = predictedDays(predictionFor(list, base, today), settings.periodLength);
   const isPeriodDay = periodDaySet(list).has(date);
 

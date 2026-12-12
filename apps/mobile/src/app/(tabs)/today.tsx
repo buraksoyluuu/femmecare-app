@@ -16,6 +16,7 @@ import { AdSlot } from '@/features/ads/AdSlot';
 import { Coachmark } from '@/features/today/Coachmark';
 import { TourTarget } from '@/features/tour/TourTarget';
 import { LunaDressed } from '@/components/fc/LunaDressed';
+import { MyLuna } from '@/features/rewards/MyLuna';
 import { useMyLuna } from '@/features/rewards/useLunaLook';
 import { useLog, useLogs, usePeriods, useProfile, useSaveLog, useSavePeriods } from '@/features/cycle/api';
 import { useUpdateProfile } from '@/features/profile/api';
@@ -124,7 +125,8 @@ export default function Today() {
       : mode === 'perimenopause'
         ? t('today.lunaSays.peri')
         : 'phase' in hero
-          ? t(`today.lunaSays.${hero.phase}`)
+          ? // ⚕️ TTC'de luteal faz olası erken gebelik dönemi: bitki çayı yerine test hatırlatması.
+            t(mode === 'ttc' && hero.phase === 'luteal' ? 'today.lunaSays.ttcLuteal' : `today.lunaSays.${hero.phase}`)
           : t('today.lunaSays.start');
   const done = mode === 'cycle' || mode === 'ttc' ? completedCycle(periods.data ?? [], recentLogs.data ?? [], today) : null;
 
@@ -165,7 +167,11 @@ export default function Today() {
               </View>
               <Text style={styles.storyLabel}>{t('today.storyAll')}</Text>
             </Pressable>
-            {groupStories(stories.data, views.data ?? new Set()).map((g) => {
+            {groupStories(
+              // Gebelikte "Doğuma hazırlık" hikâyeleri 3. trimesterde (28+) öne çıkar; ilk haftalarda erken.
+              stories.data.filter((st) => st.topic !== 'birthPrep' || hero.kind !== 'pregnancy' || hero.week >= 28),
+              views.data ?? new Set(),
+            ).map((g) => {
               const meta = storyTopicMeta(g.topic, mode);
               return (
                 <Pressable
@@ -212,6 +218,7 @@ export default function Today() {
             showChance={modeConfig(mode).fertilityChance && showFertilityChance(profile.data)}
             youngNote={youngCycleNote(profile.data?.birth_year, cycleStats(periods.data ?? []).cycleLengths.length)}
             lunaSays={lunaLine}
+            luna={<MyLuna look={hero.kind === 'pregnancy' ? 'pregnancy' : 'phase' in hero && hero.phase ? (hero.phase === 'menstrual' ? 'period' : hero.phase) : 'plain'} />}
           />
         )}
         <PregnancyTestSheet
@@ -246,7 +253,7 @@ export default function Today() {
                   testID={`quick-${q.id}`}
                 >
                   <Text style={styles.feelEmoji}>{q.emoji}</Text>
-                  <Text style={[styles.feelLabel, on && styles.feelLabelOn]} numberOfLines={1}>
+                  <Text style={[styles.feelLabel, on && styles.feelLabelOn]} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.85}>
                     {t(q.label ?? `log.item.${q.id}`)}
                   </Text>
                 </Pressable>
@@ -345,7 +352,7 @@ export default function Today() {
         </View>
 
         {/* Madde 10 (5): oyunlaştırma — seri + dolap tek kompakt satır */}
-        <Pressable accessibilityRole="button" onPress={() => router.push(streakDays > 0 ? '/rewards' : '/avatar')} style={styles.gamRow}>
+        <Pressable accessibilityRole="button" onPress={() => router.push(streakGoal ? { pathname: '/avatar', params: { focus: streakGoal.item } } : '/avatar')} style={styles.gamRow}>
           <LunaDressed items={parseAvatar(profile.data?.avatar).items} size={30} bg={palette.violet50} />
           <Text style={styles.gamText} numberOfLines={2}>
             {streakDays > 0 && streakGoal

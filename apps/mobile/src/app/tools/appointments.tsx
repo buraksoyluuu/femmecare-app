@@ -103,9 +103,11 @@ export default function Appointments() {
   );
 }
 
+/** Yeni randevu varsayılanı: yarın 10:00 (gece açılınca 02:00 önerilmesin). */
 function nextHour() {
   const d = new Date();
-  d.setHours(d.getHours() + 24, 0, 0, 0);
+  d.setDate(d.getDate() + 1);
+  d.setHours(10, 0, 0, 0);
   return d.toISOString();
 }
 

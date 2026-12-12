@@ -73,12 +73,12 @@ export function useLunaPrompts(locale: 'tr' | 'en', mode: TrackingMode) {
 }
 
 export type LunaError = 'limit' | 'too_long' | 'unavailable' | 'auth' | 'network' | 'model_error' | 'consent';
-export type LunaReply = { reply: string; safety?: boolean; saved?: boolean };
+export type LunaReply = { reply: string; safety?: boolean; saved?: boolean; cached?: boolean };
 
 export function useAskLuna() {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: async (v: { message: string; locale: 'tr' | 'en'; thread_id: string | null }): Promise<LunaReply> => {
+    mutationFn: async (v: { message: string; locale: 'tr' | 'en'; thread_id: string | null; /** Hazır öneri sorusu: sunucu önbellekten yanıtlar. */ template?: string }): Promise<LunaReply> => {
       const { data, error } = await supabase.functions.invoke<LunaReply>('luna-chat', { body: v });
       if (error) {
         let code: LunaError = 'network';

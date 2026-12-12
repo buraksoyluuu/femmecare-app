@@ -79,7 +79,7 @@ export default function ReportScreen() {
 
   return (
     <SafeAreaView style={styles.screen}>
-      <ScreenHeader title={t('report.title')} />
+      <ScreenHeader title={t(profile.data?.mode === 'perimenopause' ? 'report.titlePeri' : 'report.title')} />
       <ScrollView contentContainerStyle={styles.body}>
         {!enough ? (
           <Text style={styles.empty}>{t('report.empty')}</Text>

@@ -69,10 +69,19 @@ export default function Paywall() {
     router.back();
   };
 
+  // Onay uzun sürerse bilgi ver (iptal etmeden, yanlış "ödeme alınmadı" demeden).
+  const [slow, setSlow] = useState(false);
+  useEffect(() => {
+    if (!busy) return;
+    const id = setTimeout(() => setSlow(true), 20_000);
+    return () => clearTimeout(id);
+  }, [busy]);
+
   const purchase = async () => {
     if (!account) return openAccountGate('pro');
     if (!sel) return;
     setBusy(true);
+    setSlow(false);
     setErr(null);
     try {
       if (await storeHasPro()) {
@@ -106,9 +115,11 @@ export default function Paywall() {
         setSuccess(true);
       }
     } catch (e) {
-      setErr(t((e as Error)?.message === 'timeout' ? 'pro.timeout' : 'pro.purchaseError'));
-      // Zaman aşımında satın alma arka planda tamamlanmış olabilir: durumu yenile.
-      if (await storeHasPro()) qc.setQueriesData({ queryKey: pk.entitlements }, (old: object | undefined) => ({ ...(old ?? {}), pro: true, own: true }));
+      // Mağaza hata verse de yetki oluşmuş olabilir: önce kontrol, sonra (yoksa) nötr hata.
+      if (await storeHasPro()) {
+        qc.setQueriesData({ queryKey: pk.entitlements }, (old: object | undefined) => ({ ...(old ?? {}), pro: true, own: true }));
+        setSuccess(true);
+      } else setErr(t('pro.purchaseError'));
     } finally {
       setBusy(false);
     }
@@ -192,7 +203,7 @@ export default function Paywall() {
       </ScrollView>
       <View style={styles.footer}>
         {purchasesAvailable && <Button label={busy ? t('pro.processing') : account ? t('pro.cta') : t('pro.ctaAccount')} onPress={purchase} loading={busy} disabled={!sel && account} />}
-        {busy && <Text style={styles.processing}>{t('pro.processing')}</Text>}
+        {busy && <Text style={styles.processing}>{slow ? t('pro.processingSlow') : t('pro.processing')}</Text>}
         {err && !busy && purchasesAvailable && <Button kind="ghost" label={t('pro.retry')} onPress={purchase} />}
         {videoOk && (
           <Button

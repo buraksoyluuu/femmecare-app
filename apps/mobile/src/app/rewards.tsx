@@ -1,10 +1,13 @@
-import { useEffect } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Luna } from '@/components/fc/Luna';
 import { ScreenHeader } from '@/components/ScreenHeader';
+import { useLogs } from '@/features/cycle/api';
+import { streak as streakOf } from '@/features/insights/model';
+import { addDays, toISODate } from '@/features/onboarding/model';
 import { BADGES, useBadges, useCheckBadges } from '@/features/rewards/api';
 import { fonts, palette } from '@/theme/tokens';
 
@@ -17,6 +20,10 @@ export default function Rewards() {
   useEffect(() => {
     mutate();
   }, [mutate]);
+  // Seri ana sayfadakiyle aynı yerel hesap (cihazın "bugün"ü); sunucu yalnızca rozetleri verir.
+  const today = useMemo(() => new Date(), []);
+  const logs = useLogs(toISODate(addDays(today, -140)), toISODate(today));
+  const streakDays = streakOf(logs.data ?? [], today) || streakOf(logs.data ?? [], addDays(today, -1));
   const earned = new Set((badges.data ?? []).map((b) => b.badge));
   const sorted = [...BADGES].sort((a, b) => Number(earned.has(b.id)) - Number(earned.has(a.id)));
   const next = BADGES.find((b) => !earned.has(b.id));
@@ -26,7 +33,7 @@ export default function Rewards() {
       <ScrollView contentContainerStyle={styles.body}>
         <View style={styles.hero}>
           <Luna size={56} />
-          <Text style={styles.streak}>{(check.data?.streak ?? 0) > 0 ? t('rewards.streak', { n: check.data?.streak ?? 0 }) : t('rewards.streakZero')}</Text>
+          <Text style={styles.streak}>{streakDays > 0 ? t('rewards.streak', { n: streakDays }) : t('rewards.streakZero')}</Text>
           <Text style={styles.sub}>{t('rewards.sub', { n: check.data?.days ?? 0 })}</Text>
         </View>
         {/* B-32: kilitli duvar yerine "sıradaki hedef" — ulaşılabilir tek adım öne çıkar. */}

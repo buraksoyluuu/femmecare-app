@@ -7,7 +7,7 @@ import { Alert, Pressable, ScrollView, Share, StyleSheet, Text, View } from 'rea
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useToolList, useToolMutations } from '@/features/tools/api';
-import { contractionStats, pregnancyInfo } from '@/features/tools/pregnancy';
+import { contractionSec, contractionStats, MIN_CONTRACTION_SEC, pregnancyInfo } from '@/features/tools/pregnancy';
 import { fonts } from '@/theme/tokens';
 import { useProfile } from '@/features/cycle/api';
 
@@ -22,7 +22,8 @@ export default function ContractionSummary() {
   const week = lmp ? pregnancyInfo(lmp, new Date(now)).week : null;
   // ⚕️ 37. haftadan önce düzenli kasılma → erken doğum uyarısı (süre kuralı beklenmez)
   const preterm = week != null && week < 37 && s.count >= 4;
-  const done = (list.data ?? []).filter((c) => c.ended_at);
+  // Özet ve paylaşım, sayaç ekranıyla aynı kuralı izler: 20 sn altı kayıtlar sayılmaz.
+  const done = (list.data ?? []).filter((c) => c.ended_at && contractionSec(c) >= MIN_CONTRACTION_SEC);
   const rows = done.slice(0, 8).map((c, i) => {
     const dur = (new Date(c.ended_at!).getTime() - new Date(c.started_at).getTime()) / 1000;
     const prev = done[i + 1];
@@ -119,7 +120,7 @@ export default function ContractionSummary() {
             <Text style={styles.secondaryText}>{t('tools.contractions.reset')}</Text>
           </Pressable>
         </View>
-        <Text style={styles.note}>⚕️ {t('tools.contractions.note')}</Text>
+        <Text style={styles.note}>⚕️ {t(week != null && week < 20 ? 'labor.whenBodyEarly' : 'tools.contractions.note')}</Text>
       </ScrollView>
     </SafeAreaView>
   );

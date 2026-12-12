@@ -15,7 +15,9 @@
     "pending": "{{n}} entries waiting to sync",
     "pickDate": "Pick a date",
     "pickHint": "Choose a day on the calendar",
-    "today": "Today"
+    "today": "Today",
+    "pickOnCalendar": "Pick on calendar",
+    "selected": "Selected"
   },
   "welcome": {
     "title": "Welcome to FemmeCare",
@@ -124,7 +126,8 @@
       "luteal": "Be kind to yourself; a warm herbal tea tonight may help.",
       "pregnancy": "We’re growing together! Have you checked this week’s to-dos? 🌱",
       "peri": "Give yourself a slower moment today. You can log hot flashes with one tap 🌿",
-      "start": "Hi! Mark your last period and we’ll track your cycle together 🌙"
+      "start": "Hi! Mark your last period and we’ll track your cycle together 🌙",
+      "ttcLuteal": "You're in the waiting phase — be kind to yourself. If your period is late, you can take a pregnancy test; caffeine-free drinks are a good choice for now."
     },
     "lunaAsk": "Ask Luna",
     "youngNote": "Cycles can be irregular in the first years; this is often normal.",
@@ -421,7 +424,8 @@
     "baby": "My baby",
     "months": "Months",
     "momsClub": "Club",
-    "labor": "Labor"
+    "labor": "Labor",
+    "weeks": "Weeks"
   },
   "cal": {
     "title": "Cycle Calendar",
@@ -454,7 +458,8 @@
       "nextPeriod": "Next period",
       "days": "{{n}} days",
       "none": "—",
-      "basedOn": "Based on {{c}} cycles"
+      "basedOn": "Based on {{c}} cycles",
+      "yourInput": "Your entered cycle"
     },
     "chart": {
       "title": "Last {{n}} Cycles",
@@ -525,7 +530,8 @@
       "title_other": "{{count}} entries look off",
       "body": "There are only {{n}} days between {{date}} and the next period. I left it out of your average and predictions — was it spotting or a mis-tap?",
       "cta": "Edit periods"
-    }
+    },
+    "avgCycleSubInput": "Your entered cycle: {{n}} days"
   },
   "day": {
     "phase": {
@@ -726,29 +732,29 @@
           "Fever or pelvic pain"
         ],
         "preg.bleeding": [
-          "Any bleeding in pregnancy should be checked by a doctor",
-          "Seek care right away if pain or cramps come with it"
+          "Any bleeding in pregnancy should be discussed with a doctor",
+          "In early weeks, if cramps or one-sided pain come with bleeding, seek care right away"
         ],
         "preg.severePain": [
-          "Pain doesn’t ease or gets worse",
-          "Bleeding, fever or dizziness come with it",
-          "In early pregnancy, severe one-sided belly pain, shoulder pain or feeling faint: call emergency services now"
+          "If the pain persists or gets worse, see your doctor",
+          "If bleeding, fever or dizziness come with it, seek care right away",
+          "In early pregnancy, severe one-sided pain, shoulder pain or feeling faint can be a sign of ectopic pregnancy: call emergency services now"
         ],
         "preg.fluid": [
           "Your waters may have broken; note the colour and amount",
           "Go to your birth unit without waiting"
         ],
         "preg.headache": [
-          "A persistent severe headache can be a sign of high blood pressure in pregnancy",
-          "Have your blood pressure checked and contact your doctor now"
+          "A severe headache that won't go away should be checked by a doctor at any stage of pregnancy",
+          "After week 20 it can be a sign of pregnancy high blood pressure (pre-eclampsia): check your blood pressure and contact your doctor now"
         ],
         "preg.vision": [
-          "Vision changes can be linked to high blood pressure in pregnancy",
-          "Contact your doctor or go to the emergency department now"
+          "Blurred vision or flashing lights should be checked right away at any stage of pregnancy",
+          "After week 20 it can be linked to high blood pressure: contact your doctor or emergency care"
         ],
         "preg.faceSwelling": [
-          "Sudden swelling of the face and hands can be a sign of pre-eclampsia",
-          "Have your blood pressure checked and contact your doctor now"
+          "Sudden swelling of the face and hands, especially after week 20, can be a sign of pre-eclampsia",
+          "Check your blood pressure and contact your doctor now"
         ],
         "preg.lessMovement": [
           "Fewer or different movements than usual is an important sign",
@@ -758,7 +764,8 @@
       "emergency": "If you feel faint or bleeding is very fast, call 112 right away.",
       "ask": "Ask a doctor / midwife",
       "call": "Call 112",
-      "ok": "Got it"
+      "ok": "Got it",
+      "introPreg": "In pregnancy this symptom matters:"
     },
     "editList": "Edit your list",
     "favoritesEmpty": "Pick the symptoms you log most to tap them here quickly.",
@@ -833,7 +840,8 @@
     "settings": "Settings",
     "legalPrivacy": "Legal & privacy",
     "change": "Change",
-    "help": "Help & FAQ"
+    "help": "Help & FAQ",
+    "leavePregnancy": "You're leaving pregnancy mode. If your baby has arrived, congratulations 💜 If your pregnancy ended unexpectedly, we're so sorry; take your time and don't hesitate to talk to your doctor and loved ones. Your pregnancy records are kept."
   },
   "notif": {
     "lockPlaceholder": "A new reminder from FemmeCare",
@@ -972,7 +980,8 @@
       "title": "That's all for today!",
       "body": "You've seen all the stories. Find more in Articles.",
       "all": "All articles"
-    }
+    },
+    "approvedByOn": "Reviewed: {{name}} · {{date}}"
   },
   "relief": {
     "title": "Pain & Calm",
@@ -1491,7 +1500,16 @@
         "magnesium": "Does magnesium help?",
         "pregDoctor": "Which weeks should my prenatal check-ups be?",
         "pregMood": "How can I manage anxiety during pregnancy?",
-        "pregSupplements": "Why do folic acid and iron matter in pregnancy?"
+        "pregSupplements": "Why do folic acid and iron matter in pregnancy?",
+        "periPain": "Why do joint and muscle aches increase in perimenopause?",
+        "periHeadache": "Why do headaches change in perimenopause?",
+        "periBloating": "What causes bloating in perimenopause and what helps?",
+        "periWeight": "How can I manage appetite and weight changes in perimenopause?",
+        "periFatigue": "How can I improve fatigue and sleep in perimenopause?",
+        "periSkin": "Why does skin change in perimenopause?",
+        "ttcCramp": "I have cramps while waiting for my period — could it be a pregnancy sign?",
+        "ttcEarlySigns": "What are the early signs of pregnancy?",
+        "ttcTest": "When should I take a pregnancy test?"
       }
     }
   },
@@ -1536,7 +1554,7 @@
     "legal": "Subscriptions renew automatically unless cancelled at least 24 hours before the end of the period. Payment is charged to your store account; manage or cancel in store settings.",
     "unavailable": "Purchases aren't available right now.",
     "loadError": "Couldn't load plans. Try again in a moment?",
-    "purchaseError": "Purchase couldn't be completed. If you weren't charged, you can try again.",
+    "purchaseError": "The store didn't complete the purchase. If you were charged, PRO unlocks within a few minutes; otherwise tap “Restore”.",
     "successTitle": "Welcome to PRO! ✨",
     "successBody": "All PRO features are unlocked. If you have a partner, they get PRO too.",
     "viaPartner": "You have PRO through your partner's subscription.",
@@ -1544,7 +1562,8 @@
     "seeAll": "+{{n}} more benefits · See all",
     "processing": "Processing…",
     "timeout": "The store hasn’t responded for 30 seconds. Check your connection and try again.",
-    "retry": "Try again"
+    "retry": "Try again",
+    "processingSlow": "Waiting for store approval… Keep this screen open; PRO unlocks automatically once approved."
   },
   "partner": {
     "title": "Partner",
@@ -1818,7 +1837,9 @@
       "info": "Get to know your baby’s usual pattern of movements. The counter helps you note them; what matters is your baby’s normal pattern, not a fixed number. ⚕️",
       "goal": "You reached 10 movements in {{time}}.",
       "lowWarn": "If movements are fewer or different from usual, call your maternity unit now — don’t wait until tomorrow.",
-      "early": "You're in week {{week}}. Regular kick counting is usually recommended from week 28; for now you can use it to get to know the movements. ⚕️"
+      "early": "You're in week {{week}}. Regular kick counting is usually recommended from week 28; for now you can use it to get to know the movements. ⚕️",
+      "lockedEarly": "You're in week {{week}}. Baby movements are usually first felt around weeks 18–22; regular counting unlocks at week {{n}}.",
+      "lockedMid": "You're in week {{week}}. You can start getting to know the movements; regular counting unlocks at week {{n}}. If you notice clearly fewer movements, contact your doctor right away."
     },
     "contractions": {
       "title": "Contraction timer",
@@ -1960,7 +1981,8 @@
         "q5": "Very good",
         "titleLater": "How did you sleep last night?",
         "wakeupsShort": "wake-ups",
-        "missing": "To save, choose: {{items}}"
+        "missing": "To save, choose: {{items}}",
+        "titleNight": "How is tonight going?"
       },
       "analysisTitle": "Hot flash analysis",
       "days": "{{n}} days",
@@ -2275,8 +2297,9 @@
       "again": "Start again",
       "disclaimer": "If you have pain, bleeding or a risk of preterm birth, ask your doctor first.",
       "sec": "s",
-      "partial_one": "You did {{count}} rep today (goal {{total}}). Every rep counts — pick it up again tomorrow 🌸",
-      "partial_other": "You did {{count}} reps today (goal {{total}}). Every rep counts — pick it up again tomorrow 🌸"
+      "partial_one": "You did {{count}} rep today (goal {{total}}). Every rep counts 🌸",
+      "partial_other": "You did {{count}} reps today (goal {{total}}). Every rep counts 🌸",
+      "none": "No reps completed this time. Start again whenever you're ready — even a few reps help."
     },
     "end": {
       "entry": "End pregnancy tracking",
@@ -2494,7 +2517,7 @@
       },
       "tools": {
         "title": "Pregnancy & perimenopause tools",
-        "sub": "Appointments, kicks/contractions and hot-flash logs"
+        "sub": "Appointments, kicks/contractions, hot flashes and medication reminders"
       },
       "luna": {
         "title": "Luna chat history",
@@ -2736,7 +2759,9 @@
     "urgentSub": "Log your contractions with one tap on big buttons.",
     "urgentOpen": "Open full-screen timer",
     "contractionsLater": "Useful from the third trimester (week 28)",
-    "kicksLocked": "Unlocks at week {{n}}"
+    "kicksLocked": "Unlocks at week {{n}}",
+    "whenBodyEarly": "If you have bleeding, cramping or severe one-sided abdominal pain, shoulder pain, feel faint, have a fever or can't stop vomiting, contact your doctor right away; call emergency services if it's severe.",
+    "whenBodyMid": "Seek care right away for bleeding, leaking fluid, regular painful contractions, a severe headache or vision changes, fever or (once you feel them) clearly fewer baby movements."
   },
   "startPreg": {
     "title": "Start pregnancy tracking",
@@ -2946,7 +2971,8 @@
       "lmpTooOld": "This date is more than 44 weeks ago; please check it.",
       "eddTooFar": "The due date looks too far ahead.",
       "eddPast": "This due date seems to have passed."
-    }
+    },
+    "conflict": "You have a period logged on {{date}}, which conflicts with this date. If you're unsure, use the due date your doctor gave you."
   },
   "meds": {
     "title": "Hormone therapy, meds & supplements",

@@ -197,7 +197,7 @@ export default function CalendarScreen() {
         <Card>
           <MonthHeader
             title={monthTitle}
-            subtitle={editing ? t('cal.editing') : layers.sinceLastSummary ? (sinceLast == null ? t('log.noLastPeriod') : t('log.sinceLast', { n: sinceLast })) : stats.cycleLengths.length > 0 && stats.cycleLengths.length < 3 ? t('cal.avgCycleSubFew', { n: settings.cycleLength, c: stats.cycleLengths.length }) : t('cal.avgCycleSub', { n: settings.cycleLength })}
+            subtitle={editing ? t('cal.editing') : layers.sinceLastSummary ? (sinceLast == null ? t('log.noLastPeriod') : t('log.sinceLast', { n: sinceLast })) : stats.cycleLengths.length < 2 ? t('cal.avgCycleSubInput', { n: settings.cycleLength }) : stats.cycleLengths.length < 3 ? t('cal.avgCycleSubFew', { n: settings.cycleLength, c: stats.cycleLengths.length }) : t('cal.avgCycleSub', { n: settings.cycleLength })}
             onPrev={() => shift(-1)}
             onNext={() => shift(1)}
           />
@@ -221,7 +221,7 @@ export default function CalendarScreen() {
               </>
             ) : (
             <View style={styles.stats}>
-              <StatTile value={t('cal.summary.days', { n: settings.cycleLength })} label={stats.cycleLengths.length > 0 && stats.cycleLengths.length < 3 ? t('cal.summary.basedOn', { c: stats.cycleLengths.length }) : t('cal.summary.avgCycle')} />
+              <StatTile value={t('cal.summary.days', { n: settings.cycleLength })} label={stats.cycleLengths.length < 2 ? t('cal.summary.yourInput') : stats.cycleLengths.length < 3 ? t('cal.summary.basedOn', { c: stats.cycleLengths.length }) : t('cal.summary.avgCycle')} />
               <StatTile value={t('cal.summary.days', { n: settings.periodLength })} label={t('cal.summary.avgPeriod')} />
               <StatTile
                 value={prediction.kind === 'none' ? t('cal.summary.none') : prediction.kind === 'range' ? `${fmtDay(toISODate(prediction.nextPeriodFrom), { day: 'numeric' })}–${fmtDay(toISODate(prediction.nextPeriodTo), { day: 'numeric', month: 'short' })}` : fmtDay(toISODate(prediction.nextPeriod), { day: 'numeric', month: 'long' })}

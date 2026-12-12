@@ -99,17 +99,18 @@ export default function LunaScreen() {
     setTimeout(() => list.current?.scrollToEnd({ animated: true }), 50);
   }, [messages.data?.length, pending]);
 
-  const send = (msg: string) => {
+  const send = (msg: string, template?: string) => {
     track('luna_ask');
     const m = msg.trim();
     if (!m) return;
     if (needsConsent) return;
-    if (left === 0) return openPaywall('luna_limit');
+    // Hazır sorular önbellekten (kota harcamadan) gelebilir: limit kontrolünü sunucu yapar.
+    if (left === 0 && !template) return openPaywall('luna_limit');
     setErr(null);
     setPending(m);
     setText('');
     ask.mutate(
-      { message: m, locale, thread_id: thread },
+      { message: m, locale, thread_id: thread, template },
       {
         onSettled: () => setPending(null),
         onSuccess: (r) => {
@@ -209,7 +210,7 @@ export default function LunaScreen() {
                   style={styles.card}
                   onPress={() => {
                     track('luna_suggestion', { source: p.key.startsWith('srv-') ? 'server' : 'personal', kind: p.cat });
-                    send(p.text);
+                    send(p.text, p.key);
                   }}
                 >
                   <View style={{ flex: 1 }}>
@@ -227,7 +228,7 @@ export default function LunaScreen() {
                 .filter((p) => !data.some((m) => m.role === 'user' && m.content === p.text))
                 .slice(0, 3)
                 .map((p) => (
-                  <Pressable key={p.key} accessibilityRole="button" style={styles.prompt} onPress={() => send(p.text)}>
+                  <Pressable key={p.key} accessibilityRole="button" style={styles.prompt} onPress={() => send(p.text, p.key)}>
                     <Text style={styles.promptText} numberOfLines={2}>{p.text}</Text>
                   </Pressable>
                 ))}

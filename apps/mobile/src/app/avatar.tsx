@@ -1,4 +1,4 @@
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
@@ -59,6 +59,13 @@ function AvatarEditor() {
   const [bg, setBg] = useState<LunaBg>(savedStyle.bg);
   const [home, setHome] = useState(savedStyle.home);
   const [toast, setToast] = useState(false);
+  // Seri kartından "Aç" ile gelindiğinde hedef ödül Luna'nın üzerinde kilitli önizlemeyle açılır.
+  const { focus } = useLocalSearchParams<{ focus?: string }>();
+  const [peek, setPeek] = useState<string | null>(() => {
+    const w = WARDROBE.find((x) => x.id === focus);
+    return w && !allowed[w.requires] ? w.id : null;
+  });
+  const peekItem = WARDROBE.find((x) => x.id === peek && !allowed[x.requires]) ?? null;
 
 
   const worn = useMemo(() => items.filter((id) => { const w = WARDROBE.find((x) => x.id === id); return !!w && allowed[w.requires]; }), [items, allowed]);
@@ -66,8 +73,10 @@ function AvatarEditor() {
   const dirty =
     avatar !== (profile.data?.avatar ?? '🌸') || color !== savedStyle.color || bg !== savedStyle.bg || home !== savedStyle.home;
 
-  const locked = (req: Unlock) => {
-    if (req === 'pro') openPaywall('wardrobe');
+  const locked = (req: Unlock, id?: string) => {
+    if (req === 'pro') return openPaywall('wardrobe');
+    // Kilitli ödül: Luna'nın üzerinde dene (kaydedilmez), nasıl açılacağını göster.
+    if (id) setPeek((p) => (p === id ? null : id));
   };
 
   const save = () =>
@@ -94,10 +103,16 @@ function AvatarEditor() {
       )}
       <ScrollView contentContainerStyle={styles.body}>
         <View style={styles.stage}>
-          <Luna size={170} items={worn} color={color} backdrop={bg === 'none' ? 'rose' : bg} />
-          <View style={styles.pill}>
-            <Text style={styles.pillText}>{label}</Text>
-          </View>
+          <Luna size={170} items={peekItem ? [...worn, peekItem.id] : worn} color={color} backdrop={bg === 'none' ? 'rose' : bg} />
+          {peekItem ? (
+            <View style={[styles.pill, styles.peekPill]} accessibilityLiveRegion="polite">
+              <Text style={styles.pillText}>🔒 {t(`avatar.items.${peekItem.id}`)} · {t(`avatar.unlock.${peekItem.requires}`)}</Text>
+            </View>
+          ) : (
+            <View style={styles.pill}>
+              <Text style={styles.pillText}>{label}</Text>
+            </View>
+          )}
         </View>
 
         <View style={styles.tabs} accessibilityRole="tablist">
@@ -127,7 +142,7 @@ function AvatarEditor() {
                   locked={!ok}
                   title={t(`avatar.items.${w.id}`)}
                   sub={ok ? (on ? `✓ ${t('avatar.wearing')}` : t('avatar.open')) : `🔒 ${t(`avatar.unlock.${w.requires}`)}`}
-                  onPress={() => (ok ? setItems((s) => (s.includes(w.id) ? s.filter((x) => x !== w.id) : [...s, w.id])) : locked(w.requires))}
+                  onPress={() => (ok ? setItems((s) => (s.includes(w.id) ? s.filter((x) => x !== w.id) : [...s, w.id])) : locked(w.requires, w.id))}
                   preview={<Luna size={64} items={[w.id]} color={color} />}
                 />
               );
@@ -213,6 +228,7 @@ function Cell({ selected, locked, title, sub, onPress, preview }: { selected: bo
 }
 
 const styles = StyleSheet.create({
+  peekPill: { backgroundColor: '#FFF3D6' },
   screen: { flex: 1, backgroundColor: palette.ink50 },
   body: { padding: 15, gap: 14, paddingBottom: 40 },
   stage: { alignItems: 'center', backgroundColor: palette.white, borderRadius: 24, paddingVertical: 16, gap: 8 },

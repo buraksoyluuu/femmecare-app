@@ -1,5 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { LinearGradient } from 'expo-linear-gradient';
+
+import { MyLuna } from '@/features/rewards/MyLuna';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { AppState } from 'react-native';
@@ -91,7 +93,8 @@ export function PeriHome({ lastPeriodStart, periRange, lunaSays }: { lastPeriodS
     <View style={{ gap: 12, marginHorizontal: 15 }}>
       {/* Üst kart */}
       <LinearGradient colors={brandGradient} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.hero}>
-        <View style={styles.heroLuna} pointerEvents="none">
+        <View style={styles.heroLuna}>
+          <MyLuna size={60} />
         </View>
         <Text style={styles.heroKicker}>{t('periHome.kicker')}</Text>
         <Text style={styles.heroTitle}>{t(`periHome.level.${s.level}`)}</Text>
@@ -246,7 +249,7 @@ export function PeriHome({ lastPeriodStart, periRange, lunaSays }: { lastPeriodS
       {/* Uyku · son 7 gece */}
       <Pressable accessibilityRole="button" onPress={() => setMorning(true)} style={styles.card}>
         <View style={styles.rowBetween}>
-          <Text style={styles.cardTitle}>{t('periHome.sleepTitleShort')}</Text>
+          <Text style={styles.cardTitle}>{new Date().getHours() < 5 ? t('tools.peri.morning.titleNight') : t('periHome.sleepTitleShort')}</Text>
           <Text style={styles.muted}>{t('periHome.last7')}</Text>
         </View>
         <View style={styles.nights}>

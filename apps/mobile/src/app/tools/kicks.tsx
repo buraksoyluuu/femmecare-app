@@ -14,7 +14,7 @@ import { fonts, palette } from '@/theme/tokens';
 export default function Kicks() {
   const { t, i18n } = useTranslation();
   const list = useToolList('kick_sessions');
-  const { insert, update } = useToolMutations('kick_sessions');
+  const { insert, update, remove } = useToolMutations('kick_sessions');
   const active = list.data?.find((s) => !s.ended_at) ?? null;
   const lmp = useProfile().data?.pregnancy_lmp;
   const week = lmp ? pregnancyInfo(lmp, new Date()).week : null;
@@ -60,19 +60,25 @@ export default function Kicks() {
             {elapsed > 7200 && kicks < 10 && <Text style={styles.warn}>⚠️ {t('tools.kicks.lowWarn')}</Text>}
             <Button label={t('tools.kicks.stop')} kind="dark" onPress={() => {
                 if (timer.current) clearTimeout(timer.current);
-                update.mutate({ id: active.id, kicks, ended_at: new Date().toISOString() });
+                // Hiç hareket sayılmadıysa oturum geçmişe yazılmaz (build 22: "0 · 0:04" kaydı).
+                if (kicks === 0) remove.mutate(active.id);
+                else update.mutate({ id: active.id, kicks, ended_at: new Date().toISOString() });
               }} />
           </>
         ) : (
           <>
             <Text style={styles.info}>{t('tools.kicks.info')}</Text>
-            {week != null && week < 28 && <Text style={styles.early}>ℹ️ {t('tools.kicks.early', { week })}</Text>}
-            <Button label={t('tools.kicks.start')} onPress={() => insert.mutate({ started_at: new Date().toISOString(), kicks: 0 })} loading={insert.isPending} />
+            {/* ⚕️ Sayaç 28. haftada açılır (ana sayfa ve Doğum sekmesiyle aynı). Hareketler ~18–22. haftada hissedilmeye başlar. */}
+            {week != null && week < 28 ? (
+              <Text style={styles.early}>🔒 {t(week < 20 ? 'tools.kicks.lockedEarly' : 'tools.kicks.lockedMid', { week, n: 28 })}</Text>
+            ) : (
+              <Button label={t('tools.kicks.start')} onPress={() => insert.mutate({ started_at: new Date().toISOString(), kicks: 0 })} loading={insert.isPending} />
+            )}
           </>
         )}
       </View>
       <FlatList
-        data={list.data?.filter((s) => s.ended_at) ?? []}
+        data={list.data?.filter((s) => s.ended_at && s.kicks > 0) ?? []}
         keyExtractor={(s) => s.id}
         contentContainerStyle={styles.list}
         ListHeaderComponent={<Text style={styles.h}>{t('tools.history')}</Text>}

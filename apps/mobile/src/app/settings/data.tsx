@@ -16,7 +16,7 @@ import { fonts, palette } from '@/theme/tokens';
 /** Kategori → sahibi-tek tablolar. Silme RLS ile yalnızca kullanıcının kendi satırlarına uygulanır. */
 const CATEGORIES = {
   cycle: ['cycles', 'daily_logs'],
-  tools: ['appointments', 'kick_sessions', 'contractions', 'peri_events'],
+  tools: ['appointments', 'kick_sessions', 'contractions', 'peri_events', 'medications'],
   luna: ['luna_messages'],
   library: ['article_saves', 'article_reads', 'story_views'],
 } as const;

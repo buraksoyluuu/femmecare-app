@@ -98,8 +98,9 @@ export default function LaborTab() {
         <Card emoji="🗓️" title={t('tools.appointments.title')} sub={t('tools.appointments.sub')} to="/tools/appointments" />
 
         <View style={styles.info}>
+          {/* ⚕️ Dönemine göre: ilk yarıda düşük/dış gebelik belirtileri, sonrasında 5-1-1 ve hareket azalması. */}
           <Text style={styles.infoTitle}>{t('labor.whenTitle')}</Text>
-          <Text style={styles.infoText}>{t('labor.whenBody')}</Text>
+          <Text style={styles.infoText}>{t(week != null && week < 20 ? 'labor.whenBodyEarly' : week != null && week < 28 ? 'labor.whenBodyMid' : 'labor.whenBody')}</Text>
         </View>
         <Text style={styles.disclaimer}>⚕️ {t('labor.disclaimer')}</Text>
       </ScrollView>
