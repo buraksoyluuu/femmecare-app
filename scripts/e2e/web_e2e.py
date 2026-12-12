@@ -173,12 +173,9 @@ def run() -> int:
 
         # ── Topluluk ──
         go(page, '/community')
-        step(page, 'Topluluk: örnek gönderi etiketi (B-35)', lambda: visible(page, 'Örnek paylaşım', 8000))
-        def open_post():
-            page.get_by_text('Örnek paylaşım').locator('visible=true').first.click()
-            page.wait_for_timeout(2000)
-            return visible(page, 'Şikâyet et', 5000) or visible(page, 'Bildir', 3000)
-        step(page, 'Gönderi detayı: Şikâyet/Engelle butonları', open_post)
+        # Demo ("Örnek paylaşım · FemmeCare ekibi") içerik 12 Aralık'ta kaldırıldı: akış yüklenir, örnek etiketi görünmez.
+        step(page, 'Topluluk: akış yüklenir', lambda: visible(page, 'Topluluk', 8000))
+        step(page, 'Topluluk: demo içerik yok', lambda: not visible(page, 'Örnek paylaşım', 3000))
 
         # ── Profil, Ayarlar, Yasal (B-40) ──
         go(page, '/profile')
