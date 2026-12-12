@@ -19,11 +19,16 @@ export function AppLock() {
     void loadAppLock();
   }, []);
 
+  const promptEndedAt = useRef(0);
+
   const unlock = async () => {
     if (prompting.current) return;
     prompting.current = true;
+    bgAt.current = null;
     const ok = await authenticate(t('appLock.prompt'), t('common.cancel'));
     prompting.current = false;
+    promptEndedAt.current = Date.now();
+    bgAt.current = null;
     if (ok) set({ locked: false });
   };
 
@@ -36,8 +41,15 @@ export function AppLock() {
     if (Platform.OS === 'web') return;
     const sub = AppState.addEventListener('change', (s) => {
       if (!useAppLock.getState().enabled) return;
+      // Face ID / cihaz kodu penceresi uygulamayı inactive (bazen background) yapar: bu geçişler sayılmaz.
+      if (prompting.current || Date.now() - promptEndedAt.current < 2000) return;
       if (s === 'background') bgAt.current = Date.now();
-      if (s === 'active' && bgAt.current && Date.now() - bgAt.current > RELOCK_AFTER_MS && !prompting.current) set({ locked: true });
+      if (s === 'active') {
+        const away = bgAt.current;
+        // Zaman damgası bir kez tüketilir (eskiden sıfırlanmadığı için doğrulama sonrası her "active" yeniden kilitliyordu → döngü).
+        bgAt.current = null;
+        if (away && Date.now() - away > RELOCK_AFTER_MS && !useAppLock.getState().locked) set({ locked: true });
+      }
     });
     return () => sub.remove();
   }, [set]);
