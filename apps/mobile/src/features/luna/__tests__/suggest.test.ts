@@ -51,7 +51,8 @@ describe('Luna çizimi', () => {
     const x = lunaXml({ look: 'ovulation', items: ['scarf', 'glasses'], color: 'mint', bg: 'night' });
     expect(x.startsWith('<svg')).toBe(true);
     expect(x.endsWith('</svg>')).toBe(true);
-    expect(x).toContain('#45B48A');
+    expect(x).toContain('#3FAE84');
+    expect(x).toContain('M110.5 30.6998'); // Figma FC/Luna gövdesi
   });
   it('kilitli renk/arka plan varsayılana düşer', () => {
     const allowed = { start: true, partner: false, pro: false, streak_3: false, streak_7: false, stories_5: false, first_log: true, logs_30: false, cycles_3: false, stories_20: false };
