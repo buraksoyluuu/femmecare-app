@@ -18,6 +18,9 @@ appId: app.femmecare.pair
 - runFlow: sub/finish-onboarding.yaml
 - extendedWaitUntil: { visible: { id: "hero-luna" }, timeout: 30000 }
 - openLink: "femmecare://articles"
+- runFlow:
+    when: { visible: "Open" }
+    commands: [ { tapOn: "Open" } ]
 - extendedWaitUntil: { visible: ".*Keşfet.*", timeout: 15000 }
 # Gebelikte içeriği olmayan kategoriler (PMS, Perimenopoz) listede olmamalı
 - assertNotVisible: "PMS"
