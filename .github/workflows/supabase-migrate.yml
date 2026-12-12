@@ -48,21 +48,22 @@ jobs:
       PROD_REF: ${{ secrets.SUPABASE_PROD_PROJECT_REF }}
       PROD_PW: ${{ secrets.SUPABASE_PROD_DB_PASSWORD }}
     steps:
+      - uses: actions/checkout@v4
       - name: Hedef (${{ matrix.target }})
         id: t
         run: |
           if [ "$TARGET" = prod ]; then REF="$PROD_REF"; PW="$PROD_PW"; else REF="$DEV_REF"; PW="$DEV_PW"; fi
-          if [ -z "$REF" ] || [ -z "$PW" ]; then echo "::notice::$TARGET projesi tanımlı değil, atlandı"; echo "run=false" >> "$GITHUB_OUTPUT"; exit 0; fi
-          echo "::add-mask::$PW"
-          { echo "PROJECT_REF=$REF"; echo "SUPABASE_DB_PASSWORD=$PW"; } >> "$GITHUB_ENV"
+          # Prod ref'i gizli değil: repo değişkeni ya da supabase/projects.json. Prod'da DB şifresi gerekmez (Management API).
+          if [ "$TARGET" = prod ] && [ -z "$REF" ] && [ -f supabase/projects.json ]; then REF=$(jq -r '.prod // empty' supabase/projects.json); fi
+          if [ -z "$REF" ] || { [ "$TARGET" = dev ] && [ -z "$PW" ]; }; then echo "::notice::$TARGET projesi tanımlı değil, atlandı"; echo "run=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          [ -n "$PW" ] && echo "::add-mask::$PW"
+          { echo "PROJECT_REF=$REF"; echo "SUPABASE_DB_PASSWORD=$PW"; echo "USE_API=$([ -z "$PW" ] && echo 1 || echo 0)"; } >> "$GITHUB_ENV"
           echo "run=true" >> "$GITHUB_OUTPUT"
-      - uses: actions/checkout@v4
-        if: steps.t.outputs.run == 'true'
       - uses: supabase/setup-cli@v1
         if: steps.t.outputs.run == 'true'
         with: { version: latest }
       - run: supabase link --project-ref "$PROJECT_REF" -p "$SUPABASE_DB_PASSWORD"
-        if: steps.t.outputs.run == 'true'
+        if: steps.t.outputs.run == 'true' && env.USE_API == '0'
       - name: Baseline (SQL editörden uygulananlar)
         if: steps.t.outputs.run == 'true' && inputs.baseline && matrix.target == 'dev'
         run: |
@@ -71,9 +72,12 @@ jobs:
             20261125000000 20261125010000 20261125020000 \
             --remote --yes -p "$SUPABASE_DB_PASSWORD"
       - run: supabase migration list --remote -p "$SUPABASE_DB_PASSWORD"
-        if: steps.t.outputs.run == 'true'
+        if: steps.t.outputs.run == 'true' && env.USE_API == '0'
       - run: supabase db push --remote --yes -p "$SUPABASE_DB_PASSWORD"
-        if: steps.t.outputs.run == 'true'
+        if: steps.t.outputs.run == 'true' && env.USE_API == '0'
+      - name: Migration'lar (Management API, şifresiz)
+        if: steps.t.outputs.run == 'true' && env.USE_API == '1'
+        run: python3 -I scripts/apply_migrations_api.py supabase/migrations
       - name: Edge Function secrets (varsa)
         if: steps.t.outputs.run == 'true'
         env:

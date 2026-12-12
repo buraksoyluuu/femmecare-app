@@ -33,6 +33,7 @@ jobs:
           set -euo pipefail
           API=https://api.supabase.com/v1/projects
           H=(-H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" -H "Content-Type: application/json")
+          [ -n "$PROD_REF" ] || PROD_REF=$(jq -r '.prod // empty' supabase/projects.json 2>/dev/null || true)
           REF=$([ "$TARGET" = prod ] && echo "$PROD_REF" || echo "$DEV_REF")
           [ -n "$REF" ] || { echo "::notice::$TARGET projesi tanımlı değil, atlandı"; exit 0; }
 

@@ -1,0 +1,39 @@
+# B-23: prod Supabase projesini Management API ile oluşturur (bir kez). DB şifresi rastgele üretilir, hiçbir yere yazılmaz;
+# prod migration'ları şifresiz (Management API) uygulanır. Gerekirse şifre panelden sıfırlanabilir.
+name: Supabase prod projesi oluştur
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: "Oluşturmak için 'olustur' yaz"
+        required: true
+permissions:
+  contents: write
+jobs:
+  create:
+    if: inputs.confirm == 'olustur'
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      DEV_REF: ${{ secrets.SUPABASE_DEV_PROJECT_REF }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Oluştur
+        run: |
+          set -euo pipefail
+          [ -f supabase/projects.json ] && jq -e '.prod' supabase/projects.json >/dev/null 2>&1 && { echo "::error::Prod zaten tanımlı"; exit 1; }
+          H=(-H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" -H "Content-Type: application/json")
+          ORG=$(curl -sf "https://api.supabase.com/v1/projects/$DEV_REF" "${H[@]}" | jq -r '.organization_id')
+          echo "Organizasyon: $ORG"
+          PW=$(openssl rand -base64 33 | tr -dc 'A-Za-z0-9' | head -c 32); echo "::add-mask::$PW"
+          jq -n --arg o "$ORG" --arg p "$PW" '{name: "femmecare-prod", organization_id: $o, region: "eu-central-1", db_pass: $p}' > body.json
+          CODE=$(curl -sS -o resp.json -w '%{http_code}' -X POST https://api.supabase.com/v1/projects "${H[@]}" --data-binary @body.json); rm -f body.json
+          [ "$CODE" -lt 300 ] || { echo "::error::Oluşturma $CODE: $(jq -c '{message}' resp.json 2>/dev/null || head -c 300 resp.json)"; exit 1; }
+          REF=$(jq -r '.id // .ref' resp.json); echo "Prod: $REF"
+          for i in $(seq 1 60); do
+            ST=$(curl -sf "https://api.supabase.com/v1/projects/$REF" "${H[@]}" | jq -r '.status'); echo "durum: $ST"
+            [ "$ST" = ACTIVE_HEALTHY ] && break; sleep 15
+          done
+          jq -n --arg r "$REF" '{prod: $r}' > supabase/projects.json
+          git config user.name "github-actions[bot]"; git config user.email "41898+github-actions[bot]@users.noreply.github.com"
+          git add supabase/projects.json && git commit -m "Prod Supabase projesi: $REF" && git push
