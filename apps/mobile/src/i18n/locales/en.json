@@ -960,6 +960,42 @@
     "streakGoal": {
       "title": "{{count}} logs to your reward 🎁",
       "body": "Log today to keep your streak; Luna’s $t(avatar.items.{{item}}) is almost yours!"
+    },
+    "welcomeLog": {
+      "title": "How are you today? 📝",
+      "body": "Make your first log — it takes 30 seconds and helps Luna get to know you."
+    },
+    "welcomeLuna": {
+      "title": "Luna is here 🌙",
+      "body": "Got a question on your mind? Ask and we'll look at it together."
+    },
+    "welcomeWeek": {
+      "title": "Your week is ready 🍋",
+      "body": "See how your baby is growing this week, plus tips for you."
+    },
+    "welcomePeri": {
+      "title": "Map your symptoms 🗺️",
+      "body": "Log hot flushes, sleep and mood for a few days and your pattern will appear."
+    },
+    "welcomeCalendar": {
+      "title": "Complete your calendar 📅",
+      "body": "Add the past periods you remember to make predictions more accurate."
+    },
+    "welcomeArticle": {
+      "title": "Something to read 📖",
+      "body": "We picked a short, doctor-approved article for where you are now."
+    },
+    "welcomeCommunity": {
+      "title": "You're not alone 💜",
+      "body": "See what people on a similar path are talking about."
+    },
+    "welcomeWardrobe": {
+      "title": "Dress up Luna 🎀",
+      "body": "Open the wardrobe — new pieces unlock as you log."
+    },
+    "welcomeWeek1": {
+      "title": "Your first week is done 🎉",
+      "body": "We've spent a week together. Check your streak and rewards."
     }
   },
   "content": {

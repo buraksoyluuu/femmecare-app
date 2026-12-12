@@ -112,6 +112,7 @@ function Sync() {
         private: p.notif_private ?? false,
         loggedToday,
         streakDays,
+        onboardedAt: p.onboarding_completed_at ?? null,
         periReminders: p.mode === 'perimenopause' ? { morning: periRem.morning, evening: periRem.evening, water: periRem.water, weekly: periRem.weekly } : undefined,
       });
       if (Platform.OS === 'ios') {

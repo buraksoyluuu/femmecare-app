@@ -960,6 +960,42 @@
     "streakGoal": {
       "title": "Ödülüne {{count}} kayıt kaldı 🎁",
       "body": "Bugün kaydedersen serin sürer; Luna’nın $t(avatar.items.{{item}}) ödülü neredeyse senin!"
+    },
+    "welcomeLog": {
+      "title": "Bugün nasılsın? 📝",
+      "body": "İlk kaydını yap; 30 saniye sürer ve Luna seni daha iyi tanır."
+    },
+    "welcomeLuna": {
+      "title": "Luna burada 🌙",
+      "body": "Aklında bir soru var mı? Sor, birlikte bakalım."
+    },
+    "welcomeWeek": {
+      "title": "Bu haftan seni bekliyor 🍋",
+      "body": "Bebeğinin bu haftaki gelişimine ve senin için ipuçlarına göz at."
+    },
+    "welcomePeri": {
+      "title": "Belirtilerinin haritası 🗺️",
+      "body": "Sıcak basması, uyku ve ruh halini birkaç gün kaydet; örüntün ortaya çıksın."
+    },
+    "welcomeCalendar": {
+      "title": "Takvimini tamamla 📅",
+      "body": "Hatırladığın önceki regllerini ekle; tahminlerin daha isabetli olsun."
+    },
+    "welcomeArticle": {
+      "title": "Senin için bir okuma 📖",
+      "body": "Bu aşamana uygun, hekim onaylı kısa bir makale seçtik."
+    },
+    "welcomeCommunity": {
+      "title": "Yalnız değilsin 💜",
+      "body": "Seninle benzer yolda olanların sohbetlerine göz at."
+    },
+    "welcomeWardrobe": {
+      "title": "Luna'yı giydir 🎀",
+      "body": "Dolabı aç; kayıt yaptıkça yeni parçalar açılıyor."
+    },
+    "welcomeWeek1": {
+      "title": "İlk haftan tamam 🎉",
+      "body": "Birlikte bir hafta geçirdik. Serine ve ödüllerine bak."
     }
   },
   "content": {

@@ -31,7 +31,8 @@ const TYPE_OF: Record<string, NotifType> = {
   periodSoon: 'periodSoon', periodToday: 'periodToday', markPeriod: 'periodToday', late: 'late', pms: 'pms',
   fertileTomorrow: 'fertile', ovulationToday: 'fertile', streak: 'streak', streakGoal: 'streak', pregnancyWeek: 'pregnancyWeek', periCheckin: 'periCheckin',
   cycleReport: 'cycleReport', exerciseKegel: 'exercise', exerciseBreathe: 'exercise',
-  comeback: 'tips', comeback7: 'tips', lunaAsk: 'tips', newStories: 'tips', readTonight: 'tips', kicks: 'tips',
+  comeback: 'tips', comeback7: 'tips',
+  welcomeLog: 'tips', welcomeLuna: 'tips', welcomeWeek: 'tips', welcomePeri: 'tips', welcomeCalendar: 'tips', welcomeArticle: 'tips', welcomeCommunity: 'tips', welcomeWardrobe: 'tips', welcomeWeek1: 'tips', lunaAsk: 'tips', newStories: 'tips', readTonight: 'tips', kicks: 'tips',
 };
 /** Günde en fazla 4 bildirim (randevular hariç); temel hatırlatmalar önce, etkileşim bildirimleri kalan yere. */
 export const DAILY_CAP = 4;
@@ -57,6 +58,8 @@ export type PlanInput = {
   streakDays?: number;
   /** PM6 perimenopoz araç hatırlatıcıları (kullanıcının açtığı araçlar; günlük sınıra dahil değil). */
   periReminders?: PeriReminders;
+  /** Kurulumun tamamlandığı an: ilk 7 günlük karşılama yolculuğu buna göre planlanır. */
+  onboardedAt?: string | null;
 };
 
 const at = (day: Date, hour: number) => new Date(day.getFullYear(), day.getMonth(), day.getDate(), hour, 0, 0);
@@ -90,7 +93,7 @@ export function planNotifications(i: PlanInput): PlannedNotification[] {
         return true;
       });
   const core = cap([...modePlan(i), ...streakPlan(i)]);
-  const extra = cap([...exercisePlan(i), ...engagementPlan(i)]);
+  const extra = cap([...welcomePlan(i), ...exercisePlan(i), ...engagementPlan(i)]);
   const mode = [...core, ...extra].map((n) => ({ ...n, private: n.private || !!i.private }));
   const tools = periToolPlan(i).map((n) => ({ ...n, private: n.private || !!i.private }));
   return [...mode, ...appts, ...tools].sort((a, b) => a.at.getTime() - b.at.getTime());
@@ -118,10 +121,40 @@ export function periToolPlan(i: PlanInput): PlannedNotification[] {
 }
 
 export const EXERCISE_HOUR = 18;
+export const WELCOME_HOUR = 19;
+export const WELCOME_DAYS = 7;
+/** İlk 7 gün karşılama yolculuğu: her gün tek, moda uygun küçük bir adım (kurulumdan 1–7 gün sonra, 19:00). */
+export function welcomePlan(i: PlanInput): PlannedNotification[] {
+  if (!i.onboardedAt) return [];
+  const start = new Date(i.onboardedAt);
+  if (Number.isNaN(start.getTime())) return [];
+  const steps: { key: string; deeplink: (d: Date) => string }[] = [
+    { key: 'log', deeplink: (d) => `/log/${toISODate(d)}` },
+    { key: 'luna', deeplink: () => '/luna' },
+    i.mode === 'pregnancy' && i.pregnancyLmp
+      ? { key: 'week', deeplink: (d) => `/tools/week/${Math.min(40, Math.max(4, Math.floor(daysBetween(parseISODate(i.pregnancyLmp!), d) / 7)))}` }
+      : i.mode === 'perimenopause'
+        ? { key: 'peri', deeplink: () => '/tools/peri' }
+        : { key: 'calendar', deeplink: () => '/(tabs)/calendar' },
+    { key: 'article', deeplink: () => '/articles' },
+    { key: 'community', deeplink: () => '/(tabs)/community' },
+    { key: 'wardrobe', deeplink: () => '/avatar' },
+    { key: 'week1', deeplink: () => '/rewards' },
+  ];
+  const out: PlannedNotification[] = [];
+  steps.forEach((s, k) => {
+    const d = addDays(start, k + 1);
+    const when = at(d, WELCOME_HOUR);
+    if (when > i.now) out.push({ id: `welcome-${k + 1}`, at: when, key: `welcome${s.key[0].toUpperCase()}${s.key.slice(1)}`, deeplink: s.deeplink(d) });
+  });
+  return out;
+}
+/** Karşılama haftasında genel etkileşim bildirimleri susar (aynı gün iki davet olmasın). */
+const inWelcome = (i: PlanInput) => !!i.onboardedAt && daysBetween(new Date(i.onboardedAt), i.now) < WELCOME_DAYS;
 /** Etkileşim bildirimleri; her uygulama açılışında yeniden planlanır, yani "geri dön" bildirimleri yalnızca kullanıcı uygulamayı açmazsa düşer. */
 export function engagementPlan(i: PlanInput): PlannedNotification[] {
   const out: PlannedNotification[] = [];
-  const add = (n: PlannedNotification) => n.at > i.now && out.push(n);
+  const add = (n: PlannedNotification) => n.at > i.now && !(inWelcome(i) && n.key !== 'kicks' && n.at.getTime() - new Date(i.onboardedAt!).getTime() < WELCOME_DAYS * 864e5 + 864e5) && out.push(n);
   add({ id: 'comeback-3', at: at(addDays(i.now, 3), 12), key: 'comeback', deeplink: '/(tabs)/today' });
   add({ id: 'comeback-7', at: at(addDays(i.now, 7), 12), key: 'comeback7', deeplink: '/luna' });
   for (const k of [2, 6, 10]) add({ id: `luna-${k}`, at: at(addDays(i.now, k), 13), key: 'lunaAsk', deeplink: '/luna' });

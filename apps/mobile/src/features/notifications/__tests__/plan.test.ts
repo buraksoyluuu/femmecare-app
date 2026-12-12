@@ -216,3 +216,40 @@ describe('PM6 perimenopoz araç hatırlatıcıları', () => {
     expect(tr.notif.streakGoal.body).toContain('$t(avatar.items.{{item}})');
   });
 });
+
+describe('ilk 7 gün karşılama', () => {
+  const onboardedAt = new Date(2026, 9, 17, 9, 0).toISOString();
+  const run = (o: Partial<PlanInput> = {}) => planNotifications({ ...base, muted: [], onboardedAt, ...o }).filter((n) => n.id.startsWith('welcome-'));
+
+  it('kurulumdan sonraki 7 gün, her gün 19:00 tek adım', () => {
+    const w = run();
+    expect(w.map((n) => n.id)).toEqual(['welcome-1', 'welcome-2', 'welcome-3', 'welcome-4', 'welcome-5', 'welcome-6', 'welcome-7']);
+    expect(w[0].at).toEqual(new Date(2026, 9, 18, 19, 0));
+    expect(w[0].deeplink).toBe('/log/2026-10-18');
+    expect(w[6].key).toBe('welcomeWeek1');
+  });
+
+  it('moda göre 3. gün: gebelikte hafta, perimenopozda araç', () => {
+    expect(run({ mode: 'pregnancy', pregnancyLmp: '2026-08-01' })[2]).toMatchObject({ key: 'welcomeWeek', deeplink: '/tools/week/11' });
+    expect(run({ mode: 'perimenopause' })[2]).toMatchObject({ key: 'welcomePeri', deeplink: '/tools/peri' });
+    expect(run()[2]).toMatchObject({ key: 'welcomeCalendar' });
+  });
+
+  it('karşılama haftasında genel davetler susar; ipuçları kapalıysa karşılama da gelmez', () => {
+    const all = planNotifications({ ...base, muted: [], onboardedAt });
+    expect(all.some((n) => n.at < new Date(2026, 9, 25) && ['lunaAsk', 'newStories', 'readTonight', 'comeback'].includes(n.key))).toBe(false);
+    expect(all.some((n) => n.key === 'newStories')).toBe(true); // hafta bitince geri gelir
+    expect(run({ muted: ['tips'] })).toEqual([]);
+  });
+
+  it('8 gün sonra karşılama yok', () => {
+    expect(run({ now: new Date(2026, 9, 26, 10, 0) })).toEqual([]);
+  });
+
+  it('metinler TR/EN var', () => {
+    for (const k of ['welcomeLog', 'welcomeLuna', 'welcomeWeek', 'welcomePeri', 'welcomeCalendar', 'welcomeArticle', 'welcomeCommunity', 'welcomeWardrobe', 'welcomeWeek1']) {
+      expect((tr.notif as Record<string, { title?: string }>)[k]?.title).toBeTruthy();
+      expect((en.notif as Record<string, { title?: string }>)[k]?.title).toBeTruthy();
+    }
+  });
+});
