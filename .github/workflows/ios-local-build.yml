@@ -23,6 +23,19 @@ jobs:
       EXPO_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.EXPO_PUBLIC_SUPABASE_ANON_KEY }}
     steps:
       - uses: actions/checkout@v4
+      - name: Prod Supabase (tanımlıysa)
+        working-directory: .
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          PROD_REF: ${{ secrets.SUPABASE_PROD_PROJECT_REF }}
+        run: |
+          # Ayrı prod veritabanı (B-23) tanımlıysa mağaza derlemesi ona bağlanır; yoksa mevcut proje kullanılır.
+          [ -n "$PROD_REF" ] || { echo "Prod projesi yok; mevcut proje kullanılıyor"; exit 0; }
+          KEY=$(curl -sf "https://api.supabase.com/v1/projects/$PROD_REF/api-keys?reveal=false" -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" \
+            | jq -r '[.[] | select(.type=="publishable") | .api_key][0] // ([.[] | select(.name=="anon") | .api_key][0])')
+          [ -n "$KEY" ] && [ "$KEY" != null ] || { echo "::error::Prod publishable anahtarı alınamadı"; exit 1; }
+          { echo "EXPO_PUBLIC_SUPABASE_URL=https://$PROD_REF.supabase.co"; echo "EXPO_PUBLIC_SUPABASE_ANON_KEY=$KEY"; } >> "$GITHUB_ENV"
+          echo "Prod: $PROD_REF"
       # Firebase iOS SDK 13 (SPM) Xcode 26 araç sürümü ister; macos-15'te varsayılan 16.4.
       - name: Xcode 26 seç
         working-directory: .

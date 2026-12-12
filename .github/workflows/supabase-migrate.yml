@@ -1,4 +1,4 @@
-name: Supabase migrations (dev)
+name: Supabase migrations (dev + prod)
 
 on:
   workflow_dispatch:
@@ -15,7 +15,7 @@ on:
     branches: [main]
     paths: ["supabase/migrations/**", "supabase/functions/**"]
 
-concurrency: supabase-dev
+concurrency: supabase-migrate
 
 jobs:
   test:
@@ -35,25 +35,47 @@ jobs:
   push:
     needs: test
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: true
+      max-parallel: 1 # önce dev; dev başarısızsa prod'a dokunulmaz
+      matrix:
+        target: [dev, prod]
     env:
       SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
-      SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
-      PROJECT_REF: ${{ secrets.SUPABASE_DEV_PROJECT_REF }}
+      TARGET: ${{ matrix.target }}
+      DEV_REF: ${{ secrets.SUPABASE_DEV_PROJECT_REF }}
+      DEV_PW: ${{ secrets.SUPABASE_DB_PASSWORD }}
+      PROD_REF: ${{ secrets.SUPABASE_PROD_PROJECT_REF }}
+      PROD_PW: ${{ secrets.SUPABASE_PROD_DB_PASSWORD }}
     steps:
+      - name: Hedef (${{ matrix.target }})
+        id: t
+        run: |
+          if [ "$TARGET" = prod ]; then REF="$PROD_REF"; PW="$PROD_PW"; else REF="$DEV_REF"; PW="$DEV_PW"; fi
+          if [ -z "$REF" ] || [ -z "$PW" ]; then echo "::notice::$TARGET projesi tanımlı değil, atlandı"; echo "run=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          echo "::add-mask::$PW"
+          { echo "PROJECT_REF=$REF"; echo "SUPABASE_DB_PASSWORD=$PW"; } >> "$GITHUB_ENV"
+          echo "run=true" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
+        if: steps.t.outputs.run == 'true'
       - uses: supabase/setup-cli@v1
+        if: steps.t.outputs.run == 'true'
         with: { version: latest }
       - run: supabase link --project-ref "$PROJECT_REF" -p "$SUPABASE_DB_PASSWORD"
+        if: steps.t.outputs.run == 'true'
       - name: Baseline (SQL editörden uygulananlar)
-        if: ${{ inputs.baseline }}
+        if: steps.t.outputs.run == 'true' && inputs.baseline && matrix.target == 'dev'
         run: |
           supabase migration repair --status applied \
             20261124000000 20261124010000 20261124020000 20261124030000 \
             20261125000000 20261125010000 20261125020000 \
             --remote --yes -p "$SUPABASE_DB_PASSWORD"
       - run: supabase migration list --remote -p "$SUPABASE_DB_PASSWORD"
+        if: steps.t.outputs.run == 'true'
       - run: supabase db push --remote --yes -p "$SUPABASE_DB_PASSWORD"
+        if: steps.t.outputs.run == 'true'
       - name: Edge Function secrets (varsa)
+        if: steps.t.outputs.run == 'true'
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
@@ -65,20 +87,33 @@ jobs:
           [ -n "$REVENUECAT_WEBHOOK_SECRET" ] && args+=("REVENUECAT_WEBHOOK_SECRET=$REVENUECAT_WEBHOOK_SECRET")
           if [ ${#args[@]} -gt 0 ]; then supabase secrets set --project-ref "$PROJECT_REF" --yes "${args[@]}"; fi
       - name: Edge Functions
+        if: steps.t.outputs.run == 'true'
         run: |
           supabase functions deploy luna-chat --project-ref "$PROJECT_REF" --yes
           supabase functions deploy revenuecat-webhook --project-ref "$PROJECT_REF" --no-verify-jwt --yes
           supabase functions deploy push-dispatch --project-ref "$PROJECT_REF" --no-verify-jwt --yes
       - name: Luna hazır yanıt önbelleği (eksikleri bir kez üret)
+        if: steps.t.outputs.run == 'true'
         run: |
           SERVICE_KEY=$(supabase projects api-keys --project-ref "$PROJECT_REF" -o json | jq -r '.[] | select(.name=="service_role") | .api_key')
           echo "::add-mask::$SERVICE_KEY"
           SERVICE_KEY="$SERVICE_KEY" python3 -I scripts/luna_prewarm.py apps/mobile/src/i18n/locales
       - name: Demo içerik
-        if: ${{ inputs.demo_content }}
+        if: steps.t.outputs.run == 'true' && inputs.demo_content
         run: |
           python3 -I scripts/demo_content/build.py > /tmp/demo.sql
           jq -Rs '{query: .}' /tmp/demo.sql > /tmp/demo.json
           curl -sS --fail-with-body -X POST "https://api.supabase.com/v1/projects/$PROJECT_REF/database/query" \
             -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" -H "Content-Type: application/json" \
             --data-binary @/tmp/demo.json
+          # Hekim onayı (12 Aralık) temel içeriğe de uygulanır (prod ilk kurulum).
+          jq -n '{query: "update public.articles set approved_by = '"'"'Dr. Burak Soylu'"'"' where approved_by = '"'"'Klinik kılavuzlara göre gözden geçirildi'"'"'; update public.stories set approved_by = '"'"'Dr. Burak Soylu'"'"' where approved_by = '"'"'Klinik kılavuzlara göre gözden geçirildi'"'"';"}' > /tmp/appr.json
+          curl -sS --fail-with-body -X POST "https://api.supabase.com/v1/projects/$PROJECT_REF/database/query" \
+            -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" -H "Content-Type: application/json" --data-binary @/tmp/appr.json
+      - name: Bildirim göndericisini bu projeye bağla (pg_cron)
+        if: steps.t.outputs.run == 'true'
+        run: |
+          SQL="select cron.unschedule(jobid) from cron.job where jobname = 'push-dispatch'; select cron.schedule('push-dispatch', '* * * * *', \$job\$select net.http_post(url := 'https://$PROJECT_REF.supabase.co/functions/v1/push-dispatch', headers := '{\"Content-Type\":\"application/json\"}'::jsonb, body := '{}'::jsonb)\$job\$);"
+          jq -n --arg q "$SQL" '{query: $q}' > /tmp/cron.json
+          curl -sS --fail-with-body -X POST "https://api.supabase.com/v1/projects/$PROJECT_REF/database/query" \
+            -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" -H "Content-Type: application/json" --data-binary @/tmp/cron.json
