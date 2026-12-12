@@ -100,6 +100,16 @@ function systemPrompt(locale: 'tr' | 'en', mode: string, extra: string) {
   ].join('\n');
 }
 
+function jwtRole(auth: string): string | null {
+  try {
+    const part = auth.replace(/^Bearer\s+/i, '').split('.')[1];
+    const json = atob(part.replace(/-/g, '+').replace(/_/g, '/').padEnd(Math.ceil(part.length / 4) * 4, '='));
+    return (JSON.parse(json) as { role?: string }).role ?? null;
+  } catch {
+    return null;
+  }
+}
+
 type PrewarmItem = { locale: 'tr' | 'en'; mode: string; template: string; question: string };
 
 async function prewarm(req: Request) {
@@ -149,7 +159,8 @@ Deno.serve(async (req) => {
   const auth = req.headers.get('Authorization') ?? '';
   // Toplu önbellek doldurma (yalnız service role): hazır soruların yanıtları bir kez üretilip saklanır.
   if (req.headers.get('x-luna-prewarm') === '1') {
-    if (auth !== `Bearer ${Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')}`) return json(403, { code: 'forbidden' });
+    // İmza Supabase ağ geçidinde (verify-jwt) doğrulanır; burada yalnız rolün service_role olduğu kontrol edilir.
+    if (jwtRole(auth) !== 'service_role') return json(403, { code: 'forbidden' });
     return prewarm(req);
   }
   const userClient = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_ANON_KEY')!, {
