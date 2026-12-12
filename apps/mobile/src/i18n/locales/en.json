@@ -165,8 +165,8 @@
       "terms": "Terms of use",
       "privacy": "Privacy policy"
     },
-    "analytics": "Usage analytics",
-    "analyticsHint": "No health data is sent; only screen and feature usage."
+    "analytics": "Usage analytics and crash reports",
+    "analyticsHint": "No health data is sent — only screen/feature usage and technical error logs."
   },
   "auth": {
     "signupTab": "Create account",

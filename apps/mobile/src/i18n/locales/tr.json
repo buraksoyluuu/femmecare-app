@@ -165,8 +165,8 @@
       "terms": "Kullanım koşulları",
       "privacy": "Gizlilik politikası"
     },
-    "analytics": "Kullanım analitiği",
-    "analyticsHint": "Sağlık verisi gönderilmez; yalnızca ekran ve özellik kullanımı."
+    "analytics": "Kullanım analitiği ve hata raporları",
+    "analyticsHint": "Sağlık verisi gönderilmez; yalnızca ekran/özellik kullanımı ve teknik hata kayıtları."
   },
   "auth": {
     "signupTab": "Hesap oluştur",
