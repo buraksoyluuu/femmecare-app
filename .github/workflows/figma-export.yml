@@ -1,0 +1,41 @@
+# Figma'dan vektör dışa aktarımı (B-50: Luna). MCP kotasından bağımsız; Figma REST API + kişisel erişim anahtarı (FIGMA_TOKEN).
+name: Figma vektör dışa aktarımı
+on:
+  workflow_dispatch:
+    inputs:
+      node:
+        description: "Kök düğüm (Luna: 151:2082)"
+        default: "151:2082"
+      depth:
+        description: "Alt katman derinliği (ayrı SVG verilecek düğümler)"
+        default: "2"
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    env:
+      FIGMA_TOKEN: ${{ secrets.FIGMA_TOKEN }}
+      FILE: ld8AOA78Fo8pXHwiA9eBmC
+      NODE: ${{ inputs.node }}
+      DEPTH: ${{ inputs.depth }}
+    steps:
+      - name: Dışa aktar
+        run: |
+          set -euo pipefail
+          [ -n "$FIGMA_TOKEN" ] || { echo "::error::FIGMA_TOKEN secret'ı yok"; exit 1; }
+          mkdir -p out
+          curl -sf -H "X-Figma-Token: $FIGMA_TOKEN" "https://api.figma.com/v1/files/$FILE/nodes?ids=$NODE&depth=$DEPTH" > out/tree.json
+          IDS=$(jq -r --arg n "$NODE" '[.nodes[$n].document | .. | objects | select(has("id") and has("type")) | select(.type!="TEXT") | .id] | unique | .[0:80] | join(",")' out/tree.json)
+          curl -sf -H "X-Figma-Token: $FIGMA_TOKEN" "https://api.figma.com/v1/images/$FILE?ids=$IDS&format=svg&svg_include_id=true&svg_simplify_stroke=true" > out/urls.json
+          curl -sf -H "X-Figma-Token: $FIGMA_TOKEN" "https://api.figma.com/v1/images/$FILE?ids=$NODE&format=png&scale=2" > out/png.json
+          jq -r '.images | to_entries[] | select(.value) | "\(.key)\t\(.value)"' out/urls.json | while IFS=$'\t' read -r id url; do
+            curl -sf "$url" -o "out/$(echo "$id" | tr ':;' '__').svg"
+          done
+          curl -sf "$(jq -r '.images[]' out/png.json | head -1)" -o out/root.png || true
+          jq -r --arg n "$NODE" '.nodes[$n].document | .. | objects | select(has("id") and has("name")) | "\(.id)\t\(.type)\t\(.name)"' out/tree.json > out/index.tsv
+          ls out | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: figma-export
+          path: out
