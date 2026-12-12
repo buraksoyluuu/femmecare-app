@@ -1,0 +1,79 @@
+# Makale kütüphanesi: gebelik modunda boş "çok yakında" ekranı çıkmamalı; her görünen kategori dolu.
+appId: app.femmecare.pair
+---
+- launchApp:
+    clearState: true
+    permissions: { all: deny }
+- extendedWaitUntil: { visible: ".*Başlayalım.*", timeout: 90000 }
+- tapOn: ".*Başlayalım.*"
+- tapOn: { id: "name-input" }
+- inputText: "Okur"
+- hideKeyboard
+- tapOn: ".*Devam.*"
+- extendedWaitUntil: { visible: ".*Hamileyim.*", timeout: 10000 }
+- tapOn: ".*Hamileyim.*"
+- tapOn: ".*Devam.*"
+- extendedWaitUntil: { visible: ".*Emin değilim.*", timeout: 10000 }
+- tapOn: { id: "preg-unsure" }
+- runFlow: sub/finish-onboarding.yaml
+- extendedWaitUntil: { visible: { id: "hero-luna" }, timeout: 30000 }
+- openLink: "femmecare://articles"
+- extendedWaitUntil: { visible: ".*Keşfet.*", timeout: 15000 }
+# Gebelikte içeriği olmayan kategoriler (PMS, Perimenopoz) listede olmamalı
+- assertNotVisible: "PMS"
+- assertNotVisible: "Perimenopoz"
+- scrollUntilVisible: { element: { text: "Gebelik" }, direction: RIGHT, timeout: 6000, optional: true }
+- runFlow:
+    when: { visible: "Gebelik" }
+    commands:
+      - tapOn: "Gebelik"
+      - assertNotVisible: ".*çok yakında.*"
+- scrollUntilVisible: { element: { text: "Beslenme" }, direction: RIGHT, timeout: 6000, optional: true }
+- runFlow:
+    when: { visible: "Beslenme" }
+    commands:
+      - tapOn: "Beslenme"
+      - assertNotVisible: ".*çok yakında.*"
+- scrollUntilVisible: { element: { text: "Egzersiz" }, direction: RIGHT, timeout: 6000, optional: true }
+- runFlow:
+    when: { visible: "Egzersiz" }
+    commands:
+      - tapOn: "Egzersiz"
+      - assertNotVisible: ".*çok yakında.*"
+- scrollUntilVisible: { element: { text: "Ruh sağlığı" }, direction: RIGHT, timeout: 6000, optional: true }
+- runFlow:
+    when: { visible: "Ruh sağlığı" }
+    commands:
+      - tapOn: "Ruh sağlığı"
+      - assertNotVisible: ".*çok yakında.*"
+- scrollUntilVisible: { element: { text: "Ağrı & rahatlama" }, direction: RIGHT, timeout: 6000, optional: true }
+- runFlow:
+    when: { visible: "Ağrı & rahatlama" }
+    commands:
+      - tapOn: "Ağrı & rahatlama"
+      - assertNotVisible: ".*çok yakında.*"
+- scrollUntilVisible: { element: { text: "Gebelik kaybı" }, direction: RIGHT, timeout: 6000, optional: true }
+- runFlow:
+    when: { visible: "Gebelik kaybı" }
+    commands:
+      - tapOn: "Gebelik kaybı"
+      - assertNotVisible: ".*çok yakında.*"
+- scrollUntilVisible: { element: { text: "Doğurganlık" }, direction: RIGHT, timeout: 6000, optional: true }
+- runFlow:
+    when: { visible: "Doğurganlık" }
+    commands:
+      - tapOn: "Doğurganlık"
+      - assertNotVisible: ".*çok yakında.*"
+- scrollUntilVisible: { element: { text: "PCOS" }, direction: RIGHT, timeout: 6000, optional: true }
+- runFlow:
+    when: { visible: "PCOS" }
+    commands:
+      - tapOn: "PCOS"
+      - assertNotVisible: ".*çok yakında.*"
+- scrollUntilVisible: { element: { text: "Döngü" }, direction: RIGHT, timeout: 6000, optional: true }
+- runFlow:
+    when: { visible: "Döngü" }
+    commands:
+      - tapOn: "Döngü"
+      - assertNotVisible: ".*çok yakında.*"
+- takeScreenshot: articles-ok

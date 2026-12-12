@@ -80,9 +80,16 @@ jobs:
           export MAESTRO_DRIVER_STARTUP_TIMEOUT=420000 MAESTRO_CLI_NO_ANALYTICS=1
           sleep 30
           fail=""
-          for flow in ${{ inputs.flows || 'smoke pregnancy perimenopause ttc smoke-xl' }}; do
+          for flow in ${{ inputs.flows || 'smoke pregnancy perimenopause ttc articles applock smoke-xl' }}; do
             # Madde 14: Dynamic Type ~1.3x ile ana akış (kırılma/kesilme olmadan geçmeli)
             if [ "$flow" = smoke-xl ]; then xcrun simctl ui "$UDID" content_size extra-extra-extra-large || true; cp e2e/maestro/smoke.yaml e2e/maestro/smoke-xl.yaml; fi
+            # Uygulama kilidi: simülatöre Face ID kaydı + her 2 sn'de bir "eşleşti" (gerçek cihazdaki döngü hatasını yakalar).
+            if [ "$flow" = applock ]; then
+              xcrun simctl spawn "$UDID" notifyutil -s com.apple.BiometricKit.enrollmentChanged 1 || true
+              xcrun simctl spawn "$UDID" notifyutil -p com.apple.BiometricKit.enrollmentChanged || true
+              ( while true; do xcrun simctl spawn "$UDID" notifyutil -p com.apple.BiometricKit_Sim.pearl.match >/dev/null 2>&1; sleep 2; done ) &
+              MATCHER=$!
+            fi
             ok=0
             for i in 1 2 3; do
               set +e
@@ -101,6 +108,7 @@ jobs:
               fail="$fail $flow"
               find maestro-debug-$flow -name "commands-*.json" -exec python3 -c "import json,sys;[print(c.get('metadata',{}).get('status'),json.dumps(c.get('command'))[:160]) for c in json.load(open(sys.argv[1]))]" {} \; | tail -25
             fi
+            [ -n "${MATCHER:-}" ] && { kill "$MATCHER" 2>/dev/null || true; MATCHER=""; }
           done
           if [ -n "$fail" ]; then
             echo "=== BAŞARISIZ AKIŞLAR:$fail ==="

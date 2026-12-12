@@ -1,0 +1,39 @@
+# Uygulama kilidi (Face ID): aç → arka plana at (>30 sn) → geri dön → tek doğrulama → kilit bir daha GELMEMELİ.
+# 12 Aralık build 25 hatası: her Face ID sonrası yeniden kilitlenip sonsuz döngüye giriyordu.
+# İş akışı simülatöre Face ID kaydeder ve 2 sn'de bir "eşleşti" gönderir.
+appId: app.femmecare.pair
+---
+- launchApp:
+    clearState: true
+    permissions: { notifications: deny }
+- extendedWaitUntil: { visible: ".*Başlayalım.*", timeout: 90000 }
+- tapOn: ".*Başlayalım.*"
+- tapOn: { id: "name-input" }
+- inputText: "Kilit"
+- hideKeyboard
+- tapOn: ".*Devam.*"
+- extendedWaitUntil: { visible: ".*Regl döngümü takip etmek.*", timeout: 10000 }
+- tapOn: ".*Regl döngümü takip etmek.*"
+- tapOn: ".*Devam.*"
+- extendedWaitUntil: { visible: ".*Hatırlamıyorum.*", timeout: 10000 }
+- tapOn: ".*Hatırlamıyorum.*"
+- runFlow: sub/finish-onboarding.yaml
+- extendedWaitUntil: { visible: { id: "hero-luna" }, timeout: 30000 }
+- tapOn: "Profil(,.*)?"
+- scrollUntilVisible: { element: { text: ".*Uygulama kilidi.*" }, direction: DOWN, timeout: 20000 }
+- tapOn: ".*Uygulama kilidi.*"
+# Açarken doğrulama istenirse eşleştirici geçirir.
+- extendedWaitUntil: { notVisible: "FemmeCare kilitli", timeout: 15000 }
+- pressKey: home
+# 30 sn'lik eşikten uzun bekle
+- extendedWaitUntil: { visible: "BU_METIN_YOK", timeout: 38000, optional: true }
+- launchApp: { stopApp: false }
+- extendedWaitUntil: { notVisible: "FemmeCare kilitli", timeout: 20000 }
+# Döngü olmadığını doğrula: 12 sn boyunca (eşleştirici 2 sn'de bir çalışırken) kilit ekranı yeniden çıkmamalı.
+- repeat:
+    times: 6
+    commands:
+      - extendedWaitUntil: { visible: "BU_METIN_YOK", timeout: 2000, optional: true }
+      - assertNotVisible: "FemmeCare kilitli"
+- assertVisible: ".*Uygulama kilidi.*"
+- takeScreenshot: applock-ok
