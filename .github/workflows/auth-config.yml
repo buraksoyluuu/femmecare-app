@@ -36,7 +36,8 @@ jobs:
           REF=$([ "$TARGET" = prod ] && echo "$PROD_REF" || echo "$DEV_REF")
           [ -n "$REF" ] || { echo "::notice::$TARGET projesi tanımlı değil, atlandı"; exit 0; }
 
-          # 1) Şablonlar (TR + EN tek e-postada)
+          # 1) Şablonlar (TR + EN tek e-postada) — Supabase yalnızca özel SMTP ile şablon değişikliğine izin verir.
+          HAS_SMTP=$([ -n "$BREVO_SMTP_KEY" ] && [ -n "$BREVO_SMTP_LOGIN" ] && [ -n "$SMTP_SENDER_EMAIL" ] && echo 1 || echo 0)
           jq -n --rawfile c supabase/templates/confirmation.html --rawfile r supabase/templates/recovery.html \
                 --rawfile m supabase/templates/magic_link.html --rawfile e supabase/templates/email_change.html \
                 --rawfile a supabase/templates/reauthentication.html --slurpfile s supabase/templates/subjects.json '{
@@ -45,10 +46,11 @@ jobs:
             mailer_templates_magic_link_content: $m, mailer_subjects_magic_link: $s[0].magic_link,
             mailer_templates_email_change_content: $e, mailer_subjects_email_change: $s[0].email_change,
             mailer_templates_reauthentication_content: $a, mailer_subjects_reauthentication: $s[0].reauthentication
-          }' > patch.json
+          }' > tpl.json
+          if [ "$HAS_SMTP" = 1 ]; then mv tpl.json patch.json; else echo '{}' > patch.json; echo "::notice::Özel SMTP yok; şablonlar atlandı"; fi
 
           # 2) Özel SMTP (anahtar varsa)
-          if [ -n "$BREVO_SMTP_KEY" ] && [ -n "$BREVO_SMTP_LOGIN" ] && [ -n "$SMTP_SENDER_EMAIL" ]; then
+          if [ "$HAS_SMTP" = 1 ]; then
             echo "::add-mask::$BREVO_SMTP_KEY"
             jq --arg u "$BREVO_SMTP_LOGIN" --arg p "$BREVO_SMTP_KEY" --arg f "$SMTP_SENDER_EMAIL" '. + {
               smtp_host: "smtp-relay.brevo.com", smtp_port: "587", smtp_user: $u, smtp_pass: $p,
@@ -70,5 +72,11 @@ jobs:
             echo "Prod: sağlayıcılar kopyalandı ($(jq -r 'keys|length' p3.json) alan)"
           fi
 
-          curl -sS --fail-with-body -X PATCH "$API/$REF/config/auth" "${H[@]}" --data-binary @patch.json | jq -r '"Uygulandı: \(.site_url // "-") · smtp=\(.smtp_host // "varsayılan")"'
+          [ "$(jq 'length' patch.json)" -gt 0 ] || { echo "Değişecek ayar yok"; exit 0; }
+          CODE=$(curl -sS -o resp.json -w '%{http_code}' -X PATCH "$API/$REF/config/auth" "${H[@]}" --data-binary @patch.json)
+          if [ "$CODE" -ge 300 ]; then
+            echo "::error::Auth PATCH $CODE: $(jq -c '{message, error}' resp.json 2>/dev/null || head -c 300 resp.json)"
+            exit 1
+          fi
+          jq -r '"Uygulandı: \(.site_url // "-") · smtp=\(.smtp_host // "varsayılan")"' resp.json
           rm -f patch.json dev.json prov.json p3.json
