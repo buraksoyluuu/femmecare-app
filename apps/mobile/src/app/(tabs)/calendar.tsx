@@ -24,6 +24,7 @@ import {
   periodDaySet,
   periodsToSave,
   predictedDays,
+  ongoingPeriodDays,
   predictionFor,
   type EditWarning,
 } from '@/features/cycle/calendar';
@@ -64,7 +65,12 @@ export default function CalendarScreen() {
   const stats = useMemo(() => cycleStats(periods.data ?? []), [periods.data]);
   const settings = effectiveSettings(stats, settingsFromProfile);
   const prediction = useMemo(() => predictionFor(periods.data ?? [], settingsFromProfile, today), [periods.data, settingsFromProfile.cycleLength, settingsFromProfile.periodLength, settingsFromProfile.regularity]); // eslint-disable-line react-hooks/exhaustive-deps
-  const predictedAll = useMemo(() => predictedDays(prediction, settings.periodLength), [prediction, settings.periodLength]);
+  // Süren reglin kalan günleri de tahmini regl olarak hemen işlenir.
+  const predictedAll = useMemo(() => {
+    const p = predictedDays(prediction, settings.periodLength);
+    ongoingPeriodDays(periods.data ?? [], todayIso, settings.periodLength).forEach((d) => p.period.add(d));
+    return p;
+  }, [prediction, settings.periodLength, periods.data, todayIso]);
   const logDays = useMemo(() => new Set((logs.data ?? []).filter((l) => Object.keys(l.entries ?? {}).length || l.note || l.flow).map((l) => l.log_date)), [logs.data]);
   const mode = profile.data?.mode ?? 'cycle';
   // Madde 1: takvim katmanları mod config'inden.

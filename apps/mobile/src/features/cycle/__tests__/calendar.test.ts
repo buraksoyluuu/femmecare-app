@@ -161,3 +161,17 @@ describe('günlük kayıt kataloğu', () => {
     }
   });
 });
+
+describe('süren regl (yalnızca bugün girildi)', () => {
+  const { ongoingPeriodDays } = jest.requireActual('../calendar') as typeof import('../calendar');
+  it('kalan günler hemen tahmini regl', () => {
+    expect([...ongoingPeriodDays([{ start: '2026-12-13', end: '2026-12-13' }], '2026-12-13', 4)]).toEqual(['2026-12-14', '2026-12-15', '2026-12-16']);
+  });
+  it('dün girildiyse bugünden sonrası', () => {
+    expect([...ongoingPeriodDays([{ start: '2026-12-12', end: '2026-12-12' }], '2026-12-13', 5)]).toEqual(['2026-12-14', '2026-12-15', '2026-12-16']);
+  });
+  it('kayıt 2+ gün önce bittiyse ya da süre dolduysa yok', () => {
+    expect(ongoingPeriodDays([{ start: '2026-12-09', end: '2026-12-10' }], '2026-12-13', 6).size).toBe(0);
+    expect(ongoingPeriodDays([{ start: '2026-12-08', end: '2026-12-12' }], '2026-12-13', 5).size).toBe(0);
+  });
+});

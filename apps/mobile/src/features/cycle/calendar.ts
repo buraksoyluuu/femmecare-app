@@ -182,6 +182,22 @@ export function predictedDays(p: Prediction, periodLen: number): { period: Set<s
   return { period, range, fertile, ovulation: toISODate(p.ovulation) };
 }
 
+/**
+ * Süren regl: son regl başladıysa ve son kayıtlı gün bugün/dün ise, ortalama regl süresinin kalan günleri
+ * hemen "tahmini regl" olarak işaretlenir (kullanıcı yalnızca bugünü girse de haftanın kalanı görünür).
+ */
+export function ongoingPeriodDays(periods: Period[], today: string, periodLen: number): Set<string> {
+  const out = new Set<string>();
+  const last = [...periods].filter((p) => p.start <= today).sort((a, b) => (a.start < b.start ? -1 : 1)).pop();
+  if (!last || periodLen < 2) return out;
+  const t = parseISODate(today);
+  if (daysBetween(parseISODate(last.start), t) >= periodLen) return out; // süre dolmuş
+  if (daysBetween(parseISODate(last.end), t) > 1) return out; // kayıt 2+ gün önce bitmiş → regl bitti say
+  const endExpected = addDays(parseISODate(last.start), periodLen - 1);
+  for (let d = addDays(t, 1); d <= endExpected; d = addDays(d, 1)) out.add(toISODate(d));
+  return out;
+}
+
 export function dayType(date: string, inMonth: boolean, ctx: DayContext, predicted = predictedDays(ctx.prediction, ctx.predictedPeriodLength)): DayType {
   if (!inMonth) return 'muted';
   const isToday = date === ctx.today;
