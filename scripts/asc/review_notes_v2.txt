@@ -1,6 +1,6 @@
 FemmeCare & Pair — notes for App Review (version 1.0, build 29)
 
-Regarding guideline 4.3(a): the build you reviewed (1.0 build 8) is an early build from October. Since then the app has been rebuilt from scratch on a new codebase with its own backend, design system, illustrations and content. Build 29 is the current app; please review this build.
+Regarding guideline 4.3(a): FemmeCare is our own original app. Its codebase, backend, design system, illustrations and content were written for this app by us; it does not use a purchased or shared template, and it shares no source code or assets with other apps. The reviewed build was 1.0 (8); build 29 is the current version with many additions since then. Please review build 29.
 
 What makes FemmeCare different from other period trackers:
 1. Four life stages in one app, switched by the user: period tracking, trying to conceive, pregnancy and perimenopause. Each mode changes the home screen, calendar layers, logging options, tools and notifications (e.g. no fertility terms in perimenopause).
