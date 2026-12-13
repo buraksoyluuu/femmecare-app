@@ -15,6 +15,6 @@ ver = next(v for v in vers if v['attributes']['appStoreState'] in ('PREPARE_FOR_
 r = S.get(f"{API}/appStoreVersions/{ver['id']}/appStoreReviewDetail")
 d = r.json().get('data')
 old = (d or {}).get('attributes', {}).get('notes') or ''
-merged = notes if not old else (old if notes[:60] in old else old.rstrip() + '\n\n' + notes)
+merged = notes if (not old or '--replace' in sys.argv) else (old if notes[:60] in old else old.rstrip() + '\n\n' + notes)
 r = S.patch(f"{API}/appStoreReviewDetails/{d['id']}", json={'data': {'type': 'appStoreReviewDetails', 'id': d['id'], 'attributes': {'notes': merged[:4000]}}})
 print('PATCH', r.status_code, r.text[:300] if r.status_code >= 400 else 'ok', 'len', len(merged))

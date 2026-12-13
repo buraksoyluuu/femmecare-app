@@ -2,6 +2,12 @@ name: ASC mağaza metinleri (önizle / uygula)
 on:
   workflow_dispatch:
     inputs:
+      build:
+        description: "Sürüme bağlanacak build numarası (boş: değiştirme)"
+        default: ""
+      notes:
+        description: "App Review notları dosyası (boş: değiştirme)"
+        default: ""
       apply:
         description: "Değişiklikleri App Store Connect'e yaz (false: yalnızca farkları göster)"
         type: boolean
@@ -20,4 +26,6 @@ jobs:
         run: |
           printf '%s' "$ASC_KEY_P8" > "$ASC_KEY_PATH"
           python scripts/asc/listing.py 6819404717 ${{ inputs.apply && '--apply' || '' }}
+          if [ "${{ inputs.apply }}" = true ] && [ -n "${{ inputs.build }}" ]; then python scripts/asc/set_build.py 6819404717 "${{ inputs.build }}"; fi
+          if [ "${{ inputs.apply }}" = true ] && [ -n "${{ inputs.notes }}" ]; then python scripts/asc/review_notes.py 6819404717 "${{ inputs.notes }}" --replace; fi
           rm -f "$ASC_KEY_PATH"
