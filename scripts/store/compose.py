@@ -3,7 +3,7 @@ Kullanım: python3 scripts/store/compose.py <giriş_klasörü> <çıkış_klasö
 import sys, pathlib
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
-FONT = 'apps/mobile/node_modules/@expo-google-fonts/plus-jakarta-sans/{}/PlusJakartaSans_{}.ttf'
+FONT = (sys.argv[3] if len(sys.argv) > 3 else 'apps/mobile/node_modules') + '/@expo-google-fonts/plus-jakarta-sans/{}/PlusJakartaSans_{}.ttf'
 H1 = ImageFont.truetype(FONT.format('800ExtraBold', '800ExtraBold'), 96)
 H2 = ImageFont.truetype(FONT.format('600SemiBold', '600SemiBold'), 50)
 W, H = 1290, 2796

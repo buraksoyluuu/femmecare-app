@@ -1,0 +1,27 @@
+# Simülatör çalıştırmasının store-*.png görüntülerinden mağaza görselleri üretir ve depoya yazar.
+name: Mağaza görselleri oluştur
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "ios-sim-e2e çalıştırma kimliği (store akışı)"
+        required: true
+permissions:
+  contents: write
+  actions: read
+jobs:
+  compose:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          gh run download "${{ inputs.run_id }}" -n maestro-screens -D shots
+          find shots -name "store-*.png" | sort
+          mkdir -p /tmp/f && cd /tmp/f && npm i --silent @expo-google-fonts/plus-jakarta-sans >/dev/null
+          cd "$GITHUB_WORKSPACE" && pip install pillow
+          rm -f apps/mobile/public/store-assets/iphone69_*.jpg
+          python3 scripts/store/compose.py shots apps/mobile/public/store-assets /tmp/f/node_modules
+          git config user.name "github-actions[bot]"; git config user.email "41898+github-actions[bot]@users.noreply.github.com"
+          git add -A apps/mobile/public/store-assets && git commit -m "Mağaza görselleri (gerçek uygulama, build 29)" && git push
