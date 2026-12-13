@@ -2593,7 +2593,7 @@
     "streak": "Kayıt serisi",
     "attention": "Bazı değerler normal aralığın dışında. Raporu hekiminle paylaşmanı öneririz.",
     "cta": "Detaylı raporu gör",
-    "ref": "Referans: FIGO 2018 normal menstrüel parametreler. Bilgilendirme amaçlıdır, tanı yerine geçmez.",
+    "ref": "Bilgilendirme amaçlıdır, tanı yerine geçmez.",
     "cardTitle": "{{month}} döngün tamamlandı 🎉",
     "cardNormal": "{{n}} gün · tüm değerler normal aralıkta. Karnene göz at!",
     "cardCheck": "{{n}} gün · bazı değerlere göz atmanı öneririz.",

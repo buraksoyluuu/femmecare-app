@@ -2593,7 +2593,7 @@
     "streak": "Logging streak",
     "attention": "Some values are outside the normal range. Consider sharing the report with your doctor.",
     "cta": "See detailed report",
-    "ref": "Reference: FIGO 2018 normal menstrual parameters. For information only, not a diagnosis.",
+    "ref": "For information only, not a diagnosis.",
     "cardTitle": "Your {{month}} cycle is complete 🎉",
     "cardNormal": "{{n}} days · all values in the normal range. See your report!",
     "cardCheck": "{{n}} days · we suggest looking at a few values.",
