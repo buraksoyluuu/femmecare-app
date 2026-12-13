@@ -1,0 +1,16 @@
+FemmeCare & Pair — notes for App Review (version 1.0, build 29)
+
+Regarding guideline 4.3(a): the build you reviewed (1.0 build 8) is an early build from October. Since then the app has been rebuilt from scratch on a new codebase with its own backend, design system, illustrations and content. Build 29 is the current app; please review this build.
+
+What makes FemmeCare different from other period trackers:
+1. Four life stages in one app, switched by the user: period tracking, trying to conceive, pregnancy and perimenopause. Each mode changes the home screen, calendar layers, logging options, tools and notifications (e.g. no fertility terms in perimenopause).
+2. Perimenopause toolkit, which most trackers do not offer: hot-flush/night-sweat quick log with undo, trigger tracking, 8-week trend analysis, HRT/medication reminders and a summary for the doctor visit.
+3. Pregnancy tools: week-by-week page (weeks 4–40) with stage-appropriate to-dos, kick counter (from week 28), 5-1-1 contraction timer, appointment pack and fixed red-flag guidance.
+4. Clinical ownership: the founder is an OB-GYN. Health texts, warning thresholds and all articles/stories are reviewed by him; each article shows who approved it and when.
+5. PCOS-aware predictions: irregular cycles get a prediction range instead of a single date; implausible cycles (<15 or >60 days) are excluded from averages.
+6. Luna: an original character drawn for this app, with phase-based looks and an unlockable wardrobe, plus an assistant with safety rules (crisis response regardless of quota, no dosing advice, red-flag notes in pregnancy).
+7. Community with a safety shield: personal-information blocking, crisis hold with moderator alert, doctor/hospital-name review, report and appeal flow.
+8. Privacy by design: Face ID app lock, no health data in analytics or ads, data export and full account deletion.
+
+How to review: no sign-in needed. Tap "Başlayalım" (Let's start), enter a name and choose a goal (e.g. "Perimenopoz dönemindeyim" for the perimenopause mode, "Hamileyim" for pregnancy). The app follows the device language (Turkish primary, English supported).
+The app is iPhone-only; on iPad it runs in iPhone compatibility mode.
