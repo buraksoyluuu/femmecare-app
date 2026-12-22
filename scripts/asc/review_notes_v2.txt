@@ -14,3 +14,5 @@ What makes FemmeCare different from other period trackers:
 
 How to review: no sign-in needed. Tap "Başlayalım" (Let's start), enter a name and choose a goal (e.g. "Perimenopoz dönemindeyim" for the perimenopause mode, "Hamileyim" for pregnancy). The app follows the device language (Turkish primary, English supported).
 The app is iPhone-only; on iPad it runs in iPhone compatibility mode.
+
+Subscriptions (guideline 3.1.2): FemmeCare PRO is offered as auto-renewing subscriptions — "FemmeCare PRO · 1 month" and "FemmeCare PRO · 1 year". The paywall (Profile > PRO, or any PRO feature) shows each subscription's title, length and price per period, the auto-renewal terms, and working links to the Privacy Policy, Terms of Use and Apple's standard EULA. The App Store description includes links to the Privacy Policy (https://femmecare-app.pages.dev/privacy), Terms of Use (https://femmecare-app.pages.dev/terms) and the standard EULA (https://www.apple.com/legal/internet-services/itunes/dev/stdeula/).
