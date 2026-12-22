@@ -20,3 +20,12 @@ for b in S.get(f'{API}/betaAppReviewSubmissions', params={'filter[build]': ','.j
     print('BETA İNCELEME', b['id'], b['attributes'].get('betaReviewState'), b['attributes'].get('submittedDate'))
 for b in S.get(f'{API}/builds', params={'filter[app]': app, 'limit': 5, 'sort': '-uploadedDate'}).json().get('data', []):
     a = b['attributes']; print('BUILD', a['version'], a.get('processingState'), a.get('uploadedDate'))
+info = S.get(f'{API}/apps/{app}/appInfos').json()['data']
+for i in info:
+    for l in S.get(f"{API}/appInfos/{i['id']}/appInfoLocalizations").json().get('data', []):
+        a = l['attributes']; print('BİLGİ', a['locale'], a.get('name'), '| gizlilik:', a.get('privacyPolicyUrl'), '| koşullar(choices):', a.get('privacyChoicesUrl'))
+eula = S.get(f'{API}/apps/{app}/endUserLicenseAgreement')
+print('EULA', eula.status_code, (eula.json().get('data') or {}).get('id') if eula.ok else eula.text[:120])
+for v in S.get(f'{API}/apps/{app}/appStoreVersions', params={'limit': 1}).json().get('data', []):
+    for l in S.get(f"{API}/appStoreVersions/{v['id']}/appStoreVersionLocalizations").json().get('data', []):
+        a = l['attributes']; print('SÜRÜM-YEREL', a['locale'], 'destek:', a.get('supportUrl'), 'pazarlama:', a.get('marketingUrl'))
