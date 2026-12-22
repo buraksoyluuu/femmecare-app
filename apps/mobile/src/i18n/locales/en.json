@@ -1600,7 +1600,18 @@
     "processing": "Processing…",
     "timeout": "The store hasn’t responded for 30 seconds. Check your connection and try again.",
     "retry": "Try again",
-    "processingSlow": "Waiting for store approval… Keep this screen open; PRO unlocks automatically once approved."
+    "processingSlow": "Waiting for store approval… Keep this screen open; PRO unlocks automatically once approved.",
+    "per": {
+      "ANNUAL": " / year",
+      "MONTHLY": " / month",
+      "WEEKLY": " / week"
+    },
+    "len": {
+      "ANNUAL": "FemmeCare PRO · 1 year, auto-renews",
+      "MONTHLY": "FemmeCare PRO · 1 month, auto-renews",
+      "WEEKLY": "FemmeCare PRO · 1 week, auto-renews",
+      "LIFETIME": "FemmeCare PRO · one-time"
+    }
   },
   "partner": {
     "title": "Partner",

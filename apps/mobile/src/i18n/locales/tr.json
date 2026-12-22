@@ -1600,7 +1600,18 @@
     "processing": "İşleniyor…",
     "timeout": "Mağazadan 30 saniyedir yanıt gelmedi. Bağlantını kontrol edip tekrar dener misin?",
     "retry": "Tekrar dene",
-    "processingSlow": "Mağaza onayı bekleniyor… Bu ekranı kapatma; onay gelince PRO otomatik açılır."
+    "processingSlow": "Mağaza onayı bekleniyor… Bu ekranı kapatma; onay gelince PRO otomatik açılır.",
+    "per": {
+      "ANNUAL": " / yıl",
+      "MONTHLY": " / ay",
+      "WEEKLY": " / hafta"
+    },
+    "len": {
+      "ANNUAL": "FemmeCare PRO · 1 yıl, otomatik yenilenir",
+      "MONTHLY": "FemmeCare PRO · 1 ay, otomatik yenilenir",
+      "WEEKLY": "FemmeCare PRO · 1 hafta, otomatik yenilenir",
+      "LIFETIME": "FemmeCare PRO · tek seferlik"
+    }
   },
   "partner": {
     "title": "Partner",

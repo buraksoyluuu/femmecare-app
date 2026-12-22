@@ -35,7 +35,7 @@ print('Sürüm:', ver['attributes']['versionString'] if ver else 'düzenlenebili
 for lang, loc in LOC.items():
     a = L[lang]['appstore']; print(f'[{loc}]')
     if loc in il:
-        patch('appInfoLocalizations', il[loc]['id'], {'name': a['name'], 'subtitle': a['subtitle']}, il[loc]['attributes'])
+        patch('appInfoLocalizations', il[loc]['id'], {'name': a['name'], 'subtitle': a['subtitle'], **({'privacyPolicyUrl': L['privacy_url']} if L.get('privacy_url') else {})}, il[loc]['attributes'])
     else:
         print('  appInfo yerelleştirmesi yok:', loc)
     if loc in vl:

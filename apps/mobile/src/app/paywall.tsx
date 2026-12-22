@@ -181,6 +181,8 @@ export default function Paywall() {
             <Pressable key={p.identifier} accessibilityRole="radio" accessibilityState={{ selected: sel?.identifier === p.identifier }} aria-selected={sel?.identifier === p.identifier} onPress={() => setSel(p)} style={[styles.pkg, sel?.identifier === p.identifier && styles.pkgOn]}>
               <View style={{ flex: 1 }}>
                 <Text style={styles.pkgTitle}>{t(`pro.pkg.${p.packageType}`, { defaultValue: p.product.title })}</Text>
+                {/* App Store 3.1.2(c): abonelik adı, süresi ve fiyatı açıkça */}
+                <Text style={styles.pkgSub}>{t(`pro.len.${p.packageType}`, { defaultValue: p.product.title })}</Text>
                 {p.packageType === 'ANNUAL' && p.product.pricePerMonthString && (
                   <Text style={styles.pkgSub}>
                     {t('pro.perMonth', { price: p.product.pricePerMonthString })}
@@ -193,7 +195,10 @@ export default function Paywall() {
                   </Text>
                 )}
               </View>
-              <Text style={styles.price}>{p.product.priceString}</Text>
+              <Text style={styles.price}>
+                {p.product.priceString}
+                {t(`pro.per.${p.packageType}`, { defaultValue: '' })}
+              </Text>
             </Pressable>
           ))
         )}
